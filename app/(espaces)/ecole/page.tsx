@@ -30,8 +30,8 @@ export default async function AccueilEcole() {
           <Link href="/ecole/eleves" className="m-btn">
             Enregistrer des élèves
           </Link>
-          <Link href="/ecole/reserver" className="m-btn m-btn--accent m-btn--petit">
-            Réserver un rendez-vous
+          <Link href="/ecole/demander" className="m-btn m-btn--accent m-btn--petit">
+            Demander une session
           </Link>
         </div>
       </header>
@@ -56,8 +56,8 @@ export default async function AccueilEcole() {
                   <b>{t.tisseurDuMois.note}</b>sur 5
                 </span>
               </div>
-              <Link href="/ecole/reserver" className="m-btn" style={{ alignSelf: "flex-start", marginTop: "auto" }}>
-                Réserver une rencontre avec elle
+              <Link href="/ecole/demander" className="m-btn" style={{ alignSelf: "flex-start", marginTop: "auto" }}>
+                Demander une rencontre avec elle
               </Link>
             </div>
           </div>
@@ -99,13 +99,13 @@ export default async function AccueilEcole() {
       <div className="ea-faces">
         <div className="m-hd">
           <p className="m-lab">Les tisseurs de destin près de votre école</p>
-          <Link href="/ecole/reserver" className="m-btn m-btn--petit">
+          <Link href="/ecole/demander" className="m-btn m-btn--petit">
             Voir tous les profils
           </Link>
         </div>
         <div className="ea-row">
           {tisseurs.map((i) => (
-            <Link href="/ecole/reserver" className="ea-p" key={i.id}>
+            <Link href="/ecole/demander" className="ea-p" key={i.id}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={i.photo} alt={`${i.prenom} ${i.nom}`} width={78} height={78} style={portrait} />
               <b>{i.nomCourt}</b>

@@ -12,17 +12,17 @@ export default async function EcoleReserver2() {
       <header className="m-head">
         <div>
           <p className="m-eye">Ouvrir une porte</p>
-          <h1 className="m-h1">Confirmer le rendez-vous avec Baïla Diallo</h1>
+          <h1 className="m-h1">Demander une session avec Baïla Diallo</h1>
           <p className="m-sous">
             Jeudi 3 décembre, 10 h à 11 h 30, au lycée. Choisissez les élèves ou un groupe.
           </p>
         </div>
         <div className="m-btns">
-          <Link href="/ecole/reserver" className="m-btn">
+          <Link href="/ecole/demander" className="m-btn">
             Changer de créneau
           </Link>
-          <Link href="/ecole/rendez-vous" className="m-btn m-btn--accent m-btn--petit">
-            Confirmer la réservation
+          <Link href="/ecole/sessions" className="m-btn m-btn--accent m-btn--petit">
+            Envoyer la demande à la Fondation
           </Link>
         </div>
       </header>
@@ -61,7 +61,7 @@ export default async function EcoleReserver2() {
             </div>
           </section>
           <section className="x-sec">
-            <h2>Le rendez-vous</h2>
+            <h2>La session</h2>
             <div className="x-r3">
               <div className="m-champ">
                 <label>Format</label>
@@ -109,7 +109,7 @@ export default async function EcoleReserver2() {
               </span>
             </div>
             <hr className="m-sep" />
-            <p className="m-lab">Après confirmation</p>
+            <p className="m-lab">Après l'envoi</p>
             <ol className="x-tl">
               {d.elements.map((x, i) => (
                 <li key={i} data-e={x.dE}>

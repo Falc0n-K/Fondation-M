@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "École : annuler ou reprogrammer un rendez-vous" };
+export const metadata: Metadata = { title: "École : annuler ou reprogrammer une session" };
 
 // Maquette de référence : design/screens/ecole__EcoleAnnuler.jpg
 export default async function EcoleAnnuler() {
@@ -10,7 +10,7 @@ export default async function EcoleAnnuler() {
       <header className="m-head">
         <div>
           <p className="m-eye">Préparer la rencontre</p>
-          <h1 className="m-h1">Vos rendez-vous à venir</h1>
+          <h1 className="m-h1">Vos sessions à venir</h1>
           <p className="m-sous">Rappel J-2 : transmettez la convocation à vos élèves.</p>
         </div>
       </header>
@@ -110,15 +110,15 @@ export default async function EcoleAnnuler() {
                 <path d="M12 11v6M12 7.5v.01" />
               </svg>
               <p style={{ fontSize: "13px" }}>
-                La Fondation et Baïla Diallo sont prévenus. À moins de 48 h, l'annulation est signalée comme
-                tardive.
+                La Fondation reçoit votre demande et prévient Baïla Diallo. À moins de 48 h, l'annulation est
+                signalée comme tardive.
               </p>
             </div>
             <div className="m-btns" style={{ justifyContent: "flex-end" }}>
-              <Link href="/ecole/rendez-vous" className="m-btn">
+              <Link href="/ecole/sessions" className="m-btn">
                 Retour
               </Link>
-              <Link href="/ecole/rendez-vous" className="m-btn m-btn--accent">
+              <Link href="/ecole/sessions" className="m-btn m-btn--accent">
                 Envoyer la demande
               </Link>
             </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "École : rendez-vous et convocations" };
+export const metadata: Metadata = { title: "École : sessions et convocations" };
 
 // Maquette de référence : design/screens/ecole__EcoleRendezVous.jpg
 export default async function EcoleRendezVous() {
@@ -10,14 +10,14 @@ export default async function EcoleRendezVous() {
       <header className="m-head">
         <div>
           <p className="m-eye">Préparer la rencontre</p>
-          <h1 className="m-h1">Vos rendez-vous à venir</h1>
+          <h1 className="m-h1">Vos sessions à venir</h1>
           <p className="m-sous">
             Rappel J-2 : transmettez la convocation à vos élèves. Ils arrivent avec deux questions prêtes.
           </p>
         </div>
         <div className="m-btns">
-          <Link href="/ecole/reserver" className="m-btn m-btn--accent m-btn--petit">
-            Réserver un rendez-vous
+          <Link href="/ecole/demander" className="m-btn m-btn--accent m-btn--petit">
+            Demander une session
           </Link>
         </div>
       </header>
@@ -38,7 +38,7 @@ export default async function EcoleRendezVous() {
               <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0" />
             </svg>
             <div>
-              <b>Rappel J-2 : rendez-vous avec Baïla Diallo, jeudi 3 décembre</b>
+              <b>Rappel J-2 : session avec Baïla Diallo, jeudi 3 décembre</b>
               <p>La convocation est prête. Envoyez-la aux 32 élèves de la 1re S2.</p>
             </div>
           </div>
@@ -61,7 +61,7 @@ export default async function EcoleRendezVous() {
             </div>
             <div className="m-btns">
               <span className="x-chip x-chip--ok">Confirmé</span>
-              <Link href="/ecole/rendez-vous/annuler" className="m-btn m-btn--petit">
+              <Link href="/ecole/sessions/annuler" className="m-btn m-btn--petit">
                 Annuler ou reprogrammer
               </Link>
             </div>
@@ -85,7 +85,7 @@ export default async function EcoleRendezVous() {
             </div>
             <div className="m-btns">
               <span className="x-chip x-chip--ok">Confirmé</span>
-              <Link href="/ecole/rendez-vous/annuler" className="m-btn m-btn--petit">
+              <Link href="/ecole/sessions/annuler" className="m-btn m-btn--petit">
                 Annuler ou reprogrammer
               </Link>
             </div>
@@ -129,7 +129,7 @@ export default async function EcoleRendezVous() {
               <small>Mardi 8 décembre, 10 h · Terminale S1, 30 élèves</small>
             </div>
             <div className="m-btns">
-              <span className="x-chip">En attente de l'intervenante</span>
+              <span className="x-chip">En validation à la Fondation</span>
             </div>
           </div>
         </div>
@@ -168,7 +168,7 @@ export default async function EcoleRendezVous() {
             </div>
           </div>
           <div className="m-btns">
-            <Link href="/ecole/rendez-vous" className="m-btn m-btn--accent">
+            <Link href="/ecole/sessions" className="m-btn m-btn--accent">
               <svg
                 width="14"
                 height="14"

@@ -25,7 +25,7 @@ Dépôt GitHub : https://github.com/Falc0n-K/Fondation-M (créé le 23 novembre 
 | Fondation 5. Rendre compte | RapportGenerer, espace bailleur |
 | École 1. Activer son compte | EcoleActiv1 à 3 |
 | École 2. Enregistrer ses élèves | EcoleEleves, EcoleImport |
-| École 3. Réserver un rendez-vous | EcoleReserver, EcoleReserver2 |
+| École 3. Demander une session (validée par la Fondation) | EcoleReserver, EcoleReserver2 |
 | École 4. Préparer | EcoleRendezVous (rappel J-2, convocation) |
 | École 5. Annuler ou reprogrammer | EcoleAnnuler |
 | École 6. Suivre ses élèves | EcoleSuiviEleve |
@@ -64,13 +64,18 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
 
 ## Décisions à prendre
 
-- [ ] **Rendez-vous ou sessions.** Les parcours décrivent des rendez-vous réservés par l'école, les maquettes montrent aussi des sessions attribuées par la Fondation. Lequel est le cœur du MVP ?
+- [x] **Rendez-vous ou sessions.** Décidé : **sessions pour tout le monde**. La Fondation est l'instance de validation et la plaque tournante. Elle peut organiser elle-même des sessions dans des établissements. Les établissements (universités et écoles) peuvent aussi demander un intervenant pour leurs sessions, en choisissant celui qui leur convient, mais la demande passe par la Fondation qui la valide ou non. Aucun contact entre un établissement et un intervenant tant que la session n'est pas validée.
 - [x] **Universités ou écoles dans le pilote.** Décidé : universités et écoles (collèges et lycées) dans le pilote. La décision sur les données des élèves mineurs devient donc indispensable avant le lot 3.
 - [ ] **Élèves identifiés.** Mineurs avec téléphone d'un parent : base légale, consentement, durée de conservation. Hypothèse : présence nominative, avis anonymes.
 - [ ] Noms et droits des 4 rôles de l'équipe Fondation.
 - [ ] Bailleurs sur invitation uniquement ou inscription libre.
 - [ ] Preuve du rôle d'un représentant d'université à l'inscription.
 - [x] Stack technique : Next.js et Vercel (23 novembre). Supabase en attente de validation.
+
+## Écarts assumés avec les maquettes
+
+- Espace école : les maquettes montrent une réservation directe d'un créneau. L'application applique la décision « sessions pour tout le monde » : menus « Demander » et « Sessions » (routes `/ecole/demander` et `/ecole/sessions`), bouton « Envoyer la demande à la Fondation », étapes « La Fondation étudie votre demande, elle sollicite l'intervenant, session validée, mise en relation ». Les maquettes et captures de l'école sont à mettre à jour dans le même sens.
+- File des demandes de la Fondation : ajout du type « École vers Fondation » et d'un filtre « Écoles ».
 
 ## Reste à maquetter avant ou pendant le développement
 

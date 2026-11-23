@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "École : réserver un rendez-vous" };
+export const metadata: Metadata = { title: "École : demander une session" };
 
 // Maquette de référence : design/screens/ecole__EcoleReserver.jpg
 export default async function EcoleReserver() {
@@ -14,8 +14,8 @@ export default async function EcoleReserver() {
           <p className="m-eye">Ouvrir une porte</p>
           <h1 className="m-h1">Trouver le bon tisseur pour vos élèves</h1>
           <p className="m-sous">
-            Cherchez par métier, secteur ou format, puis choisissez un créneau. La Fondation garde un œil sur
-            chaque rendez-vous.
+            Cherchez par métier, secteur ou format, puis choisissez le tisseur et le créneau qui vous
+            conviennent. La Fondation valide chaque demande avant de vous mettre en relation.
           </p>
         </div>
       </header>
@@ -75,7 +75,7 @@ export default async function EcoleReserver() {
             <small>Santé · présentiel ou visio</small>
             <div className="rs-slots">
               {d.liens.map((x, i) => (
-                <Link key={i} href="/ecole/reserver/eleves" className="">
+                <Link key={i} href="/ecole/demander/eleves" className="">
                   {x.lien}
                 </Link>
               ))}
@@ -100,10 +100,10 @@ export default async function EcoleReserver() {
             <small>Juriste en droit social, Saint-Louis</small>
             <small>Juridique · présentiel</small>
             <div className="rs-slots">
-              <Link href="/ecole/reserver/eleves" className="on">
+              <Link href="/ecole/demander/eleves" className="on">
                 Jeu 3 déc. 10 h
               </Link>
-              <Link href="/ecole/reserver/eleves" className="">
+              <Link href="/ecole/demander/eleves" className="">
                 Sam 5 déc. 9 h
               </Link>
             </div>
@@ -128,7 +128,7 @@ export default async function EcoleReserver() {
             <small>Numérique · visio</small>
             <div className="rs-slots">
               {d.liens2.map((x, i) => (
-                <Link key={i} href="/ecole/reserver/eleves" className="">
+                <Link key={i} href="/ecole/demander/eleves" className="">
                   {x.lien}
                 </Link>
               ))}
@@ -153,10 +153,10 @@ export default async function EcoleReserver() {
             <small>Directrice des ressources humaines</small>
             <small>Insertion · présentiel</small>
             <div className="rs-slots">
-              <Link href="/ecole/reserver/eleves" className="">
+              <Link href="/ecole/demander/eleves" className="">
                 Ven 4 déc. 11 h
               </Link>
-              <Link href="/ecole/reserver/eleves" className="">
+              <Link href="/ecole/demander/eleves" className="">
                 Ven 11 déc. 11 h
               </Link>
             </div>

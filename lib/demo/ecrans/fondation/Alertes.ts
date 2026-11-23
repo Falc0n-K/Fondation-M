@@ -8,7 +8,7 @@ export const Alertes = {
       evol: "Moins de 48 h avant",
     },
     { lab: "Absences", styleP: undefined, big: "1", evol: "Intervenant non présent" },
-    { lab: "Créneaux orphelins", styleP: undefined, big: "1", evol: "Réservés sans intervenant" },
+    { lab: "Créneaux orphelins", styleP: undefined, big: "1", evol: "Sessions sans intervenant" },
     { lab: "Résolues ce mois", styleP: undefined, big: "9", evol: "Délai moyen 6 h" },
   ],
   boutons: [

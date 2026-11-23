@@ -76,7 +76,7 @@ export default async function EcoleEleves() {
                   <th>Classe</th>
                   <th>Filière visée</th>
                   <th>Contact</th>
-                  <th>Rendez-vous</th>
+                  <th>Sessions</th>
                   <th>Présence</th>
                   <th />
                 </tr>

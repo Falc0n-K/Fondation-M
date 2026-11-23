@@ -11,8 +11,8 @@ export default async function Demandes() {
     <>
       <header className="m-head">
         <div>
-          <p className="m-eye">Les besoins des universités</p>
-          <h1 className="m-h1">Chaque demande est une promesse faite à des étudiants</h1>
+          <p className="m-eye">Les besoins des établissements</p>
+          <h1 className="m-h1">Chaque demande est une promesse faite à des jeunes</h1>
           <p className="m-sous">
             Toutes les demandes qui passent par la Fondation. Réponse attendue sous 48 à 72 h.
           </p>

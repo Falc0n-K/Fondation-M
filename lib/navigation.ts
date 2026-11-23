@@ -34,8 +34,8 @@ export const menus: Record<Espace, LienMenu[]> = {
   ecole: [
     { libelle: "Accueil", href: "/ecole", icone: "accueil" },
     { libelle: "Mes élèves", href: "/ecole/eleves", icone: "eleves" },
-    { libelle: "Réserver", href: "/ecole/reserver", icone: "recherche" },
-    { libelle: "Rendez-vous", href: "/ecole/rendez-vous", icone: "agenda", pastille: 1 },
+    { libelle: "Demander", href: "/ecole/demander", icone: "recherche" },
+    { libelle: "Sessions", href: "/ecole/sessions", icone: "agenda", pastille: 1 },
     { libelle: "Suivi des élèves", href: "/ecole/suivi", icone: "suivi" },
     { libelle: "Profil de l'école", href: "/activer/ecole/profil", icone: "ecole" },
   ],

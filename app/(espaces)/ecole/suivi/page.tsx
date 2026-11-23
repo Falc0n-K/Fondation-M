@@ -14,15 +14,15 @@ export default async function EcoleSuiviEleve() {
           <p className="m-eye">Suivre chaque fil</p>
           <h1 className="m-h1">Le parcours d'Awa Ndiaye</h1>
           <p className="m-sous">
-            Rendez-vous, présence et ce qu'elle en a retenu. Ses avis sur les intervenants restent anonymes.
+            Sessions, présence et ce qu'elle en a retenu. Ses avis sur les intervenants restent anonymes.
           </p>
         </div>
         <div className="m-btns">
           <Link href="/ecole/eleves" className="m-btn">
             Retour aux élèves
           </Link>
-          <Link href="/ecole/reserver" className="m-btn m-btn--accent m-btn--petit">
-            Réserver pour Awa
+          <Link href="/ecole/demander" className="m-btn m-btn--accent m-btn--petit">
+            Demander une session pour Awa
           </Link>
         </div>
       </header>

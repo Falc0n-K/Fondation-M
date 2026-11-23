@@ -32,7 +32,7 @@ En cas de conflit entre le PRD et les maquettes, les maquettes sont plus récent
 
 - Français naturel et humain. Pas de tirets longs ni moyens (— –), pas de formules creuses, pas d'emojis.
 - Ton chaleureux et émotionnel, fidèle à « tisseurs de destin » : on remercie, on montre l'impact sur les jeunes. Exemples tirés des maquettes : « Bonjour Madame Lemare, merci d'ouvrir des portes à vos élèves », « Bienvenue Monsieur Diallo, merci pour votre engagement au quotidien ».
-- Boutons : verbe d'action précis (« Réserver un rendez-vous », « Enregistrer des élèves »), jamais « OK » ou « Valider » seul.
+- Boutons : verbe d'action précis (« Demander une session », « Enregistrer des élèves »), jamais « OK » ou « Valider » seul.
 - Reprendre les textes des maquettes tels quels quand ils existent.
 
 ## Design system « Astre »
@@ -80,9 +80,9 @@ Commandes : `npm install`, `npm run dev`, `npm run build`, `npm run typecheck`.
 
 Commencer chaque lot par le modèle de données et les règles d'accès, puis les écrans dans l'ordre des parcours.
 
-## Décisions en attente (ne pas trancher sans Falcon)
+## Décisions (les points ouverts ne se tranchent pas sans Falcon)
 
-1. Rendez-vous réservés par les écoles ou sessions attribuées par la Fondation : les deux coexistent dans les maquettes, lequel est le cœur du MVP ?
+1. Tranché : sessions pour tout le monde. La Fondation valide tout et sert de plaque tournante. Elle peut organiser des sessions dans les établissements ; les établissements peuvent demander l'intervenant de leur choix pour leurs sessions, mais la demande passe par la Fondation qui valide ou non. Aucun contact entre établissement et intervenant avant qu'une session soit validée (pas de coordonnées affichées, échanges relayés par la Fondation). L'espace école s'écarte donc des maquettes, qui montrent une réservation directe.
 2. Tranché : universités et écoles (collèges et lycées) sont toutes deux dans le pilote.
 3. Élèves identifiés (mineurs, téléphone d'un parent) : base légale, consentement parental, durée de conservation. Hypothèse actuelle : présence nominative, avis anonymes.
 

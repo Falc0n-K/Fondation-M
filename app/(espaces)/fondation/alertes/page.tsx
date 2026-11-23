@@ -93,7 +93,7 @@ export default async function Alertes() {
         </span>
         <div>
           <p>
-            <b>Créneau orphelin</b> : le Lycée [exemple] a réservé mardi 8 décembre, 10 h, « Métiers du
+            <b>Créneau orphelin</b> : la session du Lycée [exemple] du mardi 8 décembre, 10 h, « Métiers du
             numérique ». L'intervenant s'est retiré.
           </p>
           <small>Depuis 2 jours · 24 élèves assignés</small>
@@ -161,7 +161,7 @@ export default async function Alertes() {
         </span>
         <div>
           <p>
-            <b>Élèves absents</b> : 6 élèves assignés n'ont pas émargé au rendez-vous de Rokhaya Gueye, Lycée
+            <b>Élèves absents</b> : 6 élèves assignés n'ont pas émargé à la session de Rokhaya Gueye, Lycée
             [exemple].
           </p>
           <small>Hier · l'école est prévenue</small>

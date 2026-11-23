@@ -114,7 +114,7 @@ export const tableauEcole = {
     note: "4,9",
   },
   activite: [
-    { intervenantId: "baila", initiales: null, texte: "a confirmé le rendez-vous du jeudi 3 décembre avec la 1re S2.", auteur: "Baïla Diallo", quand: "Il y a 20 min" },
+    { intervenantId: "baila", initiales: null, texte: "a confirmé la session du jeudi 3 décembre avec la 1re S2.", auteur: "Baïla Diallo", quand: "Il y a 20 min" },
     { intervenantId: null, initiales: "AN", texte: "a préparé ses deux questions pour Rokhaya Gueye.", auteur: "Awa, Terminale L", quand: "Il y a 1 h · élève" },
     { intervenantId: "khady", initiales: null, texte: "a déposé un support : « Les études de pharmacie, pas à pas ».", auteur: "Khady Ba", quand: "Il y a 3 h" },
     { intervenantId: "rokhaya", initiales: null, texte: "a reçu 4,9 sur 5 de vos élèves. « Elle nous a parlé comme à des adultes. »", auteur: "Rokhaya Gueye", quand: "Hier" },
@@ -122,7 +122,7 @@ export const tableauEcole = {
   ],
   chiffres: [
     { valeur: "212", libelle: "élèves accompagnés cette année" },
-    { valeur: "14", libelle: "rendez-vous ce trimestre" },
+    { valeur: "14", libelle: "sessions ce trimestre" },
     { valeur: "91 %", libelle: "de présence réelle" },
     { valeur: "4,7", libelle: "sur 5, la note de vos élèves" },
   ],
