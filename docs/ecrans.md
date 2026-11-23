@@ -110,7 +110,7 @@
 | Intervenant 5/5 : premiers pas | [InscInt5.dc.html](../design/maquettes/InscInt5.dc.html) | [voir](../design/screens/onboarding__InscInt5.jpg) | 1440×900 | fait |
 | École : activer son compte 1/3 | [EcoleActiv1.dc.html](../design/maquettes/EcoleActiv1.dc.html) | [voir](../design/screens/onboarding__EcoleActiv1.jpg) | 1440×900 | fait |
 | École : activer son compte 2/3, profil de l'école | [EcoleActiv2.dc.html](../design/maquettes/EcoleActiv2.dc.html) | [voir](../design/screens/onboarding__EcoleActiv2.jpg) | 1440×900 | fait |
-| École : activer son compte 3/3, validation | [EcoleActiv3.dc.html](../design/maquettes/EcoleActiv3.dc.html) | [voir](../design/screens/onboarding__EcoleActiv3.jpg) | 1440×900 |  |
+| École : activer son compte 3/3, validation | [EcoleActiv3.dc.html](../design/maquettes/EcoleActiv3.dc.html) | [voir](../design/screens/onboarding__EcoleActiv3.jpg) | 1440×900 | fait |
 
 ## Bêta : bailleurs
 
