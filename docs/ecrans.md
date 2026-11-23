@@ -27,7 +27,7 @@
 | Fondation : inviter un établissement | [InviterEcole.dc.html](../design/maquettes/InviterEcole.dc.html) | [voir](../design/screens/fondation__InviterEcole.jpg) | 1440×920 | fait |
 | Fondation : administration, validations | [AdminValidations.dc.html](../design/maquettes/AdminValidations.dc.html) | [voir](../design/screens/fondation__AdminValidations.jpg) | 1440×900 | fait |
 | Fondation : alertes de supervision | [Alertes.dc.html](../design/maquettes/Alertes.dc.html) | [voir](../design/screens/fondation__Alertes.jpg) | 1440×900 | fait |
-| Fondation : générer et publier un rapport | [RapportGenerer.dc.html](../design/maquettes/RapportGenerer.dc.html) | [voir](../design/screens/fondation__RapportGenerer.jpg) | 1440×1200 |  |
+| Fondation : générer et publier un rapport | [RapportGenerer.dc.html](../design/maquettes/RapportGenerer.dc.html) | [voir](../design/screens/fondation__RapportGenerer.jpg) | 1440×1200 | fait |
 
 ## Université
 
