@@ -60,7 +60,7 @@
 | Proposer une intervention | [IntProposer.dc.html](../design/maquettes/IntProposer.dc.html) | [voir](../design/screens/intervenant__IntProposer.jpg) | 1440×920 | fait |
 | Mes sessions | [IntSessions.dc.html](../design/maquettes/IntSessions.dc.html) | [voir](../design/screens/intervenant__IntSessions.jpg) | 1440×900 | fait |
 | Mon profil | [IntProfil.dc.html](../design/maquettes/IntProfil.dc.html) | [voir](../design/screens/intervenant__IntProfil.jpg) | 1440×900 | fait |
-| Accueil intervenant (mobile) | [IntMobile.dc.html](../design/maquettes/IntMobile.dc.html) | [voir](../design/screens/intervenant__IntMobile.jpg) | 390×844 |  |
+| Accueil intervenant (mobile) | [IntMobile.dc.html](../design/maquettes/IntMobile.dc.html) | [voir](../design/screens/intervenant__IntMobile.jpg) | 390×844 | fait |
 | Intervenant : notifications | [NotifInt.dc.html](../design/maquettes/NotifInt.dc.html) | [voir](../design/screens/intervenant__NotifInt.jpg) | 1440×900 | fait |
 | Intervenant : préparer la session et déposer un support | [IntSupport.dc.html](../design/maquettes/IntSupport.dc.html) | [voir](../design/screens/intervenant__IntSupport.jpg) | 1440×900 | fait |
 | Intervenant : partager mon impact | [IntPartager.dc.html](../design/maquettes/IntPartager.dc.html) | [voir](../design/screens/intervenant__IntPartager.jpg) | 1440×980 | fait |
