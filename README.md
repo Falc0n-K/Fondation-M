@@ -25,8 +25,8 @@ Ouvrir une capture dans `design/screens/`, ou un fichier `design/maquettes/*.dc.
 ## Démarrer le développement avec Claude Code
 
 ```bash
-git clone https://github.com/Falc0n-K/fondation-m.git
-cd fondation-m
+git clone https://github.com/Falc0n-K/Fondation-M.git
+cd Fondation-M
 claude
 ```
 

@@ -2,6 +2,8 @@
 
 Version de travail synchronisée avec le doc roadmap sur claude.ai (révision du 13 novembre 2026). À mettre à jour après chaque étape majeure.
 
+Dépôt GitHub : https://github.com/Falc0n-K/Fondation-M (créé le 23 novembre 2026 avec les maquettes, les captures et le contexte Claude Code).
+
 ## Vue d'ensemble
 
 102 écrans maquettés : 92 pour le MVP, 10 pour la bêta (bailleurs, entreprises, génération de rapports), aucun pour la V2.
