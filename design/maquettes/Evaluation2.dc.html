@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Étudiant : ce que j'ai appris (mobile)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@800&display=swap">
+<style>
+body{margin:0}
+.x{display:flex;flex-direction:column;height:844px;background:#f7f5f2}
+.x-top{background:#23003f;color:#fff;padding:22px 20px 26px;display:flex;flex-direction:column;gap:10px}
+.x-top small{color:#fffdb4;font-weight:700;font-size:12px}
+.x-top h1{font:800 24px/28px "Schibsted Grotesk",sans-serif;margin:0}
+.x-top p{color:#ddd4e8;font-size:14px;line-height:20px;margin:0}
+.x-body{flex:1;padding:20px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.x-body .m-in{height:48px;font-size:16px}
+.x-btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:999px;background:#c9400c;color:#fff;font:700 16px "Hanken Grotesk",sans-serif;border:0;margin-top:auto}
+.x-btn--w{background:#fff;color:#23003f;border:1.5px solid #23003f}
+.x-ok{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-top:24px}
+.x-ok i{width:84px;height:84px;border-radius:50%;background:#e9f4ea;display:grid;place-items:center;color:#2e7d32}
+.x-ok h2{font:800 26px/30px "Schibsted Grotesk",sans-serif;margin:0}
+.x-ok p{color:#5b4a73;margin:0}
+.x-stars{display:flex;gap:8px}
+.x-stars label{width:52px;height:52px;border-radius:14px;background:#fff;border:1px solid #d6cfe0;display:grid;place-items:center;cursor:pointer;color:#c9bfd6}
+.x-stars label.on{background:#fffdb4;border-color:#c9400c;color:#c9400c}
+.x-q{display:flex;flex-direction:column;gap:8px}
+.x-q b{font-size:15px}
+.x-q small{color:#5b4a73;font-size:12px}
+.x-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.x-scale span{height:44px;border-radius:12px;background:#fff;border:1px solid #d6cfe0;display:grid;place-items:center;font-weight:700}
+.x-scale span.on{background:#23003f;color:#fff;border-color:#23003f}
+.x-chips{display:flex;flex-wrap:wrap;gap:8px}
+.x-chips span{height:36px;padding:0 14px;border-radius:999px;border:1px solid #d6cfe0;background:#fff;display:inline-flex;align-items:center;font-weight:600;font-size:13px}
+.x-chips span.on{background:#23003f;color:#fff;border-color:#23003f}
+.x-prog{display:flex;gap:6px}
+.x-prog span{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.25)}
+.x-prog span.on{background:#fffdb4}
+
+</style>
+</helmet>
+<div class="e m" style="min-height:0;flex-wrap:nowrap;height:844px;padding:0;overflow:hidden">
+<div class="x"><div class="x-top"><div class="x-prog"><span class="on"></span><span class="on"></span></div><small>Ton avis, anonyme · 2 sur 2</small><h1>Qu'est-ce que tu repars avec ?</h1><p>C'est la question la plus importante pour nous.</p></div>
+<div class="x-body"><div class="x-q"><b>Avant la session, tu connaissais ce métier</b><div class="x-scale"><span class="">1</span><span class="on">2</span><span class="">3</span><span class="">4</span><span class="">5</span></div></div>
+<div class="x-q"><b>Maintenant, tu le connais</b><div class="x-scale"><span class="">1</span><span class="">2</span><span class="">3</span><span class="on">4</span><span class="">5</span></div></div>
+<div class="x-q"><b>Ce que tu as appris</b><div class="x-chips"><span class="on">Le quotidien du métier</span><span class="on">Les études pour y arriver</span><span>Les salaires</span><span class="on">Les débouchés</span><span>Un contact utile</span></div></div>
+<div class="x-q"><b>Ta prochaine étape</b><div class="x-chips"><span>Chercher un stage</span><span class="on">Me renseigner sur un master</span><span>Rien pour l'instant</span></div></div>
+<a href="EtuMerci.dc.html" class="x-btn">Envoyer mon avis</a></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

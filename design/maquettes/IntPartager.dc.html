@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Intervenant : partager mon impact</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@800&display=swap">
+<style>
+body{margin:0}
+.sh-wrap{display:grid;grid-template-columns:1fr 520px;gap:28px;align-items:start}
+.sh-col{display:flex;flex-direction:column;gap:18px}
+.sh-tpl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sh-tpl label{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;cursor:pointer}
+.sh-tpl label:has(input:checked){border-color:var(--ink);background:var(--tint)}
+.sh-tpl input{position:absolute;opacity:0}
+.sh-tpl i{height:74px;border-radius:10px;display:block}
+.sh-tpl b{font-size:13px}
+.sh-tpl small{font-size:12px;color:var(--ink2)}
+.sh-fmt{display:flex;gap:8px}
+.sh-post{width:520px;height:520px;border-radius:20px;position:relative;overflow:hidden;color:#fff;background:#23003f center/cover no-repeat;display:flex;flex-direction:column;justify-content:space-between;padding:34px;box-shadow:0 12px 40px rgba(35,0,63,.25)}
+.sh-post::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,0,36,.35) 0%,rgba(20,0,36,.15) 35%,rgba(20,0,36,.9) 100%)}
+.sh-post>*{position:relative}
+.sh-top{display:flex;justify-content:space-between;align-items:center;font:800 16px "Schibsted Grotesk",sans-serif}
+.sh-top span{font:700 12px "Hanken Grotesk",sans-serif;background:#fffdb4;color:#23003f;border-radius:999px;padding:6px 12px}
+.sh-big{font:800 92px/88px "Schibsted Grotesk",sans-serif;letter-spacing:-.02em}
+.sh-lab{font:800 24px/28px "Schibsted Grotesk",sans-serif}
+.sh-row{display:flex;gap:22px;font-size:15px;color:#f1ecf6;margin-top:12px}
+.sh-row b{display:block;font:800 26px/28px "Schibsted Grotesk",sans-serif;color:#fff}
+.sh-who{display:flex;align-items:center;gap:12px;border-top:1px solid rgba(255,255,255,.3);padding-top:14px;margin-top:16px}
+.sh-who em{font-style:normal;font-weight:700;color:#fffdb4;margin-left:auto;font-size:13px}
+.sh-act{display:flex;gap:10px;flex-wrap:wrap}
+
+</style>
+</helmet>
+<div class="m" style="min-height:980px">
+<nav class="m-side" aria-label="Menu principal">
+<a href="IntAccueil.dc.html" class="m-logo"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4"/></g></svg>Fondation M</a>
+<div class="m-user"><img class="m-av m-av--i" src="../assets/intervenants/baila.jpg" alt="Baïla Diallo"><div><b>Baïla Diallo</b><span>Tisseur de destin</span></div></div>
+<div class="m-nav">
+<a href="IntAccueil.dc.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+<a href="IntProposition.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Propositions<i>2</i></a>
+<a href="IntSessions.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Mes sessions</a>
+<a href="IntSupport.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5M4 3h16"/></svg>Mes supports</a>
+<a href="IntProfil.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Mon profil</a>
+</div>
+<div class="m-bas"><a href="AssistantUniv.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Aide</a><a href="IntAccueil.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Paramètres</a><a href="Connexion.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Se déconnecter</a></div>
+</nav>
+<main class="m-main">
+<div class="m-topbar"><a href="AssistantUniv.dc.html" class="m-ask"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Une question ? Demandez à l'assistant</span><kbd>Ctrl K</kbd></a><a href="NotifInt.dc.html" class="m-bell" aria-label="Notifications, 2 non lues"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></svg><i>2</i></a></div>
+<header class="m-head"><div><p class="m-eye">Inspirez d'autres tisseurs</p><h1 class="m-h1">Partagez votre impact sur les réseaux</h1><p class="m-sous">Un visuel prêt à publier avec vos chiffres, et un texte que vous pouvez modifier. Aucun nom d'étudiant n'apparaît.</p></div><div class="m-btns"><a href="IntAccueil.dc.html" class="m-btn">Retour à l'accueil</a></div></header><div class="sh-wrap"><div class="sh-col">
+<div class="m-card" style="display:flex;flex-direction:column;gap:12px"><p class="m-lab">1. Choisissez un modèle</p><div class="sh-tpl">
+<label><input type="radio" name="t" checked><i style="background:linear-gradient(160deg,#23003f,#c9400c)"></i><b>Mes chiffres</b><small>Jeunes inspirés, rencontres, note</small></label>
+<label><input type="radio" name="t"><i style="background:linear-gradient(160deg,#c9400c,#fffdb4)"></i><b>Une parole d'étudiant</b><small>Un avis anonyme, avec accord</small></label>
+<label><input type="radio" name="t"><i style="background:linear-gradient(160deg,#f7f5f2,#bcacce)"></i><b>Merci</b><small>Remercier l'université et la Fondation</small></label></div></div>
+<div class="m-card" style="display:flex;flex-direction:column;gap:12px"><p class="m-lab">2. Le format</p><div class="m-pills"><button aria-pressed="true">Carré · LinkedIn, Instagram, Facebook</button><button>Story · 9:16</button><button>Statut WhatsApp</button></div>
+<div class="m-pills"><button aria-pressed="true">Cette année</button><button>Ce trimestre</button><button>Depuis le début</button></div></div>
+<div class="m-card" style="display:flex;flex-direction:column;gap:12px"><p class="m-lab">3. Le texte qui accompagne le visuel</p>
+<textarea class="m-in" style="min-height:170px">Cette année, j'ai rencontré 312 étudiants grâce au programme Les tisseurs de destin de la Fondation M. 7 rencontres, des dizaines de questions, et autant de jeunes qui repartent avec une idée plus claire de leur avenir.
+
+Quelqu'un m'a ouvert une porte un jour. À mon tour. Et vous, quel fil allez-vous tisser ?
+
+#TisseursDeDestin #FondationM #Orientation #Sénégal</textarea>
+<p class="m-aide">Texte proposé par la Fondation. Vous pouvez le modifier librement.</p></div></div>
+<div class="sh-col"><div class="sh-post" style="background-image:url(../assets/photos/mer2.jpg);background-position:center 60%">
+<div class="sh-top"><span style="display:flex;align-items:center;gap:8px;background:none;color:#fff;padding:0;font:800 16px Schibsted Grotesk,sans-serif"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4"/></g></svg>Fondation M</span><span>Les tisseurs de destin</span></div>
+<div><p class="sh-big">312</p><p class="sh-lab">jeunes inspirés cette année</p><div class="sh-row"><span><b>7</b>rencontres</span><span><b>4,8/5</b>note des étudiants</span><span><b>14 h</b>données</span></div>
+<div class="sh-who"><img src="../assets/intervenants/baila.jpg" alt="Baïla Diallo" style="width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #fff"><span><b>Baïla Diallo</b><br><small style="color:#f1ecf6">Juriste en droit social</small></span><em>#TisseursDeDestin</em></div></div></div>
+<div class="sh-act"><a href="IntPartager.dc.html" class="m-btn m-btn--accent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Télécharger l'image</a><a href="IntPartager.dc.html" class="m-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copier le texte</a></div>
+<div class="sh-act"><a href="#" class="m-btn m-btn--petit">LinkedIn</a><a href="#" class="m-btn m-btn--petit">Facebook</a><a href="#" class="m-btn m-btn--petit">WhatsApp</a><a href="#" class="m-btn m-btn--petit">X</a></div>
+<p class="m-note">La Fondation voit combien de partages ont été faits, pas leur contenu.</p></div></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

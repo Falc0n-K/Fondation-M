@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fondation : créer une session</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@800&display=swap">
+<style>
+body{margin:0}
+.f-wrap{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.f-sec{background:#fff;border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:16px}
+.f-sec h2{font:800 18px/24px "Schibsted Grotesk",sans-serif}
+.f-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.f-aside{display:flex;flex-direction:column;gap:16px;position:sticky;top:20px}
+.f-prev{background:#23003f;color:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.f-prev small{color:#fffdb4;font-weight:700}
+.f-prev b{font:800 20px/24px "Schibsted Grotesk",sans-serif}
+.f-prev p{color:#ddd4e8;font-size:13px}
+
+</style>
+</helmet>
+<div class="m" style="min-height:1500px">
+<nav class="m-side" aria-label="Menu principal">
+<a href="Minimal.dc.html" class="m-logo"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4"/></g></svg>Fondation M</a>
+<div class="m-user"><span class="m-av m-av--i">AD</span><div><b>Awa Diop</b><span>Coordination</span></div></div>
+<div class="m-nav">
+<a href="Minimal.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+<a href="Demandes.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg>Demandes<i>7</i></a>
+<a href="Sessions.dc.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
+<a href="Alertes.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg>Alertes<i>3</i></a>
+<a href="Intervenants.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .8 3.2 2.6 3.5 5.2"/></svg>Intervenants<i>4</i></a>
+<a href="Universites.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5zM7 11.5V16c1.5 1.5 3 2 5 2s3.5-.5 5-2v-4.5"/></svg>Établissements</a>
+<a href="Evaluations.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Évaluations</a>
+<a href="Impact.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Impact</a>
+<a href="RapportGenerer.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4"/><path d="M9 17v-3M12 17v-6M15 17v-4"/></svg>Rapports</a>
+<a href="Equipe.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/><path d="M19 3l1.5 1.5L23 2"/></svg>Équipe et rôles</a>
+<a href="FondationBailleurs.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg>Bailleurs</a>
+<a href="AdminUtilisateurs.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>Administration</a>
+</div>
+<div class="m-bas"><a href="AssistantFondation.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Aide</a><a href="AdminParametres.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Paramètres</a><a href="Connexion.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Se déconnecter</a></div>
+</nav>
+<main class="m-main">
+<div class="m-topbar"><a href="AssistantFondation.dc.html" class="m-ask"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Une question ? Demandez à l'assistant</span><kbd>Ctrl K</kbd></a><a href="NotifFondation.dc.html" class="m-bell" aria-label="Notifications, 5 non lues"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></svg><i>5</i></a></div>
+<header class="m-head"><div><p class="m-eye">Une nouvelle rencontre</p><h1 class="m-h1">Créer une session</h1><p class="m-sous">Pour une demande d'université, un événement de la Fondation ou une série de rencontres.</p></div><div class="m-btns"><a href="Sessions.dc.html" class="m-btn">Annuler</a><a href="Sessions.dc.html" class="m-btn m-btn--accent">Créer et prévenir les participants</a></div></header><div class="f-wrap"><div style="display:flex;flex-direction:column;gap:18px">
+<section class="f-sec"><h2>L'essentiel</h2><div class="f-2"><div class="m-champ"><label>Titre de la session</label><input class="m-in" type="text" value="Métiers de la santé : par où commencer ?"></div><div class="m-champ"><label>Rattachée à</label><select class="m-in"><option>Demande 0142, UGB</option><option>Événement de la Fondation</option><option>Aucune demande</option></select></div></div>
+<div class="f-3"><div class="m-champ"><label>Thème</label><select class="m-in"><option>Santé</option><option>Numérique</option><option>Droit</option><option>Entrepreneuriat</option><option>Insertion</option></select></div><div class="m-champ"><label>Format</label><select class="m-in"><option>Rencontre en amphi</option><option>Atelier en petit groupe</option><option>Panel</option><option>En ligne</option></select></div><div class="m-champ"><label>Répétition</label><select class="m-in"><option>Une seule fois</option><option>Chaque semaine</option><option>Chaque mois</option></select></div></div></section>
+<section class="f-sec"><h2>Université et public</h2><div class="f-3"><div class="m-champ"><label>Université</label><select class="m-in"><option>Université Gaston Berger</option><option>UCAD</option><option>UASZ</option><option>UADB</option></select></div><div class="m-champ"><label>Promotion</label><input class="m-in" type="text" value="Licence 3, sciences de la santé"></div><div class="m-champ"><label>Places</label><input class="m-in" type="number" value="150"></div></div></section>
+<section class="f-sec"><h2>Le tisseur de destin</h2><div class="f-2"><div class="m-champ"><label>Intervenant</label><select class="m-in"><option>Mame Diarra Fall, sage-femme (14 km)</option><option>Baïla Diallo (8 km)</option><option>Ousmane Sy (19 km)</option></select><p class="m-aide">Triés par distance au campus.</p></div><div class="m-champ"><label>Co-intervenant (facultatif)</label><select class="m-in"><option>Aucun</option><option>Khady Ba</option><option>Cheikh Ndao</option></select></div></div>
+<a href="DemandeProposer.dc.html" class="m-btn m-btn--petit" style="align-self:flex-start"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Voir les plus proches sur la carte</a></section>
+<section class="f-sec"><h2>Date et lieu</h2><div class="f-3"><div class="m-champ"><label>Date</label><input class="m-in" type="text" value="Vendredi 4 décembre 2026"></div><div class="m-champ"><label>Début</label><input class="m-in" type="text" value="15:00"></div><div class="m-champ"><label>Fin</label><input class="m-in" type="text" value="17:00"></div></div><div class="f-2"><div class="m-champ"><label>Lieu</label><input class="m-in" type="text" value="Campus de Sanar, Saint-Louis"></div><div class="m-champ"><label>Salle</label><input class="m-in" type="text" value="Amphi B"></div></div></section>
+<section class="f-sec"><h2>Pour les étudiants</h2><label class="m-switch"><span style="font-weight:600">Créer un lien public de la session<small style="display:block;color:var(--ink2);font-size:12px;font-weight:400">Le référent le partage avant le jour J. Détails, support et questions à l'avance.</small></span><input type="checkbox" checked></label><label class="m-switch"><span style="font-weight:600">Autoriser le support de l'intervenant<small style="display:block;color:var(--ink2);font-size:12px;font-weight:400">Visible deux jours avant la session.</small></span><input type="checkbox" checked></label><label class="m-switch"><span style="font-weight:600">Inscription préalable des étudiants<small style="display:block;color:var(--ink2);font-size:12px;font-weight:400">Pour comparer les inscrits et les présents.</small></span><input type="checkbox" checked></label><label class="m-switch"><span style="font-weight:600">Émargement sur place par QR code<small style="display:block;color:var(--ink2);font-size:12px;font-weight:400">Les chiffres de présence réels alimentent l'impact.</small></span><input type="checkbox" checked></label></section>
+</div>
+<aside class="f-aside"><div class="f-prev"><small>Aperçu du lien étudiant</small><b>Métiers de la santé : par où commencer ?</b><p>Vendredi 4 décembre, 15 h, amphi B, campus de Sanar. Avec Mame Diarra Fall, sage-femme.</p><a href="EtuSession.dc.html" class="m-btn m-btn--petit" style="align-self:flex-start">Voir la page étudiant</a></div>
+<div class="m-card" style="display:flex;flex-direction:column;gap:10px"><p class="m-lab">Qui sera prévenu</p><p>Moussa Sarr, référent UGB</p><p>Mame Diarra Fall, intervenante</p><p style="color:var(--ink2)">Les étudiants, quand le référent partage le lien.</p></div></aside></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

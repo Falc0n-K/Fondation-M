@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fondation : administration, validations</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@800&display=swap">
+<style>
+body{margin:0}
+.x-2{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.x-sec{background:#fff;border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:16px}
+.x-sec h2{font:800 18px/24px "Schibsted Grotesk",sans-serif}
+.x-r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.x-r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.x-aside{display:flex;flex-direction:column;gap:16px}
+.x-tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.x-tl li{position:relative;padding:0 0 18px 30px;font-size:14px}
+.x-tl li::before{content:"";position:absolute;left:3px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #c9bfd6}
+.x-tl li::after{content:"";position:absolute;left:8px;top:20px;bottom:0;width:2px;background:var(--line)}
+.x-tl li:last-child::after{display:none}
+.x-tl li[data-e=fait]::before{background:var(--ink);border-color:var(--ink)}
+.x-tl li[data-e=cours]::before{background:var(--accent);border-color:var(--accent)}
+.x-tl small{display:block;color:var(--ink2);font-size:12px}
+.x-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--tint);font-size:12px;font-weight:700}
+.x-chip--a{background:#fbe9e1;color:var(--accent)}
+.x-chip--ok{background:#e9f4ea;color:#2e7d32}
+.x-who{display:flex;align-items:center;gap:12px}
+.x-who b{display:block}
+.x-who small{display:block;color:var(--ink2);font-size:12px}
+
+.v-it{display:grid;grid-template-columns:48px 1fr 220px auto;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:16px 20px}
+.v-ic{width:48px;height:48px;border-radius:14px;background:var(--tint);display:grid;place-items:center}
+.v-chk{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.v-chk span{display:flex;align-items:center;gap:6px}
+.v-chk .ok{color:#2e7d32}.v-chk .no{color:var(--ink2)}
+
+</style>
+</helmet>
+<div class="m" style="min-height:900px">
+<nav class="m-side" aria-label="Menu principal">
+<a href="Minimal.dc.html" class="m-logo"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4"/></g></svg>Fondation M</a>
+<div class="m-user"><span class="m-av m-av--i">AD</span><div><b>Awa Diop</b><span>Coordination</span></div></div>
+<div class="m-nav">
+<a href="Minimal.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+<a href="Demandes.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg>Demandes<i>7</i></a>
+<a href="Sessions.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
+<a href="Alertes.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg>Alertes<i>3</i></a>
+<a href="Intervenants.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .8 3.2 2.6 3.5 5.2"/></svg>Intervenants<i>4</i></a>
+<a href="Universites.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5zM7 11.5V16c1.5 1.5 3 2 5 2s3.5-.5 5-2v-4.5"/></svg>Établissements</a>
+<a href="Evaluations.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Évaluations</a>
+<a href="Impact.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Impact</a>
+<a href="RapportGenerer.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4"/><path d="M9 17v-3M12 17v-6M15 17v-4"/></svg>Rapports</a>
+<a href="Equipe.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/><path d="M19 3l1.5 1.5L23 2"/></svg>Équipe et rôles</a>
+<a href="FondationBailleurs.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg>Bailleurs</a>
+<a href="AdminUtilisateurs.dc.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>Administration</a>
+</div>
+<div class="m-bas"><a href="AssistantFondation.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Aide</a><a href="AdminParametres.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Paramètres</a><a href="Connexion.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Se déconnecter</a></div>
+</nav>
+<main class="m-main">
+<div class="m-topbar"><a href="AssistantFondation.dc.html" class="m-ask"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Une question ? Demandez à l'assistant</span><kbd>Ctrl K</kbd></a><a href="NotifFondation.dc.html" class="m-bell" aria-label="Notifications, 5 non lues"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></svg><i>5</i></a></div>
+<header class="m-head"><div><p class="m-eye">Les coulisses de la plateforme</p><h1 class="m-h1">Administration</h1><p class="m-sous">Chaque établissement et chaque intervenant est vérifié avant d'être actif.</p></div><div class="m-btns"><a href="InviterEcole.dc.html" class="m-btn m-btn--accent m-btn--petit">Inviter un établissement</a></div></header><div class="m-tabs" role="tablist"><a href="AdminUtilisateurs.dc.html" style="display:inline-flex"><button role="tab" aria-selected="false">Utilisateurs</button></a><a href="AdminValidations.dc.html" style="display:inline-flex"><button role="tab" aria-selected="true">Validations <i>4</i></button></a><a href="AdminParametres.dc.html" style="display:inline-flex"><button role="tab" aria-selected="false">Paramètres</button></a><a href="AdminParametres.dc.html" style="display:inline-flex"><button role="tab" aria-selected="false">Journal d'activité</button></a></div><div class="m-pills"><button aria-pressed="true">Tout</button><button>Établissements</button><button>Intervenants</button></div><div class="v-it"><span class="v-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5"/></svg></span><div class="x-who"><span><b>Lycée [exemple], Dakar</b><small>Mme Lemare, référente orientation · profil complété hier</small></span></div><div class="v-chk"><span class="ok">✓ Compte activé</span><span class="ok">✓ Profil de l'école complet</span><span class="no">○ Rôle du référent vérifié</span></div><div class="m-btns"><a href="EcoleActiv2.dc.html" class="m-btn m-btn--petit">Voir le profil</a><a href="AdminValidations.dc.html" class="m-btn m-btn--accent m-btn--petit">Valider l'établissement</a></div></div><div class="v-it"><img src="../assets/intervenants/khady.jpg" alt="Khady Ba" style="width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 20%;flex:none;"><div class="x-who"><span><b>Khady Ba</b><small>Pharmacienne d'officine · candidature · secteur santé</small></span></div><div class="v-chk"><span class="ok">✓ Métier et entreprise vérifiés</span><span class="no">○ Entretien avec la Fondation</span><span class="no">○ Charte signée</span></div><div class="m-btns"><a href="IntervenantFiche.dc.html" class="m-btn m-btn--petit">Ouvrir la fiche</a><a href="AdminValidations.dc.html" class="m-btn m-btn--accent m-btn--petit">Valider</a></div></div><div class="v-it"><span class="v-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .8 3.2 2.6 3.5 5.2"/></svg></span><div class="x-who"><span><b>Dr Aminata Sow</b><small>Médecin généraliste · proposée par l'UGB · secteur santé</small></span></div><div class="v-chk"><span class="ok">✓ Métier et entreprise vérifiés</span><span class="ok">✓ Entretien avec la Fondation</span><span class="ok">✓ Charte signée</span></div><div class="m-btns"><a href="IntervenantFiche.dc.html" class="m-btn m-btn--petit">Ouvrir la fiche</a><a href="AdminValidations.dc.html" class="m-btn m-btn--accent m-btn--petit">Activer le profil</a></div></div><div class="v-it"><span class="v-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5zM7 11.5V16c1.5 1.5 3 2 5 2s3.5-.5 5-2v-4.5"/></svg></span><div class="x-who"><span><b>Université Iba Der Thiam</b><small>Ibou Thiam, référent · inscription à son initiative</small></span></div><div class="v-chk"><span class="ok">✓ Compte activé</span><span class="no">○ Profil complet</span><span class="ok">✓ Justificatif reçu</span></div><div class="m-btns"><a href="AdminValidations.dc.html" class="m-btn m-btn--petit">Relancer</a><a href="AdminValidations.dc.html" class="m-btn m-btn--petit">Voir le dossier</a></div></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

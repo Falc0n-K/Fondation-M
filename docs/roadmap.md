@@ -1,0 +1,74 @@
+# Fondation M : roadmap produit (MVP, bêta, V2)
+
+Version de travail synchronisée avec le doc roadmap sur claude.ai (révision du 13 novembre 2026). À mettre à jour après chaque étape majeure.
+
+## Vue d'ensemble
+
+102 écrans maquettés : 92 pour le MVP, 10 pour la bêta (bailleurs, entreprises, génération de rapports), aucun pour la V2.
+
+| Phase | Périmètre |
+| --- | --- |
+| MVP | Pilote : demandes et réservations d'intervenants, sessions, QR code, évaluation, pilotage par la Fondation, site vitrine |
+| Bêta | Espace bailleur, rapports d'impact partagés, espace entreprise |
+| V2 | Collèges et écoles primaires, orientation selon la personnalité, suivi dans la durée, app mobile intervenants |
+
+## Parcours couverts par les maquettes
+
+| Parcours | Écrans principaux |
+| --- | --- |
+| Fondation 1. Onboarder une école | InviterEcole, EcoleActiv1 à 3, AdminValidations |
+| Fondation 2. Valider un intervenant | IntervenantFiche, ProposerIntervenant, AdminValidations |
+| Fondation 3. Superviser les rendez-vous | Sessions (agenda), Alertes, DemandeProposer (carte) |
+| Fondation 4. Piloter l'impact | Impact (12 indicateurs, par établissement et secteur) |
+| Fondation 5. Rendre compte | RapportGenerer, espace bailleur |
+| École 1. Activer son compte | EcoleActiv1 à 3 |
+| École 2. Enregistrer ses élèves | EcoleEleves, EcoleImport |
+| École 3. Réserver un rendez-vous | EcoleReserver, EcoleReserver2 |
+| École 4. Préparer | EcoleRendezVous (rappel J-2, convocation) |
+| École 5. Annuler ou reprogrammer | EcoleAnnuler |
+| École 6. Suivre ses élèves | EcoleSuiviEleve |
+
+## Indicateurs d'impact retenus
+
+- Portée : jeunes émargés, taux de présence, sessions, heures données.
+- Qualité : note de l'intervenant, gain de connaissance (avant et après, sur 5), part d'élèves avec une prochaine étape, recommandation.
+- Fonctionnement : délai de traitement des demandes, taux d'acceptation, fidélité des tisseurs, couverture géographique.
+- Effet durable : passage à l'action à 3 mois (court SMS ou e-mail aux volontaires).
+
+## Plan de développement
+
+Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back, un designer à temps partiel). Durées à confirmer.
+
+| Lot | Contenu | Prérequis | Livrable | Statut |
+| --- | --- | --- | --- | --- |
+| 0. Cadrage | Les 3 décisions, rôles Fondation, règles de données personnelles, choix de la stack | Validation Fondation | Specs à jour | [ ] |
+| 1. Socle | Comptes, rôles, invitations par lien, activation, validation (Fondation, école, université, intervenant) | Lot 0 | On peut inviter, activer et valider chaque profil | [ ] |
+| 2. Annuaire et réservation | Profils intervenants (métier, secteur, format, localisation), créneaux, recherche, carte de proximité, demande ou réservation | Lot 1 | Une école réserve, l'intervenant est notifié | [ ] |
+| 3. Élèves et convocations | Ajout manuel et import CSV, assignation élève ou groupe, convocation avec deux questions, rappel J-2, lien de session, support de l'intervenant | Lot 2 + décision données | Les élèves reçoivent leur convocation | [ ] |
+| 4. Jour J | Émargement QR, évaluation en deux écrans, annulation et reprogrammation avec motif | Lot 3 | Présence réelle et avis collectés | [ ] |
+| 5. Supervision | Agenda global, alertes, relance et réaffectation, notifications | Lot 4 | La Fondation pilote tous les rendez-vous | [ ] |
+| 6. Impact et suivi | Tableau d'impact, historique par élève, partage d'impact sur les réseaux, accueil humain (spotlight, fil d'activité) | Lot 4 | Premiers chiffres du pilote | [ ] |
+| 7. Bêta | Espace bailleur, rapports, espace entreprise, assistant | Lot 6 | Ouverture aux bailleurs et entreprises | [ ] |
+
+## Décisions à prendre
+
+- [ ] **Rendez-vous ou sessions.** Les parcours décrivent des rendez-vous réservés par l'école, les maquettes montrent aussi des sessions attribuées par la Fondation. Lequel est le cœur du MVP ?
+- [ ] **Universités ou écoles dans le pilote.** Le pilote cible les universités, les parcours École parlent d'élèves, de classes et de parents.
+- [ ] **Élèves identifiés.** Mineurs avec téléphone d'un parent : base légale, consentement, durée de conservation. Hypothèse : présence nominative, avis anonymes.
+- [ ] Noms et droits des 4 rôles de l'équipe Fondation.
+- [ ] Bailleurs sur invitation uniquement ou inscription libre.
+- [ ] Preuve du rôle d'un représentant d'université à l'inscription.
+- [ ] Stack technique (proposition : Next.js, Supabase, Vercel).
+
+## Reste à maquetter avant ou pendant le développement
+
+- [ ] Mot de passe oublié
+- [ ] Aide et paramètres par rôle
+- [ ] Modèles de notifications (e-mail, SMS, WhatsApp)
+- [ ] Fil de messages autour d'une demande
+- [ ] Liste complète des demandes côté université
+- [ ] Exports CSV et PDF
+- [ ] États d'erreur, de chargement et de liste vide restants
+- [ ] Versions tablette et mobile des espaces Fondation et université
+- [ ] Versions mobiles des pages restantes du site
+- [ ] Textes légaux (mentions, confidentialité, cookies)

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>École : suivi d'un élève</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@800&display=swap">
+<style>
+body{margin:0}
+.x-2{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.x-sec{background:#fff;border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:16px}
+.x-sec h2{font:800 18px/24px "Schibsted Grotesk",sans-serif}
+.x-r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.x-r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.x-aside{display:flex;flex-direction:column;gap:16px}
+.x-tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.x-tl li{position:relative;padding:0 0 18px 30px;font-size:14px}
+.x-tl li::before{content:"";position:absolute;left:3px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #c9bfd6}
+.x-tl li::after{content:"";position:absolute;left:8px;top:20px;bottom:0;width:2px;background:var(--line)}
+.x-tl li:last-child::after{display:none}
+.x-tl li[data-e=fait]::before{background:var(--ink);border-color:var(--ink)}
+.x-tl li[data-e=cours]::before{background:var(--accent);border-color:var(--accent)}
+.x-tl small{display:block;color:var(--ink2);font-size:12px}
+.x-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--tint);font-size:12px;font-weight:700}
+.x-chip--a{background:#fbe9e1;color:var(--accent)}
+.x-chip--ok{background:#e9f4ea;color:#2e7d32}
+.x-who{display:flex;align-items:center;gap:12px}
+.x-who b{display:block}
+.x-who small{display:block;color:var(--ink2);font-size:12px}
+
+.su-head{background:#fff;border-radius:20px;padding:22px 24px;display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center}
+.su-ini{width:64px;height:64px;border-radius:50%;background:#fffdb4;display:grid;place-items:center;font:800 20px "Schibsted Grotesk",sans-serif}
+.su-k{display:flex;gap:28px}
+.su-k b{display:block;font:800 26px/28px "Schibsted Grotesk",sans-serif}
+.su-k span{font-size:12px;color:var(--ink2)}
+.su-tl{background:#fff;border-radius:20px;padding:22px 24px;display:flex;flex-direction:column}
+.su-it{display:grid;grid-template-columns:110px 48px 1fr 140px;gap:16px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+.su-it:first-of-type{border-top:0}
+.su-it small{display:block;color:var(--ink2);font-size:12px}
+.su-q{background:#f7f5f2;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:8px}
+
+</style>
+</helmet>
+<div class="m" style="min-height:900px">
+<nav class="m-side" aria-label="Menu principal">
+<a href="EcoleAccueil.dc.html" class="m-logo"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4"/></g></svg>Fondation M</a>
+<div class="m-user"><span class="m-av m-av--i">ML</span><div><b>Mme Lemare</b><span>Référente orientation</span></div></div>
+<div class="m-nav">
+<a href="EcoleAccueil.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+<a href="EcoleEleves.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M17 11h5M19.5 8.5v5"/></svg>Mes élèves</a>
+<a href="EcoleReserver.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Réserver</a>
+<a href="EcoleRendezVous.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Rendez-vous<i>1</i></a>
+<a href="EcoleSuiviEleve.dc.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Suivi des élèves</a>
+<a href="EcoleActiv2.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5"/></svg>Profil de l'école</a>
+</div>
+<div class="m-bas"><a href="AssistantUniv.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Aide</a><a href="EcoleAccueil.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Paramètres</a><a href="Connexion.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Se déconnecter</a></div>
+</nav>
+<main class="m-main">
+<div class="m-topbar"><a href="AssistantUniv.dc.html" class="m-ask"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Une question ? Demandez à l'assistant</span><kbd>Ctrl K</kbd></a><a href="NotifUniv.dc.html" class="m-bell" aria-label="Notifications, 2 non lues"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></svg><i>2</i></a></div>
+<header class="m-head"><div><p class="m-eye">Suivre chaque fil</p><h1 class="m-h1">Le parcours d'Awa Ndiaye</h1><p class="m-sous">Rendez-vous, présence et ce qu'elle en a retenu. Ses avis sur les intervenants restent anonymes.</p></div><div class="m-btns"><a href="EcoleEleves.dc.html" class="m-btn">Retour aux élèves</a><a href="EcoleReserver.dc.html" class="m-btn m-btn--accent m-btn--petit">Réserver pour Awa</a></div></header><div class="su-head"><span class="su-ini">AN</span><div><b style="font:800 22px/26px Schibsted Grotesk,sans-serif">Awa Ndiaye</b><p class="m-note">Terminale L · filière visée : droit · contact : parent</p></div><div class="su-k"><span><b>3</b>rendez-vous</span><span><b>100 %</b>présence</span><span><b>2</b>prochaines étapes</span></div></div>
+<div class="su-tl"><p class="m-lab" style="margin-bottom:6px">Son fil</p><div class="su-it"><p><b>3 déc. 2026</b><small></small></p><img src="../assets/intervenants/baila.jpg" alt="Baïla Diallo" style="width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 20%;flex:none;"><div><b>Le droit, un métier pour qui ?</b><small>Avec Baïla Diallo</small></div><span class="x-chip " style="justify-self:end">À venir</span></div><div class="su-it"><p><b>12 nov. 2026</b><small></small></p><img src="../assets/intervenants/rokhaya.jpg" alt="Rokhaya Gueye" style="width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 20%;flex:none;"><div><b>Réussir son premier entretien</b><small>Avec Rokhaya Gueye</small><div class="su-q">« Je sais maintenant comment me présenter en deux minutes. »<small style="margin-top:4px">Prochaine étape : chercher un stage d'été</small></div></div><span class="x-chip x-chip--ok" style="justify-self:end">Présente</span></div><div class="su-it"><p><b>21 oct. 2026</b><small></small></p><img src="../assets/intervenants/khady.jpg" alt="Khady Ba" style="width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 20%;flex:none;"><div><b>Les études de pharmacie</b><small>Avec Khady Ba</small><div class="su-q">« J'ai découvert que le droit de la santé existe. »<small style="margin-top:4px">Prochaine étape : se renseigner sur un double cursus</small></div></div><span class="x-chip x-chip--ok" style="justify-self:end">Présente</span></div></div>
+<p class="m-note">Les phrases citées viennent de la partie « ce que j'ai appris » de l'évaluation, que l'élève accepte de partager avec son école.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

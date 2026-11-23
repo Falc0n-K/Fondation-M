@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Feuille de présence</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@800&display=swap">
+<style>
+.m a.m-btn,.s a.s-btn{text-decoration:none}.m a.m-btn--accent,.m a.m-btn--plein{color:#fff}.m a.m-btn--accent:hover{background:#a93409}
+body{margin:0}
+</style>
+</helmet>
+<div class="e m" style="min-height:0;flex-wrap:nowrap;height:844px">
+
+<header style="display:flex;align-items:center;gap:12px;padding:4px 0 16px"><button class="m-btn m-btn--petit" type="button" aria-label="Retour"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div><p class="m-lab">Droit et insertion</p><b>Mercredi 2 déc., 15 h</b></div></header>
+<main style="flex:1;display:flex;flex-direction:column;gap:14px;min-height:0">
+<div class="m-card" style="padding:16px;display:flex;justify-content:space-between;align-items:center"><div><p class="m-lab">Présents</p><p class="m-big" style="font-size:28px">43 <span style="font-size:15px;color:var(--ink2)">sur 45</span></p></div><span class="m-st m-doux">2 absents</span></div>
+<p class="m-aide">Tout le monde est coché par défaut. Décochez seulement les absents.</p>
+<label class="m-search" style="min-width:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" aria-label="Chercher un étudiant" placeholder="Chercher un nom"></label>
+<div class="m-card" style="padding:4px 16px;overflow:hidden;flex:1"><label class="m-check"><input type="checkbox" checked><span>Awa Ba</span><small class="m-aide">Présent</small></label><label class="m-check"><input type="checkbox" checked><span>Babacar Cissé</span><small class="m-aide">Présent</small></label><label class="m-check"><input type="checkbox" checked><span>Coumba Diop</span><small class="m-aide">Présent</small></label><label class="m-check"><input type="checkbox"><span>Daouda Faye</span><small class="m-aide">Absent</small></label><label class="m-check"><input type="checkbox" checked><span>Fanta Gaye</span><small class="m-aide">Présent</small></label><label class="m-check"><input type="checkbox" checked><span>Ibou Kane</span><small class="m-aide">Présent</small></label><label class="m-check"><input type="checkbox"><span>Mariama Ly</span><small class="m-aide">Absent</small></label><label class="m-check"><input type="checkbox" checked><span>Ndèye Mbaye</span><small class="m-aide">Présent</small></label></div>
+<a href="UnivAccueil.dc.html" class="m-btn m-btn--accent" style="height:52px;justify-content:center;width:100%;font-size:15px">Enregistrer la présence</a>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

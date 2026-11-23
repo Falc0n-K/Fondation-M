@@ -1,0 +1,150 @@
+# Index des écrans
+
+102 écrans, regroupés par onglet de la maquette. Chaque ligne renvoie à la maquette HTML et à sa capture.
+
+## Fondation
+
+| Écran | Fichier | Capture | Taille |
+| --- | --- | --- | --- |
+| Tableau de bord de la coordination | [Minimal.dc.html](../design/maquettes/Minimal.dc.html) | [voir](../design/screens/fondation__Minimal.jpg) | 1440×1020 |
+| File des demandes | [Demandes.dc.html](../design/maquettes/Demandes.dc.html) | [voir](../design/screens/fondation__Demandes.jpg) | 1440×980 |
+| Détail d'une demande | [DemandeDetail.dc.html](../design/maquettes/DemandeDetail.dc.html) | [voir](../design/screens/fondation__DemandeDetail.jpg) | 1440×1180 |
+| Fondation : proposer un intervenant (carte) | [DemandeProposer.dc.html](../design/maquettes/DemandeProposer.dc.html) | [voir](../design/screens/fondation__DemandeProposer.jpg) | 1440×900 |
+| Intervenants | [Intervenants.dc.html](../design/maquettes/Intervenants.dc.html) | [voir](../design/screens/fondation__Intervenants.jpg) | 1440×900 |
+| Fiche d'un intervenant (candidature) | [IntervenantFiche.dc.html](../design/maquettes/IntervenantFiche.dc.html) | [voir](../design/screens/fondation__IntervenantFiche.jpg) | 1440×920 |
+| Universités | [Universites.dc.html](../design/maquettes/Universites.dc.html) | [voir](../design/screens/fondation__Universites.jpg) | 1440×900 |
+| Fondation : agenda des sessions | [Sessions.dc.html](../design/maquettes/Sessions.dc.html) | [voir](../design/screens/fondation__Sessions.jpg) | 1440×920 |
+| Évaluations | [Evaluations.dc.html](../design/maquettes/Evaluations.dc.html) | [voir](../design/screens/fondation__Evaluations.jpg) | 1440×900 |
+| Fondation : impact et indicateurs | [Impact.dc.html](../design/maquettes/Impact.dc.html) | [voir](../design/screens/fondation__Impact.jpg) | 1440×1820 |
+| Équipe et rôles | [Equipe.dc.html](../design/maquettes/Equipe.dc.html) | [voir](../design/screens/fondation__Equipe.jpg) | 1440×1040 |
+| Membre de la Fondation : accepter l'invitation | [OnbFondation.dc.html](../design/maquettes/OnbFondation.dc.html) | [voir](../design/screens/fondation__OnbFondation.jpg) | 1440×900 |
+| Fondation : bailleurs et demandes (bêta) | [FondationBailleurs.dc.html](../design/maquettes/FondationBailleurs.dc.html) | [voir](../design/screens/fondation__FondationBailleurs.jpg) | 1440×900 |
+| Fondation : créer une session | [SessionNouvelle.dc.html](../design/maquettes/SessionNouvelle.dc.html) | [voir](../design/screens/fondation__SessionNouvelle.jpg) | 1440×1500 |
+| Fondation : notifications | [NotifFondation.dc.html](../design/maquettes/NotifFondation.dc.html) | [voir](../design/screens/fondation__NotifFondation.jpg) | 1440×1100 |
+| Fondation : administration, utilisateurs | [AdminUtilisateurs.dc.html](../design/maquettes/AdminUtilisateurs.dc.html) | [voir](../design/screens/fondation__AdminUtilisateurs.jpg) | 1440×1160 |
+| Fondation : administration, paramètres | [AdminParametres.dc.html](../design/maquettes/AdminParametres.dc.html) | [voir](../design/screens/fondation__AdminParametres.jpg) | 1440×1160 |
+| Fondation : assistant | [AssistantFondation.dc.html](../design/maquettes/AssistantFondation.dc.html) | [voir](../design/screens/fondation__AssistantFondation.jpg) | 1440×940 |
+| Fondation : inviter un établissement | [InviterEcole.dc.html](../design/maquettes/InviterEcole.dc.html) | [voir](../design/screens/fondation__InviterEcole.jpg) | 1440×920 |
+| Fondation : administration, validations | [AdminValidations.dc.html](../design/maquettes/AdminValidations.dc.html) | [voir](../design/screens/fondation__AdminValidations.jpg) | 1440×900 |
+| Fondation : alertes de supervision | [Alertes.dc.html](../design/maquettes/Alertes.dc.html) | [voir](../design/screens/fondation__Alertes.jpg) | 1440×900 |
+| Fondation : générer et publier un rapport | [RapportGenerer.dc.html](../design/maquettes/RapportGenerer.dc.html) | [voir](../design/screens/fondation__RapportGenerer.jpg) | 1440×1200 |
+
+## Université
+
+| Écran | Fichier | Capture | Taille |
+| --- | --- | --- | --- |
+| Demande, étape 2 : le besoin | [Demande.dc.html](../design/maquettes/Demande.dc.html) | [voir](../design/screens/universite__Demande.jpg) | 1440×1140 |
+| Accueil de l'université | [UnivAccueil.dc.html](../design/maquettes/UnivAccueil.dc.html) | [voir](../design/screens/universite__UnivAccueil.jpg) | 1440×900 |
+| Mes demandes (état vide) | [UnivDemandesVide.dc.html](../design/maquettes/UnivDemandesVide.dc.html) | [voir](../design/screens/universite__UnivDemandesVide.jpg) | 1440×900 |
+| Demande, étape 1 : votre université | [UnivDemande1.dc.html](../design/maquettes/UnivDemande1.dc.html) | [voir](../design/screens/universite__UnivDemande1.jpg) | 1440×900 |
+| Demande, étape 3 : l'intervenant | [UnivDemande3.dc.html](../design/maquettes/UnivDemande3.dc.html) | [voir](../design/screens/universite__UnivDemande3.jpg) | 1440×980 |
+| Demande, étape 4 : envoi | [UnivDemande4.dc.html](../design/maquettes/UnivDemande4.dc.html) | [voir](../design/screens/universite__UnivDemande4.jpg) | 1440×900 |
+| Demande envoyée | [UnivConfirmation.dc.html](../design/maquettes/UnivConfirmation.dc.html) | [voir](../design/screens/universite__UnivConfirmation.jpg) | 1440×900 |
+| Catalogue des intervenants | [UnivCatalogue.dc.html](../design/maquettes/UnivCatalogue.dc.html) | [voir](../design/screens/universite__UnivCatalogue.jpg) | 1440×900 |
+| Suivi d'une demande | [UnivDemandeDetail.dc.html](../design/maquettes/UnivDemandeDetail.dc.html) | [voir](../design/screens/universite__UnivDemandeDetail.jpg) | 1440×900 |
+| QR code à projeter | [UnivQR.dc.html](../design/maquettes/UnivQR.dc.html) | [voir](../design/screens/universite__UnivQR.jpg) | 1440×900 |
+| Bilan d'une session | [UnivBilan.dc.html](../design/maquettes/UnivBilan.dc.html) | [voir](../design/screens/universite__UnivBilan.jpg) | 1440×900 |
+| Feuille de présence (mobile) | [UnivPresence.dc.html](../design/maquettes/UnivPresence.dc.html) | [voir](../design/screens/universite__UnivPresence.jpg) | 390×844 |
+| Université : notifications | [NotifUniv.dc.html](../design/maquettes/NotifUniv.dc.html) | [voir](../design/screens/universite__NotifUniv.jpg) | 1440×900 |
+| Université : assistant | [AssistantUniv.dc.html](../design/maquettes/AssistantUniv.dc.html) | [voir](../design/screens/universite__AssistantUniv.jpg) | 1440×900 |
+| Université : proposer un intervenant | [ProposerIntervenant.dc.html](../design/maquettes/ProposerIntervenant.dc.html) | [voir](../design/screens/universite__ProposerIntervenant.jpg) | 1440×1160 |
+| Université : émargement sur place | [UnivEmargement.dc.html](../design/maquettes/UnivEmargement.dc.html) | [voir](../design/screens/universite__UnivEmargement.jpg) | 1440×900 |
+| Université : lien de la session pour les étudiants | [UnivLienSession.dc.html](../design/maquettes/UnivLienSession.dc.html) | [voir](../design/screens/universite__UnivLienSession.jpg) | 1440×1060 |
+
+## Intervenant
+
+| Écran | Fichier | Capture | Taille |
+| --- | --- | --- | --- |
+| Accueil de l'intervenant | [IntAccueil.dc.html](../design/maquettes/IntAccueil.dc.html) | [voir](../design/screens/intervenant__IntAccueil.jpg) | 1440×900 |
+| Répondre à une proposition | [IntProposition.dc.html](../design/maquettes/IntProposition.dc.html) | [voir](../design/screens/intervenant__IntProposition.jpg) | 1440×900 |
+| Proposer une intervention | [IntProposer.dc.html](../design/maquettes/IntProposer.dc.html) | [voir](../design/screens/intervenant__IntProposer.jpg) | 1440×920 |
+| Mes sessions | [IntSessions.dc.html](../design/maquettes/IntSessions.dc.html) | [voir](../design/screens/intervenant__IntSessions.jpg) | 1440×900 |
+| Mon profil | [IntProfil.dc.html](../design/maquettes/IntProfil.dc.html) | [voir](../design/screens/intervenant__IntProfil.jpg) | 1440×900 |
+| Accueil intervenant (mobile) | [IntMobile.dc.html](../design/maquettes/IntMobile.dc.html) | [voir](../design/screens/intervenant__IntMobile.jpg) | 390×844 |
+| Intervenant : notifications | [NotifInt.dc.html](../design/maquettes/NotifInt.dc.html) | [voir](../design/screens/intervenant__NotifInt.jpg) | 1440×900 |
+| Intervenant : préparer la session et déposer un support | [IntSupport.dc.html](../design/maquettes/IntSupport.dc.html) | [voir](../design/screens/intervenant__IntSupport.jpg) | 1440×900 |
+| Intervenant : partager mon impact | [IntPartager.dc.html](../design/maquettes/IntPartager.dc.html) | [voir](../design/screens/intervenant__IntPartager.jpg) | 1440×980 |
+
+## École (Mme Lemare)
+
+| Écran | Fichier | Capture | Taille |
+| --- | --- | --- | --- |
+| École : accueil de la référente | [EcoleAccueil.dc.html](../design/maquettes/EcoleAccueil.dc.html) | [voir](../design/screens/ecole__EcoleAccueil.jpg) | 1440×1180 |
+| École : mes élèves | [EcoleEleves.dc.html](../design/maquettes/EcoleEleves.dc.html) | [voir](../design/screens/ecole__EcoleEleves.jpg) | 1440×900 |
+| École : importer des élèves (CSV) | [EcoleImport.dc.html](../design/maquettes/EcoleImport.dc.html) | [voir](../design/screens/ecole__EcoleImport.jpg) | 1440×900 |
+| École : réserver un rendez-vous | [EcoleReserver.dc.html](../design/maquettes/EcoleReserver.dc.html) | [voir](../design/screens/ecole__EcoleReserver.jpg) | 1440×900 |
+| École : choisir les élèves et confirmer | [EcoleReserver2.dc.html](../design/maquettes/EcoleReserver2.dc.html) | [voir](../design/screens/ecole__EcoleReserver2.jpg) | 1440×900 |
+| École : rendez-vous et convocations | [EcoleRendezVous.dc.html](../design/maquettes/EcoleRendezVous.dc.html) | [voir](../design/screens/ecole__EcoleRendezVous.jpg) | 1440×900 |
+| École : annuler ou reprogrammer un rendez-vous | [EcoleAnnuler.dc.html](../design/maquettes/EcoleAnnuler.dc.html) | [voir](../design/screens/ecole__EcoleAnnuler.jpg) | 1440×900 |
+| École : suivi d'un élève | [EcoleSuiviEleve.dc.html](../design/maquettes/EcoleSuiviEleve.dc.html) | [voir](../design/screens/ecole__EcoleSuiviEleve.jpg) | 1440×900 |
+
+## Étudiant (mobile)
+
+| Écran | Fichier | Capture | Taille |
+| --- | --- | --- | --- |
+| Étudiant : noter l'intervenant (mobile) | [Evaluation.dc.html](../design/maquettes/Evaluation.dc.html) | [voir](../design/screens/etudiant__Evaluation.jpg) | 390×844 |
+| Merci (après l'avis) | [EtuMerci.dc.html](../design/maquettes/EtuMerci.dc.html) | [voir](../design/screens/etudiant__EtuMerci.jpg) | 390×844 |
+| Lien d'évaluation fermé | [EtuFerme.dc.html](../design/maquettes/EtuFerme.dc.html) | [voir](../design/screens/etudiant__EtuFerme.jpg) | 390×844 |
+| Étudiant : émargement (mobile) | [EtuEmargement.dc.html](../design/maquettes/EtuEmargement.dc.html) | [voir](../design/screens/etudiant__EtuEmargement.jpg) | 390×844 |
+| Étudiant : présence confirmée (mobile) | [EtuEmargementOk.dc.html](../design/maquettes/EtuEmargementOk.dc.html) | [voir](../design/screens/etudiant__EtuEmargementOk.jpg) | 390×844 |
+| Étudiant : ce que j'ai appris (mobile) | [Evaluation2.dc.html](../design/maquettes/Evaluation2.dc.html) | [voir](../design/screens/etudiant__Evaluation2.jpg) | 390×844 |
+| Étudiant : page de la session (mobile) | [EtuSession.dc.html](../design/maquettes/EtuSession.dc.html) | [voir](../design/screens/etudiant__EtuSession.jpg) | 390×844 |
+
+## Inscription et onboarding
+
+| Écran | Fichier | Capture | Taille |
+| --- | --- | --- | --- |
+| Connexion | [Connexion.dc.html](../design/maquettes/Connexion.dc.html) | [voir](../design/screens/onboarding__Connexion.jpg) | 1440×900 |
+| Bailleur : invitation et premier accès (bêta) | [OnbBailleur.dc.html](../design/maquettes/OnbBailleur.dc.html) | [voir](../design/screens/onboarding__OnbBailleur.jpg) | 1440×900 |
+| Intervenant : premiers pas (mobile) | [OnbIntMobile.dc.html](../design/maquettes/OnbIntMobile.dc.html) | [voir](../design/screens/onboarding__OnbIntMobile.jpg) | 390×844 |
+| Inscription : choisir son profil | [InscChoix.dc.html](../design/maquettes/InscChoix.dc.html) | [voir](../design/screens/onboarding__InscChoix.jpg) | 1440×900 |
+| Université 1/5 : établissement | [InscUniv1.dc.html](../design/maquettes/InscUniv1.dc.html) | [voir](../design/screens/onboarding__InscUniv1.jpg) | 1440×900 |
+| Université 2/5 : référent | [InscUniv2.dc.html](../design/maquettes/InscUniv2.dc.html) | [voir](../design/screens/onboarding__InscUniv2.jpg) | 1440×900 |
+| Université 3/5 : justificatif | [InscUniv3.dc.html](../design/maquettes/InscUniv3.dc.html) | [voir](../design/screens/onboarding__InscUniv3.jpg) | 1440×900 |
+| Université 4/5 : validation | [InscUniv4.dc.html](../design/maquettes/InscUniv4.dc.html) | [voir](../design/screens/onboarding__InscUniv4.jpg) | 1440×900 |
+| Université 5/5 : premiers pas | [InscUniv5.dc.html](../design/maquettes/InscUniv5.dc.html) | [voir](../design/screens/onboarding__InscUniv5.jpg) | 1440×900 |
+| Intervenant 1/5 : compte | [InscInt1.dc.html](../design/maquettes/InscInt1.dc.html) | [voir](../design/screens/onboarding__InscInt1.jpg) | 1440×900 |
+| Intervenant 2/5 : parcours | [InscInt2.dc.html](../design/maquettes/InscInt2.dc.html) | [voir](../design/screens/onboarding__InscInt2.jpg) | 1440×900 |
+| Intervenant 3/5 : engagement | [InscInt3.dc.html](../design/maquettes/InscInt3.dc.html) | [voir](../design/screens/onboarding__InscInt3.jpg) | 1440×900 |
+| Intervenant 4/5 : validation | [InscInt4.dc.html](../design/maquettes/InscInt4.dc.html) | [voir](../design/screens/onboarding__InscInt4.jpg) | 1440×900 |
+| Intervenant 5/5 : premiers pas | [InscInt5.dc.html](../design/maquettes/InscInt5.dc.html) | [voir](../design/screens/onboarding__InscInt5.jpg) | 1440×900 |
+| École : activer son compte 1/3 | [EcoleActiv1.dc.html](../design/maquettes/EcoleActiv1.dc.html) | [voir](../design/screens/onboarding__EcoleActiv1.jpg) | 1440×900 |
+| École : activer son compte 2/3, profil de l'école | [EcoleActiv2.dc.html](../design/maquettes/EcoleActiv2.dc.html) | [voir](../design/screens/onboarding__EcoleActiv2.jpg) | 1440×900 |
+| École : activer son compte 3/3, validation | [EcoleActiv3.dc.html](../design/maquettes/EcoleActiv3.dc.html) | [voir](../design/screens/onboarding__EcoleActiv3.jpg) | 1440×900 |
+
+## Bêta : bailleurs
+
+| Écran | Fichier | Capture | Taille |
+| --- | --- | --- | --- |
+| Bailleur : tableau de bord | [BailleurAccueil.dc.html](../design/maquettes/BailleurAccueil.dc.html) | [voir](../design/screens/beta__BailleurAccueil.jpg) | 1440×900 |
+| Bailleur : détail d'un programme | [BailleurProgramme.dc.html](../design/maquettes/BailleurProgramme.dc.html) | [voir](../design/screens/beta__BailleurProgramme.jpg) | 1440×960 |
+| Bailleur : mes demandes | [BailleurDemandes.dc.html](../design/maquettes/BailleurDemandes.dc.html) | [voir](../design/screens/beta__BailleurDemandes.jpg) | 1440×900 |
+| Bailleur : nouvelle demande | [BailleurNouvelle.dc.html](../design/maquettes/BailleurNouvelle.dc.html) | [voir](../design/screens/beta__BailleurNouvelle.jpg) | 1440×960 |
+| Bailleur : rapports | [BailleurRapports.dc.html](../design/maquettes/BailleurRapports.dc.html) | [voir](../design/screens/beta__BailleurRapports.jpg) | 1440×900 |
+
+## Bêta : entreprises
+
+| Écran | Fichier | Capture | Taille |
+| --- | --- | --- | --- |
+| Entreprise (bêta) : proposer un collaborateur | [EntrepriseProposer.dc.html](../design/maquettes/EntrepriseProposer.dc.html) | [voir](../design/screens/entreprise__EntrepriseProposer.jpg) | 1440×1160 |
+| Entreprise (bêta) : accueil | [EntrepriseAccueil.dc.html](../design/maquettes/EntrepriseAccueil.dc.html) | [voir](../design/screens/entreprise__EntrepriseAccueil.jpg) | 1440×1020 |
+
+## Site vitrine
+
+| Écran | Fichier | Capture | Taille |
+| --- | --- | --- | --- |
+| Site : accueil | [SiteAccueil.dc.html](../design/maquettes/SiteAccueil.dc.html) | [voir](../design/screens/site__SiteAccueil.jpg) | 1440×8520 |
+| Site : la Fondation | [SiteFondation.dc.html](../design/maquettes/SiteFondation.dc.html) | [voir](../design/screens/site__SiteFondation.jpg) | 1440×6720 |
+| Site : universités | [SiteUniversites.dc.html](../design/maquettes/SiteUniversites.dc.html) | [voir](../design/screens/site__SiteUniversites.jpg) | 1440×4920 |
+| Site : devenir tisseur de destin | [SiteIntervenant.dc.html](../design/maquettes/SiteIntervenant.dc.html) | [voir](../design/screens/site__SiteIntervenant.jpg) | 1440×4920 |
+| Site : soutenir | [SiteSoutenir.dc.html](../design/maquettes/SiteSoutenir.dc.html) | [voir](../design/screens/site__SiteSoutenir.jpg) | 1440×4020 |
+| Site : récits et actualités | [SiteActualites.dc.html](../design/maquettes/SiteActualites.dc.html) | [voir](../design/screens/site__SiteActualites.jpg) | 1440×3120 |
+| Site : article | [SiteArticle.dc.html](../design/maquettes/SiteArticle.dc.html) | [voir](../design/screens/site__SiteArticle.jpg) | 1440×3120 |
+| Site : questions fréquentes | [SiteFaq.dc.html](../design/maquettes/SiteFaq.dc.html) | [voir](../design/screens/site__SiteFaq.jpg) | 1440×2220 |
+| Site : contact | [SiteContact.dc.html](../design/maquettes/SiteContact.dc.html) | [voir](../design/screens/site__SiteContact.jpg) | 1440×2220 |
+| Site : contact envoyé | [SiteContactMerci.dc.html](../design/maquettes/SiteContactMerci.dc.html) | [voir](../design/screens/site__SiteContactMerci.jpg) | 1440×2220 |
+| Site : mentions légales et confidentialité | [SiteLegal.dc.html](../design/maquettes/SiteLegal.dc.html) | [voir](../design/screens/site__SiteLegal.jpg) | 1440×2220 |
+| Site : accueil (mobile) | [SiteAccueilMobile.dc.html](../design/maquettes/SiteAccueilMobile.dc.html) | [voir](../design/screens/site__SiteAccueilMobile.jpg) | 390×7272 |
+| Site : la Fondation (mobile) | [SiteFondationMobile.dc.html](../design/maquettes/SiteFondationMobile.dc.html) | [voir](../design/screens/site__SiteFondationMobile.jpg) | 390×4740 |
+| Site : devenir tisseur (mobile) | [SiteIntervenantMobile.dc.html](../design/maquettes/SiteIntervenantMobile.dc.html) | [voir](../design/screens/site__SiteIntervenantMobile.jpg) | 390×3052 |
+| Site : contact (mobile) | [SiteContactMobile.dc.html](../design/maquettes/SiteContactMobile.dc.html) | [voir](../design/screens/site__SiteContactMobile.jpg) | 390×2208 |

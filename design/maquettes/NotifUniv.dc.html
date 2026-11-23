@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Université : notifications</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@800&display=swap">
+<style>
+body{margin:0}
+.n-wrap{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+.n-list{background:#fff;border-radius:16px;padding:8px 0}
+.n-g{font-size:12px;font-weight:700;color:var(--ink2);padding:14px 22px 6px}
+.n-it{display:grid;grid-template-columns:40px 1fr auto;gap:14px;padding:14px 22px;align-items:start;border-top:1px solid var(--line)}
+.n-g+.n-it{border-top:0}
+.n-it.u{background:#fdf7f3}
+.n-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--tint)}
+.n-it p{font-size:14px;line-height:21px}
+.n-it small{display:block;color:var(--ink2);font-size:12px;margin-top:2px}
+.n-it .m-btn{margin-top:8px}
+.n-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:6px}
+
+</style>
+</helmet>
+<div class="m" style="min-height:900px">
+<nav class="m-side" aria-label="Menu principal">
+<a href="UnivAccueil.dc.html" class="m-logo"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4"/></g></svg>Fondation M</a>
+<div class="m-user"><span class="m-av m-av--i">UG</span><div><b>Moussa Sarr</b><span>Université Gaston Berger</span></div></div>
+<div class="m-nav">
+<a href="UnivAccueil.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+<a href="UnivDemandeDetail.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg>Mes demandes</a>
+<a href="UnivLienSession.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Sessions</a>
+<a href="UnivCatalogue.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .8 3.2 2.6 3.5 5.2"/></svg>Intervenants</a>
+<a href="ProposerIntervenant.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Proposer un profil</a>
+<a href="UnivBilan.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Évaluations</a>
+</div>
+<div class="m-bas"><a href="AssistantUniv.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Aide</a><a href="UnivAccueil.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Paramètres</a><a href="Connexion.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Se déconnecter</a></div>
+</nav>
+<main class="m-main">
+<div class="m-topbar"><a href="AssistantUniv.dc.html" class="m-ask"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Une question ? Demandez à l'assistant</span><kbd>Ctrl K</kbd></a><a href="NotifUniv.dc.html" class="m-bell" aria-label="Notifications, 3 non lues"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></svg><i>3</i></a></div>
+<header class="m-head"><div><p class="m-eye">Ce qui vous concerne</p><h1 class="m-h1">Vos notifications</h1><p class="m-sous">3 nouvelles depuis hier.</p></div><div class="m-btns"><button class="m-btn" type="button">Tout marquer comme lu</button></div></header><div class="m-pills"><button aria-pressed="true">Tout</button><button>Non lues</button><button>Demandes</button><button>Sessions</button><button>Avis</button><button>Comptes</button></div>
+<div class="n-wrap"><div class="n-list"><p class="n-g">Aujourd'hui</p><div class="n-it u"><span class="n-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><p>La Fondation propose <b>Mame Diarra Fall</b>, sage-femme, pour votre demande du 4 décembre.</p><small>Il y a 20 min</small><a href="UnivDemandeDetail.dc.html" class="m-btn m-btn--petit">Voir la proposition</a></div><span class=n-dot aria-label=Non lue></span></div><div class="n-it u"><span class="n-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4"/></svg></span><div><p>Baïla Diallo a déposé un support pour la session du 2 décembre.</p><small>Il y a 2 h</small><a href="UnivLienSession.dc.html" class="m-btn m-btn--petit">Partager aux étudiants</a></div><span class=n-dot aria-label=Non lue></span></div><div class="n-it u"><span class="n-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.6-3 3-5 6-5s5.4 2 6 5M15 15.5c2.6 0 4.6 1.6 5.2 4.5"/></svg></span><div><p>12 étudiants ont posé une question à l'avance via le lien de session.</p><small>Il y a 4 h</small><a href="UnivLienSession.dc.html" class="m-btn m-btn--petit">Voir les questions</a></div><span class=n-dot aria-label=Non lue></span></div><p class="n-g">Cette semaine</p><div class="n-it"><span class="n-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><div><p>Le bilan de « Droit et insertion » est prêt : 41 présents, 4,6 sur 5.</p><small>Mardi</small><a href="UnivBilan.dc.html" class="m-btn m-btn--petit">Ouvrir le bilan</a></div><span></span></div><div class="n-it"><span class="n-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .8 3.2 2.6 3.5 5.2"/></svg></span><div><p>Votre proposition d'intervenant, Dr Aminata Sow, a été validée.</p><small>Lundi</small></div><span></span></div></div>
+<aside class="m-card" style="display:flex;flex-direction:column;gap:4px"><p class="m-lab" style="margin-bottom:6px">Comment être prévenu</p><label class="m-switch"><span style="font-weight:600">Dans la plateforme</span><input type="checkbox" checked></label><label class="m-switch"><span style="font-weight:600">Par e-mail</span><input type="checkbox" checked></label><label class="m-switch"><span style="font-weight:600">Par SMS</span><input type="checkbox"></label><label class="m-switch"><span style="font-weight:600">Par WhatsApp<small style="display:block;color:var(--ink2);font-size:12px;font-weight:400">Rappels de session uniquement</small></span><input type="checkbox" checked></label><hr class="m-sep" style="margin:10px 0"><p class="m-lab" style="margin-bottom:6px">Résumé</p><label class="m-switch"><span style="font-weight:600">Un résumé chaque matin</span><input type="checkbox" checked></label></aside></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

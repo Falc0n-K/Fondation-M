@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Entreprise : proposer un collaborateur</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@800&display=swap">
+<style>
+body{margin:0}
+.f-wrap{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.f-sec{background:#fff;border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:16px}
+.f-sec h2{font:800 18px/24px "Schibsted Grotesk",sans-serif}
+.f-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.f-aside{display:flex;flex-direction:column;gap:16px;position:sticky;top:20px}
+.f-prev{background:#23003f;color:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.f-prev small{color:#fffdb4;font-weight:700}
+.f-prev b{font:800 20px/24px "Schibsted Grotesk",sans-serif}
+.f-prev p{color:#ddd4e8;font-size:13px}
+
+.p-tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.p-tl li{position:relative;padding:0 0 18px 30px;font-size:14px}
+.p-tl li::before{content:"";position:absolute;left:3px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.p-tl li::after{content:"";position:absolute;left:8px;top:20px;bottom:0;width:2px;background:var(--line)}
+.p-tl li:last-child::after{display:none}
+.p-tl small{display:block;color:var(--ink2);font-size:12px}
+
+</style>
+</helmet>
+<div class="m" style="min-height:1160px">
+<nav class="m-side" aria-label="Menu principal">
+<a href="EntrepriseAccueil.dc.html" class="m-logo"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4"/></g></svg>Fondation M</a>
+<div class="m-user"><span class="m-av m-av--i">FK</span><div><b>Fatou Kane</b><span>Teranga Digital (exemple)</span></div></div>
+<div class="m-nav">
+<a href="EntrepriseAccueil.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+<a href="EntrepriseAccueil.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .8 3.2 2.6 3.5 5.2"/></svg>Collaborateurs</a>
+<a href="EntrepriseProposer.dc.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Proposer un profil</a>
+<a href="EntrepriseAccueil.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Notre impact</a>
+</div>
+<div class="m-bas"><a href="AssistantUniv.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Aide</a><a href="EntrepriseAccueil.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Paramètres</a><a href="Connexion.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Se déconnecter</a></div>
+</nav>
+<main class="m-main">
+<div class="m-topbar"><a href="AssistantUniv.dc.html" class="m-ask"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Une question ? Demandez à l'assistant</span><kbd>Ctrl K</kbd></a><a href="NotifUniv.dc.html" class="m-bell" aria-label="Notifications, 1 non lues"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></svg><i>1</i></a></div>
+<header class="m-head"><div><p class="m-eye">Mettre vos talents au service des jeunes</p><h1 class="m-h1">Proposer un collaborateur</h1><p class="m-sous">Vos collaborateurs ont des métiers qui font rêver. Proposez ceux qui ont envie de transmettre.</p></div><div class="m-btns"><a href="EntrepriseAccueil.dc.html" class="m-btn">Annuler</a><a href="EntrepriseAccueil.dc.html" class="m-btn m-btn--accent">Envoyer à la Fondation</a></div></header><div class="f-wrap"><div style="display:flex;flex-direction:column;gap:18px">
+<section class="f-sec"><h2>Qui proposez-vous ?</h2><div class="f-2"><div class="m-champ"><label>Prénom et nom</label><input class="m-in" type="text" value="Dr Aminata Sow"></div><div class="m-champ"><label>Métier</label><input class="m-in" type="text" value="Médecin généraliste"></div></div><div class="f-2"><div class="m-champ"><label>E-mail</label><input class="m-in" type="email" value="aminata.sow@mail.com"></div><div class="m-champ"><label>Téléphone</label><input class="m-in" type="tel" value="+221 77 000 00 00"></div></div><div class="f-2"><div class="m-champ"><label>Ville</label><input class="m-in" type="text" value="Saint-Louis"></div><div class="m-champ"><label>Années d'expérience</label><select class="m-in"><option>10 à 15 ans</option><option>5 à 10 ans</option><option>Plus de 15 ans</option></select></div></div></section>
+<section class="f-sec"><h2>Pourquoi cette personne ?</h2><div class="m-champ"><label>Son lien avec vous</label><select class="m-in"><option>Collaborateur volontaire</option><option>Programme d'engagement de l'entreprise</option><option>Alternant ou jeune diplômé</option><option>Autre</option></select></div><div class="m-champ"><label>Thèmes qu'elle peut aborder</label><div class="m-pills"><button aria-pressed="true">Santé</button><button>Numérique</button><button>Droit</button><button aria-pressed="true">Insertion</button><button>Entrepreneuriat</button></div></div><div class="m-champ"><label>Ce qu'elle apporterait aux étudiants</label><textarea class="m-in">Ancienne étudiante de l'UGB, elle a ouvert son cabinet à 30 ans. Son parcours parle aux étudiants en santé.</textarea></div></section>
+<section class="f-sec"><h2>Son accord</h2><label class="m-check" style="border:0"><input type="checkbox" checked><span>Cette personne a accepté d'être contactée par la Fondation M.</span></label><p class="m-aide">L'intervention reste bénévole et se fait sur le temps convenu avec votre entreprise.</p></section></div>
+<aside class="f-aside"><div class="m-card" style="display:flex;flex-direction:column;gap:14px"><p class="m-lab">Ce qui se passe ensuite</p><ol class="p-tl"><li><b>La Fondation reçoit votre proposition</b><small>Aujourd'hui</small></li><li><b>Elle invite la personne à candidater</b><small>Un lien d'inscription simplifié, déjà prérempli</small></li><li><b>Échange et charte</b><small>Comme pour chaque tisseur de destin</small></li><li><b>Vous êtes prévenu</b><small>Dès que le profil est validé</small></li></ol></div>
+<div class="m-card" style="display:flex;flex-direction:column;gap:8px"><p class="m-lab">Vos propositions</p><div class="m-ligne"><p class="m-n">Dr Aminata Sow</p><p class="m-s m-ok">Validée</p></div><div class="m-ligne"><p class="m-n">Ibrahima Gaye</p><p class="m-s m-doux">En échange</p></div></div></aside></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1160}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

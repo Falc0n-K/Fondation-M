@@ -1,0 +1,88 @@
+# CLAUDE.md : Fondation M, plateforme « Les tisseurs de destin »
+
+Ce fichier donne à Claude Code le contexte du projet. Lis-le en entier avant toute tâche.
+
+## Le projet
+
+La Fondation M (fondée par M. Amadou Diaw, Président fondateur du Groupe ISM) met en relation des jeunes et des professionnels engagés pour les aider à s'orienter. Le programme s'appelle **Les tisseurs de destin**. La Fondation est le pivot : elle valide les intervenants, reçoit les demandes des établissements, attribue les intervenants et mesure l'impact.
+
+Sources de vérité, dans cet ordre :
+1. `docs/roadmap.md` (plan de développement en lots, décisions en attente)
+2. `docs/ecrans.md` et `design/screens/` (102 écrans maquettés, captures JPG)
+3. `design/maquettes/*.dc.html` (maquettes HTML, styles dans `design/maquettes/fm.css`)
+4. `docs/PRD.pdf` et `docs/note-de-cadrage.pdf`
+
+En cas de conflit entre le PRD et les maquettes, les maquettes sont plus récentes. Signale l'écart au lieu de trancher seul.
+
+## Personas et espaces
+
+| Espace | Persona de référence | Écrans (préfixe des captures) |
+| --- | --- | --- |
+| Fondation (admin, coordination) | Équipe Fondation | `fondation__` |
+| Université | Référent·e université | `universite__` |
+| Intervenant (« tisseur ») | Baïla Diallo, juriste en droit social | `intervenant__` |
+| École | Mme Lemare, référente orientation, Lycée [exemple], Dakar | `ecole__` |
+| Étudiant (mobile, sans compte) | Élève ou étudiant qui scanne un QR code | `etudiant__` |
+| Inscription et onboarding | Tous | `onboarding__` |
+| Bailleurs (bêta) | Financeur | `beta__` |
+| Entreprises (bêta) | Entreprise qui propose des collaborateurs | `entreprise__` |
+| Site vitrine | Public | `site__` |
+
+## Ton et rédaction (obligatoire)
+
+- Français naturel et humain. Pas de tirets longs ni moyens (— –), pas de formules creuses, pas d'emojis.
+- Ton chaleureux et émotionnel, fidèle à « tisseurs de destin » : on remercie, on montre l'impact sur les jeunes. Exemples tirés des maquettes : « Bonjour Madame Lemare, merci d'ouvrir des portes à vos élèves », « Bienvenue Monsieur Diallo, merci pour votre engagement au quotidien ».
+- Boutons : verbe d'action précis (« Réserver un rendez-vous », « Enregistrer des élèves »), jamais « OK » ou « Valider » seul.
+- Reprendre les textes des maquettes tels quels quand ils existent.
+
+## Design system « Astre »
+
+Tokens complets : `design/maquettes/ds/astre/tokens.json`. Résumé :
+
+- Couleurs : terracotta `#c9400c` (primaire, boutons, sidebar), terracotta foncé `#a93409` (survol), indigo nuit `#23003f` (texte, surfaces sombres), prune grisée `#5b4a73` (texte secondaire), jaune pâle `#fffdb4` (texte sur sombre, accents), lilas `#bcacce`, lilas clair `#ece6f3`, fond `#f7f5f2` (app) et `#f8f4ec` (beige clair), bordure `#e4dccb`.
+- Typo : Schibsted Grotesk 800 pour les titres, Hanken Grotesk pour le texte (Google Fonts), repli `sans-serif`.
+- Espacements 4, 8, 12, 16, 24, 32, 48, 64. Rayons 10, 16, 24, pilule.
+- Ombres : `0 1px 2px rgba(35,0,63,.06), 0 4px 16px rgba(35,0,63,.06)` ; flottante `0 8px 32px rgba(35,0,63,.18)`.
+- Layout connecté : sidebar terracotta 240 px fixe, contenu sur fond clair, barre du haut avec assistant (Ctrl K) et cloche de notifications. Desktop conçu en 1440 px de large, mobile en 390 px.
+- Contraste AA minimum, focus visible (3 px indigo, jaune sur fond sombre).
+
+## Photos
+
+Les photos de `design/assets/` appartiennent à Falcon (Falcon Creative) et portent sa signature : ne pas la retirer ni recadrer pour la masquer. Les intervenants (`design/assets/intervenants/`) : Mame Diarra Fall (sage-femme), Baïla Diallo (juriste), Rokhaya Gueye (DRH), Khady Ba (pharmacienne), Ousmane Sy (pharmacien), Ibrahima Ndoye (développeur), Omar Fall (photographe). Ce sont des profils d'exemple pour le prototype.
+
+## Stack technique (proposition à confirmer)
+
+Rien n'est encore installé. Proposition par défaut, à valider avec Falcon avant le premier `npm create` :
+
+- Next.js (App Router, TypeScript) + Tailwind CSS, tokens Astre en variables CSS
+- Supabase : Postgres, Auth (invitations par lien, rôles), Storage (supports des intervenants), Row Level Security par rôle
+- Déploiement Vercel
+- E-mails transactionnels (Resend ou équivalent), SMS et WhatsApp à choisir plus tard
+
+Rôles à prévoir : `fondation_admin`, `fondation_coordination`, `fondation_intervenants`, `fondation_impact`, `universite`, `ecole`, `intervenant`, `bailleur` (bêta), `entreprise` (bêta). L'étudiant n'a pas de compte (accès par lien ou QR code de session).
+
+## Plan de développement (résumé de docs/roadmap.md)
+
+0. Cadrage : trancher les 3 décisions ci-dessous
+1. Socle : comptes, rôles, invitations par lien, activation, validation
+2. Annuaire et réservation : profils intervenants, créneaux, recherche, carte de proximité
+3. Élèves et convocations : ajout manuel, import CSV, assignation, convocation, rappel J-2
+4. Jour J : émargement QR, évaluation en deux écrans, annulation avec motif
+5. Supervision : agenda global, alertes, réaffectation, notifications
+6. Impact et suivi : 12 indicateurs, historique par élève, partage d'impact
+7. Bêta : bailleurs, rapports, entreprises, assistant
+
+Commencer chaque lot par le modèle de données et les règles d'accès, puis les écrans dans l'ordre des parcours.
+
+## Décisions en attente (ne pas trancher sans Falcon)
+
+1. Rendez-vous réservés par les écoles ou sessions attribuées par la Fondation : les deux coexistent dans les maquettes, lequel est le cœur du MVP ?
+2. Universités seules dans le pilote, ou aussi collèges et lycées ?
+3. Élèves identifiés (mineurs, téléphone d'un parent) : base légale, consentement parental, durée de conservation. Hypothèse actuelle : présence nominative, avis anonymes.
+
+## Conventions de travail
+
+- Toujours comparer l'écran développé avec sa capture dans `design/screens/` avant de le déclarer fini.
+- Données de démo : reprendre les personas et chiffres des maquettes.
+- Mettre à jour `docs/roadmap.md` après chaque étape majeure (cocher ce qui est fait).
+- Commits courts en français, une fonctionnalité par branche.

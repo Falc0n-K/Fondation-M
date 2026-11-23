@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tableau de bord de la coordination, minimal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@800&display=swap">
+<style>
+.m a.m-btn,.s a.s-btn{text-decoration:none}.m a.m-btn--accent,.m a.m-btn--plein{color:#fff}.m a.m-btn--accent:hover{background:#a93409}
+body{margin:0}
+.m{--ink:#23003f;--ink2:#5b4a73;--line:#ece8f0;--tint:#ece6f3;--accent:#c9400c;--lilas:#bcacce;
+  min-height:900px;background:#f7f5f2;color:var(--ink);font:400 14px/20px "Hanken Grotesk",system-ui,sans-serif;display:flex;flex-wrap:wrap;align-items:stretch}
+.m *{box-sizing:border-box}
+.m p,.m h1,.m h2,.m h3{margin:0}
+.m a{color:inherit;text-decoration:none}
+.m-side{flex:0 0 240px;position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto;background:var(--accent);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:4px}@media(max-width:700px){.m-side{position:static;height:auto;flex-basis:100%}}
+.m-logo{color:#fff;display:flex;align-items:center;gap:10px;font:800 18px/22px "Schibsted Grotesk",sans-serif;padding:0 12px 24px}
+.m-user{display:flex;align-items:center;gap:10px;padding:16px 12px;margin-bottom:12px;border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3)}
+.m-user b{display:block;font-weight:600}
+.m-user span{color:#fff;font-size:12px}
+.m-av{width:32px;height:32px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.m-av--t{background:#fbe9e1}.m-av--j{background:#fffdb4}.m-av--i{background:var(--ink);color:#fffdb4}
+.m-nav a{display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:10px;color:#fff;font-weight:500}
+.m-side a:hover{background:#a93409}
+.m-side a:focus-visible{outline:3px solid #fffdb4;outline-offset:2px}
+.m-nav a svg{flex:none}
+.m-nav a[aria-current],.m-nav a[aria-current]:hover{background:#fff;color:var(--accent);font-weight:700}
+.m-nav i{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--ink);background:#fffdb4;border-radius:999px;padding:1px 8px}
+.m-bas{margin-top:auto;display:flex;flex-direction:column;gap:2px;padding-top:24px}
+.m-bas a{display:flex;align-items:center;gap:12px;height:38px;padding:0 12px;border-radius:10px;color:#fff;font-weight:500}
+.m-main{flex:999 1 560px;min-width:0;padding:32px 40px;display:flex;flex-direction:column;gap:24px}
+.m-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.m-head h1{font:800 30px/36px "Schibsted Grotesk",sans-serif}
+.m-btns{display:flex;flex-wrap:wrap;gap:10px}
+.m-btn{height:38px;padding:0 18px;border-radius:999px;border:1px solid #d6cfe0;background:#fff;color:var(--ink);font:600 13px/1 "Hanken Grotesk",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.m-btn--accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.m-btn--plein{background:var(--ink);border-color:var(--ink);color:#fff}
+.m-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.m-btn--petit{height:28px;padding:0 12px;font-size:12px}
+.m-grid{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+.m-col{flex:1 1 300px;display:flex;flex-direction:column;gap:20px}
+.m-card{border-radius:16px;padding:20px;background:#fff;box-shadow:0 1px 2px rgba(35,0,63,.05),0 4px 16px rgba(35,0,63,.05)}
+.m-lab{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.m-kpi{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.m-kpi span{display:flex;align-items:center;gap:8px;font-weight:500}
+.m-kpi b{background:var(--tint);border-radius:10px;padding:8px 22px;font:800 26px/30px "Schibsted Grotesk",sans-serif}
+.m-insight{padding:0;overflow:hidden}
+.m-insight .m-lab{display:block;text-align:center;background:var(--tint);color:var(--ink);padding:10px}
+.m-insight .m-rows{padding:6px 20px 12px}
+.m-ligne{display:flex;align-items:center;gap:12px;min-height:46px;border-top:1px solid var(--line)}
+.m-rows .m-ligne:first-child,.m-card>.m-ligne:first-of-type{border-top:0}
+.m-ligne .m-n{flex:1 1 auto;min-width:0;font-weight:600}
+.m-ligne .m-t{flex:1.4 1 0;min-width:0;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-ligne .m-s{flex:0 0 100px;font-weight:600;display:flex;align-items:center;gap:6px}
+.m-s::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.m-alerte{color:var(--accent)}
+.m-doux{color:var(--ink2)}
+.m-ok{color:var(--ink)}
+.m-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.m-perf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;margin-top:4px}
+.m-perf .m-lab{align-self:center;margin-right:8px}
+.m-sel{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink2)}
+.m-sel select{height:36px;min-width:170px;padding:0 12px;border:1px solid #85779a;border-radius:10px;background:#fff;color:var(--ink);font:500 13px "Hanken Grotesk",sans-serif}
+.m-sel select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.m-small{flex:0 0 260px;display:flex;flex-direction:column;gap:16px}
+.m-prog{display:flex;align-items:center;gap:14px}
+.m-prog p{color:var(--ink2);font-size:13px;line-height:18px}
+.m-stats{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.m-stats div{display:flex;justify-content:space-between}
+.m-stats b{font-weight:700}
+.m-chart{flex:1 1 320px;min-width:0}
+.m-chart h3{font-size:14px;font-weight:700;margin-bottom:12px}
+.m-chart svg{display:block;width:100%;height:auto}
+.m-chart text{font:400 10px "Hanken Grotesk",sans-serif;fill:#5b4a73}
+.m-note{font-size:12px;color:var(--ink2)}
+
+.m-eye{font-weight:700;font-size:13px;line-height:18px;color:var(--accent);margin-bottom:6px}
+.m-topbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:-12px 0 -8px}
+.m-ask{display:flex;align-items:center;gap:10px;height:42px;padding:0 8px 0 16px;border-radius:999px;background:#fff;border:1px solid #d6cfe0;color:var(--ink2);font-weight:500;min-width:360px}
+.m-ask span{flex:1}
+.m-ask svg{color:var(--accent)}
+.m-ask kbd{font:600 11px "Hanken Grotesk",sans-serif;background:var(--tint);color:var(--ink);border-radius:8px;padding:4px 8px}
+.m-ask:focus-visible,.m-bell:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.m-bell{position:relative;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #d6cfe0;display:grid;place-items:center;color:var(--ink)}
+.m-bell i{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font:700 11px/20px "Hanken Grotesk",sans-serif;font-style:normal;text-align:center;border:2px solid #f7f5f2}
+.m-sec-t{font:800 20px/26px "Schibsted Grotesk",sans-serif;margin-bottom:-8px}
+.m-sec-t small{display:block;font:400 14px/20px "Hanken Grotesk",sans-serif;color:var(--ink2);margin-top:2px}
+
+
+.m a.m-btn{color:var(--ink)}.m a.m-btn--accent,.m a.m-btn--plein{color:#fff}
+</style>
+</helmet>
+
+<div class="m">
+
+<nav class="m-side" aria-label="Menu principal">
+<a href="Minimal.dc.html" class="m-logo">
+<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4"/></g></svg>
+Fondation M
+</a>
+<div class="m-user"><span class="m-av m-av--i">AD</span><div><b>Awa Diop</b><span>Coordination</span></div></div>
+<div class="m-nav">
+<a href="Minimal.dc.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+<a href="Demandes.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg>Demandes<i>7</i></a>
+<a href="Sessions.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
+<a href="Alertes.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg>Alertes<i>3</i></a>
+<a href="Intervenants.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .8 3.2 2.6 3.5 5.2"/></svg>Intervenants<i>4</i></a>
+<a href="Universites.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5zM7 11.5V16c1.5 1.5 3 2 5 2s3.5-.5 5-2v-4.5"/></svg>Établissements</a>
+<a href="Evaluations.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Évaluations</a>
+<a href="Impact.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Impact</a>
+<a href="RapportGenerer.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4"/><path d="M9 17v-3M12 17v-6M15 17v-4"/></svg>Rapports</a>
+<a href="Equipe.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/><path d="M19 3l1.5 1.5L23 2"/></svg>Équipe et rôles</a>
+<a href="FondationBailleurs.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg>Bailleurs</a>
+<a href="AdminUtilisateurs.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>Administration</a>
+</div>
+<div class="m-bas">
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Aide</a>
+<a href="Equipe.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Paramètres</a>
+<a href="Connexion.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Se déconnecter</a>
+</div>
+</nav>
+
+<main class="m-main">
+
+<div class="m-topbar"><a href="AssistantFondation.dc.html" class="m-ask"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Une question ? Demandez à l'assistant</span><kbd>Ctrl K</kbd></a><a href="NotifFondation.dc.html" class="m-bell" aria-label="Notifications, 5 non lues"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></svg><i>5</i></a></div>
+<header class="m-head"><div><p class="m-eye">Le métier à tisser du jour</p><h1>Bonjour Awa, merci de faire le lien chaque jour</h1><p class="m-sous">7 demandes attendent une réponse. Derrière chacune, une salle de jeunes qui espère une rencontre.</p></div>
+<div class="m-btns">
+<a href="Universites.dc.html" class="m-btn">Inviter une université</a>
+<a href="Intervenants.dc.html" class="m-btn m-btn--plein">Ajouter un intervenant</a>
+<a href="Demandes.dc.html" class="m-btn m-btn--accent">Traiter la file</a>
+</div>
+</header>
+
+<section class="m-grid">
+<div class="m-col" style="flex-basis:340px">
+<div class="m-card">
+<p class="m-lab">Demandes</p>
+<div class="m-kpi"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg>À traiter</span><b>7</b></div>
+<p class="m-note" style="margin-top:10px">Réponse attendue sous 48 à 72 h</p>
+</div>
+<div class="m-card m-insight">
+<p class="m-lab">À ne pas laisser filer</p>
+<div class="m-rows">
+<div class="m-ligne"><p class="m-n">UGB</p><p class="m-s m-alerte">Dans 6 h</p><a href="DemandeDetail.dc.html" class="m-btn m-btn--petit">Voir</a></div>
+<div class="m-ligne"><p class="m-n">Intervenant</p><p class="m-s m-doux">Rappel 48 h</p><a href="DemandeDetail.dc.html" class="m-btn m-btn--petit">Voir</a></div>
+<div class="m-ligne"><p class="m-n">Session 4 déc.</p><p class="m-s m-doux">Présence</p><a href="DemandeDetail.dc.html" class="m-btn m-btn--petit">Voir</a></div>
+</div>
+</div>
+</div>
+
+<div class="m-card" style="flex:2 1 480px;min-width:0">
+<div class="m-hd"><p class="m-lab">Les dernières demandes des campus</p><a href="Demandes.dc.html" class="m-btn m-btn--petit">Ouvrir la file</a></div>
+<div class="m-ligne"><span class="m-av">UG</span><p class="m-n">UGB</p><p class="m-t">Métiers de la santé</p><p class="m-s m-alerte">Nouvelle</p><a href="DemandeDetail.dc.html" class="m-btn m-btn--petit">Voir</a></div>
+<div class="m-ligne"><span class="m-av m-av--t">UC</span><p class="m-n">UCAD</p><p class="m-t">Panel entrepreneuriat</p><p class="m-s m-doux">En attente</p><a href="DemandeDetail.dc.html" class="m-btn m-btn--petit">Voir</a></div>
+<div class="m-ligne"><span class="m-av m-av--j">UA</span><p class="m-n">UASZ</p><p class="m-t">Atelier CV et entretien</p><p class="m-s m-alerte">À traiter</p><a href="DemandeDetail.dc.html" class="m-btn m-btn--petit">Voir</a></div>
+<div class="m-ligne"><span class="m-av">UB</span><p class="m-n">UADB</p><p class="m-t">Orientation après la licence</p><p class="m-s m-ok">Confirmée</p><a href="DemandeDetail.dc.html" class="m-btn m-btn--petit">Voir</a></div>
+<div class="m-ligne"><span class="m-av m-av--t">UT</span><p class="m-n">UT</p><p class="m-t">Conférence numérique</p><p class="m-s m-ok">Confirmée</p><a href="DemandeDetail.dc.html" class="m-btn m-btn--petit">Voir</a></div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:16px">
+<div class="m-perf">
+<p class="m-lab">Ce que nous tissons ensemble</p>
+<label class="m-sel">Période<select><option>Ce trimestre</option><option>Cette année</option></select></label>
+<label class="m-sel">Université<select><option>Toutes</option><option>UGB</option><option>UCAD</option></select></label>
+</div>
+
+<div class="m-grid">
+<div class="m-card m-small">
+<div class="m-prog">
+<svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="79 pour cent des demandes traitées dans le délai">
+<circle cx="32" cy="32" r="26" fill="none" stroke="#ececf0" stroke-width="6"/>
+<circle cx="32" cy="32" r="26" fill="none" stroke="#c9400c" stroke-width="6" stroke-linecap="round" stroke-dasharray="129.1 163.4" transform="rotate(-90 32 32)"/>
+<text x="32" y="36" text-anchor="middle" style="font:600 13px 'Hanken Grotesk',sans-serif;fill:#23003f">79%</text>
+</svg>
+<p>Demandes traitées dans le délai de 72 h</p>
+</div>
+<div class="m-stats">
+<div><span>Confirmées</span><b>24</b></div>
+<div><span>En attente</span><b>8</b></div>
+<div><span>Annulées</span><b>3</b></div>
+</div>
+</div>
+
+<div class="m-card m-chart">
+<h3>Demandes reçues par jour</h3>
+<svg viewBox="0 0 400 200" role="img" aria-label="Demandes par jour : lundi 12, mardi 8, mercredi 22, jeudi 15, vendredi 31">
+<g stroke="#ececf0" stroke-width="1"><path d="M36 170H392M36 130H392M36 90H392M36 50H392M36 10H392"/></g>
+<g text-anchor="end"><text x="28" y="173">0</text><text x="28" y="133">10</text><text x="28" y="93">20</text><text x="28" y="53">30</text><text x="28" y="13">40</text></g>
+<rect x="57" y="122" width="28" height="48" rx="6" fill="#bcacce"/>
+<rect x="127" y="138" width="28" height="32" rx="6" fill="#23003f"/>
+<rect x="198" y="82" width="28" height="88" rx="6" fill="#bcacce"/>
+<rect x="268" y="110" width="28" height="60" rx="6" fill="#ece6f3" stroke="#bcacce"/>
+<rect x="339" y="46" width="28" height="124" rx="6" fill="#c9400c"/>
+<g text-anchor="middle"><text x="71" y="190">Lu</text><text x="141" y="190">Ma</text><text x="212" y="190">Me</text><text x="282" y="190">Je</text><text x="353" y="190">Ve</text></g>
+</svg>
+<p class="m-note">Exemples de valeurs, pas des mesures.</p>
+</div>
+
+<div class="m-card m-chart">
+<h3>Jeunes touchés par semaine</h3>
+<svg viewBox="0 0 400 200" role="img" aria-label="Jeunes touchés : 40 le 15 octobre, 55 le 22, 48 le 29, 80 le 5 novembre, 105 le 12 novembre">
+<g stroke="#ececf0" stroke-width="1"><path d="M40 170H392M40 130H392M40 90H392M40 50H392M40 10H392"/></g>
+<g text-anchor="end"><text x="32" y="173">0</text><text x="32" y="133">30</text><text x="32" y="93">60</text><text x="32" y="53">90</text><text x="32" y="13">120</text></g>
+<path d="M40 116.7L127.5 96.7L215 106L302.5 63.3L390 30V170H40Z" fill="#c9400c" fill-opacity=".10"/>
+<path d="M40 116.7L127.5 96.7L215 106L302.5 63.3L390 30" fill="none" stroke="#c9400c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M302.5 63.3V170" stroke="#23003f" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="302.5" cy="63.3" r="4.5" fill="#fff" stroke="#c9400c" stroke-width="2"/>
+<rect x="262" y="26" width="64" height="24" rx="6" fill="#23003f"/>
+<text x="294" y="42" text-anchor="middle" style="fill:#fff;font-weight:600">80 jeunes</text>
+<g text-anchor="middle"><text x="40" y="190">15/10</text><text x="127" y="190">22/10</text><text x="215" y="190">29/10</text><text x="302" y="190">05/11</text><text x="388" y="190">12/11</text></g>
+</svg>
+<p class="m-note">Exemples de valeurs, pas des mesures.</p>
+</div>
+</div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1020}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

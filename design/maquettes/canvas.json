@@ -1,0 +1,1185 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-13T01:20:00Z"
+ },
+ "title": "Fondation M : maquettes MVP",
+ "launch": {
+  "view": "canvas",
+  "page": "fondation"
+ },
+ "pages": [
+  {
+   "id": "fondation",
+   "name": "Fondation"
+  },
+  {
+   "id": "universite",
+   "name": "Université"
+  },
+  {
+   "id": "intervenant",
+   "name": "Intervenant"
+  },
+  {
+   "id": "ecole",
+   "name": "École (Mme Lemare)"
+  },
+  {
+   "id": "etudiant",
+   "name": "Étudiant (mobile)"
+  },
+  {
+   "id": "onboarding",
+   "name": "Inscription et onboarding"
+  },
+  {
+   "id": "beta",
+   "name": "Bêta : bailleurs"
+  },
+  {
+   "id": "entreprise",
+   "name": "Bêta : entreprises"
+  },
+  {
+   "id": "site",
+   "name": "Site vitrine"
+  }
+ ],
+ "boards": {
+  "Minimal.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1020,
+   "title": "Tableau de bord de la coordination",
+   "page": "fondation",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Evaluation.dc.html": {
+   "x": 1530,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Étudiant : noter l'intervenant (mobile)",
+   "page": "etudiant",
+   "is_interactive": true
+  },
+  "Demande.dc.html": {
+   "x": 1560,
+   "y": 2200,
+   "w": 1440,
+   "h": 1140,
+   "title": "Demande, étape 2 : le besoin",
+   "page": "universite",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Demandes.dc.html": {
+   "x": 1560,
+   "y": 1300,
+   "w": 1440,
+   "h": 980,
+   "title": "File des demandes",
+   "page": "fondation",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DemandeDetail.dc.html": {
+   "x": 0,
+   "y": 2480,
+   "w": 1440,
+   "h": 1180,
+   "title": "Détail d'une demande",
+   "page": "fondation",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DemandeProposer.dc.html": {
+   "x": 1560,
+   "y": 2480,
+   "w": 1440,
+   "h": 900,
+   "title": "Fondation : proposer un intervenant (carte)",
+   "page": "fondation",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Intervenants.dc.html": {
+   "x": 1560,
+   "y": 4980,
+   "w": 1440,
+   "h": 900,
+   "title": "Intervenants",
+   "page": "fondation",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "IntervenantFiche.dc.html": {
+   "x": 0,
+   "y": 6680,
+   "w": 1440,
+   "h": 920,
+   "title": "Fiche d'un intervenant (candidature)",
+   "page": "fondation",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Universites.dc.html": {
+   "x": 1560,
+   "y": 6680,
+   "w": 1440,
+   "h": 900,
+   "title": "Universités",
+   "page": "fondation",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Sessions.dc.html": {
+   "x": 0,
+   "y": 3860,
+   "w": 1440,
+   "h": 920,
+   "title": "Fondation : agenda des sessions",
+   "page": "fondation",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Evaluations.dc.html": {
+   "x": 1560,
+   "y": 7800,
+   "w": 1440,
+   "h": 900,
+   "title": "Évaluations",
+   "page": "fondation",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Impact.dc.html": {
+   "x": 0,
+   "y": 8920,
+   "w": 1440,
+   "h": 1820,
+   "title": "Fondation : impact et indicateurs",
+   "page": "fondation",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Equipe.dc.html": {
+   "x": 0,
+   "y": 10940,
+   "w": 1440,
+   "h": 1040,
+   "title": "Équipe et rôles",
+   "page": "fondation",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UnivAccueil.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Accueil de l'université",
+   "page": "universite",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UnivDemandesVide.dc.html": {
+   "x": 1560,
+   "y": 1100,
+   "w": 1440,
+   "h": 900,
+   "title": "Mes demandes (état vide)",
+   "page": "universite",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UnivDemande1.dc.html": {
+   "x": 0,
+   "y": 2200,
+   "w": 1440,
+   "h": 900,
+   "title": "Demande, étape 1 : votre université",
+   "page": "universite",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UnivDemande3.dc.html": {
+   "x": 0,
+   "y": 3540,
+   "w": 1440,
+   "h": 980,
+   "title": "Demande, étape 3 : l'intervenant",
+   "page": "universite",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UnivDemande4.dc.html": {
+   "x": 1560,
+   "y": 3540,
+   "w": 1440,
+   "h": 900,
+   "title": "Demande, étape 4 : envoi",
+   "page": "universite",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UnivConfirmation.dc.html": {
+   "x": 0,
+   "y": 4720,
+   "w": 1440,
+   "h": 900,
+   "title": "Demande envoyée",
+   "page": "universite",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UnivCatalogue.dc.html": {
+   "x": 0,
+   "y": 5820,
+   "w": 1440,
+   "h": 900,
+   "title": "Catalogue des intervenants",
+   "page": "universite",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UnivDemandeDetail.dc.html": {
+   "x": 1560,
+   "y": 4720,
+   "w": 1440,
+   "h": 900,
+   "title": "Suivi d'une demande",
+   "page": "universite",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UnivQR.dc.html": {
+   "x": 1560,
+   "y": 7180,
+   "w": 1440,
+   "h": 900,
+   "title": "QR code à projeter",
+   "page": "universite",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UnivBilan.dc.html": {
+   "x": 1560,
+   "y": 8440,
+   "w": 1440,
+   "h": 900,
+   "title": "Bilan d'une session",
+   "page": "universite",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UnivPresence.dc.html": {
+   "x": 0,
+   "y": 9540,
+   "w": 390,
+   "h": 844,
+   "title": "Feuille de présence (mobile)",
+   "page": "universite",
+   "is_interactive": true
+  },
+  "IntAccueil.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Accueil de l'intervenant",
+   "page": "intervenant",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "IntProposition.dc.html": {
+   "x": 0,
+   "y": 1100,
+   "w": 1440,
+   "h": 900,
+   "title": "Répondre à une proposition",
+   "page": "intervenant",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "IntProposer.dc.html": {
+   "x": 1560,
+   "y": 1100,
+   "w": 1440,
+   "h": 920,
+   "title": "Proposer une intervention",
+   "page": "intervenant",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "IntSessions.dc.html": {
+   "x": 0,
+   "y": 2220,
+   "w": 1440,
+   "h": 900,
+   "title": "Mes sessions",
+   "page": "intervenant",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "IntProfil.dc.html": {
+   "x": 0,
+   "y": 3320,
+   "w": 1440,
+   "h": 900,
+   "title": "Mon profil",
+   "page": "intervenant",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "IntMobile.dc.html": {
+   "x": 0,
+   "y": 4500,
+   "w": 390,
+   "h": 844,
+   "title": "Accueil intervenant (mobile)",
+   "page": "intervenant",
+   "is_interactive": true
+  },
+  "EtuMerci.dc.html": {
+   "x": 2550,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Merci (après l'avis)",
+   "page": "etudiant",
+   "is_interactive": true
+  },
+  "EtuFerme.dc.html": {
+   "x": 3060,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Lien d'évaluation fermé",
+   "page": "etudiant",
+   "is_interactive": true
+  },
+  "Connexion.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Connexion",
+   "page": "onboarding",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OnbFondation.dc.html": {
+   "x": 1560,
+   "y": 13660,
+   "w": 1440,
+   "h": 900,
+   "title": "Membre de la Fondation : accepter l'invitation",
+   "page": "fondation",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OnbBailleur.dc.html": {
+   "x": 1560,
+   "y": 7700,
+   "w": 1440,
+   "h": 900,
+   "title": "Bailleur : invitation et premier accès (bêta)",
+   "page": "onboarding",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OnbIntMobile.dc.html": {
+   "x": 0,
+   "y": 8800,
+   "w": 390,
+   "h": 844,
+   "title": "Intervenant : premiers pas (mobile)",
+   "page": "onboarding",
+   "is_interactive": true
+  },
+  "BailleurAccueil.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Bailleur : tableau de bord",
+   "page": "beta",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "BailleurProgramme.dc.html": {
+   "x": 1560,
+   "y": 0,
+   "w": 1440,
+   "h": 960,
+   "title": "Bailleur : détail d'un programme",
+   "page": "beta",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "BailleurDemandes.dc.html": {
+   "x": 0,
+   "y": 1120,
+   "w": 1440,
+   "h": 900,
+   "title": "Bailleur : mes demandes",
+   "page": "beta",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "BailleurNouvelle.dc.html": {
+   "x": 1560,
+   "y": 1120,
+   "w": 1440,
+   "h": 960,
+   "title": "Bailleur : nouvelle demande",
+   "page": "beta",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "BailleurRapports.dc.html": {
+   "x": 0,
+   "y": 2240,
+   "w": 1440,
+   "h": 900,
+   "title": "Bailleur : rapports",
+   "page": "beta",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FondationBailleurs.dc.html": {
+   "x": 0,
+   "y": 13660,
+   "w": 1440,
+   "h": 900,
+   "title": "Fondation : bailleurs et demandes (bêta)",
+   "page": "fondation",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteAccueil.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 8520,
+   "title": "Site : accueil",
+   "page": "site",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteFondation.dc.html": {
+   "x": 1560,
+   "y": 0,
+   "w": 1440,
+   "h": 6720,
+   "title": "Site : la Fondation",
+   "page": "site",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteUniversites.dc.html": {
+   "x": 0,
+   "y": 8720,
+   "w": 1440,
+   "h": 4920,
+   "title": "Site : universités",
+   "page": "site",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteIntervenant.dc.html": {
+   "x": 1560,
+   "y": 8720,
+   "w": 1440,
+   "h": 4920,
+   "title": "Site : devenir tisseur de destin",
+   "page": "site",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteSoutenir.dc.html": {
+   "x": 0,
+   "y": 13840,
+   "w": 1440,
+   "h": 4020,
+   "title": "Site : soutenir",
+   "page": "site",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteActualites.dc.html": {
+   "x": 1560,
+   "y": 13840,
+   "w": 1440,
+   "h": 3120,
+   "title": "Site : récits et actualités",
+   "page": "site",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteArticle.dc.html": {
+   "x": 0,
+   "y": 18060,
+   "w": 1440,
+   "h": 3120,
+   "title": "Site : article",
+   "page": "site",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteFaq.dc.html": {
+   "x": 1560,
+   "y": 18060,
+   "w": 1440,
+   "h": 2220,
+   "title": "Site : questions fréquentes",
+   "page": "site",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteContact.dc.html": {
+   "x": 0,
+   "y": 21380,
+   "w": 1440,
+   "h": 2220,
+   "title": "Site : contact",
+   "page": "site",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteContactMerci.dc.html": {
+   "x": 1560,
+   "y": 21380,
+   "w": 1440,
+   "h": 2220,
+   "title": "Site : contact envoyé",
+   "page": "site",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteLegal.dc.html": {
+   "x": 0,
+   "y": 23800,
+   "w": 1440,
+   "h": 2220,
+   "title": "Site : mentions légales et confidentialité",
+   "page": "site",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteAccueilMobile.dc.html": {
+   "x": 0,
+   "y": 26220,
+   "w": 390,
+   "h": 7272,
+   "title": "Site : accueil (mobile)",
+   "page": "site",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SiteFondationMobile.dc.html": {
+   "x": 510,
+   "y": 26220,
+   "w": 390,
+   "h": 4740,
+   "title": "Site : la Fondation (mobile)",
+   "page": "site",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SiteIntervenantMobile.dc.html": {
+   "x": 1020,
+   "y": 26220,
+   "w": 390,
+   "h": 3052,
+   "title": "Site : devenir tisseur (mobile)",
+   "page": "site",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SiteContactMobile.dc.html": {
+   "x": 1530,
+   "y": 26220,
+   "w": 390,
+   "h": 2208,
+   "title": "Site : contact (mobile)",
+   "page": "site",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "InscChoix.dc.html": {
+   "x": 1560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "page": "onboarding",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Inscription : choisir son profil"
+  },
+  "InscUniv1.dc.html": {
+   "x": 0,
+   "y": 1100,
+   "w": 1440,
+   "h": 900,
+   "page": "onboarding",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Université 1/5 : établissement"
+  },
+  "InscUniv2.dc.html": {
+   "x": 1560,
+   "y": 1100,
+   "w": 1440,
+   "h": 900,
+   "page": "onboarding",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Université 2/5 : référent"
+  },
+  "InscUniv3.dc.html": {
+   "x": 0,
+   "y": 2200,
+   "w": 1440,
+   "h": 900,
+   "page": "onboarding",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Université 3/5 : justificatif"
+  },
+  "InscUniv4.dc.html": {
+   "x": 1560,
+   "y": 2200,
+   "w": 1440,
+   "h": 900,
+   "page": "onboarding",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Université 4/5 : validation"
+  },
+  "InscUniv5.dc.html": {
+   "x": 0,
+   "y": 3300,
+   "w": 1440,
+   "h": 900,
+   "page": "onboarding",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Université 5/5 : premiers pas"
+  },
+  "InscInt1.dc.html": {
+   "x": 1560,
+   "y": 3300,
+   "w": 1440,
+   "h": 900,
+   "page": "onboarding",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Intervenant 1/5 : compte"
+  },
+  "InscInt2.dc.html": {
+   "x": 0,
+   "y": 4400,
+   "w": 1440,
+   "h": 900,
+   "page": "onboarding",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Intervenant 2/5 : parcours"
+  },
+  "InscInt3.dc.html": {
+   "x": 1560,
+   "y": 4400,
+   "w": 1440,
+   "h": 900,
+   "page": "onboarding",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Intervenant 3/5 : engagement"
+  },
+  "InscInt4.dc.html": {
+   "x": 0,
+   "y": 5500,
+   "w": 1440,
+   "h": 900,
+   "page": "onboarding",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Intervenant 4/5 : validation"
+  },
+  "InscInt5.dc.html": {
+   "x": 1560,
+   "y": 5500,
+   "w": 1440,
+   "h": 900,
+   "page": "onboarding",
+   "expand": "fill",
+   "is_interactive": true,
+   "title": "Intervenant 5/5 : premiers pas"
+  },
+  "SessionNouvelle.dc.html": {
+   "title": "Fondation : créer une session",
+   "w": 1440,
+   "page": "fondation",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 0,
+   "y": 4980,
+   "h": 1500
+  },
+  "NotifFondation.dc.html": {
+   "title": "Fondation : notifications",
+   "w": 1440,
+   "page": "fondation",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 1560,
+   "y": 0,
+   "h": 1100
+  },
+  "NotifUniv.dc.html": {
+   "title": "Université : notifications",
+   "w": 1440,
+   "page": "universite",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 1560,
+   "y": 0,
+   "h": 900
+  },
+  "NotifInt.dc.html": {
+   "title": "Intervenant : notifications",
+   "w": 1440,
+   "page": "intervenant",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 1560,
+   "y": 0,
+   "h": 900
+  },
+  "AdminUtilisateurs.dc.html": {
+   "title": "Fondation : administration, utilisateurs",
+   "w": 1440,
+   "page": "fondation",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 1560,
+   "y": 10940,
+   "h": 1160
+  },
+  "AdminParametres.dc.html": {
+   "title": "Fondation : administration, paramètres",
+   "w": 1440,
+   "page": "fondation",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 1560,
+   "y": 12300,
+   "h": 1160
+  },
+  "AssistantFondation.dc.html": {
+   "title": "Fondation : assistant",
+   "w": 1440,
+   "page": "fondation",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 0,
+   "y": 1300,
+   "h": 940
+  },
+  "AssistantUniv.dc.html": {
+   "title": "Université : assistant",
+   "w": 1440,
+   "page": "universite",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 0,
+   "y": 1100,
+   "h": 900
+  },
+  "ProposerIntervenant.dc.html": {
+   "title": "Université : proposer un intervenant",
+   "w": 1440,
+   "page": "universite",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 1560,
+   "y": 5820,
+   "h": 1160
+  },
+  "EntrepriseProposer.dc.html": {
+   "title": "Entreprise (bêta) : proposer un collaborateur",
+   "w": 1440,
+   "page": "entreprise",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 1560,
+   "y": 0,
+   "h": 1160
+  },
+  "EntrepriseAccueil.dc.html": {
+   "title": "Entreprise (bêta) : accueil",
+   "w": 1440,
+   "page": "entreprise",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 0,
+   "y": 0,
+   "h": 1020
+  },
+  "UnivEmargement.dc.html": {
+   "title": "Université : émargement sur place",
+   "w": 1440,
+   "page": "universite",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 0,
+   "y": 8440,
+   "h": 900
+  },
+  "EtuEmargement.dc.html": {
+   "title": "Étudiant : émargement (mobile)",
+   "w": 390,
+   "page": "etudiant",
+   "is_interactive": true,
+   "x": 510,
+   "y": 0,
+   "h": 844
+  },
+  "EtuEmargementOk.dc.html": {
+   "title": "Étudiant : présence confirmée (mobile)",
+   "w": 390,
+   "page": "etudiant",
+   "is_interactive": true,
+   "x": 1020,
+   "y": 0,
+   "h": 844
+  },
+  "Evaluation2.dc.html": {
+   "title": "Étudiant : ce que j'ai appris (mobile)",
+   "w": 390,
+   "page": "etudiant",
+   "is_interactive": true,
+   "x": 2040,
+   "y": 0,
+   "h": 844
+  },
+  "UnivLienSession.dc.html": {
+   "title": "Université : lien de la session pour les étudiants",
+   "w": 1440,
+   "page": "universite",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 0,
+   "y": 7180,
+   "h": 1060
+  },
+  "EtuSession.dc.html": {
+   "title": "Étudiant : page de la session (mobile)",
+   "w": 390,
+   "page": "etudiant",
+   "is_interactive": true,
+   "x": 0,
+   "y": 0,
+   "h": 844
+  },
+  "IntSupport.dc.html": {
+   "title": "Intervenant : préparer la session et déposer un support",
+   "w": 1440,
+   "page": "intervenant",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 1560,
+   "y": 2220,
+   "h": 900
+  },
+  "IntPartager.dc.html": {
+   "x": 1560,
+   "y": 3320,
+   "w": 1440,
+   "h": 980,
+   "title": "Intervenant : partager mon impact",
+   "page": "intervenant",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "InviterEcole.dc.html": {
+   "title": "Fondation : inviter un établissement",
+   "w": 1440,
+   "page": "fondation",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 0,
+   "y": 7800,
+   "h": 920
+  },
+  "AdminValidations.dc.html": {
+   "title": "Fondation : administration, validations",
+   "w": 1440,
+   "page": "fondation",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 0,
+   "y": 12300,
+   "h": 900
+  },
+  "Alertes.dc.html": {
+   "title": "Fondation : alertes de supervision",
+   "w": 1440,
+   "page": "fondation",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 1560,
+   "y": 3860,
+   "h": 900
+  },
+  "RapportGenerer.dc.html": {
+   "title": "Fondation : générer et publier un rapport",
+   "w": 1440,
+   "page": "fondation",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 1560,
+   "y": 8920,
+   "h": 1200
+  },
+  "EcoleActiv1.dc.html": {
+   "title": "École : activer son compte 1/3",
+   "w": 1440,
+   "page": "onboarding",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 0,
+   "y": 6600,
+   "h": 900
+  },
+  "EcoleActiv2.dc.html": {
+   "title": "École : activer son compte 2/3, profil de l'école",
+   "w": 1440,
+   "page": "onboarding",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 1560,
+   "y": 6600,
+   "h": 900
+  },
+  "EcoleActiv3.dc.html": {
+   "title": "École : activer son compte 3/3, validation",
+   "w": 1440,
+   "page": "onboarding",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 0,
+   "y": 7700,
+   "h": 900
+  },
+  "EcoleAccueil.dc.html": {
+   "title": "École : accueil de la référente",
+   "w": 1440,
+   "page": "ecole",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 0,
+   "y": 0,
+   "h": 1180
+  },
+  "EcoleEleves.dc.html": {
+   "title": "École : mes élèves",
+   "w": 1440,
+   "page": "ecole",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 1560,
+   "y": 0,
+   "h": 900
+  },
+  "EcoleImport.dc.html": {
+   "title": "École : importer des élèves (CSV)",
+   "w": 1440,
+   "page": "ecole",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 0,
+   "y": 1380,
+   "h": 900
+  },
+  "EcoleReserver.dc.html": {
+   "title": "École : réserver un rendez-vous",
+   "w": 1440,
+   "page": "ecole",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 1560,
+   "y": 1380,
+   "h": 900
+  },
+  "EcoleReserver2.dc.html": {
+   "title": "École : choisir les élèves et confirmer",
+   "w": 1440,
+   "page": "ecole",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 0,
+   "y": 2480,
+   "h": 900
+  },
+  "EcoleRendezVous.dc.html": {
+   "title": "École : rendez-vous et convocations",
+   "w": 1440,
+   "page": "ecole",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 1560,
+   "y": 2480,
+   "h": 900
+  },
+  "EcoleAnnuler.dc.html": {
+   "title": "École : annuler ou reprogrammer un rendez-vous",
+   "w": 1440,
+   "page": "ecole",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 0,
+   "y": 3580,
+   "h": 900
+  },
+  "EcoleSuiviEleve.dc.html": {
+   "title": "École : suivi d'un élève",
+   "w": 1440,
+   "page": "ecole",
+   "is_interactive": true,
+   "expand": "fill",
+   "x": 1560,
+   "y": 3580,
+   "h": 900
+  }
+ },
+ "order": [
+  "Minimal.dc.html",
+  "Evaluation.dc.html",
+  "Demande.dc.html",
+  "Demandes.dc.html",
+  "DemandeDetail.dc.html",
+  "DemandeProposer.dc.html",
+  "Intervenants.dc.html",
+  "IntervenantFiche.dc.html",
+  "Universites.dc.html",
+  "Sessions.dc.html",
+  "Evaluations.dc.html",
+  "Impact.dc.html",
+  "Equipe.dc.html",
+  "UnivAccueil.dc.html",
+  "UnivDemandesVide.dc.html",
+  "UnivDemande1.dc.html",
+  "UnivDemande3.dc.html",
+  "UnivDemande4.dc.html",
+  "UnivConfirmation.dc.html",
+  "UnivCatalogue.dc.html",
+  "UnivDemandeDetail.dc.html",
+  "UnivQR.dc.html",
+  "UnivBilan.dc.html",
+  "UnivPresence.dc.html",
+  "IntAccueil.dc.html",
+  "IntProposition.dc.html",
+  "IntProposer.dc.html",
+  "IntSessions.dc.html",
+  "IntProfil.dc.html",
+  "IntMobile.dc.html",
+  "EtuMerci.dc.html",
+  "EtuFerme.dc.html",
+  "Connexion.dc.html",
+  "OnbIntMobile.dc.html",
+  "OnbFondation.dc.html",
+  "OnbBailleur.dc.html",
+  "BailleurAccueil.dc.html",
+  "BailleurProgramme.dc.html",
+  "BailleurDemandes.dc.html",
+  "BailleurNouvelle.dc.html",
+  "BailleurRapports.dc.html",
+  "FondationBailleurs.dc.html",
+  "SiteAccueil.dc.html",
+  "SiteFondation.dc.html",
+  "SiteUniversites.dc.html",
+  "SiteIntervenant.dc.html",
+  "SiteSoutenir.dc.html",
+  "SiteActualites.dc.html",
+  "SiteArticle.dc.html",
+  "SiteFaq.dc.html",
+  "SiteContact.dc.html",
+  "SiteContactMerci.dc.html",
+  "SiteLegal.dc.html",
+  "SiteAccueilMobile.dc.html",
+  "SiteFondationMobile.dc.html",
+  "SiteIntervenantMobile.dc.html",
+  "SiteContactMobile.dc.html",
+  "InscChoix.dc.html",
+  "InscUniv1.dc.html",
+  "InscUniv2.dc.html",
+  "InscUniv3.dc.html",
+  "InscUniv4.dc.html",
+  "InscUniv5.dc.html",
+  "InscInt1.dc.html",
+  "InscInt2.dc.html",
+  "InscInt3.dc.html",
+  "InscInt4.dc.html",
+  "InscInt5.dc.html",
+  "SessionNouvelle.dc.html",
+  "NotifFondation.dc.html",
+  "NotifUniv.dc.html",
+  "NotifInt.dc.html",
+  "AdminUtilisateurs.dc.html",
+  "AdminParametres.dc.html",
+  "AssistantFondation.dc.html",
+  "AssistantUniv.dc.html",
+  "ProposerIntervenant.dc.html",
+  "EntrepriseProposer.dc.html",
+  "EntrepriseAccueil.dc.html",
+  "UnivEmargement.dc.html",
+  "EtuEmargement.dc.html",
+  "EtuEmargementOk.dc.html",
+  "Evaluation2.dc.html",
+  "UnivLienSession.dc.html",
+  "EtuSession.dc.html",
+  "IntSupport.dc.html",
+  "IntPartager.dc.html",
+  "InviterEcole.dc.html",
+  "AdminValidations.dc.html",
+  "Alertes.dc.html",
+  "RapportGenerer.dc.html",
+  "EcoleActiv1.dc.html",
+  "EcoleActiv2.dc.html",
+  "EcoleActiv3.dc.html",
+  "EcoleAccueil.dc.html",
+  "EcoleEleves.dc.html",
+  "EcoleImport.dc.html",
+  "EcoleReserver.dc.html",
+  "EcoleReserver2.dc.html",
+  "EcoleRendezVous.dc.html",
+  "EcoleAnnuler.dc.html",
+  "EcoleSuiviEleve.dc.html"
+ ],
+ "notes": {
+  "photos": {
+   "x": 0,
+   "y": -420,
+   "w": 900,
+   "size": "s",
+   "fill": "orange",
+   "text": "Site vitrine : chaque section occupe un écran (1440×900, mobile 390×844). Programme « Les tisseurs de destin ». Photos de Falcon en place, portrait de M. Amadou Diaw. Citation du fondateur et témoignages : propositions à valider. Les cadres hachurés (équipe, locaux, partenaires) sont des champs d'import : cliquer pour choisir une photo. Chiffres et titres d'actualités : exemples."
+  }
+ },
+ "designSystems": [
+  {
+   "title": "ASTRE",
+   "namespace": "astre",
+   "artifact": "https://claude.ai/artifact/PqKtwWukjwMnarrus7gXe5",
+   "version": "1794531693-8a3a",
+   "copiedAt": "2026-11-13T01:20:00Z"
+  }
+ ]
+}

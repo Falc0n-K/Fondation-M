@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Étudiant : présence confirmée (mobile)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@800&display=swap">
+<style>
+body{margin:0}
+.x{display:flex;flex-direction:column;height:844px;background:#f7f5f2}
+.x-top{background:#23003f;color:#fff;padding:22px 20px 26px;display:flex;flex-direction:column;gap:10px}
+.x-top small{color:#fffdb4;font-weight:700;font-size:12px}
+.x-top h1{font:800 24px/28px "Schibsted Grotesk",sans-serif;margin:0}
+.x-top p{color:#ddd4e8;font-size:14px;line-height:20px;margin:0}
+.x-body{flex:1;padding:20px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.x-body .m-in{height:48px;font-size:16px}
+.x-btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:999px;background:#c9400c;color:#fff;font:700 16px "Hanken Grotesk",sans-serif;border:0;margin-top:auto}
+.x-btn--w{background:#fff;color:#23003f;border:1.5px solid #23003f}
+.x-ok{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-top:24px}
+.x-ok i{width:84px;height:84px;border-radius:50%;background:#e9f4ea;display:grid;place-items:center;color:#2e7d32}
+.x-ok h2{font:800 26px/30px "Schibsted Grotesk",sans-serif;margin:0}
+.x-ok p{color:#5b4a73;margin:0}
+.x-stars{display:flex;gap:8px}
+.x-stars label{width:52px;height:52px;border-radius:14px;background:#fff;border:1px solid #d6cfe0;display:grid;place-items:center;cursor:pointer;color:#c9bfd6}
+.x-stars label.on{background:#fffdb4;border-color:#c9400c;color:#c9400c}
+.x-q{display:flex;flex-direction:column;gap:8px}
+.x-q b{font-size:15px}
+.x-q small{color:#5b4a73;font-size:12px}
+.x-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.x-scale span{height:44px;border-radius:12px;background:#fff;border:1px solid #d6cfe0;display:grid;place-items:center;font-weight:700}
+.x-scale span.on{background:#23003f;color:#fff;border-color:#23003f}
+.x-chips{display:flex;flex-wrap:wrap;gap:8px}
+.x-chips span{height:36px;padding:0 14px;border-radius:999px;border:1px solid #d6cfe0;background:#fff;display:inline-flex;align-items:center;font-weight:600;font-size:13px}
+.x-chips span.on{background:#23003f;color:#fff;border-color:#23003f}
+.x-prog{display:flex;gap:6px}
+.x-prog span{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.25)}
+.x-prog span.on{background:#fffdb4}
+
+</style>
+</helmet>
+<div class="e m" style="min-height:0;flex-wrap:nowrap;height:844px;padding:0;overflow:hidden">
+<div class="x"><div class="x-top"><small>Émargement</small><h1>Droit et insertion</h1><p>Mercredi 2 décembre, 15 h, amphi A.</p></div>
+<div class="x-body"><div class="x-ok"><i><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><h2>C'est noté, Awa.</h2><p>Ta présence est enregistrée à 15 h 02. Profite bien de la rencontre.</p></div>
+<div class="m-info" style="margin-top:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><div><b>À la fin de la session</b><p>Tu pourras noter l'intervenant et dire ce que tu as appris, en deux minutes.</p></div></div>
+<a href="Evaluation.dc.html" class="x-btn x-btn--w">Voir le support de la session</a></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
