@@ -120,7 +120,7 @@
 | Bailleur : détail d'un programme | [BailleurProgramme.dc.html](../design/maquettes/BailleurProgramme.dc.html) | [voir](../design/screens/beta__BailleurProgramme.jpg) | 1440×960 | fait |
 | Bailleur : mes demandes | [BailleurDemandes.dc.html](../design/maquettes/BailleurDemandes.dc.html) | [voir](../design/screens/beta__BailleurDemandes.jpg) | 1440×900 | fait |
 | Bailleur : nouvelle demande | [BailleurNouvelle.dc.html](../design/maquettes/BailleurNouvelle.dc.html) | [voir](../design/screens/beta__BailleurNouvelle.jpg) | 1440×960 | fait |
-| Bailleur : rapports | [BailleurRapports.dc.html](../design/maquettes/BailleurRapports.dc.html) | [voir](../design/screens/beta__BailleurRapports.jpg) | 1440×900 |  |
+| Bailleur : rapports | [BailleurRapports.dc.html](../design/maquettes/BailleurRapports.dc.html) | [voir](../design/screens/beta__BailleurRapports.jpg) | 1440×900 | fait |
 
 ## Bêta : entreprises
 
