@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import { Hanken_Grotesk, Schibsted_Grotesk } from "next/font/google";
+import "./globals.css";
+import { Vivant } from "@/components/vivant";
+
+const hanken = Hanken_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-hanken",
+  display: "swap",
+});
+
+const schibsted = Schibsted_Grotesk({
+  subsets: ["latin"],
+  weight: ["800"],
+  variable: "--font-schibsted",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "Fondation M · Les tisseurs de destin",
+    template: "%s · Fondation M",
+  },
+  description:
+    "Des professionnels engagés rencontrent des jeunes pour les aider à choisir leur voie.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="fr" className={`${hanken.variable} ${schibsted.variable}`}>
+      <body>
+        {children}
+        <Vivant />
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,99 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getEcran } from "@/lib/data";
+
+export const metadata: Metadata = { title: "Intervenant 1/5 : compte" };
+
+// Maquette de référence : design/screens/onboarding__InscInt1.jpg
+export default async function InscInt1() {
+  const d = await getEcran("InscInt1");
+  return (
+    <div className="a">
+      <aside
+        className="a-photo"
+        style={{ backgroundImage: "url(/images/photos/mer2.jpg)", backgroundPosition: "center 60%" }}
+      >
+        <Link href="/" className="a-logo">
+          <svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true">
+            <g stroke="#fff" strokeWidth="2.4" strokeLinecap="round">
+              <path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4" />
+            </g>
+          </svg>
+          Fondation M
+        </Link>
+        <div className="a-say">
+          <small>Devenir tisseur de destin</small>
+          <h2>Quelqu'un vous a ouvert une porte. À votre tour.</h2>
+          <p>
+            Une heure de votre temps peut éclairer des années de parcours. Commençons par faire connaissance.
+          </p>
+        </div>
+      </aside>
+      <main className="a-main">
+        <div className="a-top">
+          <span>Candidature tisseur de destin</span>
+          <Link href="/inscription">Changer de profil</Link>
+        </div>
+        <div className="a-prog" aria-label="Progression">
+          <ol>
+            {d.elements.map((x, i) => (
+              <li key={i} data-e={x.dE}>
+                {x.texte}
+              </li>
+            ))}
+          </ol>
+          <p>Étape 1 sur 5 · environ 6 minutes en tout</p>
+        </div>
+        <div className="a-head">
+          <h1>Faisons connaissance</h1>
+          <p>Vos coordonnées restent connues de la Fondation seule.</p>
+        </div>
+        <div className="a-form">
+          <div className="a-row">
+            <div className="a-f">
+              <label>Prénom</label>
+              <input className="a-in" type="text" defaultValue="Baïla" placeholder="" />
+            </div>
+            <div className="a-f">
+              <label>Nom</label>
+              <input className="a-in" type="text" defaultValue="Diallo" placeholder="" />
+            </div>
+          </div>
+          <div className="a-row">
+            <div className="a-f">
+              <label>E-mail</label>
+              <input className="a-in" type="email" defaultValue="baila.diallo@mail.com" placeholder="" />
+            </div>
+            <div className="a-f">
+              <label>Téléphone</label>
+              <input className="a-in" type="tel" defaultValue="+221 76 000 00 00" placeholder="" />
+              <small>Jamais transmis aux étudiants.</small>
+            </div>
+          </div>
+          <div className="a-row">
+            <div className="a-f">
+              <label>Ville</label>
+              <input className="a-in" type="text" defaultValue="Dakar" placeholder="" />
+            </div>
+            <div className="a-f">
+              <label>Quartier</label>
+              <input className="a-in" type="text" defaultValue="Mermoz" placeholder="" />
+              <small>Pour vous proposer des sessions proches.</small>
+            </div>
+          </div>
+          <div className="a-f">
+            <label>Mot de passe</label>
+            <input className="a-in" type="password" defaultValue="motdepasse" placeholder="" />
+            <small>10 caractères au moins.</small>
+          </div>
+          <div className="a-actions">
+            <span />
+            <Link href="/inscription/intervenant/parcours" className="a-btn a-btn--a">
+              Continuer
+            </Link>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}

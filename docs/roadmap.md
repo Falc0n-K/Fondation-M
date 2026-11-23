@@ -25,7 +25,7 @@ Dépôt GitHub : https://github.com/Falc0n-K/Fondation-M (créé le 23 novembre 
 | Fondation 5. Rendre compte | RapportGenerer, espace bailleur |
 | École 1. Activer son compte | EcoleActiv1 à 3 |
 | École 2. Enregistrer ses élèves | EcoleEleves, EcoleImport |
-| École 3. Réserver un rendez-vous | EcoleReserver, EcoleReserver2 |
+| École 3. Demander une session (validée par la Fondation) | EcoleReserver, EcoleReserver2 |
 | École 4. Préparer | EcoleRendezVous (rappel J-2, convocation) |
 | École 5. Annuler ou reprogrammer | EcoleAnnuler |
 | École 6. Suivre ses élèves | EcoleSuiviEleve |
@@ -44,7 +44,7 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
 | Lot | Contenu | Prérequis | Livrable | Statut |
 | --- | --- | --- | --- | --- |
 | 0. Cadrage | Les 3 décisions, rôles Fondation, règles de données personnelles, choix de la stack | Validation Fondation | Specs à jour | [ ] |
-| 1. Socle | Comptes, rôles, invitations par lien, activation, validation (Fondation, école, université, intervenant) | Lot 0 | On peut inviter, activer et valider chaque profil | [ ] |
+| 1. Socle | Comptes, rôles, invitations par lien, activation, validation (Fondation, école, université, intervenant) | Lot 0 | On peut inviter, activer et valider chaque profil | En cours : les 102 écrans maquettés sont développés en données de démo (6 espaces, onboarding, étudiant mobile, site vitrine responsive). Reste : authentification, rôles et invitations réels (Supabase en attente) |
 | 2. Annuaire et réservation | Profils intervenants (métier, secteur, format, localisation), créneaux, recherche, carte de proximité, demande ou réservation | Lot 1 | Une école réserve, l'intervenant est notifié | [ ] |
 | 3. Élèves et convocations | Ajout manuel et import CSV, assignation élève ou groupe, convocation avec deux questions, rappel J-2, lien de session, support de l'intervenant | Lot 2 + décision données | Les élèves reçoivent leur convocation | [ ] |
 | 4. Jour J | Émargement QR, évaluation en deux écrans, annulation et reprogrammation avec motif | Lot 3 | Présence réelle et avis collectés | [ ] |
@@ -52,15 +52,39 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
 | 6. Impact et suivi | Tableau d'impact, historique par élève, partage d'impact sur les réseaux, accueil humain (spotlight, fil d'activité) | Lot 4 | Premiers chiffres du pilote | [ ] |
 | 7. Bêta | Espace bailleur, rapports, espace entreprise, assistant | Lot 6 | Ouverture aux bailleurs et entreprises | [ ] |
 
+## Avancement du front (23 novembre 2026)
+
+- [x] Projet Next.js qui compile (typecheck et build sans erreur)
+- [x] Styles Astre complets, générés depuis `fm.css` et les styles des maquettes
+- [x] Coques des espaces Fondation, Université, Intervenant, École, Bailleur, Entreprise
+- [x] 102 écrans portés, comparés à leurs captures à 1440 px (390 px pour le mobile)
+- [x] Données de démo par écran dans `lib/demo/ecrans/`, lues via `getEcran()` de `lib/data.ts`
+- [ ] Brancher Supabase (comptes, rôles, invitations), en attente de validation
+- [ ] Remplacer les données de démo par écran par des modèles métier partagés (demandes, sessions, élèves, établissements)
+
 ## Décisions à prendre
 
-- [ ] **Rendez-vous ou sessions.** Les parcours décrivent des rendez-vous réservés par l'école, les maquettes montrent aussi des sessions attribuées par la Fondation. Lequel est le cœur du MVP ?
-- [ ] **Universités ou écoles dans le pilote.** Le pilote cible les universités, les parcours École parlent d'élèves, de classes et de parents.
-- [ ] **Élèves identifiés.** Mineurs avec téléphone d'un parent : base légale, consentement, durée de conservation. Hypothèse : présence nominative, avis anonymes.
+- [x] **Rendez-vous ou sessions.** Décidé : **sessions pour tout le monde**. La Fondation est l'instance de validation et la plaque tournante. Elle peut organiser elle-même des sessions dans des établissements. Les établissements (universités et écoles) peuvent aussi demander un intervenant pour leurs sessions, en choisissant celui qui leur convient, mais la demande passe par la Fondation qui la valide ou non. Aucun contact entre un établissement et un intervenant tant que la session n'est pas validée.
+- [x] **Universités ou écoles dans le pilote.** Décidé : universités et écoles (collèges et lycées) dans le pilote. La décision sur les données des élèves mineurs devient donc indispensable avant le lot 3.
+- [x] **Élèves identifiés (mineurs).** Décidé : **l'école est l'intermédiaire pour tout ce qui touche aux mineurs, et la plateforme ne garde que le strict nécessaire**.
+  - Données d'un élève mineur : prénom, nom, classe, filière visée. Aucun téléphone (ni élève ni parent) : convocations et rappels passent par l'école.
+  - Consentement : l'école recueille chaque année l'autorisation écrite des parents (modèle de lettre fourni par la Fondation) et la coche pour chaque élève. Sans autorisation, l'élève participe mais n'est compté que dans l'effectif, sans son nom. Photos et partage : accord séparé, refusé par défaut.
+  - Jour J : émargement des mineurs par l'école sur la feuille de présence, pas de QR code à scanner pour signer. Avis anonymes, synthèse affichée à partir de 5 réponses. Pas de relance SMS à 3 mois pour les mineurs.
+  - Accès : l'école voit ses élèves nominativement ; l'intervenant voit la classe et l'effectif, jamais les noms ; la Fondation voit des chiffres agrégés (nominatif seulement en cas d'incident). Les phrases « ce que j'ai appris » ne sont jamais reliées au nom d'un élève.
+  - Conservation : identité des mineurs jusqu'à la fin de l'année scolaire + 1 an ; émargements nominatifs des mineurs 1 an, puis anonymisés ; étudiants majeurs 3 ans.
+  - Protection : charte de l'intervenant (aucun échange de coordonnées, aucun contact hors session), un adulte de l'école présent à chaque session, visios par le lien de l'école. Pas d'extrait de casier judiciaire demandé : les intervenants sont des professionnels qualifiés, validés par la Fondation.
+  - À faire valider par un juriste ou la CDP (Commission de protection des données personnelles) : déclaration du traitement (loi 2008-12), convention Fondation et école sur la responsabilité des données, lieu d'hébergement et transferts hors du Sénégal.
 - [ ] Noms et droits des 4 rôles de l'équipe Fondation.
 - [ ] Bailleurs sur invitation uniquement ou inscription libre.
 - [ ] Preuve du rôle d'un représentant d'université à l'inscription.
-- [ ] Stack technique (proposition : Next.js, Supabase, Vercel).
+- [x] Stack technique : Next.js et Vercel (23 novembre). Supabase en attente de validation.
+
+## Écarts assumés avec les maquettes
+
+- Espace école : les maquettes montrent une réservation directe d'un créneau. L'application applique la décision « sessions pour tout le monde » : menus « Demander » et « Sessions » (routes `/ecole/demander` et `/ecole/sessions`), bouton « Envoyer la demande à la Fondation », étapes « La Fondation étudie votre demande, elle sollicite l'intervenant, session validée, mise en relation ». Les maquettes et captures de l'école sont à mettre à jour dans le même sens.
+- File des demandes de la Fondation : ajout du type « École vers Fondation » et d'un filtre « Écoles ».
+
+- Espace école, élèves mineurs : plus de téléphone dans « Mes élèves » et l'import CSV (colonne « Autorisation parentale »), convocation remise par l'école, émargement sur feuille de présence, suivi d'un élève sans citation ni « prochaine étape » tirées de ses évaluations, durées de conservation dans les paramètres de la Fondation.
 
 ## Reste à maquetter avant ou pendant le développement
 
@@ -74,3 +98,5 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
 - [ ] Versions tablette et mobile des espaces Fondation et université
 - [ ] Versions mobiles des pages restantes du site
 - [ ] Textes légaux (mentions, confidentialité, cookies)
+- [ ] Modèle de lettre d'autorisation parentale et charte de l'intervenant (volet protection des mineurs)
+- [ ] Déclaration à la CDP et convention type Fondation et école
