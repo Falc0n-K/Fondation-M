@@ -10,7 +10,7 @@
 | File des demandes | [Demandes.dc.html](../design/maquettes/Demandes.dc.html) | [voir](../design/screens/fondation__Demandes.jpg) | 1440×980 | fait |
 | Détail d'une demande | [DemandeDetail.dc.html](../design/maquettes/DemandeDetail.dc.html) | [voir](../design/screens/fondation__DemandeDetail.jpg) | 1440×1180 | fait |
 | Fondation : proposer un intervenant (carte) | [DemandeProposer.dc.html](../design/maquettes/DemandeProposer.dc.html) | [voir](../design/screens/fondation__DemandeProposer.jpg) | 1440×900 | fait |
-| Intervenants | [Intervenants.dc.html](../design/maquettes/Intervenants.dc.html) | [voir](../design/screens/fondation__Intervenants.jpg) | 1440×900 |  |
+| Intervenants | [Intervenants.dc.html](../design/maquettes/Intervenants.dc.html) | [voir](../design/screens/fondation__Intervenants.jpg) | 1440×900 | fait |
 | Fiche d'un intervenant (candidature) | [IntervenantFiche.dc.html](../design/maquettes/IntervenantFiche.dc.html) | [voir](../design/screens/fondation__IntervenantFiche.jpg) | 1440×920 |  |
 | Universités | [Universites.dc.html](../design/maquettes/Universites.dc.html) | [voir](../design/screens/fondation__Universites.jpg) | 1440×900 |  |
 | Fondation : agenda des sessions | [Sessions.dc.html](../design/maquettes/Sessions.dc.html) | [voir](../design/screens/fondation__Sessions.jpg) | 1440×920 |  |
