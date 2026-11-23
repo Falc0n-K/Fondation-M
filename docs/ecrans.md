@@ -106,7 +106,7 @@
 | Intervenant 1/5 : compte | [InscInt1.dc.html](../design/maquettes/InscInt1.dc.html) | [voir](../design/screens/onboarding__InscInt1.jpg) | 1440×900 | fait |
 | Intervenant 2/5 : parcours | [InscInt2.dc.html](../design/maquettes/InscInt2.dc.html) | [voir](../design/screens/onboarding__InscInt2.jpg) | 1440×900 | fait |
 | Intervenant 3/5 : engagement | [InscInt3.dc.html](../design/maquettes/InscInt3.dc.html) | [voir](../design/screens/onboarding__InscInt3.jpg) | 1440×900 | fait |
-| Intervenant 4/5 : validation | [InscInt4.dc.html](../design/maquettes/InscInt4.dc.html) | [voir](../design/screens/onboarding__InscInt4.jpg) | 1440×900 |  |
+| Intervenant 4/5 : validation | [InscInt4.dc.html](../design/maquettes/InscInt4.dc.html) | [voir](../design/screens/onboarding__InscInt4.jpg) | 1440×900 | fait |
 | Intervenant 5/5 : premiers pas | [InscInt5.dc.html](../design/maquettes/InscInt5.dc.html) | [voir](../design/screens/onboarding__InscInt5.jpg) | 1440×900 |  |
 | École : activer son compte 1/3 | [EcoleActiv1.dc.html](../design/maquettes/EcoleActiv1.dc.html) | [voir](../design/screens/onboarding__EcoleActiv1.jpg) | 1440×900 |  |
 | École : activer son compte 2/3, profil de l'école | [EcoleActiv2.dc.html](../design/maquettes/EcoleActiv2.dc.html) | [voir](../design/screens/onboarding__EcoleActiv2.jpg) | 1440×900 |  |
