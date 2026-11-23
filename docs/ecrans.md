@@ -47,7 +47,7 @@
 | Feuille de présence (mobile) | [UnivPresence.dc.html](../design/maquettes/UnivPresence.dc.html) | [voir](../design/screens/universite__UnivPresence.jpg) | 390×844 |  |
 | Université : notifications | [NotifUniv.dc.html](../design/maquettes/NotifUniv.dc.html) | [voir](../design/screens/universite__NotifUniv.jpg) | 1440×900 | fait |
 | Université : assistant | [AssistantUniv.dc.html](../design/maquettes/AssistantUniv.dc.html) | [voir](../design/screens/universite__AssistantUniv.jpg) | 1440×900 | fait |
-| Université : proposer un intervenant | [ProposerIntervenant.dc.html](../design/maquettes/ProposerIntervenant.dc.html) | [voir](../design/screens/universite__ProposerIntervenant.jpg) | 1440×1160 |  |
+| Université : proposer un intervenant | [ProposerIntervenant.dc.html](../design/maquettes/ProposerIntervenant.dc.html) | [voir](../design/screens/universite__ProposerIntervenant.jpg) | 1440×1160 | fait |
 | Université : émargement sur place | [UnivEmargement.dc.html](../design/maquettes/UnivEmargement.dc.html) | [voir](../design/screens/universite__UnivEmargement.jpg) | 1440×900 | fait |
 | Université : lien de la session pour les étudiants | [UnivLienSession.dc.html](../design/maquettes/UnivLienSession.dc.html) | [voir](../design/screens/universite__UnivLienSession.jpg) | 1440×1060 | fait |
 
