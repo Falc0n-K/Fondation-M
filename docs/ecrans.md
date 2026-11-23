@@ -33,7 +33,7 @@
 
 | Écran | Fichier | Capture | Taille | Statut |
 | --- | --- | --- | --- | --- |
-| Demande, étape 2 : le besoin | [Demande.dc.html](../design/maquettes/Demande.dc.html) | [voir](../design/screens/universite__Demande.jpg) | 1440×1140 |  |
+| Demande, étape 2 : le besoin | [Demande.dc.html](../design/maquettes/Demande.dc.html) | [voir](../design/screens/universite__Demande.jpg) | 1440×1140 | fait |
 | Accueil de l'université | [UnivAccueil.dc.html](../design/maquettes/UnivAccueil.dc.html) | [voir](../design/screens/universite__UnivAccueil.jpg) | 1440×900 | fait |
 | Mes demandes (état vide) | [UnivDemandesVide.dc.html](../design/maquettes/UnivDemandesVide.dc.html) | [voir](../design/screens/universite__UnivDemandesVide.jpg) | 1440×900 | fait |
 | Demande, étape 1 : votre université | [UnivDemande1.dc.html](../design/maquettes/UnivDemande1.dc.html) | [voir](../design/screens/universite__UnivDemande1.jpg) | 1440×900 | fait |
