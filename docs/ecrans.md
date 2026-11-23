@@ -116,7 +116,7 @@
 
 | Écran | Fichier | Capture | Taille | Statut |
 | --- | --- | --- | --- | --- |
-| Bailleur : tableau de bord | [BailleurAccueil.dc.html](../design/maquettes/BailleurAccueil.dc.html) | [voir](../design/screens/beta__BailleurAccueil.jpg) | 1440×900 |  |
+| Bailleur : tableau de bord | [BailleurAccueil.dc.html](../design/maquettes/BailleurAccueil.dc.html) | [voir](../design/screens/beta__BailleurAccueil.jpg) | 1440×900 | fait |
 | Bailleur : détail d'un programme | [BailleurProgramme.dc.html](../design/maquettes/BailleurProgramme.dc.html) | [voir](../design/screens/beta__BailleurProgramme.jpg) | 1440×960 |  |
 | Bailleur : mes demandes | [BailleurDemandes.dc.html](../design/maquettes/BailleurDemandes.dc.html) | [voir](../design/screens/beta__BailleurDemandes.jpg) | 1440×900 |  |
 | Bailleur : nouvelle demande | [BailleurNouvelle.dc.html](../design/maquettes/BailleurNouvelle.dc.html) | [voir](../design/screens/beta__BailleurNouvelle.jpg) | 1440×960 |  |
