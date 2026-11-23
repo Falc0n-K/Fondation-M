@@ -17,7 +17,7 @@
 | Évaluations | [Evaluations.dc.html](../design/maquettes/Evaluations.dc.html) | [voir](../design/screens/fondation__Evaluations.jpg) | 1440×900 | fait |
 | Fondation : impact et indicateurs | [Impact.dc.html](../design/maquettes/Impact.dc.html) | [voir](../design/screens/fondation__Impact.jpg) | 1440×1820 | fait |
 | Équipe et rôles | [Equipe.dc.html](../design/maquettes/Equipe.dc.html) | [voir](../design/screens/fondation__Equipe.jpg) | 1440×1040 | fait |
-| Membre de la Fondation : accepter l'invitation | [OnbFondation.dc.html](../design/maquettes/OnbFondation.dc.html) | [voir](../design/screens/fondation__OnbFondation.jpg) | 1440×900 |  |
+| Membre de la Fondation : accepter l'invitation | [OnbFondation.dc.html](../design/maquettes/OnbFondation.dc.html) | [voir](../design/screens/fondation__OnbFondation.jpg) | 1440×900 | fait |
 | Fondation : bailleurs et demandes (bêta) | [FondationBailleurs.dc.html](../design/maquettes/FondationBailleurs.dc.html) | [voir](../design/screens/fondation__FondationBailleurs.jpg) | 1440×900 | fait |
 | Fondation : créer une session | [SessionNouvelle.dc.html](../design/maquettes/SessionNouvelle.dc.html) | [voir](../design/screens/fondation__SessionNouvelle.jpg) | 1440×1500 | fait |
 | Fondation : notifications | [NotifFondation.dc.html](../design/maquettes/NotifFondation.dc.html) | [voir](../design/screens/fondation__NotifFondation.jpg) | 1440×1100 | fait |
