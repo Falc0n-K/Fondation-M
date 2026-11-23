@@ -99,7 +99,7 @@
 | Intervenant : premiers pas (mobile) | [OnbIntMobile.dc.html](../design/maquettes/OnbIntMobile.dc.html) | [voir](../design/screens/onboarding__OnbIntMobile.jpg) | 390×844 |  |
 | Inscription : choisir son profil | [InscChoix.dc.html](../design/maquettes/InscChoix.dc.html) | [voir](../design/screens/onboarding__InscChoix.jpg) | 1440×900 | fait |
 | Université 1/5 : établissement | [InscUniv1.dc.html](../design/maquettes/InscUniv1.dc.html) | [voir](../design/screens/onboarding__InscUniv1.jpg) | 1440×900 | fait |
-| Université 2/5 : référent | [InscUniv2.dc.html](../design/maquettes/InscUniv2.dc.html) | [voir](../design/screens/onboarding__InscUniv2.jpg) | 1440×900 |  |
+| Université 2/5 : référent | [InscUniv2.dc.html](../design/maquettes/InscUniv2.dc.html) | [voir](../design/screens/onboarding__InscUniv2.jpg) | 1440×900 | fait |
 | Université 3/5 : justificatif | [InscUniv3.dc.html](../design/maquettes/InscUniv3.dc.html) | [voir](../design/screens/onboarding__InscUniv3.jpg) | 1440×900 |  |
 | Université 4/5 : validation | [InscUniv4.dc.html](../design/maquettes/InscUniv4.dc.html) | [voir](../design/screens/onboarding__InscUniv4.jpg) | 1440×900 |  |
 | Université 5/5 : premiers pas | [InscUniv5.dc.html](../design/maquettes/InscUniv5.dc.html) | [voir](../design/screens/onboarding__InscUniv5.jpg) | 1440×900 |  |
