@@ -44,7 +44,7 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
 | Lot | Contenu | Prérequis | Livrable | Statut |
 | --- | --- | --- | --- | --- |
 | 0. Cadrage | Les 3 décisions, rôles Fondation, règles de données personnelles, choix de la stack | Validation Fondation | Specs à jour | [ ] |
-| 1. Socle | Comptes, rôles, invitations par lien, activation, validation (Fondation, école, université, intervenant) | Lot 0 | On peut inviter, activer et valider chaque profil | [ ] |
+| 1. Socle | Comptes, rôles, invitations par lien, activation, validation (Fondation, école, université, intervenant) | Lot 0 | On peut inviter, activer et valider chaque profil | En cours : squelette Next.js, design system, connexion (démo), accueils Fondation et École |
 | 2. Annuaire et réservation | Profils intervenants (métier, secteur, format, localisation), créneaux, recherche, carte de proximité, demande ou réservation | Lot 1 | Une école réserve, l'intervenant est notifié | [ ] |
 | 3. Élèves et convocations | Ajout manuel et import CSV, assignation élève ou groupe, convocation avec deux questions, rappel J-2, lien de session, support de l'intervenant | Lot 2 + décision données | Les élèves reçoivent leur convocation | [ ] |
 | 4. Jour J | Émargement QR, évaluation en deux écrans, annulation et reprogrammation avec motif | Lot 3 | Présence réelle et avis collectés | [ ] |
@@ -60,7 +60,7 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
 - [ ] Noms et droits des 4 rôles de l'équipe Fondation.
 - [ ] Bailleurs sur invitation uniquement ou inscription libre.
 - [ ] Preuve du rôle d'un représentant d'université à l'inscription.
-- [ ] Stack technique (proposition : Next.js, Supabase, Vercel).
+- [x] Stack technique : Next.js et Vercel (23 novembre). Supabase en attente de validation.
 
 ## Reste à maquetter avant ou pendant le développement
 

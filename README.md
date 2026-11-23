@@ -5,6 +5,10 @@ Plateforme qui relie des jeunes à des professionnels engagés pour les aider à
 ## Contenu du dépôt
 
 ```
+app/                      application Next.js (routes, styles Astre)
+components/               coque des espaces, menu, icônes
+lib/                      données (démo pour l'instant), navigation, types
+public/images/            photos utilisées par l'application
 CLAUDE.md                 contexte pour Claude Code (à lire en premier)
 docs/
   roadmap.md              plan de développement, décisions en attente
@@ -21,6 +25,15 @@ design/
 ## Voir les maquettes
 
 Ouvrir une capture dans `design/screens/`, ou un fichier `design/maquettes/*.dc.html` dans un navigateur. La maquette interactive complète est aussi publiée sur claude.ai (lien privé de Falcon).
+
+## Lancer l'application
+
+```bash
+npm install
+npm run dev
+```
+
+Puis ouvrir http://localhost:3000 : la page de connexion propose d'entrer dans l'espace Fondation ou École (données de démonstration).
 
 ## Démarrer le développement avec Claude Code
 

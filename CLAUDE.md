@@ -50,16 +50,21 @@ Tokens complets : `design/maquettes/ds/astre/tokens.json`. Résumé :
 
 Les photos de `design/assets/` appartiennent à Falcon (Falcon Creative) et portent sa signature : ne pas la retirer ni recadrer pour la masquer. Les intervenants (`design/assets/intervenants/`) : Mame Diarra Fall (sage-femme), Baïla Diallo (juriste), Rokhaya Gueye (DRH), Khady Ba (pharmacienne), Ousmane Sy (pharmacien), Ibrahima Ndoye (développeur), Omar Fall (photographe). Ce sont des profils d'exemple pour le prototype.
 
-## Stack technique (proposition à confirmer)
+## Stack technique
 
-Rien n'est encore installé. Proposition par défaut, à valider avec Falcon avant le premier `npm create` :
+Décidé le 23 novembre 2026 : **Next.js (App Router, TypeScript) + Tailwind CSS 4, déployé sur Vercel**. Supabase est pressenti pour la base, l'authentification et le stockage, mais **en attente de validation** : ne rien installer côté base sans accord.
 
-- Next.js (App Router, TypeScript) + Tailwind CSS, tokens Astre en variables CSS
-- Supabase : Postgres, Auth (invitations par lien, rôles), Storage (supports des intervenants), Row Level Security par rôle
-- Déploiement Vercel
-- E-mails transactionnels (Resend ou équivalent), SMS et WhatsApp à choisir plus tard
+Organisation du code :
+- `app/astre.css` : styles repris tels quels des maquettes (classes `m-*` pour les espaces connectés, `a-*` pour connexion et inscription, `ea-*` pour l'accueil école). Réutiliser ces classes pour rester fidèle aux maquettes ; ajouter les styles d'un nouvel écran en les reprenant de son fichier `.dc.html`.
+- `app/globals.css` : tokens Astre exposés à Tailwind (`bg-terracotta`, `text-indigo-nuit`, `font-display`…).
+- `lib/data.ts` : seul point d'accès aux données. Aujourd'hui il lit `lib/demo/donnees.ts` ; avec Supabase, seules ces fonctions changeront.
+- `lib/navigation.ts` : menus par espace et capture de référence de chaque route.
+- `components/` : `AppShell` (sidebar et barre du haut), `Sidebar`, `Icon`, `EcranAVenir`.
+- Routes : `/connexion`, `/fondation`, `/ecole`. Les autres entrées des menus affichent « Cet écran arrive bientôt » via les routes `[...ecran]`.
 
 Rôles à prévoir : `fondation_admin`, `fondation_coordination`, `fondation_intervenants`, `fondation_impact`, `universite`, `ecole`, `intervenant`, `bailleur` (bêta), `entreprise` (bêta). L'étudiant n'a pas de compte (accès par lien ou QR code de session).
+
+Commandes : `npm install`, `npm run dev`, `npm run build`, `npm run typecheck`.
 
 ## Plan de développement (résumé de docs/roadmap.md)
 
