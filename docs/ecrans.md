@@ -12,7 +12,7 @@
 | Fondation : proposer un intervenant (carte) | [DemandeProposer.dc.html](../design/maquettes/DemandeProposer.dc.html) | [voir](../design/screens/fondation__DemandeProposer.jpg) | 1440×900 | fait |
 | Intervenants | [Intervenants.dc.html](../design/maquettes/Intervenants.dc.html) | [voir](../design/screens/fondation__Intervenants.jpg) | 1440×900 | fait |
 | Fiche d'un intervenant (candidature) | [IntervenantFiche.dc.html](../design/maquettes/IntervenantFiche.dc.html) | [voir](../design/screens/fondation__IntervenantFiche.jpg) | 1440×920 | fait |
-| Universités | [Universites.dc.html](../design/maquettes/Universites.dc.html) | [voir](../design/screens/fondation__Universites.jpg) | 1440×900 |  |
+| Universités | [Universites.dc.html](../design/maquettes/Universites.dc.html) | [voir](../design/screens/fondation__Universites.jpg) | 1440×900 | fait |
 | Fondation : agenda des sessions | [Sessions.dc.html](../design/maquettes/Sessions.dc.html) | [voir](../design/screens/fondation__Sessions.jpg) | 1440×920 |  |
 | Évaluations | [Evaluations.dc.html](../design/maquettes/Evaluations.dc.html) | [voir](../design/screens/fondation__Evaluations.jpg) | 1440×900 |  |
 | Fondation : impact et indicateurs | [Impact.dc.html](../design/maquettes/Impact.dc.html) | [voir](../design/screens/fondation__Impact.jpg) | 1440×1820 |  |
