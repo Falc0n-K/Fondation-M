@@ -84,7 +84,7 @@
 | --- | --- | --- | --- | --- |
 | Étudiant : noter l'intervenant (mobile) | [Evaluation.dc.html](../design/maquettes/Evaluation.dc.html) | [voir](../design/screens/etudiant__Evaluation.jpg) | 390×844 | fait |
 | Merci (après l'avis) | [EtuMerci.dc.html](../design/maquettes/EtuMerci.dc.html) | [voir](../design/screens/etudiant__EtuMerci.jpg) | 390×844 | fait |
-| Lien d'évaluation fermé | [EtuFerme.dc.html](../design/maquettes/EtuFerme.dc.html) | [voir](../design/screens/etudiant__EtuFerme.jpg) | 390×844 |  |
+| Lien d'évaluation fermé | [EtuFerme.dc.html](../design/maquettes/EtuFerme.dc.html) | [voir](../design/screens/etudiant__EtuFerme.jpg) | 390×844 | fait |
 | Étudiant : émargement (mobile) | [EtuEmargement.dc.html](../design/maquettes/EtuEmargement.dc.html) | [voir](../design/screens/etudiant__EtuEmargement.jpg) | 390×844 | fait |
 | Étudiant : présence confirmée (mobile) | [EtuEmargementOk.dc.html](../design/maquettes/EtuEmargementOk.dc.html) | [voir](../design/screens/etudiant__EtuEmargementOk.jpg) | 390×844 | fait |
 | Étudiant : ce que j'ai appris (mobile) | [Evaluation2.dc.html](../design/maquettes/Evaluation2.dc.html) | [voir](../design/screens/etudiant__Evaluation2.jpg) | 390×844 | fait |
