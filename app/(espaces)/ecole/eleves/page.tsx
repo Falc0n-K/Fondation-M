@@ -14,8 +14,8 @@ export default async function EcoleEleves() {
           <p className="m-eye">Vos élèves</p>
           <h1 className="m-h1">Chaque élève a un fil à tirer</h1>
           <p className="m-sous">
-            212 élèves enregistrés. Les coordonnées restent visibles par votre école et la Fondation
-            seulement.
+            212 élèves enregistrés, chacun avec l'autorisation de ses parents. Leurs noms restent visibles
+            par votre école seulement.
           </p>
         </div>
         <div className="m-btns">
@@ -75,7 +75,7 @@ export default async function EcoleEleves() {
                   <th>Élève</th>
                   <th>Classe</th>
                   <th>Filière visée</th>
-                  <th>Contact</th>
+                  <th>Autorisation parentale</th>
                   <th>Sessions</th>
                   <th>Présence</th>
                   <th />
@@ -92,7 +92,9 @@ export default async function EcoleEleves() {
                     </td>
                     <td>{x.classe}</td>
                     <td>{x.filiereVisee}</td>
-                    <td>{x.contact}</td>
+                    <td>
+                      <span className="x-chip x-chip--ok">{x.contact}</span>
+                    </td>
                     <td>{x.rendezVous}</td>
                     <td>{x.presence}</td>
                     <td>
@@ -139,20 +141,16 @@ export default async function EcoleEleves() {
               <input className="m-in" type="text" defaultValue="Architecture" />
             </div>
           </div>
-          <div className="m-champ">
-            <label>Téléphone</label>
-            <input className="m-in" type="tel" defaultValue="+221 77 000 00 00" />
-          </div>
-          <div className="m-pills">
-            <button aria-pressed="true">Parent</button>
-            <button>Élève</button>
-          </div>{" "}
           <label className="m-check" style={{ border: "0", minHeight: "0" }}>
-            <input type="checkbox" defaultChecked />
+            <input type="checkbox" defaultChecked required />
             <span style={{ fontWeight: "500", fontSize: "13px" }}>
-              Les parents ont donné leur accord (élève mineur).
+              J'ai reçu l'autorisation écrite de ses parents (obligatoire pour un élève mineur).
             </span>
-          </label>{" "}
+          </label>
+          <p className="m-aide">
+            Aucun numéro de téléphone n'est demandé : les convocations passent par l'école. Sans autorisation,
+            l'élève participe aux sessions mais n'est compté que dans l'effectif, sans son nom.
+          </p>
           <Link href="/ecole/eleves" className="m-btn m-btn--plein" style={{ justifyContent: "center" }}>
             Ajouter l'élève
           </Link>

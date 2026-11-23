@@ -169,7 +169,7 @@ export default async function IntPartager() {
               </a>
             ))}
           </div>
-          <p className="m-note">La Fondation voit combien de partages ont été faits, pas leur contenu.</p>
+          <p className="m-note">La Fondation voit combien de partages ont été faits, pas leur contenu. Les visuels ne montrent jamais d'élève : seulement vous et vos chiffres.</p>
         </div>
       </div>
     </>

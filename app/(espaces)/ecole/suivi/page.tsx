@@ -14,7 +14,7 @@ export default async function EcoleSuiviEleve() {
           <p className="m-eye">Suivre chaque fil</p>
           <h1 className="m-h1">Le parcours d'Awa Ndiaye</h1>
           <p className="m-sous">
-            Sessions, présence et ce qu'elle en a retenu. Ses avis sur les intervenants restent anonymes.
+            Les sessions qu'elle a suivies et sa présence. Ce qu'elle écrit dans ses évaluations reste anonyme.
           </p>
         </div>
         <div className="m-btns">
@@ -30,7 +30,7 @@ export default async function EcoleSuiviEleve() {
         <span className="su-ini">AN</span>
         <div>
           <b style={{ font: "800 22px/26px Schibsted Grotesk,sans-serif" }}>Awa Ndiaye</b>
-          <p className="m-note">Terminale L · filière visée : droit · contact : parent</p>
+          <p className="m-note">Terminale L · filière visée : droit · autorisation parentale reçue</p>
         </div>
         <div className="su-k">
           {d.spans.map((x, i) => (
@@ -90,10 +90,6 @@ export default async function EcoleSuiviEleve() {
           <div>
             <b>Réussir son premier entretien</b>
             <small>Avec Rokhaya Gueye</small>
-            <div className="su-q">
-              « Je sais maintenant comment me présenter en deux minutes. »
-              <small style={{ marginTop: "4px" }}>Prochaine étape : chercher un stage d'été</small>
-            </div>
           </div>
           <span className="x-chip x-chip--ok" style={{ justifySelf: "end" }}>
             Présente
@@ -119,10 +115,6 @@ export default async function EcoleSuiviEleve() {
           <div>
             <b>Les études de pharmacie</b>
             <small>Avec Khady Ba</small>
-            <div className="su-q">
-              « J'ai découvert que le droit de la santé existe. »
-              <small style={{ marginTop: "4px" }}>Prochaine étape : se renseigner sur un double cursus</small>
-            </div>
           </div>
           <span className="x-chip x-chip--ok" style={{ justifySelf: "end" }}>
             Présente
@@ -130,8 +122,8 @@ export default async function EcoleSuiviEleve() {
         </div>
       </div>
       <p className="m-note">
-        Les phrases citées viennent de la partie « ce que j'ai appris » de l'évaluation, que l'élève accepte
-        de partager avec son école.
+        Ce que les élèves écrivent dans leurs évaluations reste anonyme : vous le retrouvez dans le bilan de
+        chaque session, jamais sur la fiche d'un élève.
       </p>
     </>
   );

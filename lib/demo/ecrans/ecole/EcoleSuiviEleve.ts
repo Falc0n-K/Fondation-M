@@ -3,6 +3,6 @@ export const EcoleSuiviEleve = {
   spans: [
     { titre: "3", texte: "sessions" },
     { titre: "100 %", texte: "présence" },
-    { titre: "2", texte: "prochaines étapes" },
+    { titre: "1", texte: "session à venir" },
   ],
 } as const;

@@ -66,7 +66,14 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
 
 - [x] **Rendez-vous ou sessions.** Décidé : **sessions pour tout le monde**. La Fondation est l'instance de validation et la plaque tournante. Elle peut organiser elle-même des sessions dans des établissements. Les établissements (universités et écoles) peuvent aussi demander un intervenant pour leurs sessions, en choisissant celui qui leur convient, mais la demande passe par la Fondation qui la valide ou non. Aucun contact entre un établissement et un intervenant tant que la session n'est pas validée.
 - [x] **Universités ou écoles dans le pilote.** Décidé : universités et écoles (collèges et lycées) dans le pilote. La décision sur les données des élèves mineurs devient donc indispensable avant le lot 3.
-- [ ] **Élèves identifiés.** Mineurs avec téléphone d'un parent : base légale, consentement, durée de conservation. Hypothèse : présence nominative, avis anonymes.
+- [x] **Élèves identifiés (mineurs).** Décidé : **l'école est l'intermédiaire pour tout ce qui touche aux mineurs, et la plateforme ne garde que le strict nécessaire**.
+  - Données d'un élève mineur : prénom, nom, classe, filière visée. Aucun téléphone (ni élève ni parent) : convocations et rappels passent par l'école.
+  - Consentement : l'école recueille chaque année l'autorisation écrite des parents (modèle de lettre fourni par la Fondation) et la coche pour chaque élève. Sans autorisation, l'élève participe mais n'est compté que dans l'effectif, sans son nom. Photos et partage : accord séparé, refusé par défaut.
+  - Jour J : émargement des mineurs par l'école sur la feuille de présence, pas de QR code à scanner pour signer. Avis anonymes, synthèse affichée à partir de 5 réponses. Pas de relance SMS à 3 mois pour les mineurs.
+  - Accès : l'école voit ses élèves nominativement ; l'intervenant voit la classe et l'effectif, jamais les noms ; la Fondation voit des chiffres agrégés (nominatif seulement en cas d'incident). Les phrases « ce que j'ai appris » ne sont jamais reliées au nom d'un élève.
+  - Conservation : identité des mineurs jusqu'à la fin de l'année scolaire + 1 an ; émargements nominatifs des mineurs 1 an, puis anonymisés ; étudiants majeurs 3 ans.
+  - Protection : charte de l'intervenant (aucun échange de coordonnées, aucun contact hors session), un adulte de l'école présent à chaque session, visios par le lien de l'école. À trancher : extrait de casier judiciaire des intervenants avant les sessions avec des mineurs.
+  - À faire valider par un juriste ou la CDP (Commission de protection des données personnelles) : déclaration du traitement (loi 2008-12), convention Fondation et école sur la responsabilité des données, lieu d'hébergement et transferts hors du Sénégal.
 - [ ] Noms et droits des 4 rôles de l'équipe Fondation.
 - [ ] Bailleurs sur invitation uniquement ou inscription libre.
 - [ ] Preuve du rôle d'un représentant d'université à l'inscription.
@@ -76,6 +83,8 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
 
 - Espace école : les maquettes montrent une réservation directe d'un créneau. L'application applique la décision « sessions pour tout le monde » : menus « Demander » et « Sessions » (routes `/ecole/demander` et `/ecole/sessions`), bouton « Envoyer la demande à la Fondation », étapes « La Fondation étudie votre demande, elle sollicite l'intervenant, session validée, mise en relation ». Les maquettes et captures de l'école sont à mettre à jour dans le même sens.
 - File des demandes de la Fondation : ajout du type « École vers Fondation » et d'un filtre « Écoles ».
+
+- Espace école, élèves mineurs : plus de téléphone dans « Mes élèves » et l'import CSV (colonne « Autorisation parentale »), convocation remise par l'école, émargement sur feuille de présence, suivi d'un élève sans citation ni « prochaine étape » tirées de ses évaluations, durées de conservation dans les paramètres de la Fondation.
 
 ## Reste à maquetter avant ou pendant le développement
 
@@ -89,3 +98,5 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
 - [ ] Versions tablette et mobile des espaces Fondation et université
 - [ ] Versions mobiles des pages restantes du site
 - [ ] Textes légaux (mentions, confidentialité, cookies)
+- [ ] Modèle de lettre d'autorisation parentale et charte de l'intervenant (volet protection des mineurs)
+- [ ] Déclaration à la CDP et convention type Fondation et école

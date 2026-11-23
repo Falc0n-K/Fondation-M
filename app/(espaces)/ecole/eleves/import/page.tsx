@@ -74,7 +74,7 @@ export default async function EcoleImport() {
                   <th>Nom</th>
                   <th>Classe</th>
                   <th>Filière visée</th>
-                  <th>Tél. parent ou élève</th>
+                  <th>Autorisation parentale</th>
                   <th>État</th>
                 </tr>
               </thead>
@@ -124,7 +124,7 @@ export default async function EcoleImport() {
           <label className="m-check" style={{ border: "0" }}>
             <input type="checkbox" defaultChecked />
             <span style={{ fontWeight: "500", fontSize: "13px" }}>
-              J'atteste que les parents des élèves mineurs ont été informés et ont donné leur accord.
+              J'atteste que l'école a reçu l'autorisation écrite des parents de chaque élève mineur importé. Les élèves sans autorisation sont comptés dans les effectifs, sans leur nom.
             </span>
           </label>
         </aside>

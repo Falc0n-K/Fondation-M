@@ -84,7 +84,14 @@ Commencer chaque lot par le modèle de données et les règles d'accès, puis le
 
 1. Tranché : sessions pour tout le monde. La Fondation valide tout et sert de plaque tournante. Elle peut organiser des sessions dans les établissements ; les établissements peuvent demander l'intervenant de leur choix pour leurs sessions, mais la demande passe par la Fondation qui valide ou non. Aucun contact entre établissement et intervenant avant qu'une session soit validée (pas de coordonnées affichées, échanges relayés par la Fondation). L'espace école s'écarte donc des maquettes, qui montrent une réservation directe.
 2. Tranché : universités et écoles (collèges et lycées) sont toutes deux dans le pilote.
-3. Élèves identifiés (mineurs, téléphone d'un parent) : base légale, consentement parental, durée de conservation. Hypothèse actuelle : présence nominative, avis anonymes.
+3. Tranché : élèves mineurs. Décidé : **l'école est l'intermédiaire pour tout ce qui touche aux mineurs, et la plateforme ne garde que le strict nécessaire**.
+   - Données d'un élève mineur : prénom, nom, classe, filière visée. Aucun téléphone (ni élève ni parent) : convocations et rappels passent par l'école.
+   - Consentement : l'école recueille chaque année l'autorisation écrite des parents (modèle de lettre fourni par la Fondation) et la coche pour chaque élève. Sans autorisation, l'élève participe mais n'est compté que dans l'effectif, sans son nom. Photos et partage : accord séparé, refusé par défaut.
+   - Jour J : émargement des mineurs par l'école sur la feuille de présence, pas de QR code à scanner pour signer. Avis anonymes, synthèse affichée à partir de 5 réponses. Pas de relance SMS à 3 mois pour les mineurs.
+   - Accès : l'école voit ses élèves nominativement ; l'intervenant voit la classe et l'effectif, jamais les noms ; la Fondation voit des chiffres agrégés (nominatif seulement en cas d'incident). Les phrases « ce que j'ai appris » ne sont jamais reliées au nom d'un élève.
+   - Conservation : identité des mineurs jusqu'à la fin de l'année scolaire + 1 an ; émargements nominatifs des mineurs 1 an, puis anonymisés ; étudiants majeurs 3 ans.
+   - Protection : charte de l'intervenant (aucun échange de coordonnées, aucun contact hors session), un adulte de l'école présent à chaque session, visios par le lien de l'école. À trancher : extrait de casier judiciaire des intervenants avant les sessions avec des mineurs.
+   - À faire valider par un juriste ou la CDP (Commission de protection des données personnelles) : déclaration du traitement (loi 2008-12), convention Fondation et école sur la responsabilité des données, lieu d'hébergement et transferts hors du Sénégal.
 
 ## Conventions de travail
 

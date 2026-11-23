@@ -136,8 +136,16 @@ export default async function AdminParametres() {
               </Link>
             </div>
             <div className="ad-row">
-              <span>Durée de conservation des émargements</span>
+              <span>Conservation des émargements, élèves mineurs</span>
+              <b>1 an</b>
+            </div>
+            <div className="ad-row">
+              <span>Conservation des émargements, étudiants majeurs</span>
               <b>3 ans</b>
+            </div>
+            <div className="ad-row">
+              <span>Identité des élèves mineurs</span>
+              <b>Fin d'année scolaire + 1 an</b>
             </div>
           </section>
         </div>

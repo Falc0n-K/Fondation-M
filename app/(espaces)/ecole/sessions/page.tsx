@@ -182,15 +182,16 @@ export default async function EcoleRendezVous() {
               >
                 <path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" />
               </svg>
-              Envoyer aux élèves
+              Télécharger la convocation
             </Link>
             <a href="#" className="m-btn">
-              SMS aux parents
-            </a>
-            <a href="#" className="m-btn">
-              WhatsApp
+              Imprimer pour la classe
             </a>
           </div>
+          <p className="m-note">
+            La convocation est remise aux élèves par l'école. Le jour J, vous faites l'émargement sur la feuille de
+            présence : les élèves mineurs ne scannent pas de QR code pour signer.
+          </p>
         </aside>
       </div>
     </>
