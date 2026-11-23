@@ -34,22 +34,22 @@ export const SiteIntervenant = {
   detailss: [
     {
       open: true,
-      summary: "Combien de temps faut-il donner ?",
+      summary: "Combien de temps faut-il donner\u00a0?",
       texte: "Une à deux sessions par trimestre suffisent. Vous choisissez votre rythme.",
     },
     {
       open: false,
-      summary: "Suis-je rémunéré ?",
+      summary: "Suis-je rémunéré\u00a0?",
       texte: "L'engagement est bénévole. Les frais de déplacement sont à préciser par la Fondation.",
     },
     {
       open: false,
-      summary: "Dois-je donner mes coordonnées aux étudiants ?",
+      summary: "Dois-je donner mes coordonnées aux étudiants\u00a0?",
       texte: "Non. La Fondation reste l'intermédiaire, pour votre tranquillité et celle des étudiants.",
     },
     {
       open: false,
-      summary: "Qui peut devenir tisseur de destin ?",
+      summary: "Qui peut devenir tisseur de destin\u00a0?",
       texte: "Tout professionnel avec quelques années d'expérience et l'envie sincère de transmettre.",
     },
   ],

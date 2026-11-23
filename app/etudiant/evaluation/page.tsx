@@ -16,7 +16,7 @@ export default async function Evaluation() {
             <span />
           </div>
           <small>Ton avis, anonyme · 1 sur 2</small>
-          <h1>Comment était Baïla Diallo ?</h1>
+          <h1>Comment était Baïla Diallo&nbsp;?</h1>
           <p>Droit et insertion, aujourd'hui. Personne ne saura qui a répondu.</p>
         </div>
         <div className="x-body">
@@ -122,7 +122,7 @@ export default async function Evaluation() {
             </div>
           </div>
           <div className="x-q">
-            <b>Tu le recommanderais à un ami ?</b>
+            <b>Tu le recommanderais à un ami&nbsp;?</b>
             <div className="x-chips">
               {d.ons.map((x, i) => (
                 <span key={i} className={x.classe}>

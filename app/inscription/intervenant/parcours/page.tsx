@@ -99,7 +99,7 @@ export default async function InscInt2() {
             </div>
           </div>
           <div className="a-f">
-            <label>Pourquoi voulez-vous intervenir ?</label>
+            <label>Pourquoi voulez-vous intervenir&nbsp;?</label>
             <textarea
               className="a-in"
               defaultValue="On m'a aidé à trouver ma voie après un premier échec. Je veux rendre la pareille."

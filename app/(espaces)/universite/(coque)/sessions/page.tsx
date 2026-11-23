@@ -175,7 +175,7 @@ export default async function UnivLienSession() {
                   <span style={{ fontSize: "12px", color: "#5b4a73" }}>Disponible</span>
                 </div>
                 <div className="m-champ">
-                  <label>Une question à lui poser à l'avance ?</label>
+                  <label>Une question à lui poser à l'avance&nbsp;?</label>
                   <input className="m-in" defaultValue="Comment négocier son premier salaire ?" />
                 </div>{" "}
                 <a href="#" className="x-btn">

@@ -56,7 +56,7 @@ export default async function EcoleRendezVous() {
               }}
             />
             <div>
-              <b>Le droit, un métier pour qui ?</b>
+              <b>Le droit, un métier pour qui&nbsp;?</b>
               <small>Jeudi 3 décembre, 10 h · 1re S2, 32 élèves · salle polyvalente</small>
             </div>
             <div className="m-btns">
@@ -163,7 +163,7 @@ export default async function EcoleRendezVous() {
               <div className="rv-q">
                 1. Qu'est-ce qui t'attire, ou t'inquiète, dans les métiers du droit ?
               </div>
-              <div className="rv-q">2. Quelle question n'as-tu jamais osé poser sur ton orientation ?</div>
+              <div className="rv-q">2. Quelle question n'as-tu jamais osé poser sur ton orientation&nbsp;?</div>
               <p className="m-note">Lien de la rencontre : fondation-m.sn/r/lycee-droit-3dec</p>
             </div>
           </div>

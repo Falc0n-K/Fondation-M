@@ -29,7 +29,7 @@ export default async function EntrepriseProposer() {
       <div className="f-wrap">
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <section className="f-sec">
-            <h2>Qui proposez-vous ?</h2>
+            <h2>Qui proposez-vous&nbsp;?</h2>
             <div className="f-2">
               <div className="m-champ">
                 <label>Prénom et nom</label>
@@ -66,7 +66,7 @@ export default async function EntrepriseProposer() {
             </div>
           </section>
           <section className="f-sec">
-            <h2>Pourquoi cette personne ?</h2>
+            <h2>Pourquoi cette personne&nbsp;?</h2>
             <div className="m-champ">
               <label>Son lien avec vous</label>
               <select className="m-in">

@@ -45,7 +45,7 @@ export default async function InscUniv5() {
           <p>Dernière étape : vos premiers pas</p>
         </div>
         <div className="a-head">
-          <h1>Par où commencer ?</h1>
+          <h1>Par où commencer&nbsp;?</h1>
           <p>Chaque action ouvre la bonne page de votre espace.</p>
         </div>
         <div className="a-form">

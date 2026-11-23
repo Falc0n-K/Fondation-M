@@ -31,7 +31,7 @@ export default async function OnbFondation() {
       <main className="a-main">
         <div className="a-top">
           <span>Invitation de la Fondation M</span>
-          <Link href="/connexion">Besoin d'aide ?</Link>
+          <Link href="/connexion">Besoin d'aide&nbsp;?</Link>
         </div>
         <div
           style={{

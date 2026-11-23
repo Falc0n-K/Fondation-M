@@ -170,7 +170,7 @@ export default async function UnivCatalogue() {
           <path d="M12 11v6M12 7.5v.01" />
         </svg>
         <div>
-          <b>Pourquoi pas de téléphone ?</b>
+          <b>Pourquoi pas de téléphone&nbsp;?</b>
           <p>Pour garantir le cadre de chaque intervention, la Fondation reste votre seul interlocuteur.</p>
         </div>
       </div>

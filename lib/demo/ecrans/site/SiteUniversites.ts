@@ -31,23 +31,23 @@ export const SiteUniversites = {
   detailss: [
     {
       open: true,
-      summary: "Combien cela coûte-t-il ?",
+      summary: "Combien cela coûte-t-il\u00a0?",
       texte:
         "Le pilote est gratuit pour les universités. Les conditions suivantes seront communiquées par la Fondation.",
     },
     {
       open: false,
-      summary: "Qui choisit l'intervenant ?",
+      summary: "Qui choisit l'intervenant\u00a0?",
       texte: "Vous pouvez en proposer un depuis le catalogue ou laisser la Fondation choisir.",
     },
     {
       open: false,
-      summary: "Les étudiants ont-ils besoin d'un compte ?",
+      summary: "Les étudiants ont-ils besoin d'un compte\u00a0?",
       texte: "Non. Ils scannent un QR code en fin de session pour donner leur avis, de façon anonyme.",
     },
     {
       open: false,
-      summary: "Comment prouver que je représente l'université ?",
+      summary: "Comment prouver que je représente l'université\u00a0?",
       texte: "La Fondation vérifie votre rôle avant d'activer le compte.",
     },
   ],

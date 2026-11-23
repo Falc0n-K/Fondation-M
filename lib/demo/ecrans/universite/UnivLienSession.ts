@@ -12,8 +12,8 @@ export const UnivLienSession = {
     { classe: "m-evol", lab: "Transmises à l'intervenant" },
   ],
   qs: [
-    { q: "Comment négocier son premier salaire ?", detail: "Posée 9 fois" },
-    { q: "Peut-on travailler pendant un stage de fin d'études ?", detail: "Posée 4 fois" },
-    { q: "Comment avez-vous rebondi après votre échec ?", detail: "Posée 3 fois" },
+    { q: "Comment négocier son premier salaire\u00a0?", detail: "Posée 9 fois" },
+    { q: "Peut-on travailler pendant un stage de fin d'études\u00a0?", detail: "Posée 4 fois" },
+    { q: "Comment avez-vous rebondi après votre échec\u00a0?", detail: "Posée 3 fois" },
   ],
 } as const;

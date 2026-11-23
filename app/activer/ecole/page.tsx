@@ -33,7 +33,7 @@ export default async function EcoleActiv1() {
       <main className="a-main">
         <div className="a-top">
           <span>Invitation reçue le 12 novembre</span>
-          <Link href="/connexion">Besoin d'aide ?</Link>
+          <Link href="/connexion">Besoin d'aide&nbsp;?</Link>
         </div>
         <div className="a-prog" aria-label="Progression">
           <ol>

@@ -12,9 +12,9 @@ export const AssistantFondation = {
     { titre: "Ousmane Sy", texte: ", pharmacien, 19 km, à confirmer" },
   ],
   boutons: [
-    { bouton: "Quelles demandes dépassent 72 h ?" },
+    { bouton: "Quelles demandes dépassent 72 h\u00a0?" },
     { bouton: "Prochaine session de Baïla Diallo" },
     { bouton: "Taux de présence par université" },
-    { bouton: "Qui n'a pas encore déposé de support ?" },
+    { bouton: "Qui n'a pas encore déposé de support\u00a0?" },
   ],
 } as const;

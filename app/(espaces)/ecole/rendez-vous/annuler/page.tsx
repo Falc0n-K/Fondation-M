@@ -39,7 +39,7 @@ export default async function EcoleAnnuler() {
                 flex: "none",
               }}
             />
-            <b>Le droit, un métier pour qui ?</b>
+            <b>Le droit, un métier pour qui&nbsp;?</b>
           </div>
         </div>
         <div className="an-ov" style={{ borderRadius: "20px" }}>
@@ -58,11 +58,11 @@ export default async function EcoleAnnuler() {
                 }}
               />
               <span>
-                <b>Le droit, un métier pour qui ?</b>
+                <b>Le droit, un métier pour qui&nbsp;?</b>
                 <small>Jeudi 3 décembre, 10 h, avec Baïla Diallo · 32 élèves</small>
               </span>
             </div>
-            <h2>Que souhaitez-vous faire ?</h2>
+            <h2>Que souhaitez-vous faire&nbsp;?</h2>
             <div className="m-pills">
               <button aria-pressed="true">Reprogrammer</button>
               <button>Annuler</button>

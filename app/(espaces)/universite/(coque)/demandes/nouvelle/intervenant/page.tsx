@@ -40,7 +40,7 @@ export default async function UnivDemande3() {
           aria-label="Formulaire de demande"
         >
           <fieldset className="m-fs">
-            <legend>Qui choisit l'intervenant ?</legend>{" "}
+            <legend>Qui choisit l'intervenant&nbsp;?</legend>{" "}
             <label className="m-choice">
               <input type="radio" name="qui" />
               <span>

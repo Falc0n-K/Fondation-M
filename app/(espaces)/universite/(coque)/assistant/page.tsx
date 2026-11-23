@@ -52,7 +52,7 @@ export default async function AssistantUniv() {
         </aside>
         <section className="c-main">
           <div className="c-thread">
-            <div className="c-me">Quand a lieu ma prochaine session, et avec qui ?</div>
+            <div className="c-me">Quand a lieu ma prochaine session, et avec qui&nbsp;?</div>
             <div className="c-bot">
               <span className="c-av">
                 <svg
@@ -115,7 +115,7 @@ export default async function AssistantUniv() {
                 </div>
               </div>
             </div>
-            <div className="c-me">Comment proposer un intervenant de mon réseau ?</div>
+            <div className="c-me">Comment proposer un intervenant de mon réseau&nbsp;?</div>
             <div className="c-bot">
               <span className="c-av">
                 <svg

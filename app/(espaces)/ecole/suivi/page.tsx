@@ -63,7 +63,7 @@ export default async function EcoleSuiviEleve() {
             }}
           />
           <div>
-            <b>Le droit, un métier pour qui ?</b>
+            <b>Le droit, un métier pour qui&nbsp;?</b>
             <small>Avec Baïla Diallo</small>
           </div>
           <span className="x-chip " style={{ justifySelf: "end" }}>

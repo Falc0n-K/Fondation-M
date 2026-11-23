@@ -180,7 +180,7 @@ export default async function SessionNouvelle() {
         <aside className="f-aside">
           <div className="f-prev">
             <small>Aperçu du lien étudiant</small>
-            <b>Métiers de la santé : par où commencer ?</b>
+            <b>Métiers de la santé : par où commencer&nbsp;?</b>
             <p>Vendredi 4 décembre, 15 h, amphi B, campus de Sanar. Avec Mame Diarra Fall, sage-femme.</p>
             <Link href="/etudiant/session" className="m-btn m-btn--petit" style={{ alignSelf: "flex-start" }}>
               Voir la page étudiant

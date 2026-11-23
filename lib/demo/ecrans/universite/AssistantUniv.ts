@@ -6,8 +6,8 @@ export const AssistantUniv = {
     { courant: undefined, lien: "Bilan de droit et insertion" },
   ],
   boutons: [
-    { bouton: "Combien d'étudiants étaient présents en novembre ?" },
-    { bouton: "Où en est ma demande du 4 décembre ?" },
+    { bouton: "Combien d'étudiants étaient présents en novembre\u00a0?" },
+    { bouton: "Où en est ma demande du 4 décembre\u00a0?" },
     { bouton: "Télécharger le bilan du trimestre" },
   ],
 } as const;

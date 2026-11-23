@@ -45,7 +45,7 @@ export default async function Impact() {
         </div>
       </header>
       <div className="im-h">
-        <h2>Combien de jeunes avons-nous touchés ?</h2>
+        <h2>Combien de jeunes avons-nous touchés&nbsp;?</h2>
         <span>La portée</span>
       </div>
       <div className="im-g">
@@ -74,7 +74,7 @@ export default async function Impact() {
         </div>
       </div>
       <div className="im-h">
-        <h2>Les rencontres ont-elles compté ?</h2>
+        <h2>Les rencontres ont-elles compté&nbsp;?</h2>
         <span>La qualité</span>
       </div>
       <div className="im-g">
@@ -106,7 +106,7 @@ export default async function Impact() {
         </div>
       </div>
       <div className="im-h">
-        <h2>Le dispositif fonctionne-t-il bien ?</h2>
+        <h2>Le dispositif fonctionne-t-il bien&nbsp;?</h2>
         <span>Le fonctionnement et l'effet durable</span>
       </div>
       <div className="im-g">
@@ -127,7 +127,7 @@ export default async function Impact() {
         ))}
       </div>
       <div className="im-h">
-        <h2>Où le tissage a-t-il lieu ?</h2>
+        <h2>Où le tissage a-t-il lieu&nbsp;?</h2>
         <span>La répartition par établissement et par secteur</span>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>

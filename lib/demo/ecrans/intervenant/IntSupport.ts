@@ -1,9 +1,9 @@
 // Données de démonstration de l'écran IntSupport (maquette design/maquettes/IntSupport.dc.html).
 export const IntSupport = {
   lignes: [
-    { n: "Comment négocier son premier salaire ?", s: "9 fois" },
-    { n: "Travailler pendant un stage ?", s: "4 fois" },
-    { n: "Rebondir après un échec ?", s: "3 fois" },
+    { n: "Comment négocier son premier salaire\u00a0?", s: "9 fois" },
+    { n: "Travailler pendant un stage\u00a0?", s: "4 fois" },
+    { n: "Rebondir après un échec\u00a0?", s: "3 fois" },
   ],
   labs: [
     { classe: "m-lab", lab: "Le jour J", style: undefined },

@@ -29,7 +29,7 @@ export default async function EcoleReserver2() {
       <div className="x-2">
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <section className="x-sec">
-            <h2>Qui participe ?</h2>
+            <h2>Qui participe&nbsp;?</h2>
             <div className="m-pills">
               {d.boutons.map((x, i) => (
                 <button key={i} aria-pressed={x.presse}>

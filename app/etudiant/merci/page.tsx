@@ -63,7 +63,7 @@ export default async function EtuMerci() {
             gap: "6px",
           }}
         >
-          <p className="m-lab">Envie d'aller plus loin ?</p>
+          <p className="m-lab">Envie d'aller plus loin&nbsp;?</p>
           <p>Parle de ton projet avec le service d'orientation de ton université.</p>
         </div>
       </main>

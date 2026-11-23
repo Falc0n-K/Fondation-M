@@ -16,7 +16,7 @@ export default async function Evaluation2() {
             <span className="on" />
           </div>
           <small>Ton avis, anonyme · 2 sur 2</small>
-          <h1>Qu'est-ce que tu repars avec ?</h1>
+          <h1>Qu'est-ce que tu repars avec&nbsp;?</h1>
           <p>C'est la question la plus importante pour nous.</p>
         </div>
         <div className="x-body">

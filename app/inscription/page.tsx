@@ -27,7 +27,7 @@ export default async function InscChoix() {
       </aside>
       <main className="a-main">
         <div className="a-top">
-          <span>Déjà inscrit ?</span>
+          <span>Déjà inscrit&nbsp;?</span>
           <Link href="/connexion">Se connecter</Link>
         </div>
         <div

@@ -1,13 +1,34 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 // Petites interactions des maquettes, sans état serveur (données de démo) :
 // onglets, filtres en pilule, choix exclusifs, notes, dépôt de photo, tiroir de l'agenda.
 export function Vivant() {
+  const chemin = usePathname();
+
+  // Bannière cookies déjà réglée : on la masque à chaque page
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("fm-cookies")) document.querySelectorAll(".s-cookie").forEach((b) => b.setAttribute("hidden", ""));
+    } catch {}
+  }, [chemin]);
+
   useEffect(() => {
     const clic = (e: MouseEvent) => {
       const cible = e.target as HTMLElement;
+
+      // Bannière cookies : le choix ferme la bannière et reste mémorisé sur cet appareil
+      const cookie = cible.closest<HTMLElement>(".s-cookie a, .s-cookie button");
+      if (cookie) {
+        e.preventDefault();
+        cookie.closest<HTMLElement>(".s-cookie")?.setAttribute("hidden", "");
+        try {
+          localStorage.setItem("fm-cookies", cookie.textContent?.trim() ?? "");
+        } catch {}
+        return;
+      }
 
       // Onglets : un seul aria-selected=true par groupe
       const onglet = cible.closest<HTMLElement>('[role="tab"]');

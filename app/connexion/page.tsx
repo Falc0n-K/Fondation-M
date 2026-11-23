@@ -24,7 +24,7 @@ export default function Connexion() {
 
       <main className="a-main">
         <div className="a-top">
-          <span>Pas encore de compte ?</span>
+          <span>Pas encore de compte&nbsp;?</span>
           <Link href="/inscription">Créer un compte</Link>
         </div>
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 26, maxWidth: 460 }}>

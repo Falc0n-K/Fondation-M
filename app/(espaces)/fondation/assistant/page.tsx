@@ -52,7 +52,7 @@ export default async function AssistantFondation() {
         </aside>
         <section className="c-main">
           <div className="c-thread">
-            <div className="c-me">Combien d'étudiants ont été émargés à l'UGB ce trimestre ?</div>
+            <div className="c-me">Combien d'étudiants ont été émargés à l'UGB ce trimestre&nbsp;?</div>
             <div className="c-bot">
               <span className="c-av">
                 <svg
@@ -116,7 +116,7 @@ export default async function AssistantFondation() {
                 <p className="c-src">Source : émargements et avis, mis à jour il y a 5 minutes.</p>
               </div>
             </div>
-            <div className="c-me">Quels intervenants sont libres près de Saint-Louis le 4 décembre ?</div>
+            <div className="c-me">Quels intervenants sont libres près de Saint-Louis le 4 décembre&nbsp;?</div>
             <div className="c-bot">
               <span className="c-av">
                 <svg
