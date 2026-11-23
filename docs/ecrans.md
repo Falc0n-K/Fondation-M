@@ -88,7 +88,7 @@
 | Étudiant : émargement (mobile) | [EtuEmargement.dc.html](../design/maquettes/EtuEmargement.dc.html) | [voir](../design/screens/etudiant__EtuEmargement.jpg) | 390×844 |  |
 | Étudiant : présence confirmée (mobile) | [EtuEmargementOk.dc.html](../design/maquettes/EtuEmargementOk.dc.html) | [voir](../design/screens/etudiant__EtuEmargementOk.jpg) | 390×844 |  |
 | Étudiant : ce que j'ai appris (mobile) | [Evaluation2.dc.html](../design/maquettes/Evaluation2.dc.html) | [voir](../design/screens/etudiant__Evaluation2.jpg) | 390×844 |  |
-| Étudiant : page de la session (mobile) | [EtuSession.dc.html](../design/maquettes/EtuSession.dc.html) | [voir](../design/screens/etudiant__EtuSession.jpg) | 390×844 |  |
+| Étudiant : page de la session (mobile) | [EtuSession.dc.html](../design/maquettes/EtuSession.dc.html) | [voir](../design/screens/etudiant__EtuSession.jpg) | 390×844 | fait |
 
 ## Inscription et onboarding
 
