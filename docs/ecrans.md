@@ -43,7 +43,7 @@
 | Catalogue des intervenants | [UnivCatalogue.dc.html](../design/maquettes/UnivCatalogue.dc.html) | [voir](../design/screens/universite__UnivCatalogue.jpg) | 1440×900 | fait |
 | Suivi d'une demande | [UnivDemandeDetail.dc.html](../design/maquettes/UnivDemandeDetail.dc.html) | [voir](../design/screens/universite__UnivDemandeDetail.jpg) | 1440×900 | fait |
 | QR code à projeter | [UnivQR.dc.html](../design/maquettes/UnivQR.dc.html) | [voir](../design/screens/universite__UnivQR.jpg) | 1440×900 | fait |
-| Bilan d'une session | [UnivBilan.dc.html](../design/maquettes/UnivBilan.dc.html) | [voir](../design/screens/universite__UnivBilan.jpg) | 1440×900 |  |
+| Bilan d'une session | [UnivBilan.dc.html](../design/maquettes/UnivBilan.dc.html) | [voir](../design/screens/universite__UnivBilan.jpg) | 1440×900 | fait |
 | Feuille de présence (mobile) | [UnivPresence.dc.html](../design/maquettes/UnivPresence.dc.html) | [voir](../design/screens/universite__UnivPresence.jpg) | 390×844 |  |
 | Université : notifications | [NotifUniv.dc.html](../design/maquettes/NotifUniv.dc.html) | [voir](../design/screens/universite__NotifUniv.jpg) | 1440×900 |  |
 | Université : assistant | [AssistantUniv.dc.html](../design/maquettes/AssistantUniv.dc.html) | [voir](../design/screens/universite__AssistantUniv.jpg) | 1440×900 |  |
