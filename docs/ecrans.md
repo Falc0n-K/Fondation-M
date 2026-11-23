@@ -95,7 +95,7 @@
 | Écran | Fichier | Capture | Taille | Statut |
 | --- | --- | --- | --- | --- |
 | Connexion | [Connexion.dc.html](../design/maquettes/Connexion.dc.html) | [voir](../design/screens/onboarding__Connexion.jpg) | 1440×900 | fait |
-| Bailleur : invitation et premier accès (bêta) | [OnbBailleur.dc.html](../design/maquettes/OnbBailleur.dc.html) | [voir](../design/screens/onboarding__OnbBailleur.jpg) | 1440×900 |  |
+| Bailleur : invitation et premier accès (bêta) | [OnbBailleur.dc.html](../design/maquettes/OnbBailleur.dc.html) | [voir](../design/screens/onboarding__OnbBailleur.jpg) | 1440×900 | fait |
 | Intervenant : premiers pas (mobile) | [OnbIntMobile.dc.html](../design/maquettes/OnbIntMobile.dc.html) | [voir](../design/screens/onboarding__OnbIntMobile.jpg) | 390×844 | fait |
 | Inscription : choisir son profil | [InscChoix.dc.html](../design/maquettes/InscChoix.dc.html) | [voir](../design/screens/onboarding__InscChoix.jpg) | 1440×900 | fait |
 | Université 1/5 : établissement | [InscUniv1.dc.html](../design/maquettes/InscUniv1.dc.html) | [voir](../design/screens/onboarding__InscUniv1.jpg) | 1440×900 | fait |
