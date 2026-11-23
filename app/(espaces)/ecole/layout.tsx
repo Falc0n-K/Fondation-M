@@ -1,14 +1,5 @@
-import { AppShell } from "@/components/app-shell";
-import { getTableauEcole, getUtilisateurCourant } from "@/lib/data";
+import { EspaceLayout } from "@/components/espace-layout";
 
-export default async function LayoutEcole({ children }: { children: React.ReactNode }) {
-  const [utilisateur, tableau] = await Promise.all([
-    getUtilisateurCourant("ecole"),
-    getTableauEcole(),
-  ]);
-  return (
-    <AppShell espace="ecole" utilisateur={utilisateur} notifications={tableau.notificationsNonLues}>
-      {children}
-    </AppShell>
-  );
+export default function LayoutEcole({ children }: { children: React.ReactNode }) {
+  return <EspaceLayout espace="ecole">{children}</EspaceLayout>;
 }

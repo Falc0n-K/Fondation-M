@@ -23,7 +23,12 @@ export function Sidebar({ accueil, liens, utilisateur }: Props) {
         Fondation M
       </Link>
       <div className="m-user">
-        <span className="m-av m-av--i">{utilisateur.initiales}</span>
+        {utilisateur.photo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="m-av m-av--i" src={utilisateur.photo} alt={`${utilisateur.prenom} ${utilisateur.nom}`} />
+        ) : (
+          <span className="m-av m-av--i">{utilisateur.initiales}</span>
+        )}
         <div>
           <b>
             {utilisateur.prenom} {utilisateur.nom}

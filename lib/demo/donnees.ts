@@ -1,8 +1,8 @@
 // Données de démonstration reprises des maquettes.
 // Elles seront remplacées par Supabase : seules les fonctions de lib/data.ts les lisent.
-import type { Intervenant, Statut, Utilisateur } from "@/lib/types";
+import type { Espace, Intervenant, Statut, Utilisateur } from "@/lib/types";
 
-export const utilisateurs: Record<"fondation" | "ecole", Utilisateur> = {
+export const utilisateurs: Record<Espace, Utilisateur> = {
   fondation: {
     prenom: "Awa",
     nom: "Diop",
@@ -17,6 +17,45 @@ export const utilisateurs: Record<"fondation" | "ecole", Utilisateur> = {
     fonction: "Référente orientation",
     role: "ecole",
   },
+  universite: {
+    prenom: "Moussa",
+    nom: "Sarr",
+    initiales: "UG",
+    fonction: "Université Gaston Berger",
+    role: "universite",
+  },
+  intervenant: {
+    prenom: "Baïla",
+    nom: "Diallo",
+    initiales: "BD",
+    fonction: "Tisseur de destin",
+    role: "intervenant",
+    photo: "/images/intervenants/baila.jpg",
+  },
+  bailleur: {
+    prenom: "Binta",
+    nom: "Sall",
+    initiales: "BS",
+    fonction: "Fonds Teranga (exemple)",
+    role: "bailleur",
+  },
+  entreprise: {
+    prenom: "Fatou",
+    nom: "Kane",
+    initiales: "FK",
+    fonction: "Teranga Digital (exemple)",
+    role: "entreprise",
+  },
+};
+
+// Notifications non lues affichées dans la cloche de chaque espace (maquettes).
+export const notificationsNonLues: Record<Espace, number> = {
+  fondation: 5,
+  universite: 3,
+  intervenant: 2,
+  ecole: 2,
+  bailleur: 1,
+  entreprise: 1,
 };
 
 export const intervenants: Intervenant[] = [

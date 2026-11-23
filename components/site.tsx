@@ -1,0 +1,115 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { Etoile } from "./icons";
+
+// En-tête et pied du site vitrine, communs à toutes les pages (maquettes Site*.dc.html).
+const liens = [
+  { href: "/la-fondation", libelle: "La Fondation" },
+  { href: "/universites", libelle: "Universités" },
+  { href: "/devenir-tisseur", libelle: "Devenir tisseur" },
+  { href: "/recits", libelle: "Récits" },
+  { href: "/contact", libelle: "Contact" },
+];
+
+export function SiteEntete() {
+  const chemin = usePathname();
+  const [ouvert, setOuvert] = useState(false);
+  const actif = (href: string) => chemin === href || chemin.startsWith(href + "/");
+  return (
+    <header className="s-nav">
+      <div className="s-wrap">
+        <Link href="/" className="s-logo">
+          <Etoile size={24} />
+          Fondation M
+        </Link>
+        <nav className="s-links" aria-label="Navigation principale" data-ouvert={ouvert || undefined}>
+          {liens.map((l) => (
+            <Link key={l.href} href={l.href} aria-current={actif(l.href) ? "page" : undefined}>
+              {l.libelle}
+            </Link>
+          ))}
+        </nav>
+        <Link href="/connexion" className="s-btn s-btn--g s-btn--sm s-desk">
+          Se connecter
+        </Link>
+        <Link href="/soutenir" className="s-btn s-btn--w s-btn--sm s-desk">
+          Soutenir
+        </Link>
+        <button
+          type="button"
+          className="s-btn s-btn--g s-btn--sm s-burger"
+          aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={ouvert}
+          onClick={() => setOuvert((o) => !o)}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01" />
+          </svg>
+        </button>
+      </div>
+    </header>
+  );
+}
+
+export function SitePied() {
+  return (
+    <footer className="s-foot">
+      <div className="s-wrap">
+        <div className="s-foot-cols">
+          <div className="s-stack" style={{ gap: 16 }}>
+            <span className="s-logo" style={{ color: "#fff" }}>
+              <Etoile size={24} color="#fffdb4" />
+              Fondation M
+            </span>
+            <p style={{ maxWidth: 340 }}>
+              Les tisseurs de destin : relier chaque jeune à celles et ceux qui ont déjà fait le chemin.
+            </p>
+            <div className="s-social" aria-label="Réseaux sociaux">
+              <a href="#" aria-label="LinkedIn">in</a>
+              <a href="#" aria-label="Facebook">f</a>
+              <a href="#" aria-label="Instagram">ig</a>
+              <a href="#" aria-label="YouTube">yt</a>
+              <a href="#" aria-label="X">x</a>
+            </div>
+          </div>
+          <div>
+            <h4>Agir</h4>
+            <ul>
+              <li><Link href="/universites">Inscrire mon université</Link></li>
+              <li><Link href="/devenir-tisseur">Devenir tisseur de destin</Link></li>
+              <li><Link href="/soutenir">Soutenir</Link></li>
+              <li><Link href="/connexion">Se connecter</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h4>La Fondation</h4>
+            <ul>
+              <li><Link href="/la-fondation">Notre histoire</Link></li>
+              <li><Link href="/la-fondation">Le programme</Link></li>
+              <li><Link href="/recits">Récits et actualités</Link></li>
+              <li><Link href="/questions">Questions fréquentes</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li>Dakar, Sénégal</li>
+              <li>[e-mail de la Fondation]</li>
+              <li><Link href="/contact">Nous écrire</Link></li>
+            </ul>
+          </div>
+        </div>
+        <div className="s-legal">
+          <span>© 2026 Fondation M</span>
+          <span>
+            <Link href="/mentions-legales">Mentions légales</Link> · <Link href="/mentions-legales">Confidentialité</Link> ·{" "}
+            <a href="#">Gérer les cookies</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}

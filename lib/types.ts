@@ -1,6 +1,6 @@
 import type { IconName } from "@/components/icons";
 
-export type Espace = "fondation" | "ecole";
+export type Espace = "fondation" | "universite" | "intervenant" | "ecole" | "bailleur" | "entreprise";
 
 export type Role =
   | "fondation_admin"
@@ -19,6 +19,7 @@ export type Utilisateur = {
   initiales: string;
   fonction: string;
   role: Role;
+  photo?: string;
 };
 
 export type LienMenu = {

@@ -1,14 +1,5 @@
-import { AppShell } from "@/components/app-shell";
-import { getTableauFondation, getUtilisateurCourant } from "@/lib/data";
+import { EspaceLayout } from "@/components/espace-layout";
 
-export default async function LayoutFondation({ children }: { children: React.ReactNode }) {
-  const [utilisateur, tableau] = await Promise.all([
-    getUtilisateurCourant("fondation"),
-    getTableauFondation(),
-  ]);
-  return (
-    <AppShell espace="fondation" utilisateur={utilisateur} notifications={tableau.notificationsNonLues}>
-      {children}
-    </AppShell>
-  );
+export default function LayoutFondation({ children }: { children: React.ReactNode }) {
+  return <EspaceLayout espace="fondation">{children}</EspaceLayout>;
 }

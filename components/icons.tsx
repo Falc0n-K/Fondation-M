@@ -28,6 +28,11 @@ const paths = {
   assistant:
     '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
+  propositions: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+  supports: '<path d="M12 21V9M7 14l5-5 5 5M4 3h16"/>',
+  profil: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  telecharger: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
 } as const;
 
 export type IconName = keyof typeof paths;

@@ -1,6 +1,6 @@
 import type { Espace, LienMenu } from "./types";
 
-// Menus repris des maquettes Minimal.dc.html (Fondation) et EcoleAccueil.dc.html (École).
+// Menus repris des barres latérales des maquettes de chaque espace.
 export const menus: Record<Espace, LienMenu[]> = {
   fondation: [
     { libelle: "Accueil", href: "/fondation", icone: "accueil" },
@@ -16,32 +16,42 @@ export const menus: Record<Espace, LienMenu[]> = {
     { libelle: "Bailleurs", href: "/fondation/bailleurs", icone: "bailleurs" },
     { libelle: "Administration", href: "/fondation/administration", icone: "administration" },
   ],
+  universite: [
+    { libelle: "Accueil", href: "/universite", icone: "accueil" },
+    { libelle: "Mes demandes", href: "/universite/demandes", icone: "demandes" },
+    { libelle: "Sessions", href: "/universite/sessions", icone: "agenda" },
+    { libelle: "Intervenants", href: "/universite/intervenants", icone: "intervenants" },
+    { libelle: "Proposer un profil", href: "/universite/proposer", icone: "plus" },
+    { libelle: "Évaluations", href: "/universite/evaluations", icone: "evaluations" },
+  ],
+  intervenant: [
+    { libelle: "Accueil", href: "/intervenant", icone: "accueil" },
+    { libelle: "Propositions", href: "/intervenant/propositions", icone: "propositions", pastille: 2 },
+    { libelle: "Mes sessions", href: "/intervenant/sessions", icone: "agenda" },
+    { libelle: "Mes supports", href: "/intervenant/supports", icone: "supports" },
+    { libelle: "Mon profil", href: "/intervenant/profil", icone: "profil" },
+  ],
   ecole: [
     { libelle: "Accueil", href: "/ecole", icone: "accueil" },
     { libelle: "Mes élèves", href: "/ecole/eleves", icone: "eleves" },
     { libelle: "Réserver", href: "/ecole/reserver", icone: "recherche" },
     { libelle: "Rendez-vous", href: "/ecole/rendez-vous", icone: "agenda", pastille: 1 },
     { libelle: "Suivi des élèves", href: "/ecole/suivi", icone: "suivi" },
-    { libelle: "Profil de l'école", href: "/ecole/profil", icone: "ecole" },
+    { libelle: "Profil de l'école", href: "/activer/ecole/profil", icone: "ecole" },
+  ],
+  bailleur: [
+    { libelle: "Accueil", href: "/bailleur", icone: "accueil" },
+    { libelle: "Programmes financés", href: "/bailleur/programmes", icone: "impact" },
+    { libelle: "Mes demandes", href: "/bailleur/demandes", icone: "demandes" },
+    { libelle: "Rapports", href: "/bailleur/rapports", icone: "telecharger" },
+  ],
+  entreprise: [
+    { libelle: "Accueil", href: "/entreprise", icone: "accueil" },
+    { libelle: "Collaborateurs", href: "/entreprise#collaborateurs", icone: "intervenants" },
+    { libelle: "Proposer un profil", href: "/entreprise/proposer", icone: "plus" },
+    { libelle: "Notre impact", href: "/entreprise#impact", icone: "impact" },
   ],
 };
 
-// Écran de maquette correspondant à chaque route pas encore développée.
-export const maquettes: Record<string, string> = {
-  "/fondation/demandes": "fondation__Demandes",
-  "/fondation/agenda": "fondation__Sessions",
-  "/fondation/alertes": "fondation__Alertes",
-  "/fondation/intervenants": "fondation__Intervenants",
-  "/fondation/etablissements": "fondation__Universites",
-  "/fondation/evaluations": "fondation__Evaluations",
-  "/fondation/impact": "fondation__Impact",
-  "/fondation/rapports": "fondation__RapportGenerer",
-  "/fondation/equipe": "fondation__Equipe",
-  "/fondation/bailleurs": "fondation__FondationBailleurs",
-  "/fondation/administration": "fondation__AdminUtilisateurs",
-  "/ecole/eleves": "ecole__EcoleEleves",
-  "/ecole/reserver": "ecole__EcoleReserver",
-  "/ecole/rendez-vous": "ecole__EcoleRendezVous",
-  "/ecole/suivi": "ecole__EcoleSuiviEleve",
-  "/ecole/profil": "onboarding__EcoleActiv3",
-};
+// Pages du menu sans maquette dédiée (Aide, Paramètres) : affichées par EcranAVenir.
+export const maquettes: Record<string, string> = {};
