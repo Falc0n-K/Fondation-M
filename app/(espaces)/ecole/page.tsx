@@ -39,7 +39,7 @@ export default async function AccueilEcole() {
       <div className="ea-top">
         {tisseur ? (
           <div className="ea-spot">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+            { }
             <img src={tisseur.photo} alt={`${tisseur.prenom} ${tisseur.nom}`} />
             <div>
               <small>Le tisseur du mois</small>
@@ -75,7 +75,7 @@ export default async function AccueilEcole() {
             return (
               <div className="ea-f" key={a.auteur + a.quand}>
                 {qui ? (
-                  // eslint-disable-next-line @next/next/no-img-element
+                   
                   <img
                     src={qui.photo}
                     alt={a.auteur}
@@ -106,7 +106,7 @@ export default async function AccueilEcole() {
         <div className="ea-row">
           {tisseurs.map((i) => (
             <Link href="/ecole/demander" className="ea-p" key={i.id}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+              { }
               <img src={i.photo} alt={`${i.prenom} ${i.nom}`} width={78} height={78} style={portrait} />
               <b>{i.nomCourt}</b>
               <span>{i.metier}</span>
