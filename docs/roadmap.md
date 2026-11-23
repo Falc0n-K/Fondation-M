@@ -44,13 +44,23 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
 | Lot | Contenu | Prérequis | Livrable | Statut |
 | --- | --- | --- | --- | --- |
 | 0. Cadrage | Les 3 décisions, rôles Fondation, règles de données personnelles, choix de la stack | Validation Fondation | Specs à jour | [ ] |
-| 1. Socle | Comptes, rôles, invitations par lien, activation, validation (Fondation, école, université, intervenant) | Lot 0 | On peut inviter, activer et valider chaque profil | En cours : squelette Next.js, design system, connexion (démo), accueils Fondation et École |
+| 1. Socle | Comptes, rôles, invitations par lien, activation, validation (Fondation, école, université, intervenant) | Lot 0 | On peut inviter, activer et valider chaque profil | En cours : les 102 écrans maquettés sont développés en données de démo (6 espaces, onboarding, étudiant mobile, site vitrine responsive). Reste : authentification, rôles et invitations réels (Supabase en attente) |
 | 2. Annuaire et réservation | Profils intervenants (métier, secteur, format, localisation), créneaux, recherche, carte de proximité, demande ou réservation | Lot 1 | Une école réserve, l'intervenant est notifié | [ ] |
 | 3. Élèves et convocations | Ajout manuel et import CSV, assignation élève ou groupe, convocation avec deux questions, rappel J-2, lien de session, support de l'intervenant | Lot 2 + décision données | Les élèves reçoivent leur convocation | [ ] |
 | 4. Jour J | Émargement QR, évaluation en deux écrans, annulation et reprogrammation avec motif | Lot 3 | Présence réelle et avis collectés | [ ] |
 | 5. Supervision | Agenda global, alertes, relance et réaffectation, notifications | Lot 4 | La Fondation pilote tous les rendez-vous | [ ] |
 | 6. Impact et suivi | Tableau d'impact, historique par élève, partage d'impact sur les réseaux, accueil humain (spotlight, fil d'activité) | Lot 4 | Premiers chiffres du pilote | [ ] |
 | 7. Bêta | Espace bailleur, rapports, espace entreprise, assistant | Lot 6 | Ouverture aux bailleurs et entreprises | [ ] |
+
+## Avancement du front (23 novembre 2026)
+
+- [x] Projet Next.js qui compile (typecheck et build sans erreur)
+- [x] Styles Astre complets, générés depuis `fm.css` et les styles des maquettes
+- [x] Coques des espaces Fondation, Université, Intervenant, École, Bailleur, Entreprise
+- [x] 102 écrans portés, comparés à leurs captures à 1440 px (390 px pour le mobile)
+- [x] Données de démo par écran dans `lib/demo/ecrans/`, lues via `getEcran()` de `lib/data.ts`
+- [ ] Brancher Supabase (comptes, rôles, invitations), en attente de validation
+- [ ] Remplacer les données de démo par écran par des modèles métier partagés (demandes, sessions, élèves, établissements)
 
 ## Décisions à prendre
 
