@@ -56,7 +56,52 @@ export function SiteEntete() {
 
 export function SitePied() {
   return (
-    <footer className="s-foot">
+    <>
+      <SitePiedDesktop />
+      <SitePiedMobile />
+    </>
+  );
+}
+
+// Pied condensé des maquettes mobiles (Site*Mobile.dc.html)
+function SitePiedMobile() {
+  return (
+    <footer className="s-foot s-vue-mob">
+      <div className="s-wrap">
+        <div className="s-stack" style={{ gap: 14 }}>
+          <span className="s-logo" style={{ color: "#fff" }}>
+            <Etoile size={22} color="#fffdb4" />
+            Fondation M
+          </span>
+          <p>Les tisseurs de destin : relier chaque jeune à celles et ceux qui ont déjà fait le chemin.</p>
+          <div className="s-social">
+            <a href="#" aria-label="LinkedIn">in</a>
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">ig</a>
+            <a href="#" aria-label="YouTube">yt</a>
+          </div>
+        </div>
+        <ul>
+          <li><Link href="/la-fondation">La Fondation</Link></li>
+          <li><Link href="/universites">Universités</Link></li>
+          <li><Link href="/devenir-tisseur">Devenir tisseur de destin</Link></li>
+          <li><Link href="/soutenir">Soutenir</Link></li>
+          <li><Link href="/contact">Contact</Link></li>
+        </ul>
+        <div className="s-legal">
+          <span>© 2026 Fondation M</span>
+          <span>
+            <Link href="/mentions-legales">Mentions légales</Link> · <Link href="/mentions-legales">Confidentialité</Link>
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function SitePiedDesktop() {
+  return (
+    <footer className="s-foot s-vue-desk">
       <div className="s-wrap">
         <div className="s-foot-cols">
           <div className="s-stack" style={{ gap: 16 }}>

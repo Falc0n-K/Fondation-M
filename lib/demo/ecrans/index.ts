@@ -55,11 +55,14 @@ import { InscUniv4 } from "./onboarding/InscUniv4";
 import { InscUniv5 } from "./onboarding/InscUniv5";
 import { OnbBailleur } from "./onboarding/OnbBailleur";
 import { SiteAccueil } from "./site/SiteAccueil";
+import { SiteAccueilMobile } from "./site/SiteAccueilMobile";
 import { SiteActualites } from "./site/SiteActualites";
 import { SiteArticle } from "./site/SiteArticle";
 import { SiteFaq } from "./site/SiteFaq";
 import { SiteFondation } from "./site/SiteFondation";
+import { SiteFondationMobile } from "./site/SiteFondationMobile";
 import { SiteIntervenant } from "./site/SiteIntervenant";
+import { SiteIntervenantMobile } from "./site/SiteIntervenantMobile";
 import { SiteLegal } from "./site/SiteLegal";
 import { SiteSoutenir } from "./site/SiteSoutenir";
 import { SiteUniversites } from "./site/SiteUniversites";
@@ -136,11 +139,14 @@ export const ecrans = {
   InscUniv5,
   OnbBailleur,
   SiteAccueil,
+  SiteAccueilMobile,
   SiteActualites,
   SiteArticle,
   SiteFaq,
   SiteFondation,
+  SiteFondationMobile,
   SiteIntervenant,
+  SiteIntervenantMobile,
   SiteLegal,
   SiteSoutenir,
   SiteUniversites,
