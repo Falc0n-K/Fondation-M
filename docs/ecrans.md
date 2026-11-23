@@ -24,7 +24,7 @@
 | Fondation : administration, utilisateurs | [AdminUtilisateurs.dc.html](../design/maquettes/AdminUtilisateurs.dc.html) | [voir](../design/screens/fondation__AdminUtilisateurs.jpg) | 1440×1160 |  |
 | Fondation : administration, paramètres | [AdminParametres.dc.html](../design/maquettes/AdminParametres.dc.html) | [voir](../design/screens/fondation__AdminParametres.jpg) | 1440×1160 |  |
 | Fondation : assistant | [AssistantFondation.dc.html](../design/maquettes/AssistantFondation.dc.html) | [voir](../design/screens/fondation__AssistantFondation.jpg) | 1440×940 |  |
-| Fondation : inviter un établissement | [InviterEcole.dc.html](../design/maquettes/InviterEcole.dc.html) | [voir](../design/screens/fondation__InviterEcole.jpg) | 1440×920 |  |
+| Fondation : inviter un établissement | [InviterEcole.dc.html](../design/maquettes/InviterEcole.dc.html) | [voir](../design/screens/fondation__InviterEcole.jpg) | 1440×920 | fait |
 | Fondation : administration, validations | [AdminValidations.dc.html](../design/maquettes/AdminValidations.dc.html) | [voir](../design/screens/fondation__AdminValidations.jpg) | 1440×900 |  |
 | Fondation : alertes de supervision | [Alertes.dc.html](../design/maquettes/Alertes.dc.html) | [voir](../design/screens/fondation__Alertes.jpg) | 1440×900 |  |
 | Fondation : générer et publier un rapport | [RapportGenerer.dc.html](../design/maquettes/RapportGenerer.dc.html) | [voir](../design/screens/fondation__RapportGenerer.jpg) | 1440×1200 |  |
