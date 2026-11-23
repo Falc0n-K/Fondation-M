@@ -1,0 +1,4 @@
+# Configuration de gitleaks : les règles par défaut. Ajouter ici les exceptions
+# vérifiées, avec la raison (même principe que senemap).
+[extend]
+useDefault = true

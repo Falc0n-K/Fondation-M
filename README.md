@@ -45,6 +45,10 @@ claude
 
 Le guide complet, avec le premier message à envoyer et les commandes `/porter-ecran` et `/porter-espace`, est dans `docs/continuer-avec-claude-code.md`.
 
+## Branches et déploiement
+
+Modèle `main` (production), `develop` (préproduction), `feature/*`, `release/*`, `hotfix/*`, décrit dans `BRANCHING.md`. La CI tourne sur chaque pull request vers `develop` et `main`.
+
 ## Crédits
 
 Conception UX/UI et photographies : Falcon Creative (C.M. Falilou Ndiaye), Dakar.

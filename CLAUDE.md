@@ -65,7 +65,7 @@ Organisation du code :
 
 Rôles à prévoir : `fondation_admin`, `fondation_coordination`, `fondation_intervenants`, `fondation_impact`, `universite`, `ecole`, `intervenant`, `bailleur` (bêta), `entreprise` (bêta). L'étudiant n'a pas de compte (accès par lien ou QR code de session).
 
-Commandes : `npm install`, `npm run dev`, `npm run build`, `npm run typecheck`.
+Commandes : `npm install`, `npm run dev`, `npm run build`, `npm run typecheck`, `npm run lint`.
 
 ## Plan de développement (résumé de docs/roadmap.md)
 
@@ -98,4 +98,4 @@ Commencer chaque lot par le modèle de données et les règles d'accès, puis le
 - Toujours comparer l'écran développé avec sa capture dans `design/screens/` avant de le déclarer fini.
 - Données de démo : reprendre les personas et chiffres des maquettes.
 - Mettre à jour `docs/roadmap.md` après chaque étape majeure (cocher ce qui est fait).
-- Commits courts en français, une fonctionnalité par branche.
+- Commits courts en français. Branches et merges selon `BRANCHING.md` (même modèle que senemap) : `feature/*` vers `develop` par PR, `release/*` et `hotfix/*` vers `main`, jamais de push direct sur `main` ou `develop`. La CI (typecheck, lint, build, audit, secrets) doit être verte.
