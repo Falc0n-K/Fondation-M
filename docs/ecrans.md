@@ -73,7 +73,7 @@
 | École : mes élèves | [EcoleEleves.dc.html](../design/maquettes/EcoleEleves.dc.html) | [voir](../design/screens/ecole__EcoleEleves.jpg) | 1440×900 | fait |
 | École : importer des élèves (CSV) | [EcoleImport.dc.html](../design/maquettes/EcoleImport.dc.html) | [voir](../design/screens/ecole__EcoleImport.jpg) | 1440×900 | fait |
 | École : réserver un rendez-vous | [EcoleReserver.dc.html](../design/maquettes/EcoleReserver.dc.html) | [voir](../design/screens/ecole__EcoleReserver.jpg) | 1440×900 | fait |
-| École : choisir les élèves et confirmer | [EcoleReserver2.dc.html](../design/maquettes/EcoleReserver2.dc.html) | [voir](../design/screens/ecole__EcoleReserver2.jpg) | 1440×900 |  |
+| École : choisir les élèves et confirmer | [EcoleReserver2.dc.html](../design/maquettes/EcoleReserver2.dc.html) | [voir](../design/screens/ecole__EcoleReserver2.jpg) | 1440×900 | fait |
 | École : rendez-vous et convocations | [EcoleRendezVous.dc.html](../design/maquettes/EcoleRendezVous.dc.html) | [voir](../design/screens/ecole__EcoleRendezVous.jpg) | 1440×900 |  |
 | École : annuler ou reprogrammer un rendez-vous | [EcoleAnnuler.dc.html](../design/maquettes/EcoleAnnuler.dc.html) | [voir](../design/screens/ecole__EcoleAnnuler.jpg) | 1440×900 |  |
 | École : suivi d'un élève | [EcoleSuiviEleve.dc.html](../design/maquettes/EcoleSuiviEleve.dc.html) | [voir](../design/screens/ecole__EcoleSuiviEleve.jpg) | 1440×900 |  |
