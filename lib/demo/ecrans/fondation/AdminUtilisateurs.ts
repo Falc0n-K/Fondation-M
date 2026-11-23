@@ -1,0 +1,68 @@
+// Données de démonstration de l'écran AdminUtilisateurs (maquette design/maquettes/AdminUtilisateurs.dc.html).
+export const AdminUtilisateurs = {
+  cards: [
+    {
+      lab: "Comptes actifs",
+      big: "186",
+      note: "5 universités, 38 tisseurs, 3 entreprises",
+      styleP: undefined,
+    },
+    {
+      lab: "À valider",
+      big: "6",
+      note: "Le plus ancien attend depuis 3 jours",
+      styleP: { color: "var(--accent)" },
+    },
+    { lab: "Signalements", big: "0", note: "Aucun contenu signalé", styleP: undefined },
+  ],
+  boutons: [
+    { presse: "true", bouton: "Tous les rôles" },
+    { presse: undefined, bouton: "Universités" },
+    { presse: undefined, bouton: "Tisseurs" },
+    { presse: undefined, bouton: "Entreprises" },
+    { presse: undefined, bouton: "Bailleurs" },
+    { presse: undefined, bouton: "Fondation" },
+  ],
+  lignes: [
+    {
+      classeAv: "m-av m-av--t ",
+      utilisateur: "AS",
+      utilisateur2: "Dr Aminata Sow",
+      utilisateur3: "Proposée par l'UGB",
+      role: "Tisseur de destin",
+      classeSt: "m-st m-alerte",
+      statut: "En validation",
+      derniereConnexion: "Jamais",
+    },
+    {
+      classeAv: "m-av m-av--j ",
+      utilisateur: "UT",
+      utilisateur2: "Ibou Thiam",
+      utilisateur3: "UIDT",
+      role: "Référent université",
+      classeSt: "m-st m-alerte",
+      statut: "En validation",
+      derniereConnexion: "Jamais",
+    },
+    {
+      classeAv: "m-av  ",
+      utilisateur: "BS",
+      utilisateur2: "Binta Sall",
+      utilisateur3: "Fonds Teranga",
+      role: "Bailleur",
+      classeSt: "m-st m-doux",
+      statut: "Invité",
+      derniereConnexion: "Jamais",
+    },
+    {
+      classeAv: "m-av m-av--t ",
+      utilisateur: "AD",
+      utilisateur2: "Awa Diop",
+      utilisateur3: "Fondation M",
+      role: "Coordination",
+      classeSt: "m-st m-ok",
+      statut: "Actif",
+      derniereConnexion: "Maintenant",
+    },
+  ],
+} as const;
