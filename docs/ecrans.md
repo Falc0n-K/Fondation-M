@@ -55,7 +55,7 @@
 
 | Écran | Fichier | Capture | Taille | Statut |
 | --- | --- | --- | --- | --- |
-| Accueil de l'intervenant | [IntAccueil.dc.html](../design/maquettes/IntAccueil.dc.html) | [voir](../design/screens/intervenant__IntAccueil.jpg) | 1440×900 |  |
+| Accueil de l'intervenant | [IntAccueil.dc.html](../design/maquettes/IntAccueil.dc.html) | [voir](../design/screens/intervenant__IntAccueil.jpg) | 1440×900 | fait |
 | Répondre à une proposition | [IntProposition.dc.html](../design/maquettes/IntProposition.dc.html) | [voir](../design/screens/intervenant__IntProposition.jpg) | 1440×900 |  |
 | Proposer une intervention | [IntProposer.dc.html](../design/maquettes/IntProposer.dc.html) | [voir](../design/screens/intervenant__IntProposer.jpg) | 1440×920 |  |
 | Mes sessions | [IntSessions.dc.html](../design/maquettes/IntSessions.dc.html) | [voir](../design/screens/intervenant__IntSessions.jpg) | 1440×900 |  |
