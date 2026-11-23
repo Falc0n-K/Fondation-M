@@ -140,7 +140,7 @@
 | Site : soutenir | [SiteSoutenir.dc.html](../design/maquettes/SiteSoutenir.dc.html) | [voir](../design/screens/site__SiteSoutenir.jpg) | 1440×4020 | fait |
 | Site : récits et actualités | [SiteActualites.dc.html](../design/maquettes/SiteActualites.dc.html) | [voir](../design/screens/site__SiteActualites.jpg) | 1440×3120 | fait |
 | Site : article | [SiteArticle.dc.html](../design/maquettes/SiteArticle.dc.html) | [voir](../design/screens/site__SiteArticle.jpg) | 1440×3120 | fait |
-| Site : questions fréquentes | [SiteFaq.dc.html](../design/maquettes/SiteFaq.dc.html) | [voir](../design/screens/site__SiteFaq.jpg) | 1440×2220 |  |
+| Site : questions fréquentes | [SiteFaq.dc.html](../design/maquettes/SiteFaq.dc.html) | [voir](../design/screens/site__SiteFaq.jpg) | 1440×2220 | fait |
 | Site : contact | [SiteContact.dc.html](../design/maquettes/SiteContact.dc.html) | [voir](../design/screens/site__SiteContact.jpg) | 1440×2220 |  |
 | Site : contact envoyé | [SiteContactMerci.dc.html](../design/maquettes/SiteContactMerci.dc.html) | [voir](../design/screens/site__SiteContactMerci.jpg) | 1440×2220 |  |
 | Site : mentions légales et confidentialité | [SiteLegal.dc.html](../design/maquettes/SiteLegal.dc.html) | [voir](../design/screens/site__SiteLegal.jpg) | 1440×2220 |  |
