@@ -43,7 +43,7 @@ cd Fondation-M
 claude
 ```
 
-Premier message suggéré : « Lis CLAUDE.md et docs/roadmap.md, propose la structure Next.js + Supabase du lot 1 (Socle) et attends ma validation avant d'installer quoi que ce soit. »
+Le guide complet, avec le premier message à envoyer et les commandes `/porter-ecran` et `/porter-espace`, est dans `docs/continuer-avec-claude-code.md`.
 
 ## Crédits
 
