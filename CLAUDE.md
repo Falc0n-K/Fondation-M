@@ -69,7 +69,7 @@ Commandes : `npm install`, `npm run dev`, `npm run build`, `npm run typecheck`.
 
 ## Plan de développement (résumé de docs/roadmap.md)
 
-0. Cadrage : trancher les 3 décisions ci-dessous
+0. Cadrage : trancher les décisions ci-dessous
 1. Socle : comptes, rôles, invitations par lien, activation, validation
 2. Annuaire et réservation : profils intervenants, créneaux, recherche, carte de proximité
 3. Élèves et convocations : ajout manuel, import CSV, assignation, convocation, rappel J-2
@@ -83,7 +83,7 @@ Commencer chaque lot par le modèle de données et les règles d'accès, puis le
 ## Décisions en attente (ne pas trancher sans Falcon)
 
 1. Rendez-vous réservés par les écoles ou sessions attribuées par la Fondation : les deux coexistent dans les maquettes, lequel est le cœur du MVP ?
-2. Universités seules dans le pilote, ou aussi collèges et lycées ?
+2. Tranché : universités et écoles (collèges et lycées) sont toutes deux dans le pilote.
 3. Élèves identifiés (mineurs, téléphone d'un parent) : base légale, consentement parental, durée de conservation. Hypothèse actuelle : présence nominative, avis anonymes.
 
 ## Conventions de travail

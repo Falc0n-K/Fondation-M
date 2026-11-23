@@ -65,7 +65,7 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
 ## Décisions à prendre
 
 - [ ] **Rendez-vous ou sessions.** Les parcours décrivent des rendez-vous réservés par l'école, les maquettes montrent aussi des sessions attribuées par la Fondation. Lequel est le cœur du MVP ?
-- [ ] **Universités ou écoles dans le pilote.** Le pilote cible les universités, les parcours École parlent d'élèves, de classes et de parents.
+- [x] **Universités ou écoles dans le pilote.** Décidé : universités et écoles (collèges et lycées) dans le pilote. La décision sur les données des élèves mineurs devient donc indispensable avant le lot 3.
 - [ ] **Élèves identifiés.** Mineurs avec téléphone d'un parent : base légale, consentement, durée de conservation. Hypothèse : présence nominative, avis anonymes.
 - [ ] Noms et droits des 4 rôles de l'équipe Fondation.
 - [ ] Bailleurs sur invitation uniquement ou inscription libre.
