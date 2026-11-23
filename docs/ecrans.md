@@ -39,7 +39,7 @@
 | Demande, étape 1 : votre université | [UnivDemande1.dc.html](../design/maquettes/UnivDemande1.dc.html) | [voir](../design/screens/universite__UnivDemande1.jpg) | 1440×900 | fait |
 | Demande, étape 3 : l'intervenant | [UnivDemande3.dc.html](../design/maquettes/UnivDemande3.dc.html) | [voir](../design/screens/universite__UnivDemande3.jpg) | 1440×980 | fait |
 | Demande, étape 4 : envoi | [UnivDemande4.dc.html](../design/maquettes/UnivDemande4.dc.html) | [voir](../design/screens/universite__UnivDemande4.jpg) | 1440×900 | fait |
-| Demande envoyée | [UnivConfirmation.dc.html](../design/maquettes/UnivConfirmation.dc.html) | [voir](../design/screens/universite__UnivConfirmation.jpg) | 1440×900 |  |
+| Demande envoyée | [UnivConfirmation.dc.html](../design/maquettes/UnivConfirmation.dc.html) | [voir](../design/screens/universite__UnivConfirmation.jpg) | 1440×900 | fait |
 | Catalogue des intervenants | [UnivCatalogue.dc.html](../design/maquettes/UnivCatalogue.dc.html) | [voir](../design/screens/universite__UnivCatalogue.jpg) | 1440×900 |  |
 | Suivi d'une demande | [UnivDemandeDetail.dc.html](../design/maquettes/UnivDemandeDetail.dc.html) | [voir](../design/screens/universite__UnivDemandeDetail.jpg) | 1440×900 | fait |
 | QR code à projeter | [UnivQR.dc.html](../design/maquettes/UnivQR.dc.html) | [voir](../design/screens/universite__UnivQR.jpg) | 1440×900 |  |
