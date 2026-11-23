@@ -41,7 +41,7 @@
 | Demande, étape 4 : envoi | [UnivDemande4.dc.html](../design/maquettes/UnivDemande4.dc.html) | [voir](../design/screens/universite__UnivDemande4.jpg) | 1440×900 |  |
 | Demande envoyée | [UnivConfirmation.dc.html](../design/maquettes/UnivConfirmation.dc.html) | [voir](../design/screens/universite__UnivConfirmation.jpg) | 1440×900 |  |
 | Catalogue des intervenants | [UnivCatalogue.dc.html](../design/maquettes/UnivCatalogue.dc.html) | [voir](../design/screens/universite__UnivCatalogue.jpg) | 1440×900 |  |
-| Suivi d'une demande | [UnivDemandeDetail.dc.html](../design/maquettes/UnivDemandeDetail.dc.html) | [voir](../design/screens/universite__UnivDemandeDetail.jpg) | 1440×900 |  |
+| Suivi d'une demande | [UnivDemandeDetail.dc.html](../design/maquettes/UnivDemandeDetail.dc.html) | [voir](../design/screens/universite__UnivDemandeDetail.jpg) | 1440×900 | fait |
 | QR code à projeter | [UnivQR.dc.html](../design/maquettes/UnivQR.dc.html) | [voir](../design/screens/universite__UnivQR.jpg) | 1440×900 |  |
 | Bilan d'une session | [UnivBilan.dc.html](../design/maquettes/UnivBilan.dc.html) | [voir](../design/screens/universite__UnivBilan.jpg) | 1440×900 |  |
 | Feuille de présence (mobile) | [UnivPresence.dc.html](../design/maquettes/UnivPresence.dc.html) | [voir](../design/screens/universite__UnivPresence.jpg) | 390×844 |  |
