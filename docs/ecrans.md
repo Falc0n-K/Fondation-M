@@ -126,7 +126,7 @@
 
 | Écran | Fichier | Capture | Taille | Statut |
 | --- | --- | --- | --- | --- |
-| Entreprise (bêta) : proposer un collaborateur | [EntrepriseProposer.dc.html](../design/maquettes/EntrepriseProposer.dc.html) | [voir](../design/screens/entreprise__EntrepriseProposer.jpg) | 1440×1160 |  |
+| Entreprise (bêta) : proposer un collaborateur | [EntrepriseProposer.dc.html](../design/maquettes/EntrepriseProposer.dc.html) | [voir](../design/screens/entreprise__EntrepriseProposer.jpg) | 1440×1160 | fait |
 | Entreprise (bêta) : accueil | [EntrepriseAccueil.dc.html](../design/maquettes/EntrepriseAccueil.dc.html) | [voir](../design/screens/entreprise__EntrepriseAccueil.jpg) | 1440×1020 | fait |
 
 ## Site vitrine
