@@ -135,7 +135,7 @@
 | --- | --- | --- | --- | --- |
 | Site : accueil | [SiteAccueil.dc.html](../design/maquettes/SiteAccueil.dc.html) | [voir](../design/screens/site__SiteAccueil.jpg) | 1440×8520 | fait |
 | Site : la Fondation | [SiteFondation.dc.html](../design/maquettes/SiteFondation.dc.html) | [voir](../design/screens/site__SiteFondation.jpg) | 1440×6720 | fait |
-| Site : universités | [SiteUniversites.dc.html](../design/maquettes/SiteUniversites.dc.html) | [voir](../design/screens/site__SiteUniversites.jpg) | 1440×4920 |  |
+| Site : universités | [SiteUniversites.dc.html](../design/maquettes/SiteUniversites.dc.html) | [voir](../design/screens/site__SiteUniversites.jpg) | 1440×4920 | fait |
 | Site : devenir tisseur de destin | [SiteIntervenant.dc.html](../design/maquettes/SiteIntervenant.dc.html) | [voir](../design/screens/site__SiteIntervenant.jpg) | 1440×4920 |  |
 | Site : soutenir | [SiteSoutenir.dc.html](../design/maquettes/SiteSoutenir.dc.html) | [voir](../design/screens/site__SiteSoutenir.jpg) | 1440×4020 |  |
 | Site : récits et actualités | [SiteActualites.dc.html](../design/maquettes/SiteActualites.dc.html) | [voir](../design/screens/site__SiteActualites.jpg) | 1440×3120 |  |
