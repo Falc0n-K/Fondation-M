@@ -4,6 +4,10 @@ Les versions suivent le modèle de `BRANCHING.md` : chaque release passe de `dev
 
 ## [Non publié]
 
+## [0.1.0] - 2026-11-23
+
+Première version : prototype complet en données de démonstration, sans base de données.
+
 ### Ajouté
 - Application Next.js (App Router, TypeScript, Tailwind CSS 4) et design system Astre.
 - Les 102 écrans maquettés, en données de démonstration : espaces Fondation, université, intervenant, école, bailleur et entreprise, parcours étudiant mobile, inscription et activation, site vitrine (desktop et mobile).
