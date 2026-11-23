@@ -145,6 +145,6 @@
 | Site : contact envoyé | [SiteContactMerci.dc.html](../design/maquettes/SiteContactMerci.dc.html) | [voir](../design/screens/site__SiteContactMerci.jpg) | 1440×2220 | fait |
 | Site : mentions légales et confidentialité | [SiteLegal.dc.html](../design/maquettes/SiteLegal.dc.html) | [voir](../design/screens/site__SiteLegal.jpg) | 1440×2220 | fait |
 | Site : accueil (mobile) | [SiteAccueilMobile.dc.html](../design/maquettes/SiteAccueilMobile.dc.html) | [voir](../design/screens/site__SiteAccueilMobile.jpg) | 390×7272 | fait |
-| Site : la Fondation (mobile) | [SiteFondationMobile.dc.html](../design/maquettes/SiteFondationMobile.dc.html) | [voir](../design/screens/site__SiteFondationMobile.jpg) | 390×4740 |  |
+| Site : la Fondation (mobile) | [SiteFondationMobile.dc.html](../design/maquettes/SiteFondationMobile.dc.html) | [voir](../design/screens/site__SiteFondationMobile.jpg) | 390×4740 | fait |
 | Site : devenir tisseur (mobile) | [SiteIntervenantMobile.dc.html](../design/maquettes/SiteIntervenantMobile.dc.html) | [voir](../design/screens/site__SiteIntervenantMobile.jpg) | 390×3052 |  |
 | Site : contact (mobile) | [SiteContactMobile.dc.html](../design/maquettes/SiteContactMobile.dc.html) | [voir](../design/screens/site__SiteContactMobile.jpg) | 390×2208 |  |
