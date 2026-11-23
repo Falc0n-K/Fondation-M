@@ -138,7 +138,7 @@
 | Site : universités | [SiteUniversites.dc.html](../design/maquettes/SiteUniversites.dc.html) | [voir](../design/screens/site__SiteUniversites.jpg) | 1440×4920 | fait |
 | Site : devenir tisseur de destin | [SiteIntervenant.dc.html](../design/maquettes/SiteIntervenant.dc.html) | [voir](../design/screens/site__SiteIntervenant.jpg) | 1440×4920 | fait |
 | Site : soutenir | [SiteSoutenir.dc.html](../design/maquettes/SiteSoutenir.dc.html) | [voir](../design/screens/site__SiteSoutenir.jpg) | 1440×4020 | fait |
-| Site : récits et actualités | [SiteActualites.dc.html](../design/maquettes/SiteActualites.dc.html) | [voir](../design/screens/site__SiteActualites.jpg) | 1440×3120 |  |
+| Site : récits et actualités | [SiteActualites.dc.html](../design/maquettes/SiteActualites.dc.html) | [voir](../design/screens/site__SiteActualites.jpg) | 1440×3120 | fait |
 | Site : article | [SiteArticle.dc.html](../design/maquettes/SiteArticle.dc.html) | [voir](../design/screens/site__SiteArticle.jpg) | 1440×3120 |  |
 | Site : questions fréquentes | [SiteFaq.dc.html](../design/maquettes/SiteFaq.dc.html) | [voir](../design/screens/site__SiteFaq.jpg) | 1440×2220 |  |
 | Site : contact | [SiteContact.dc.html](../design/maquettes/SiteContact.dc.html) | [voir](../design/screens/site__SiteContact.jpg) | 1440×2220 |  |
