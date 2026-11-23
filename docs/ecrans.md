@@ -22,7 +22,7 @@
 | Fondation : créer une session | [SessionNouvelle.dc.html](../design/maquettes/SessionNouvelle.dc.html) | [voir](../design/screens/fondation__SessionNouvelle.jpg) | 1440×1500 | fait |
 | Fondation : notifications | [NotifFondation.dc.html](../design/maquettes/NotifFondation.dc.html) | [voir](../design/screens/fondation__NotifFondation.jpg) | 1440×1100 | fait |
 | Fondation : administration, utilisateurs | [AdminUtilisateurs.dc.html](../design/maquettes/AdminUtilisateurs.dc.html) | [voir](../design/screens/fondation__AdminUtilisateurs.jpg) | 1440×1160 | fait |
-| Fondation : administration, paramètres | [AdminParametres.dc.html](../design/maquettes/AdminParametres.dc.html) | [voir](../design/screens/fondation__AdminParametres.jpg) | 1440×1160 |  |
+| Fondation : administration, paramètres | [AdminParametres.dc.html](../design/maquettes/AdminParametres.dc.html) | [voir](../design/screens/fondation__AdminParametres.jpg) | 1440×1160 | fait |
 | Fondation : assistant | [AssistantFondation.dc.html](../design/maquettes/AssistantFondation.dc.html) | [voir](../design/screens/fondation__AssistantFondation.jpg) | 1440×940 |  |
 | Fondation : inviter un établissement | [InviterEcole.dc.html](../design/maquettes/InviterEcole.dc.html) | [voir](../design/screens/fondation__InviterEcole.jpg) | 1440×920 | fait |
 | Fondation : administration, validations | [AdminValidations.dc.html](../design/maquettes/AdminValidations.dc.html) | [voir](../design/screens/fondation__AdminValidations.jpg) | 1440×900 |  |
