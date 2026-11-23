@@ -57,10 +57,11 @@ Décidé le 23 novembre 2026 : **Next.js (App Router, TypeScript) + Tailwind CSS
 Organisation du code :
 - `app/astre.css` : styles repris tels quels des maquettes (classes `m-*` pour les espaces connectés, `a-*` pour connexion et inscription, `ea-*` pour l'accueil école). Réutiliser ces classes pour rester fidèle aux maquettes ; ajouter les styles d'un nouvel écran en les reprenant de son fichier `.dc.html`.
 - `app/globals.css` : tokens Astre exposés à Tailwind (`bg-terracotta`, `text-indigo-nuit`, `font-display`…).
-- `lib/data.ts` : seul point d'accès aux données. Aujourd'hui il lit `lib/demo/donnees.ts` ; avec Supabase, seules ces fonctions changeront.
-- `lib/navigation.ts` : menus par espace et capture de référence de chaque route.
-- `components/` : `AppShell` (sidebar et barre du haut), `Sidebar`, `Icon`, `EcranAVenir`.
-- Routes : `/connexion`, `/fondation`, `/ecole`. Les autres entrées des menus affichent « Cet écran arrive bientôt » via les routes `[...ecran]`.
+- `lib/data.ts` : seul point d'accès aux données. Il lit `lib/demo/donnees.ts` (personas, intervenants) et `lib/demo/ecrans/<espace>/<Ecran>.ts` (listes de chaque écran, via `getEcran("Ecran")`). Avec Supabase, seules ces fonctions changeront.
+- `lib/navigation.ts` : menus des six espaces connectés.
+- `components/` : `AppShell` et `EspaceLayout` (coque des espaces), `Sidebar`, `Icon`, `EcranAVenir` (Aide, Paramètres), `site.tsx` (en-tête et pied du site, desktop et mobile), `vivant.tsx` (petites interactions des maquettes : onglets, filtres, notes, dépôt de photo, bannière cookies).
+- Routes : les 102 écrans sont développés. Espaces connectés sous `app/(espaces)/` (`/fondation`, `/universite`, `/intervenant`, `/ecole`, `/bailleur`, `/entreprise`), étudiant mobile sous `/etudiant`, inscription et activation sous `/inscription`, `/activer`, `/invitation`, site vitrine sous `app/(site)/`. Chaque page indique sa capture de référence en commentaire.
+- Site vitrine : les pages qui ont une maquette mobile affichent sa version courte sous 600 px (classes `s-vue-desk` et `s-vue-mob`).
 
 Rôles à prévoir : `fondation_admin`, `fondation_coordination`, `fondation_intervenants`, `fondation_impact`, `universite`, `ecole`, `intervenant`, `bailleur` (bêta), `entreprise` (bêta). L'étudiant n'a pas de compte (accès par lien ou QR code de session).
 
