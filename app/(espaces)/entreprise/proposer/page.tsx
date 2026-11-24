@@ -1,0 +1,135 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getEcran } from "@/lib/data";
+
+export const metadata: Metadata = { title: "Entreprise : proposer un collaborateur" };
+
+// Maquette de référence : design/screens/entreprise__EntrepriseProposer.jpg
+export default async function EntrepriseProposer() {
+  const d = await getEcran("EntrepriseProposer");
+  return (
+    <>
+      <header className="m-head">
+        <div>
+          <p className="m-eye">Mettre vos talents au service des jeunes</p>
+          <h1 className="m-h1">Proposer un collaborateur</h1>
+          <p className="m-sous">
+            Vos collaborateurs ont des métiers qui font rêver. Proposez ceux qui ont envie de transmettre.
+          </p>
+        </div>
+        <div className="m-btns">
+          <Link href="/entreprise" className="m-btn">
+            Annuler
+          </Link>
+          <Link href="/entreprise" className="m-btn m-btn--accent">
+            Envoyer à la Fondation
+          </Link>
+        </div>
+      </header>
+      <div className="f-wrap">
+        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+          <section className="f-sec">
+            <h2>Qui proposez-vous&nbsp;?</h2>
+            <div className="f-2">
+              <div className="m-champ">
+                <label>Prénom et nom</label>
+                <input className="m-in" type="text" defaultValue="Dr Aminata Sow" />
+              </div>
+              <div className="m-champ">
+                <label>Métier</label>
+                <input className="m-in" type="text" defaultValue="Médecin généraliste" />
+              </div>
+            </div>
+            <div className="f-2">
+              <div className="m-champ">
+                <label>E-mail</label>
+                <input className="m-in" type="email" defaultValue="aminata.sow@mail.com" />
+              </div>
+              <div className="m-champ">
+                <label>Téléphone</label>
+                <input className="m-in" type="tel" defaultValue="+221 77 000 00 00" />
+              </div>
+            </div>
+            <div className="f-2">
+              <div className="m-champ">
+                <label>Ville</label>
+                <input className="m-in" type="text" defaultValue="Saint-Louis" />
+              </div>
+              <div className="m-champ">
+                <label>Années d'expérience</label>
+                <select className="m-in">
+                  <option>10 à 15 ans</option>
+                  <option>5 à 10 ans</option>
+                  <option>Plus de 15 ans</option>
+                </select>
+              </div>
+            </div>
+          </section>
+          <section className="f-sec">
+            <h2>Pourquoi cette personne&nbsp;?</h2>
+            <div className="m-champ">
+              <label>Son lien avec vous</label>
+              <select className="m-in">
+                <option>Collaborateur volontaire</option>
+                <option>Programme d'engagement de l'entreprise</option>
+                <option>Alternant ou jeune diplômé</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div className="m-champ">
+              <label>Thèmes qu'elle peut aborder</label>
+              <div className="m-pills">
+                {d.boutons.map((x, i) => (
+                  <button key={i} aria-pressed={x.presse}>
+                    {x.bouton}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="m-champ">
+              <label>Ce qu'elle apporterait aux étudiants</label>
+              <textarea
+                className="m-in"
+                defaultValue="Ancienne étudiante de l'UGB, elle a ouvert son cabinet à 30 ans. Son parcours parle aux étudiants en santé."
+              />
+            </div>
+          </section>
+          <section className="f-sec">
+            <h2>Son accord</h2>
+            <label className="m-check" style={{ border: "0" }}>
+              <input type="checkbox" defaultChecked />
+              <span>Cette personne a accepté d'être contactée par la Fondation M.</span>
+            </label>
+            <p className="m-aide">
+              L'intervention reste bénévole et se fait sur le temps convenu avec votre entreprise.
+            </p>
+          </section>
+        </div>
+        <aside className="f-aside">
+          <div className="m-card" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+            <p className="m-lab">Ce qui se passe ensuite</p>
+            <ol className="p-tl">
+              {d.elements.map((x, i) => (
+                <li key={i}>
+                  <b>{x.titre}</b>
+                  <small>{x.detail}</small>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="m-card" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+            <p className="m-lab">Vos propositions</p>
+            <div className="m-ligne">
+              <p className="m-n">Dr Aminata Sow</p>
+              <p className="m-s m-ok">Validée</p>
+            </div>
+            <div className="m-ligne">
+              <p className="m-n">Ibrahima Gaye</p>
+              <p className="m-s m-doux">En échange</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </>
+  );
+}

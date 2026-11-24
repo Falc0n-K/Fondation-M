@@ -5,6 +5,10 @@ Plateforme qui relie des jeunes à des professionnels engagés pour les aider à
 ## Contenu du dépôt
 
 ```
+app/                      application Next.js (routes, styles Astre)
+components/               coque des espaces, menu, icônes
+lib/                      données (démo pour l'instant), navigation, types
+public/images/            photos utilisées par l'application
 CLAUDE.md                 contexte pour Claude Code (à lire en premier)
 docs/
   roadmap.md              plan de développement, décisions en attente
@@ -22,6 +26,15 @@ design/
 
 Ouvrir une capture dans `design/screens/`, ou un fichier `design/maquettes/*.dc.html` dans un navigateur. La maquette interactive complète est aussi publiée sur claude.ai (lien privé de Falcon).
 
+## Lancer l'application
+
+```bash
+npm install
+npm run dev
+```
+
+Puis ouvrir http://localhost:3000 : la page de connexion propose d'entrer dans l'espace Fondation ou École (données de démonstration).
+
 ## Démarrer le développement avec Claude Code
 
 ```bash
@@ -30,7 +43,11 @@ cd Fondation-M
 claude
 ```
 
-Premier message suggéré : « Lis CLAUDE.md et docs/roadmap.md, propose la structure Next.js + Supabase du lot 1 (Socle) et attends ma validation avant d'installer quoi que ce soit. »
+Le guide complet, avec le premier message à envoyer et les commandes `/porter-ecran` et `/porter-espace`, est dans `docs/continuer-avec-claude-code.md`.
+
+## Branches et déploiement
+
+Modèle `main` (production), `develop` (préproduction), `feature/*`, `release/*`, `hotfix/*`, décrit dans `BRANCHING.md`. La CI tourne sur chaque pull request vers `develop` et `main`.
 
 ## Crédits
 

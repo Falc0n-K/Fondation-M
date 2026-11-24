@@ -1,0 +1,66 @@
+name: CI
+
+# Contrôles lancés sur chaque pull request vers develop ou main, et sur chaque
+# push de ces deux branches (voir BRANCHING.md). Même découpage que senemap :
+# qualité du code d'un côté, audit des dépendances de l'autre.
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  schedule:
+    # Chaque lundi à 08:00 UTC, pour voir les nouveaux avis de sécurité
+    - cron: '0 8 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  qualite:
+    name: Typage, lint et build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Installation
+        run: npm ci
+
+      - name: Typage TypeScript
+        run: npm run typecheck
+
+      - name: ESLint
+        run: npm run lint
+
+      # Le build Next.js vérifie aussi que chaque route se génère. Les polices
+      # Google (next/font) sont téléchargées pendant le build.
+      - name: Build
+        run: npm run build
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Installation
+        run: npm ci
+
+      # Bloquant : ce qui est livré aux utilisateurs.
+      - name: npm audit, dépendances de production (high + critical)
+        run: npm audit --omit=dev --audit-level=high
+
+      # Informatif : l'outillage de développement reste visible sans arrêter la chaîne.
+      - name: npm audit, outillage (informatif)
+        continue-on-error: true
+        run: npm audit --audit-level=high
