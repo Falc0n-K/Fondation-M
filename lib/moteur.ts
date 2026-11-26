@@ -359,5 +359,42 @@ export function indicateurs(m: Monde) {
   };
 }
 
+/** Indicateurs de qualité et de fonctionnement (écran Impact). */
+export function indicateursDetail(m: Monde) {
+  const tenues = sessionsDuTrimestre(m).filter(sessionTenue);
+  const avis = avisRecus(tenues);
+  const moy = (f: (s: Session) => number) => (avis ? tenues.reduce((a, s) => a + f(s) * nbAvis(s), 0) / avis : 0);
+  const propositions = m.demandes.flatMap((d) => d.historique.filter((h) => h.statut === "proposee"));
+  const acceptations = m.demandes.flatMap((d) => d.historique.filter((h) => h.statut === "a_confirmer"));
+  const prises = m.demandes
+    .map((d) => {
+      const p = d.historique.find((h) => h.statut === "en_recherche");
+      return p ? (versMs(p.quand) - versMs(d.recueLe)) / 3600_000 : null;
+    })
+    .filter((x): x is number => x !== null);
+  const parTisseur = new Map<string, number>();
+  for (const s of tenues) if (s.tisseurId) parTisseur.set(s.tisseurId, (parTisseur.get(s.tisseurId) ?? 0) + 1);
+  const parEtab = new Map<string, number>();
+  for (const s of tenues) parEtab.set(s.etablissementId, (parEtab.get(s.etablissementId) ?? 0) + s.presents);
+  const parDomaine = new Map<Domaine, number>();
+  for (const s of tenues) {
+    const d = demande(m, s.demandeId);
+    if (d) parDomaine.set(d.domaine, (parDomaine.get(d.domaine) ?? 0) + 1);
+  }
+  return {
+    avant: moy((s) => s.avant),
+    apres: moy((s) => s.apres),
+    etape: avis ? tenues.reduce((a, s) => a + s.etapeDefinie, 0) / avis : 0,
+    recommandation: avis ? tenues.reduce((a, s) => a + s.recommandent, 0) / avis : 0,
+    heures: tenues.reduce((a, s) => a + (versMs(s.fin) - versMs(s.debut)) / 3600_000, 0),
+    acceptation: propositions.length ? acceptations.length / propositions.length : 0,
+    fidelite: parTisseur.size ? [...parTisseur.values()].filter((n) => n >= 2).length / parTisseur.size : 0,
+    delaiPriseEnCharge: prises.length ? prises.reduce((a, b) => a + b, 0) / prises.length : 0,
+    regions: new Set(tenues.map((s) => etablissement(m, s.etablissementId).ville)).size,
+    parEtab: [...parEtab.entries()].map(([id, n]) => ({ etab: etablissement(m, id), n })).sort((a, b) => b.n - a.n),
+    parDomaine: [...parDomaine.entries()].map(([d, n]) => ({ domaine: d, n })).sort((a, b) => b.n - a.n),
+  };
+}
+
 export const pct = (x: number) => `${Math.round(x * 100)} %`;
 export const note1 = (x: number) => x.toFixed(1).replace(".", ",");

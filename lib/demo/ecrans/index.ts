@@ -14,19 +14,12 @@ import { EntrepriseProposer } from "./entreprise/EntrepriseProposer";
 import { Evaluation2 } from "./etudiant/Evaluation2";
 import { AdminParametres } from "./fondation/AdminParametres";
 import { AdminUtilisateurs } from "./fondation/AdminUtilisateurs";
-import { AdminValidations } from "./fondation/AdminValidations";
 import { AssistantFondation } from "./fondation/AssistantFondation";
-import { Equipe } from "./fondation/Equipe";
-import { Evaluations } from "./fondation/Evaluations";
 import { FondationBailleurs } from "./fondation/FondationBailleurs";
 import { Impact } from "./fondation/Impact";
-import { IntervenantFiche } from "./fondation/IntervenantFiche";
-import { Intervenants } from "./fondation/Intervenants";
 import { InviterEcole } from "./fondation/InviterEcole";
 import { RapportGenerer } from "./fondation/RapportGenerer";
 import { SessionNouvelle } from "./fondation/SessionNouvelle";
-import { Sessions } from "./fondation/Sessions";
-import { Universites } from "./fondation/Universites";
 import { IntAccueil } from "./intervenant/IntAccueil";
 import { IntPartager } from "./intervenant/IntPartager";
 import { IntProfil } from "./intervenant/IntProfil";
@@ -87,19 +80,12 @@ export const ecrans = {
   Evaluation2,
   AdminParametres,
   AdminUtilisateurs,
-  AdminValidations,
   AssistantFondation,
-  Equipe,
-  Evaluations,
   FondationBailleurs,
   Impact,
-  IntervenantFiche,
-  Intervenants,
   InviterEcole,
   RapportGenerer,
   SessionNouvelle,
-  Sessions,
-  Universites,
   IntAccueil,
   IntPartager,
   IntProfil,

@@ -147,7 +147,7 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
         m.sessions.push({
           id: `s${d.id}`, demandeId: d.id, etablissementId: d.etablissementId, tisseurId: d.tisseurId, theme: d.theme,
           debut: d.date, fin: d.fin, lieu: d.lieu, public: d.public, inscrits: e.type === "universite" ? 0 : d.places,
-          presents: 0, notes: [0, 0, 0, 0, 0], mineurs: e.type !== "universite",
+          presents: 0, notes: [0, 0, 0, 0, 0], mineurs: e.type !== "universite", avant: 0, apres: 0, etapeDefinie: 0, recommandent: 0,
         });
       journal(m, ref.affichage, `a confirmé le créneau de la demande ${d.id}`, quand);
       notifier(m, {

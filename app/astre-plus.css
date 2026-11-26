@@ -162,3 +162,22 @@ img.m-av{display:block}
 .s-bandeau-demo{margin:0;background:#fffdb4;color:#23003f;text-align:center;font:600 13px/1.4 var(--font-hanken),sans-serif;padding:6px 16px;border-bottom:1px solid #e4dccb}
 .s-lien-bouton{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 .s-lien-bouton:focus-visible{outline:3px solid #fffdb4;outline-offset:2px}
+.m-matrice th[scope=row]{text-align:left;font-weight:700;min-width:200px}
+.m-matrice td{text-align:center}
+.m-user .m-av{color:var(--ink)}
+@media (max-width:767px){.m-matrice th[scope=row]{min-width:0}}
+.m-option{width:100%;background:none;border:0;border-top:1px solid var(--line);font:inherit;color:inherit;cursor:pointer;padding:6px 8px;border-radius:10px;min-height:52px}
+.m-option[aria-selected="true"]{background:var(--tint)}
+.m-option:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+
+/* Agenda en semaine */
+.m-semaine{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.m-jour{background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:160px}
+.m-jour h3{font:700 13px var(--font-hanken),sans-serif;margin:0}
+.m-creneau{display:flex;flex-direction:column;gap:6px;border:1px solid #e4dccb;border-left:4px solid var(--ink);border-radius:12px;padding:10px;background:#f8f4ec}
+.m-creneau--vide{border-left-color:var(--accent);background:#fbe9e1}
+.m-creneau b{font-size:13px;line-height:17px}
+.m-creneau:hover{border-color:var(--ink)}
+.m-creneau:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (max-width:1100px){.m-semaine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.m-semaine{grid-template-columns:1fr}}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Onglets } from "@/components/onglets";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
@@ -40,28 +41,7 @@ export default async function AdminUtilisateurs() {
           </Link>
         </div>
       </header>
-      <div className="m-tabs" role="tablist">
-        <Link href="/fondation/administration" style={{ display: "inline-flex" }}>
-          <button role="tab" aria-selected="true">
-            Utilisateurs
-          </button>
-        </Link>
-        <Link href="/fondation/administration/validations" style={{ display: "inline-flex" }}>
-          <button role="tab" aria-selected="false">
-            Validations <i>4</i>
-          </button>
-        </Link>
-        <Link href="/fondation/administration/parametres" style={{ display: "inline-flex" }}>
-          <button role="tab" aria-selected="false">
-            Paramètres
-          </button>
-        </Link>
-        <Link href="/fondation/administration/parametres" style={{ display: "inline-flex" }}>
-          <button role="tab" aria-selected="false">
-            Journal d'activité
-          </button>
-        </Link>
-      </div>
+      <Onglets groupe="reglages" />
       <div className="ad-sys">
         {d.cards.map((x, i) => (
           <div key={i} className="m-card">

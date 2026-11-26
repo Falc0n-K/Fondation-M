@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Onglets } from "@/components/onglets";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
@@ -40,6 +41,7 @@ export default async function RapportGenerer() {
           </Link>
         </div>
       </header>
+      <Onglets groupe="impact" />
       <div className="x-2" style={{ gridTemplateColumns: "1fr 420px" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <section className="x-sec">

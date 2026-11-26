@@ -148,6 +148,13 @@ export type Session = {
   /** Répartition des notes des avis anonymes, de 1 à 5 étoiles */
   notes: [number, number, number, number, number];
   mineurs: boolean;
+  /** Écran 2 de l'avis : connaissance du métier avant et après (moyennes sur 5) */
+  avant: number;
+  apres: number;
+  /** Nombre d'avis qui choisissent une prochaine étape (stage, filière, contact) */
+  etapeDefinie: number;
+  /** Nombre d'avis qui recommanderaient la session à un ami */
+  recommandent: number;
   remerciement?: string;
 };
 
@@ -447,6 +454,17 @@ const profils: Record<string, [number, number, number]> = {
   omar: [0.56, 0.34, 0.08],
 };
 
+// Écran 2 de l'avis, déterministe : les sessions les mieux notées font le plus progresser.
+function ecran2(tisseurId: string, n: number) {
+  const [p5] = profils[tisseurId];
+  return {
+    avant: Math.round((1.8 + (1 - p5) * 1.5) * 10) / 10,
+    apres: Math.round((3.4 + p5 * 0.8) * 10) / 10,
+    etapeDefinie: Math.round(n * (0.55 + p5 * 0.22)),
+    recommandent: Math.round(n * (0.8 + p5 * 0.14)),
+  };
+}
+
 function repartition(tisseurId: string, n: number): [number, number, number, number, number] {
   const [p5, p4, p3] = profils[tisseurId];
   const c5 = Math.round(n * p5);
@@ -499,7 +517,7 @@ tenues.forEach(([etabId, tisseurId, theme, jour, h, presents, avis], i) => {
   });
   sessions.push({
     id: `s${id}`, demandeId: id, etablissementId: etabId, tisseurId, theme, debut, fin, lieu: etab.lieuHabituel,
-    public: publicS, inscrits, presents, notes: repartition(tisseurId, avis), mineurs,
+    public: publicS, inscrits, presents, notes: repartition(tisseurId, avis), mineurs, ...ecran2(tisseurId, avis),
   });
 });
 
@@ -544,6 +562,7 @@ aVenir.forEach(([etabId, tisseurId, theme, jour, h, places, publicS], k) => {
   sessions.push({
     id: `s${id}`, demandeId: id, etablissementId: etabId, tisseurId: tisseurId ?? undefined, theme, debut, fin,
     lieu: etab.lieuHabituel, public: publicS, inscrits: mineurs ? places : 0, presents: 0, notes: [0, 0, 0, 0, 0], mineurs,
+    avant: 0, apres: 0, etapeDefinie: 0, recommandent: 0,
   });
 });
 
