@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Étudiant : émargement (mobile)" };
+export const metadata: Metadata = { title: "Émargement" };
 
 // Maquette de référence : design/screens/etudiant__EtuEmargement.jpg
 export default async function EtuEmargement() {

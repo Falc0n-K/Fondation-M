@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Université : lien de la session pour les étudiants" };
+export const metadata: Metadata = { title: "Lien de la session pour les étudiants" };
 
 // Maquette de référence : design/screens/universite__UnivLienSession.jpg
 export default async function UnivLienSession() {

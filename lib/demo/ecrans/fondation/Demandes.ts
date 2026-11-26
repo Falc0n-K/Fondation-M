@@ -84,7 +84,7 @@ export const Demandes = {
     {
       classeAv: "m-av m-av--j ",
       demandeur: "LE",
-      demandeur2: "Lycée [exemple]",
+      demandeur2: "Lycée Les Manguiers",
       demandeur3: "Mme Lemare, Dakar",
       theme: "Les métiers de la naissance",
       type: "École vers Fondation",

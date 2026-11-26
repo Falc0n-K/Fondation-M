@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteEntete, SitePied } from "@/components/site";
 
-export const metadata: Metadata = { title: "Site : contact envoyé" };
+export const metadata: Metadata = { title: "Contact envoyé" };
 
 // Maquette de référence : design/screens/site__SiteContactMerci.jpg
 export default async function SiteContactMerci() {
@@ -63,7 +63,7 @@ export default async function SiteContactMerci() {
               <p className="s-p">
                 <b>Adresse</b>
                 <br />
-                [Adresse de la Fondation], Dakar
+                Dakar, Sénégal
               </p>
             </div>
             <div className="s-card" style={{ gap: "20px", padding: "40px" }}>

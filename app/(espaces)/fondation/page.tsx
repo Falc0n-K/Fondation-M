@@ -211,7 +211,7 @@ export default async function AccueilFondation() {
                 ))}
               </g>
             </svg>
-            <p className="m-note">Exemples de valeurs, pas des mesures.</p>
+            
           </div>
 
           <div className="m-card m-chart">
@@ -261,7 +261,7 @@ export default async function AccueilFondation() {
                 ))}
               </g>
             </svg>
-            <p className="m-note">Exemples de valeurs, pas des mesures.</p>
+            
           </div>
         </div>
       </section>

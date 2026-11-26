@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Entreprise : accueil" };
+export const metadata: Metadata = { title: "Accueil" };
 
 // Maquette de référence : design/screens/entreprise__EntrepriseAccueil.jpg
 export default async function EntrepriseAccueil() {
@@ -14,7 +14,7 @@ export default async function EntrepriseAccueil() {
           <p className="m-eye">Bienvenue</p>
           <h1 className="m-h1">Bonjour Fatou, merci de mettre vos talents au service des jeunes</h1>
           <p className="m-sous">
-            Teranga Digital (exemple). Vos collaborateurs ont déjà inspiré 255 étudiants cette année.
+            Teranga Digital. Vos collaborateurs ont déjà inspiré 255 étudiants cette année.
           </p>
         </div>
         <div className="m-btns">

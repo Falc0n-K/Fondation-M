@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Université : proposer un intervenant" };
+export const metadata: Metadata = { title: "Proposer un intervenant" };
 
 // Maquette de référence : design/screens/universite__ProposerIntervenant.jpg
 export default async function ProposerIntervenant() {

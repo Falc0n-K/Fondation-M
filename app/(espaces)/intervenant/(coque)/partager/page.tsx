@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Intervenant : partager mon impact" };
+export const metadata: Metadata = { title: "Partager mon impact" };
 
 // Maquette de référence : design/screens/intervenant__IntPartager.jpg
 export default async function IntPartager() {

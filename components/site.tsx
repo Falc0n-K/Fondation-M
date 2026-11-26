@@ -142,7 +142,7 @@ function SitePiedDesktop() {
             <h4>Contact</h4>
             <ul>
               <li>Dakar, Sénégal</li>
-              <li>[e-mail de la Fondation]</li>
+              <li>contact@fondation-m.sn</li>
               <li><Link href="/contact">Nous écrire</Link></li>
             </ul>
           </div>

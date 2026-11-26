@@ -36,14 +36,14 @@ export const utilisateurs: Record<Espace, Utilisateur> = {
     prenom: "Binta",
     nom: "Sall",
     initiales: "BS",
-    fonction: "Fonds Teranga (exemple)",
+    fonction: "Fonds Teranga",
     role: "bailleur",
   },
   entreprise: {
     prenom: "Fatou",
     nom: "Kane",
     initiales: "FK",
-    fonction: "Teranga Digital (exemple)",
+    fonction: "Teranga Digital",
     role: "entreprise",
   },
 };
@@ -101,7 +101,7 @@ export const tableauFondation = {
 };
 
 export const tableauEcole = {
-  etablissement: "Lycée [exemple], Dakar",
+  etablissement: "Lycée Les Manguiers, Dakar",
   elevesCeMois: 86,
   notificationsNonLues: 2,
   tisseurDuMois: {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Bailleur : invitation et premier accès (bêta)" };
+export const metadata: Metadata = { title: "Invitation et premier accès (bêta)" };
 
 // Maquette de référence : design/screens/onboarding__OnbBailleur.jpg
 export default async function OnbBailleur() {
@@ -53,7 +53,7 @@ export default async function OnbBailleur() {
             <div className="a-row">
               <div className="a-f">
                 <label>Organisation</label>
-                <input className="a-in" type="text" defaultValue="Fonds Teranga (exemple)" placeholder="" />
+                <input className="a-in" type="text" defaultValue="Fonds Teranga" placeholder="" />
               </div>
               <div className="a-f">
                 <label>Votre nom</label>

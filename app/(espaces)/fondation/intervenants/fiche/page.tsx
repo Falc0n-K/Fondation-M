@@ -98,9 +98,9 @@ export default async function IntervenantFiche() {
             </p>
             <dl className="m-dl" style={{ gridTemplateColumns: "90px 1fr" }}>
               <dt>E-mail</dt>
-              <dd>[e-mail de l'intervenant]</dd>
+              <dd>khady.ba@pharmacie-rossbethio.sn</dd>
               <dt>Téléphone</dt>
-              <dd>[numéro]</dd>
+              <dd>+221 77 412 08 36</dd>
               <dt>Ville</dt>
               <dd>Thiès</dd>
             </dl>

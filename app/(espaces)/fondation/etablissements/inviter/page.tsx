@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Fondation : inviter un établissement" };
+export const metadata: Metadata = { title: "Inviter un établissement" };
 
 // Maquette de référence : design/screens/fondation__InviterEcole.jpg
 export default async function InviterEcole() {
@@ -34,7 +34,7 @@ export default async function InviterEcole() {
             <div className="x-r2">
               <div className="m-champ">
                 <label>Nom</label>
-                <input className="m-in" type="text" defaultValue="Lycée [exemple], Dakar" />
+                <input className="m-in" type="text" defaultValue="Lycée Les Manguiers, Dakar" />
               </div>
               <div className="m-champ">
                 <label>Type</label>
@@ -54,7 +54,7 @@ export default async function InviterEcole() {
               </div>
               <div className="m-champ">
                 <label>Adresse</label>
-                <input className="m-in" type="text" defaultValue="[Adresse], Dakar" />
+                <input className="m-in" type="text" defaultValue="Route de la Corniche Ouest, Dakar" />
                 <p className="m-aide">Sert à proposer les intervenants les plus proches.</p>
               </div>
             </div>
@@ -107,11 +107,11 @@ export default async function InviterEcole() {
               Invitations en cours
             </p>
             <div className="m-ligne">
-              <p className="m-n">Lycée [exemple]</p>
+              <p className="m-n">Lycée Les Manguiers</p>
               <p className="m-s m-alerte">Profil à valider</p>
             </div>
             <div className="m-ligne">
-              <p className="m-n">Collège [exemple]</p>
+              <p className="m-n">Collège Les Filaos</p>
               <p className="m-s m-doux">Lien envoyé, J-5</p>
             </div>
           </div>

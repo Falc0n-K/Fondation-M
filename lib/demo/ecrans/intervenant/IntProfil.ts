@@ -15,7 +15,7 @@ export const IntProfil = {
   labs: [
     { classe: "m-lab", lab: "Coordonnées" },
     { classe: "m-aide", lab: "Connues de la Fondation seule." },
-    { classe: undefined, lab: "[e-mail]" },
-    { classe: undefined, lab: "[téléphone]" },
+    { classe: undefined, lab: "baila.diallo@cabinet-diallo.sn" },
+    { classe: undefined, lab: "+221 77 538 21 90" },
   ],
 } as const;

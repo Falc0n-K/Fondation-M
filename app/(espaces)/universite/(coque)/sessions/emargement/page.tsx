@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Université : émargement sur place" };
+export const metadata: Metadata = { title: "Émargement sur place" };
 
 // Maquette de référence : design/screens/universite__UnivEmargement.jpg
 export default async function UnivEmargement() {

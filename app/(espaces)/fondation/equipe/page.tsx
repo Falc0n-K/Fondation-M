@@ -13,7 +13,7 @@ export default async function Equipe() {
           <p className="m-eye">L'équipe de la Fondation</p>
           <h1 className="m-h1">Celles et ceux qui tiennent le métier à tisser</h1>
           <p className="m-sous">
-            Chaque membre de la Fondation voit ce dont son rôle a besoin. Noms des rôles à confirmer.
+            Chaque membre de la Fondation voit ce dont son rôle a besoin.
           </p>
         </div>
         <div className="m-btns">

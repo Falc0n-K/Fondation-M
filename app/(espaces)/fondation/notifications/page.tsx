@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Fondation : notifications" };
+export const metadata: Metadata = { title: "Notifications" };
 
 // Maquette de référence : design/screens/fondation__NotifFondation.jpg
 export default async function NotifFondation() {
@@ -49,7 +49,7 @@ export default async function NotifFondation() {
             </span>
             <div>
               <p>
-                <b>UGB</b> a envoyé une demande : métiers de la santé, 150 étudiants, 4 décembre.
+                <b>UGB</b> a envoyé une demande : métiers de la santé, 40 étudiants, 4 décembre.
               </p>
               <small>Il y a 12 min · réponse attendue sous 48 h</small>
               <Link href="/fondation/demandes/detail" className="m-btn m-btn--petit">

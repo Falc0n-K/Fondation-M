@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "École : activer son compte 2/3, profil de l'école" };
+export const metadata: Metadata = { title: "Activer son compte 2/3, profil de l'école" };
 
 // Maquette de référence : design/screens/onboarding__EcoleActiv2.jpg
 export default async function EcoleActiv2() {
@@ -50,7 +50,7 @@ export default async function EcoleActiv2() {
           <div className="a-row">
             <div className="a-f">
               <label>Établissement</label>
-              <input className="a-in" type="text" defaultValue="Lycée [exemple]" placeholder="" />
+              <input className="a-in" type="text" defaultValue="Lycée Les Manguiers" placeholder="" />
             </div>
             <div className="a-f">
               <label>Ville</label>

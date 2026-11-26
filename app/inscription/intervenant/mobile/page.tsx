@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Intervenant : premiers pas (mobile)" };
+export const metadata: Metadata = { title: "Premiers pas" };
 
 // Maquette de référence : design/screens/onboarding__OnbIntMobile.jpg
 export default async function OnbIntMobile() {

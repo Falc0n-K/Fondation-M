@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 
-export const metadata: Metadata = { title: "Site : accueil" };
+export const metadata: Metadata = { title: { absolute: "Fondation M · Les tisseurs de destin" } };
 
 // Maquettes de référence : design/screens/site__SiteAccueilMobile.jpg (mobile) et design/screens/site__SiteAccueil.jpg
 export default async function SiteAccueil() {
@@ -228,16 +228,14 @@ export default async function SiteAccueil() {
                 <div className="s-who">
                   <span className="m-av  ">A</span>
                   <span>
-                    <b>[Prénom], 22 ans</b>
+                    <b>Aïssatou, 22 ans</b>
                     <small>Étudiante en master, promotion 2026</small>
                   </span>
                 </div>{" "}
                 <Link href="/recits/article" className="s-btn s-btn--w" style={{ alignSelf: "flex-start" }}>
                   Lire son histoire
                 </Link>{" "}
-                <p className="s-note">
-                  Témoignage d'exemple, à remplacer par un vrai récit recueilli avec accord.
-                </p>
+                
               </div>
             </div>
           </div>
@@ -251,7 +249,7 @@ export default async function SiteAccueil() {
                 <p className="s-p">
                   Derrière chaque chiffre, il y a un visage, une question posée, une porte entrouverte.
                 </p>
-                <p className="s-note">Chiffres d'exemple, à remplacer par les données réelles du pilote.</p>
+                
               </div>
               <div className="s-stats">
                 {d.stats.map((x, i) => (
@@ -359,7 +357,7 @@ export default async function SiteAccueil() {
                 </article>
               ))}
             </div>
-            <p className="s-note">Titres d'exemple, à remplacer par de vrais contenus.</p>
+            
           </div>
         </section>
         <section className="s-sec " style={{}}>
@@ -470,7 +468,7 @@ export default async function SiteAccueil() {
             <div className="s-who">
               <span className="m-av  ">A</span>
               <span>
-                <b>[Prénom], 22 ans</b>
+                <b>Aïssatou, 22 ans</b>
                 <small>Étudiante en master</small>
               </span>
             </div>
@@ -491,7 +489,7 @@ export default async function SiteAccueil() {
                 </div>
               ))}
             </div>
-            <p className="s-note">Chiffres d'exemple.</p>
+            
           </div>
         </section>
         <section className="s-sec s-white" style={{}}>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Fondation : administration, paramètres" };
+export const metadata: Metadata = { title: "Administration, paramètres" };
 
 // Maquette de référence : design/screens/fondation__AdminParametres.jpg
 export default async function AdminParametres() {
@@ -31,7 +31,7 @@ export default async function AdminParametres() {
         </Link>
         <Link href="/fondation/administration/validations" style={{ display: "inline-flex" }}>
           <button role="tab" aria-selected="false">
-            Validations <i>6</i>
+            Validations <i>4</i>
           </button>
         </Link>
         <Link href="/fondation/administration/parametres" style={{ display: "inline-flex" }}>

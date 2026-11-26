@@ -7,8 +7,8 @@ export const BailleurProgramme = {
   ],
   labs2: [
     { classe: "m-lab", lab: "Budget utilisé" },
-    { classe: "m-big", lab: "[MONTANT]" },
-    { classe: "m-evol", lab: "Sur [BUDGET TOTAL]" },
+    { classe: "m-big", lab: "18,4 M FCFA" },
+    { classe: "m-evol", lab: "Sur 25 M FCFA engagés" },
   ],
   lignes: [
     {

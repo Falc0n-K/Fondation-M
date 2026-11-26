@@ -65,7 +65,7 @@ export default async function UnivAccueil() {
               </svg>
               En cours
             </span>
-            <b>2</b>
+            <b>3</b>
           </div>
         </div>
         <div className="m-card m-kpi2">

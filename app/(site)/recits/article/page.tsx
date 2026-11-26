@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 
-export const metadata: Metadata = { title: "Site : article" };
+export const metadata: Metadata = { title: "Article" };
 
 // Maquette de référence : design/screens/site__SiteArticle.jpg
 export default async function SiteArticle() {

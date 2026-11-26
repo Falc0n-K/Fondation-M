@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 
-export const metadata: Metadata = { title: "Site : universités" };
+export const metadata: Metadata = { title: "Universités" };
 
 // Maquette de référence : design/screens/site__SiteUniversites.jpg
 export default async function SiteUniversites() {
@@ -92,11 +92,11 @@ export default async function SiteUniversites() {
               <div className="s-who">
                 <span className="m-av m-av--t ">R</span>
                 <span>
-                  <b>[Nom du référent]</b>
+                  <b>Moussa Sarr</b>
                   <small>Université partenaire du pilote</small>
                 </span>
               </div>
-              <p className="s-note">Témoignage d'exemple, à remplacer.</p>
+              
             </div>
             <div className="s-stack" style={{ alignItems: "flex-start" }}>
               <h2 className="s-h2" style={{ fontSize: "34px", lineHeight: "40px" }}>

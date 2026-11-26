@@ -12,7 +12,7 @@ export const AdminParametres = {
     { texte: "Remerciement après la session" },
   ],
   switchs: [
-    { texte: "E-mail", detail: "Expéditeur : contact@[domaine]" },
+    { texte: "E-mail", detail: "Expéditeur : contact@fondation-m.sn" },
     { texte: "SMS", detail: "Rappels et codes de connexion" },
     { texte: "WhatsApp", detail: "Rappels de session" },
     { texte: "Assistant de la plateforme", detail: "Répond à partir des données de la plateforme" },

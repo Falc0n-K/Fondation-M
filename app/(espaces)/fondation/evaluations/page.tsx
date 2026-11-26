@@ -42,7 +42,7 @@ export default async function Evaluations() {
           <p className="m-big">
             4,6 <span style={{ fontSize: "18px", color: "var(--ink2)" }}>sur 5</span>
           </p>
-          <p className="m-evol">Sur 18 sessions ce trimestre</p>
+          <p className="m-evol">Sur 42 sessions ce trimestre</p>
         </div>
         <div className="m-card m-kpi2">
           {d.labs.map((x, i) => (

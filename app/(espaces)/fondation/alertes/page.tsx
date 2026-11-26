@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Fondation : alertes de supervision" };
+export const metadata: Metadata = { title: "Alertes de supervision" };
 
 // Maquette de référence : design/screens/fondation__Alertes.jpg
 export default async function Alertes() {
@@ -63,7 +63,7 @@ export default async function Alertes() {
             <b>Annulation tardive</b> : Mame Diarra Fall annule la rencontre « Métiers de la santé » du
             vendredi 4 décembre à l'UGB. Motif : urgence à la maternité.
           </p>
-          <small>Il y a 35 min · 150 étudiants inscrits · 29 h avant la session</small>
+          <small>Il y a 35 min · 40 étudiants inscrits · 29 h avant la session</small>
         </div>
         <div className="m-btns">
           <Link href="/fondation/demandes/proposer" className="m-btn m-btn--accent m-btn--petit">
@@ -93,7 +93,7 @@ export default async function Alertes() {
         </span>
         <div>
           <p>
-            <b>Créneau orphelin</b> : la session du Lycée [exemple] du mardi 8 décembre, 10 h, « Métiers du
+            <b>Créneau orphelin</b> : la session du Lycée Les Manguiers du mardi 8 décembre, 10 h, « Métiers du
             numérique ». L'intervenant s'est retiré.
           </p>
           <small>Depuis 2 jours · 24 élèves assignés</small>
@@ -162,7 +162,7 @@ export default async function Alertes() {
         <div>
           <p>
             <b>Élèves absents</b> : 6 élèves assignés n'ont pas émargé à la session de Rokhaya Gueye, Lycée
-            [exemple].
+            Les Manguiers.
           </p>
           <small>Hier · l'école est prévenue</small>
         </div>

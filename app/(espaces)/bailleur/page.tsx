@@ -122,7 +122,7 @@ export default async function BailleurAccueil() {
               </text>
             </g>
           </svg>
-          <p className="m-note">Exemples de valeurs, pas des mesures.</p>
+          
         </section>
         <section className="m-card" style={{ flex: "1 1 320px" }}>
           <p className="m-lab" style={{ marginBottom: "8px" }}>

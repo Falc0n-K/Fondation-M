@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Fondation : impact et indicateurs" };
+export const metadata: Metadata = { title: "Impact et indicateurs" };
 
 // Maquette de référence : design/screens/fondation__Impact.jpg
 export default async function Impact() {
@@ -14,8 +14,7 @@ export default async function Impact() {
           <p className="m-eye">Fil après fil</p>
           <h1 className="m-h1">Voici l'impact de notre travail sur la jeunesse</h1>
           <p className="m-sous">
-            Douze indicateurs, regroupés en quatre questions. Chiffres d'exemple, à remplacer par les données
-            du pilote.
+            Douze indicateurs, regroupés en quatre questions. Derrière chaque chiffre, des jeunes et des tisseurs.
           </p>
         </div>
         <div className="m-btns">
@@ -65,7 +64,7 @@ export default async function Impact() {
         <div className="m-card">
           <p className="m-lab">Sessions</p>
           <p className="m-big">42</p>
-          <small>Dans 5 universités et 4 régions</small>
+          <small>Dans 6 établissements et 4 régions</small>
         </div>
         <div className="m-card">
           <p className="m-lab">Heures données</p>
@@ -81,7 +80,7 @@ export default async function Impact() {
         <div className="m-card">
           <p className="m-lab">Note des intervenants</p>
           <p className="m-big">4,6 / 5</p>
-          <small>Sur 1 102 avis anonymes</small>
+          <small>Sur 744 avis anonymes</small>
         </div>
         <div className="m-card">
           <p className="m-lab">Gain de connaissance</p>

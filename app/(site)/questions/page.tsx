@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 
-export const metadata: Metadata = { title: "Site : questions fréquentes" };
+export const metadata: Metadata = { title: "Questions fréquentes" };
 
 // Maquette de référence : design/screens/site__SiteFaq.jpg
 export default async function SiteFaq() {

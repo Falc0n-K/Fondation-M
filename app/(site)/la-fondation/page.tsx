@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 
-export const metadata: Metadata = { title: "Site : la Fondation" };
+export const metadata: Metadata = { title: "La Fondation" };
 
 // Maquettes de référence : design/screens/site__SiteFondationMobile.jpg (mobile) et design/screens/site__SiteFondation.jpg
 export default async function SiteFondation() {
@@ -198,7 +198,7 @@ export default async function SiteFondation() {
                     </span>
                     <input type="file" accept="image/*" style={{ display: "none" }} />
                   </label>
-                  <b>[Nom]</b>
+                  <b>{x.nom}</b>
                   <span className="s-p" style={{ fontSize: "15px" }}>
                     {x.p}
                   </span>

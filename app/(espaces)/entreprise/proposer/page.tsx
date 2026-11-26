@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Entreprise : proposer un collaborateur" };
+export const metadata: Metadata = { title: "Proposer un collaborateur" };
 
 // Maquette de référence : design/screens/entreprise__EntrepriseProposer.jpg
 export default async function EntrepriseProposer() {

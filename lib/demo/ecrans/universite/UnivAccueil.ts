@@ -3,11 +3,11 @@ export const UnivAccueil = {
   labs: [
     { classe: "m-lab", lab: "Sessions cette année" },
     { classe: "m-big", lab: "6" },
-    { classe: "m-evol", lab: "Exemple de valeur" },
+    { classe: "m-evol", lab: "Dont 2 ce mois-ci" },
   ],
   labs2: [
     { classe: "m-lab", lab: "Étudiants présents (émargés)" },
-    { classe: "m-big", lab: "284" },
+    { classe: "m-big", lab: "371" },
     { classe: "m-evol", lab: "Note moyenne 4,6 sur 5" },
   ],
   lignes: [

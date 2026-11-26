@@ -21,7 +21,7 @@ En cas de conflit entre le PRD et les maquettes, les maquettes sont plus récent
 | Fondation (admin, coordination) | Équipe Fondation | `fondation__` |
 | Université | Référent·e université | `universite__` |
 | Intervenant (« tisseur ») | Baïla Diallo, juriste en droit social | `intervenant__` |
-| École | Mme Lemare, référente orientation, Lycée [exemple], Dakar | `ecole__` |
+| École | Mme Lemare, référente orientation, Lycée Les Manguiers, Dakar | `ecole__` |
 | Étudiant (mobile, sans compte) | Élève ou étudiant qui scanne un QR code | `etudiant__` |
 | Inscription et onboarding | Tous | `onboarding__` |
 | Bailleurs (bêta) | Financeur | `beta__` |

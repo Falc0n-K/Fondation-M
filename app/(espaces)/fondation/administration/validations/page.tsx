@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Fondation : administration, validations" };
+export const metadata: Metadata = { title: "Administration, validations" };
 
 // Maquette de référence : design/screens/fondation__AdminValidations.jpg
 export default async function AdminValidations() {
@@ -68,7 +68,7 @@ export default async function AdminValidations() {
         </span>
         <div className="x-who">
           <span>
-            <b>Lycée [exemple], Dakar</b>
+            <b>Lycée Les Manguiers, Dakar</b>
             <small>Mme Lemare, référente orientation · profil complété hier</small>
           </span>
         </div>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "École : activer son compte 3/3, validation" };
+export const metadata: Metadata = { title: "Activer son compte 3/3, validation" };
 
 // Maquette de référence : design/screens/onboarding__EcoleActiv3.jpg
 export default async function EcoleActiv3() {

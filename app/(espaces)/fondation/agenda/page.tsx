@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Fondation : agenda des sessions" };
+export const metadata: Metadata = { title: "Agenda des sessions" };
 
 // Maquette de référence : design/screens/fondation__Sessions.jpg
 export default async function Sessions() {

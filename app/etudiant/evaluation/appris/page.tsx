@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Étudiant : ce que j'ai appris (mobile)" };
+export const metadata: Metadata = { title: "Ce que j'ai appris" };
 
 // Maquette de référence : design/screens/etudiant__Evaluation2.jpg
 export default async function Evaluation2() {

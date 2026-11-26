@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 
-export const metadata: Metadata = { title: "Site : récits et actualités" };
+export const metadata: Metadata = { title: "Récits et actualités" };
 
 // Maquette de référence : design/screens/site__SiteActualites.jpg
 export default async function SiteActualites() {
@@ -115,7 +115,7 @@ export default async function SiteActualites() {
               </a>
             ))}
           </div>
-          <p className="s-note">Titres d'exemple, à remplacer par de vrais contenus.</p>
+          
           <div className="s-band">
             <div className="s-stack" style={{ gap: "12px" }}>
               <h2 className="s-h2" style={{ fontSize: "38px", lineHeight: "42px" }}>

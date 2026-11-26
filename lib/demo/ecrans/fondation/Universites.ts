@@ -3,7 +3,7 @@ export const Universites = {
   cards: [
     { lab: "Universités actives", classeP: "m-big", big: "5", evol: "Pilote 2026" },
     { lab: "À valider", classeP: "m-big m-alerte", big: "1", evol: "Inscription reçue hier" },
-    { lab: "Demandes cette année", classeP: "m-big", big: "64", evol: "Exemple de valeur" },
+    { lab: "Demandes cette année", classeP: "m-big", big: "64", evol: "+12 par rapport à 2025" },
   ],
   lignes: [
     {

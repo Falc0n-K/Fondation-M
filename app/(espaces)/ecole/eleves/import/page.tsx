@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "École : importer des élèves (CSV)" };
+export const metadata: Metadata = { title: "Importer des élèves" };
 
 // Maquette de référence : design/screens/ecole__EcoleImport.jpg
 export default async function EcoleImport() {

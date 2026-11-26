@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Étudiant : page de la session (mobile)" };
+export const metadata: Metadata = { title: "Page de la session" };
 
 // Maquette de référence : design/screens/etudiant__EtuSession.jpg
 export default async function EtuSession() {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "École : sessions et convocations" };
+export const metadata: Metadata = { title: "Sessions et convocations" };
 
 // Maquette de référence : design/screens/ecole__EcoleRendezVous.jpg
 export default async function EcoleRendezVous() {
@@ -137,7 +137,7 @@ export default async function EcoleRendezVous() {
           <p className="m-lab">La convocation envoyée aux élèves</p>
           <div className="rv-conv">
             <div className="rv-conv-h">
-              <small>Convocation · Lycée [exemple]</small>
+              <small>Convocation · Lycée Les Manguiers</small>
               <b>Jeudi 3 décembre, 10 h, salle polyvalente</b>
             </div>
             <div className="rv-conv-b">

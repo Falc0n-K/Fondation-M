@@ -2,7 +2,7 @@
 export const Evaluations = {
   labs: [
     { classe: "m-lab", lab: "Avis reçus" },
-    { classe: "m-big", lab: "612" },
+    { classe: "m-big", lab: "744" },
     { classe: "m-evol", lab: "Taux de réponse 58 %" },
   ],
   labs2: [

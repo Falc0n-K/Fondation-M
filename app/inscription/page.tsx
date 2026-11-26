@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Inscription : choisir son profil" };
+export const metadata: Metadata = { title: "Choisir son profil" };
 
 // Maquette de référence : design/screens/onboarding__InscChoix.jpg
 export default async function InscChoix() {

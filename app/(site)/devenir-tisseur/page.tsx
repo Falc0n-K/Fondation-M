@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 
-export const metadata: Metadata = { title: "Site : devenir tisseur de destin" };
+export const metadata: Metadata = { title: "Devenir tisseur de destin" };
 
 // Maquettes de référence : design/screens/site__SiteIntervenantMobile.jpg (mobile) et design/screens/site__SiteIntervenant.jpg
 export default async function SiteIntervenant() {
@@ -104,11 +104,11 @@ export default async function SiteIntervenant() {
                 <div className="s-who">
                   <span className="m-av m-av--j ">F</span>
                   <span>
-                    <b>[Nom de l'intervenante]</b>
-                    <small>Directrice, [entreprise]</small>
+                    <b>Rokhaya Gueye</b>
+                    <small>Directrice des ressources humaines, tisseuse depuis 2025</small>
                   </span>
                 </div>
-                <p className="s-note">Témoignage d'exemple, à remplacer.</p>
+                
               </div>
               <div className="s-faq">
                 {d.detailss.map((x, i) => (

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Université : notifications" };
+export const metadata: Metadata = { title: "Notifications" };
 
 // Maquette de référence : design/screens/universite__NotifUniv.jpg
 export default async function NotifUniv() {

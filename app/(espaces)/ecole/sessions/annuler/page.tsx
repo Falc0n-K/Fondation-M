@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "École : annuler ou reprogrammer une session" };
+export const metadata: Metadata = { title: "Annuler ou reprogrammer une session" };
 
 // Maquette de référence : design/screens/ecole__EcoleAnnuler.jpg
 export default async function EcoleAnnuler() {

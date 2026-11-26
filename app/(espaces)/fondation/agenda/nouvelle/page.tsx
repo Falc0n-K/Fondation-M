@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Fondation : créer une session" };
+export const metadata: Metadata = { title: "Créer une session" };
 
 // Maquette de référence : design/screens/fondation__SessionNouvelle.jpg
 export default async function SessionNouvelle() {

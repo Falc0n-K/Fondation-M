@@ -23,7 +23,7 @@ export const Impact = {
   hbars: [
     { texte: "UCAD", styleSpan: { width: "100%" }, titre: "412" },
     { texte: "UGB", styleSpan: { width: "90%" }, titre: "371" },
-    { texte: "Lycée [exemple]", styleSpan: { width: "52%" }, titre: "212" },
+    { texte: "Lycée Les Manguiers", styleSpan: { width: "52%" }, titre: "212" },
     { texte: "UADB", styleSpan: { width: "38%" }, titre: "156" },
     { texte: "UASZ", styleSpan: { width: "33%" }, titre: "133" },
   ],

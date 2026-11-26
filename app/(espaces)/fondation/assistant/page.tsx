@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Fondation : assistant" };
+export const metadata: Metadata = { title: "Assistant" };
 
 // Maquette de référence : design/screens/fondation__AssistantFondation.jpg
 export default async function AssistantFondation() {
@@ -72,7 +72,7 @@ export default async function AssistantFondation() {
               </span>
               <div className="c-msg">
                 <p>
-                  <span className="c-big">412 étudiants</span> émargés à l'UGB depuis septembre, sur 470
+                  <span className="c-big">371 étudiants</span> émargés à l'UGB depuis septembre, sur 421
                   inscrits, soit un taux de présence de 88 %.
                 </p>
                 <ul>

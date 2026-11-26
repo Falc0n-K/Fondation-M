@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Intervenant : préparer la session et déposer un support" };
+export const metadata: Metadata = { title: "Préparer la session et déposer un support" };
 
 // Maquette de référence : design/screens/intervenant__IntSupport.jpg
 export default async function IntSupport() {

@@ -70,7 +70,7 @@ export default async function InscInt2() {
               <div className="a-row">
                 <div className="a-f">
                   <label>Entreprise</label>
-                  <input className="a-in" type="text" defaultValue="Cabinet [exemple]" placeholder="" />
+                  <input className="a-in" type="text" defaultValue="Cabinet Diallo Conseil" placeholder="" />
                 </div>
                 <div className="a-f">
                   <label>Secteur d'activité</label>

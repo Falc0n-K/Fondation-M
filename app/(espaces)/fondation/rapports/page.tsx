@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Fondation : générer et publier un rapport" };
+export const metadata: Metadata = { title: "Générer et publier un rapport" };
 
 // Maquette de référence : design/screens/fondation__RapportGenerer.jpg
 export default async function RapportGenerer() {
@@ -65,7 +65,7 @@ export default async function RapportGenerer() {
               <div className="m-champ">
                 <label>Donateur</label>
                 <select className="m-in">
-                  <option>Fonds Teranga (exemple)</option>
+                  <option>Fonds Teranga</option>
                   <option>Tous</option>
                 </select>
               </div>

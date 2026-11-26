@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Intervenant : notifications" };
+export const metadata: Metadata = { title: "Notifications" };
 
 // Maquette de référence : design/screens/intervenant__NotifInt.jpg
 export default async function NotifInt() {

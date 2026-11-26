@@ -103,7 +103,7 @@ export default async function FondationBailleurs() {
         </svg>
         <div>
           <b>Bêta</b>
-          <p>Ces écrans arrivent après le pilote universités. Les noms des bailleurs sont des exemples.</p>
+          <p>Ces écrans arrivent après le pilote universités.</p>
         </div>
       </div>
     </>

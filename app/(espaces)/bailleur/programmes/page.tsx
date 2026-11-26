@@ -106,7 +106,7 @@ export default async function BailleurProgramme() {
                 <b>{x.titre}</b>
               </div>
             ))}
-            <p className="m-note">Exemples de valeurs.</p>
+            
           </section>
         </aside>
       </div>

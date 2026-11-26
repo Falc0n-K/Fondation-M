@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
-export const metadata: Metadata = { title: "École : mes élèves" };
+export const metadata: Metadata = { title: "Mes élèves" };
 
 // Maquette de référence : design/screens/ecole__EcoleEleves.jpg
 export default async function EcoleEleves() {

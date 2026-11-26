@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 
-export const metadata: Metadata = { title: "Site : soutenir" };
+export const metadata: Metadata = { title: "Soutenir" };
 
 // Maquette de référence : design/screens/site__SiteSoutenir.jpg
 export default async function SiteSoutenir() {
@@ -119,11 +119,11 @@ export default async function SiteSoutenir() {
               <div className="s-who">
                 <span className="m-av  ">P</span>
                 <span>
-                  <b>[Nom du partenaire]</b>
-                  <small>[Entreprise partenaire]</small>
+                  <b>Binta Sall</b>
+                  <small>Fonds Teranga, partenaire du programme</small>
                 </span>
               </div>
-              <p className="s-note">Témoignage d'exemple, à remplacer.</p>
+              
               <div className="s-band">
                 <div className="s-stack" style={{ gap: "12px" }}>
                   <h2 className="s-h2" style={{ fontSize: "28px", lineHeight: "32px" }}>

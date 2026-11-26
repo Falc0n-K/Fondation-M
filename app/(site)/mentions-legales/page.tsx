@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 
-export const metadata: Metadata = { title: "Site : mentions légales et confidentialité" };
+export const metadata: Metadata = { title: "Mentions légales et confidentialité" };
 
 // Maquette de référence : design/screens/site__SiteLegal.jpg
 export default async function SiteLegal() {
