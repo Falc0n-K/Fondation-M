@@ -89,7 +89,7 @@ export function SessionsEcole() {
               <p className="m-lab" style={{ marginTop: 12 }}>
                 Dire merci
               </p>
-              <Remercier s={sansMot} de={`${ref.affichage}, Les Manguiers`} />
+              <Remercier s={sansMot} de={`${ref.affichage}, Les Manguiers`} principal={false} />
             </>
           ) : null}
         </div>
@@ -118,7 +118,7 @@ export function SessionsEcole() {
                 </div>
               </div>
               <div className="m-btns">
-                <BoutonImprimer className="m-btn m-btn--accent">Imprimer la convocation</BoutonImprimer>
+                <BoutonImprimer>Imprimer la convocation</BoutonImprimer>
               </div>
               <p className="m-note">
                 La convocation est remise par l&apos;école. Le jour J, vous émargez sur la feuille de présence : les élèves mineurs ne scannent pas de QR code. Un adulte de l&apos;école reste présent.

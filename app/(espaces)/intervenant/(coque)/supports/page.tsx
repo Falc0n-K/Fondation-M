@@ -47,7 +47,7 @@ export default async function IntSupport() {
             </i>
             <b style={{ fontSize: "16px" }}>Déposez votre support ici</b>
             <p style={{ color: "var(--ink2)" }}>PDF, présentation ou image, 20 Mo maximum. Facultatif.</p>
-            <button className="m-btn m-btn--plein" type="button">
+            <button className="m-btn" type="button">
               Choisir un fichier
             </button>
           </div>

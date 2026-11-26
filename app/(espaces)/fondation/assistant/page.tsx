@@ -21,7 +21,7 @@ export default async function AssistantFondation() {
       </header>
       <div className="c-wrap">
         <aside className="c-hist">
-          <button type="button" className="m-btn m-btn--plein" style={{ justifyContent: "center", marginBottom: "10px", color: "#fff" }}>
+          <button type="button" className="m-btn" style={{ justifyContent: "center", marginBottom: "10px" }}>
             <svg
               width="14"
               height="14"

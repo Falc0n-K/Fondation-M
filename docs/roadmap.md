@@ -78,7 +78,7 @@ Audit de la production v0.1.0 (doc « Audit plateforme Fondation M v0.1.0 » sur
 | A. Nettoyer | Textes provisoires retirés, jeu de données fictif unique et cohérent, entrées non prêtes masquées, bêta masquée, SEO (titres, robots, sitemap, noindex), avis étudiant sans note présélectionnée | Fait (27 nov.) |
 | B. Simplifier | Menu Fondation en 7 entrées et filtré par rôle, statuts de demande unifiés, demande université en 2 étapes, aspect humain dans chaque espace | Fait (27 nov.) |
 | C. Rendre réel (sans base) | Routes par identifiant, filtres et recherche actifs, décisions avec motif, confirmation, message de succès et historique, validation bloquée tant que les vérifications manquent, mot de passe oublié | Fait (27 nov.), listes secondaires à finir |
-| D. Mobile | Barre de navigation en bas sous 768 px, barre d'action fixe sur les pages de décision | À faire |
+| D. Mobile | Barre de navigation en bas sous 768 px, barre d'action fixe sur les pages de décision | Fait (27 nov.) |
 
 #### Lot A, ce qui est fait
 
@@ -119,6 +119,17 @@ Audit de la production v0.1.0 (doc « Audit plateforme Fondation M v0.1.0 » sur
 - [x] Parcours rejoués en démo et testés (`tests/parcours`) : onboarding d'un établissement (inviter, activer, valider), validation ou refus d'un tisseur, rendez-vous de bout en bout avec alerte et réaffectation, impact, rapport publié côté bailleur, demande université en 2 étapes, QR unique, import CSV avec autorisation parentale, demande et annulation de l'école, réponse du tisseur, avis étudiant
 - [ ] Listes secondaires encore statiques : catalogue des tisseurs côté université, évaluations université, sessions et supports du tisseur, listes bailleur et entreprise
 - [ ] Candidature de tisseur (inscription) : les écrans restent ceux des maquettes, sans création de candidature dans l'état de démo
+
+#### Lot D et qualité, ce qui est fait
+
+- [x] Sous 768 px : menu latéral masqué, barre de navigation en bas (4 entrées par espace et tiroir « Plus », avec le sélecteur de rôle), raccourci Ctrl K masqué
+- [x] Barre d'action fixe en bas sur les pages de décision : proposition du tisseur (Accepter, Proposer une autre date, Décliner), confirmation de créneau, clôture de l'émargement, envoi de demande, validations, import d'élèves
+- [x] Cibles tactiles de 44 px et aucun débordement horizontal à 375 px, vérifiés sur les 107 routes ; tableaux en cartes sous 768 px
+- [x] Accessibilité : 77 champs reliés à leur label (plus aucun champ sans nom sur l'ensemble des routes), un seul h1 par page, focus visible, fenêtres qui gardent puis rendent le focus (Échap pour fermer), icônes seules nommées, lien d'évitement « Aller au contenu »
+- [x] Un seul bouton principal par écran (vérifié automatiquement sur les espaces connectés)
+- [x] Images : `next/image` pour les visages et le spotlight ; og:image générée pour le site (carte sans photo, pour ne jamais recadrer la signature Falcon)
+- [ ] Photos du site vitrine encore en `<img>` (cadrages fins des maquettes) : à passer en `next/image` avec un contrôle visuel page par page
+- [ ] Contraste : couleurs Astre conformes AA pour le texte ; à revérifier avec un outil dédié sur les pastilles et les graphiques
 
 Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabase n'est pas validé : l'état vit dans le navigateur (données fictives), avec la même interface de données que celle qui servira à Supabase.
 

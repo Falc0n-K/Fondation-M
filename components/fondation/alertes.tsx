@@ -91,7 +91,7 @@ export function ListeAlertes() {
             {!a.resolueLe ? (
               <div className="m-btns">
                 {peut && (a.type === "annulation_tardive" || a.type === "sans_tisseur") ? (
-                  <Link href={`/fondation/demandes/${d.id}/proposer`} className="m-btn m-btn--accent m-btn--petit">
+                  <Link href={`/fondation/demandes/${d.id}/proposer`} className="m-btn m-btn--petit">
                     Réaffecter un tisseur
                   </Link>
                 ) : null}

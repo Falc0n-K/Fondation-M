@@ -44,7 +44,7 @@ export default async function UnivLienSession() {
                 <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
               </svg>
               <span>fondation-m.sn/s/ugb-droit-2dec</span>
-              <button className="m-btn m-btn--plein" type="button">
+              <button className="m-btn" type="button">
                 <svg
                   width="14"
                   height="14"

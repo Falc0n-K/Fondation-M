@@ -99,7 +99,7 @@ export function MesDemandes({ etablissementId = ETAB, base = "/universite/demand
 }
 
 /** Mot de remerciement au tisseur, relayé par la Fondation. */
-export function Remercier({ s, de }: { s: Session; de: string }) {
+export function Remercier({ s, de, principal = true }: { s: Session; de: string; principal?: boolean }) {
   const m = useMonde();
   const decider = useDecider();
   const t = M.tisseur(m, s.tisseurId);
@@ -117,7 +117,7 @@ export function Remercier({ s, de }: { s: Session; de: string }) {
         {s.remerciement ? <p className="m-merci" style={{ marginTop: 8 }}>Votre mot : « {s.remerciement} »</p> : null}
       </div>
       {!s.remerciement ? (
-        <button type="button" className="m-btn m-btn--accent" onClick={() => setOuvert(true)}>
+        <button type="button" className={principal ? "m-btn m-btn--accent" : "m-btn"} onClick={() => setOuvert(true)}>
           Laisser un mot à {t.prenom.split(" ")[0]}
         </button>
       ) : null}
@@ -158,7 +158,10 @@ export function Remercier({ s, de }: { s: Session; de: string }) {
 export function SuiviDemande({ id, base = "/universite/demandes" }: { id: string; base?: string }) {
   const m = useMonde();
   const decider = useDecider();
-  const d = M.demande(m, id);
+  // Chaque établissement ne voit que ses propres demandes.
+  const proprietaire = base.startsWith("/ecole") ? "manguiers" : "ugb";
+  const trouvee = M.demande(m, id);
+  const d = trouvee?.etablissementId === proprietaire ? trouvee : undefined;
   if (!d)
     return (
       <div className="m-vide">

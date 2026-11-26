@@ -21,6 +21,8 @@ const schibsted = Schibsted_Grotesk({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000")),
+  openGraph: { siteName: "Fondation M", locale: "fr_SN", type: "website" },
   title: {
     default: "Fondation M · Les tisseurs de destin",
     template: "%s · Fondation M",
