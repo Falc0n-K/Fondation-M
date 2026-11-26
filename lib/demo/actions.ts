@@ -1,0 +1,322 @@
+// Les décisions de la démo, sous forme de réducteur pur : (monde, action) => monde.
+// Chaque décision met à jour la demande, son historique, le journal, les alertes
+// et les notifications des personnes concernées. Supabase remplacera ce fichier
+// par des appels serveur, avec la même forme d'actions.
+import { ajouterHeures, dateCourte, MAINTENANT } from "@/lib/dates";
+import type { Demande, EspaceNotif, Monde, Notification } from "@/lib/demo/monde";
+import { mondeInitial } from "@/lib/demo/monde";
+import { etablissement, nomComplet, referentDe, tisseur } from "@/lib/moteur";
+
+export type Acteur = { nom: string; espace: EspaceNotif | "systeme" };
+
+export type Action =
+  | { type: "reinitialiser" }
+  | { type: "restaurer"; monde: Monde }
+  | { type: "prendreEnCharge"; demandeId: string }
+  | { type: "proposerTisseur"; demandeId: string; tisseurId: string; message?: string }
+  | { type: "repondreProposition"; demandeId: string; accepte: boolean; motif?: string; autreDate?: string }
+  | { type: "confirmerCreneau"; demandeId: string }
+  | { type: "declinerDemande"; demandeId: string; motif: string; suite: string }
+  | { type: "annulerDemande"; demandeId: string; motif: string }
+  | { type: "creerDemande"; demande: Omit<Demande, "id" | "statut" | "historique" | "recueLe"> }
+  | { type: "cocherVerifEtab"; etablissementId: string; cle: "compteActive" | "profilComplet" | "roleVerifie"; valeur: boolean }
+  | { type: "validerEtablissement"; etablissementId: string }
+  | { type: "refuserEtablissement"; etablissementId: string; motif: string }
+  | { type: "inviterEtablissement"; nom: string; sigle: string; nature: "universite" | "lycee" | "college"; ville: string; referent: string; email: string }
+  | { type: "activerEtablissement"; etablissementId: string }
+  | { type: "cocherVerifTisseur"; tisseurId: string; cle: "metier" | "entretien" | "charte"; valeur: boolean }
+  | { type: "validerTisseur"; tisseurId: string }
+  | { type: "refuserTisseur"; tisseurId: string; motif: string }
+  | { type: "suspendreTisseur"; tisseurId: string; motif: string }
+  | { type: "resoudreAlerte"; alerteId: string; resolution: string }
+  | { type: "marquerLue"; notificationId: string }
+  | { type: "toutMarquerLu"; espace: EspaceNotif }
+  | { type: "envoyerMessage"; de: string; a: string; texte: string; demandeId?: string }
+  | { type: "remercierTisseur"; sessionId: string; texte: string; de: string };
+
+export type ActionAvecActeur = Action & { acteur?: Acteur; quand?: string };
+
+let compteur = 0;
+const nouvelId = (prefixe: string) => `${prefixe}-${Date.now().toString(36)}-${(compteur++).toString(36)}`;
+
+function journal(m: Monde, qui: string, quoi: string, quand: string) {
+  m.journal.unshift({ quand, qui, quoi });
+}
+
+function notifier(m: Monde, n: Omit<Notification, "id" | "lue">) {
+  m.notifications.unshift({ ...n, id: nouvelId("n"), lue: false });
+}
+
+const espaceEtab = (m: Monde, etabId: string): EspaceNotif =>
+  etablissement(m, etabId).type === "universite" ? "universite" : "ecole";
+
+function lienEtab(m: Monde, d: Demande) {
+  return espaceEtab(m, d.etablissementId) === "universite" ? `/universite/demandes/${d.id}` : `/ecole/sessions`;
+}
+
+function changerStatut(m: Monde, d: Demande, statut: Demande["statut"], quoi: string, qui: string, quand: string, motif?: string) {
+  d.statut = statut;
+  d.historique.push({ quand, quoi, qui, statut, motif });
+}
+
+export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
+  if (action.type === "reinitialiser") return mondeInitial();
+  if (action.type === "restaurer") return action.monde;
+
+  const m = structuredClone(etat);
+  const quand = action.quand ?? MAINTENANT;
+  const qui = action.acteur?.nom ?? "Awa Diop";
+
+  switch (action.type) {
+    case "prendreEnCharge": {
+      const d = m.demandes.find((x) => x.id === action.demandeId);
+      if (!d || d.statut !== "envoyee") return etat;
+      d.suiviPar = "awa";
+      changerStatut(m, d, "en_recherche", "Prise en charge", `${qui}, coordination`, quand);
+      journal(m, qui, `a pris en charge la demande ${d.id}`, quand);
+      notifier(m, {
+        espace: espaceEtab(m, d.etablissementId), categorie: "demandes", quand, demandeId: d.id, lien: lienEtab(m, d),
+        texte: `**${qui}** a pris en charge votre demande « ${d.theme} ». Elle cherche le bon tisseur.`,
+      });
+      return m;
+    }
+    case "proposerTisseur": {
+      const d = m.demandes.find((x) => x.id === action.demandeId);
+      const t = tisseur(m, action.tisseurId);
+      if (!d || !t) return etat;
+      d.tisseurId = t.id;
+      if (d.statut === "envoyee") changerStatut(m, d, "en_recherche", "Prise en charge", `${qui}, coordination`, quand);
+      changerStatut(m, d, "proposee", `Proposée à ${nomComplet(t)}`, `${qui}, coordination`, quand);
+      const s = m.sessions.find((x) => x.demandeId === d.id);
+      if (s) s.tisseurId = undefined;
+      journal(m, qui, `a proposé ${nomComplet(t)} pour la demande ${d.id}`, quand);
+      // L'alerte « sans tisseur » ou d'annulation tardive devient une réaffectation en cours.
+      m.alertes
+        .filter((a) => a.demandeId === d.id && !a.resolueLe && a.type !== "relance")
+        .forEach((a) => {
+          a.resolueLe = quand;
+          a.resolution = `${qui} a proposé ${nomComplet(t)}.`;
+        });
+      if (t.id === "baila")
+        notifier(m, {
+          espace: "intervenant", categorie: "demandes", quand, demandeId: d.id, lien: "/intervenant/propositions",
+          texte: `La Fondation vous propose une session à **${etablissement(m, d.etablissementId).sigle}** : ${d.theme.toLowerCase()}, ${dateCourte(d.date, false)}.`,
+        });
+      return m;
+    }
+    case "repondreProposition": {
+      const d = m.demandes.find((x) => x.id === action.demandeId);
+      if (!d || d.statut !== "proposee") return etat;
+      const t = tisseur(m, d.tisseurId);
+      const nom = t ? nomComplet(t) : qui;
+      if (action.accepte) {
+        changerStatut(m, d, "a_confirmer", `${nom} accepte`, nom, quand);
+        notifier(m, {
+          espace: espaceEtab(m, d.etablissementId), categorie: "sessions", quand, demandeId: d.id, lien: lienEtab(m, d),
+          texte: `**${nom}** accepte de venir pour « ${d.theme} ». Il vous reste à confirmer le créneau.`,
+        });
+        notifier(m, {
+          espace: "fondation", categorie: "sessions", quand, demandeId: d.id, lien: `/fondation/demandes/${d.id}`,
+          texte: `**${nom}** accepte la demande ${d.id}. L'établissement doit confirmer le créneau.`,
+        });
+      } else {
+        d.tisseurId = undefined;
+        const quoi = action.autreDate ? `${nom} propose une autre date : ${action.autreDate}` : `${nom} décline`;
+        changerStatut(m, d, "en_recherche", quoi, nom, quand, action.motif);
+        notifier(m, {
+          espace: "fondation", categorie: "demandes", quand, demandeId: d.id, lien: `/fondation/demandes/${d.id}`,
+          texte: `**${nom}** ne peut pas venir pour la demande ${d.id}${action.motif ? ` : ${action.motif}` : ""}. Un autre tisseur est à proposer.`,
+        });
+      }
+      m.alertes.filter((a) => a.demandeId === d.id && a.type === "relance" && !a.resolueLe).forEach((a) => {
+        a.resolueLe = quand;
+        a.resolution = action.accepte ? `${nom} a accepté.` : `${nom} a répondu.`;
+      });
+      journal(m, nom, action.accepte ? `a accepté la demande ${d.id}` : `a décliné la demande ${d.id}`, quand);
+      return m;
+    }
+    case "confirmerCreneau": {
+      const d = m.demandes.find((x) => x.id === action.demandeId);
+      if (!d || d.statut !== "a_confirmer") return etat;
+      const ref = referentDe(m, d.etablissementId);
+      const e = etablissement(m, d.etablissementId);
+      changerStatut(m, d, "planifiee", "Créneau confirmé, session planifiée", `${ref.affichage}, ${e.sigle}`, quand);
+      const existante = m.sessions.find((s) => s.demandeId === d.id);
+      if (existante) existante.tisseurId = d.tisseurId;
+      else
+        m.sessions.push({
+          id: `s${d.id}`, demandeId: d.id, etablissementId: d.etablissementId, tisseurId: d.tisseurId, theme: d.theme,
+          debut: d.date, fin: d.fin, lieu: d.lieu, public: d.public, inscrits: e.type === "universite" ? 0 : d.places,
+          presents: 0, notes: [0, 0, 0, 0, 0], mineurs: e.type !== "universite",
+        });
+      journal(m, ref.affichage, `a confirmé le créneau de la demande ${d.id}`, quand);
+      notifier(m, {
+        espace: "fondation", categorie: "sessions", quand, demandeId: d.id, lien: `/fondation/agenda`,
+        texte: `**${e.sigle}** confirme le créneau. La session « ${d.theme} » est planifiée.`,
+      });
+      if (d.tisseurId === "baila")
+        notifier(m, {
+          espace: "intervenant", categorie: "sessions", quand, demandeId: d.id, lien: "/intervenant/sessions",
+          texte: `**${e.sigle}** confirme votre venue le ${dateCourte(d.date)}. Merci pour votre engagement.`,
+        });
+      return m;
+    }
+    case "declinerDemande":
+    case "annulerDemande": {
+      const d = m.demandes.find((x) => x.id === action.demandeId);
+      if (!d) return etat;
+      const parFondation = action.type === "declinerDemande";
+      d.motifAnnulation = action.motif;
+      changerStatut(
+        m, d, "annulee",
+        parFondation ? "Demande déclinée par la Fondation" : "Demande annulée",
+        parFondation ? `${qui}, coordination` : qui, quand,
+        parFondation ? `${action.motif} Suite proposée : ${action.suite}` : action.motif,
+      );
+      m.alertes.filter((a) => a.demandeId === d.id && !a.resolueLe).forEach((a) => {
+        a.resolueLe = quand;
+        a.resolution = "Demande annulée.";
+      });
+      journal(m, qui, `${parFondation ? "a décliné" : "a annulé"} la demande ${d.id}`, quand);
+      if (parFondation)
+        notifier(m, {
+          espace: espaceEtab(m, d.etablissementId), categorie: "demandes", quand, demandeId: d.id, lien: lienEtab(m, d),
+          texte: `La Fondation ne peut pas donner suite à « ${d.theme} » : ${action.motif} **Notre proposition** : ${action.suite}`,
+        });
+      else
+        notifier(m, {
+          espace: "fondation", categorie: "demandes", quand, demandeId: d.id, lien: `/fondation/demandes/${d.id}`,
+          texte: `**${etablissement(m, d.etablissementId).sigle}** annule « ${d.theme} ». Motif : ${action.motif}`,
+        });
+      return m;
+    }
+    case "creerDemande": {
+      const max = Math.max(...m.demandes.map((d) => Number(d.id)).filter((n) => !Number.isNaN(n)));
+      const id = String(max + 1).padStart(4, "0");
+      const e = etablissement(m, action.demande.etablissementId);
+      const ref = referentDe(m, e.id);
+      const nouvelle: Demande = {
+        ...action.demande, id, statut: "envoyee", recueLe: quand,
+        historique: [{ quand, quoi: "Demande envoyée à la Fondation", qui: `${ref.affichage}, ${e.sigle}`, statut: "envoyee" }],
+      };
+      m.demandes.push(nouvelle);
+      journal(m, ref.affichage, `a envoyé la demande ${id}`, quand);
+      notifier(m, {
+        espace: "fondation", categorie: "demandes", quand, demandeId: id, lien: `/fondation/demandes/${id}`,
+        texte: `**${e.sigle}** a envoyé une demande : ${nouvelle.theme.toLowerCase()}, ${nouvelle.places} places, ${dateCourte(nouvelle.date, false)}.`,
+      });
+      return m;
+    }
+    case "cocherVerifEtab": {
+      const e = m.etablissements.find((x) => x.id === action.etablissementId);
+      if (!e) return etat;
+      e.verifications[action.cle] = action.valeur;
+      return m;
+    }
+    case "validerEtablissement": {
+      const e = m.etablissements.find((x) => x.id === action.etablissementId);
+      if (!e || !Object.values(e.verifications).every(Boolean)) return etat;
+      e.statutCompte = "valide";
+      e.valideLe = quand;
+      journal(m, qui, `a validé ${e.nom}`, quand);
+      return m;
+    }
+    case "refuserEtablissement": {
+      const e = m.etablissements.find((x) => x.id === action.etablissementId);
+      if (!e) return etat;
+      e.statutCompte = "refuse";
+      journal(m, qui, `a refusé ${e.nom} : ${action.motif}`, quand);
+      return m;
+    }
+    case "inviterEtablissement": {
+      const id = action.sigle.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-");
+      if (m.etablissements.some((e) => e.id === id)) return etat;
+      const refId = `ref-${id}`;
+      const [prenom, ...reste] = action.referent.trim().split(/\s+/);
+      m.referents.push({ id: refId, prenom, nom: reste.join(" ") || prenom, affichage: action.referent.trim(), fonction: "Référent", etablissementId: id, email: action.email });
+      m.etablissements.push({
+        id, sigle: action.sigle, nom: action.nom, type: action.nature, ville: action.ville, lieuHabituel: "À préciser par l'établissement",
+        lat: 14.7, lng: -17.4, teinte: "t", referentId: refId, statutCompte: "invite",
+        verifications: { compteActive: false, profilComplet: false, roleVerifie: false }, inviteLe: quand,
+      });
+      journal(m, qui, `a invité ${action.nom}`, quand);
+      return m;
+    }
+    case "activerEtablissement": {
+      const e = m.etablissements.find((x) => x.id === action.etablissementId);
+      if (!e || e.statutCompte !== "invite") return etat;
+      e.statutCompte = "a_valider";
+      e.activeLe = quand;
+      e.verifications.compteActive = true;
+      e.verifications.profilComplet = true;
+      notifier(m, {
+        espace: "fondation", categorie: "comptes", quand, lien: "/fondation/reseau/validations",
+        texte: `**${e.nom}** a activé son compte. Il attend votre validation.`,
+      });
+      return m;
+    }
+    case "cocherVerifTisseur": {
+      const t = m.tisseurs.find((x) => x.id === action.tisseurId);
+      if (!t) return etat;
+      t.verifications[action.cle] = action.valeur;
+      return m;
+    }
+    case "validerTisseur": {
+      const t = m.tisseurs.find((x) => x.id === action.tisseurId);
+      if (!t || !Object.values(t.verifications).every(Boolean)) return etat;
+      t.statut = "valide";
+      t.engageDepuis = quand.slice(0, 10);
+      journal(m, qui, `a validé ${nomComplet(t)}, nouveau tisseur`, quand);
+      return m;
+    }
+    case "refuserTisseur":
+    case "suspendreTisseur": {
+      const t = m.tisseurs.find((x) => x.id === action.tisseurId);
+      if (!t) return etat;
+      t.statut = action.type === "refuserTisseur" ? "refuse" : "suspendu";
+      journal(m, qui, `${action.type === "refuserTisseur" ? "a refusé la candidature de" : "a suspendu"} ${nomComplet(t)} : ${action.motif}`, quand);
+      return m;
+    }
+    case "resoudreAlerte": {
+      const a = m.alertes.find((x) => x.id === action.alerteId);
+      if (!a || a.resolueLe) return etat;
+      a.resolueLe = quand;
+      a.resolution = action.resolution;
+      journal(m, qui, `a résolu l'alerte de la demande ${a.demandeId}`, quand);
+      return m;
+    }
+    case "marquerLue": {
+      const n = m.notifications.find((x) => x.id === action.notificationId);
+      if (!n || n.lue) return etat;
+      n.lue = true;
+      return m;
+    }
+    case "toutMarquerLu": {
+      m.notifications.filter((n) => n.espace === action.espace).forEach((n) => (n.lue = true));
+      return m;
+    }
+    case "envoyerMessage": {
+      m.messages.push({ id: nouvelId("msg"), quand, de: action.de, a: action.a, texte: action.texte, demandeId: action.demandeId });
+      notifier(m, {
+        espace: "fondation", categorie: "demandes", quand, demandeId: action.demandeId, lien: action.demandeId ? `/fondation/demandes/${action.demandeId}` : "/fondation",
+        texte: `**${action.de}** vous écrit : « ${action.texte.slice(0, 80)}${action.texte.length > 80 ? "…" : ""} »`,
+      });
+      return m;
+    }
+    case "remercierTisseur": {
+      const s = m.sessions.find((x) => x.id === action.sessionId);
+      if (!s) return etat;
+      s.remerciement = action.texte;
+      journal(m, action.de, `a laissé un mot de remerciement pour la session ${s.demandeId}`, quand);
+      if (s.tisseurId === "baila")
+        notifier(m, {
+          espace: "intervenant", categorie: "avis", quand, lien: "/intervenant/sessions",
+          texte: `**${action.de}** vous remercie, par la Fondation : « ${action.texte.slice(0, 80)} »`,
+        });
+      return m;
+    }
+  }
+  return etat;
+}
+
+export const heureSuivante = (iso: string) => ajouterHeures(iso, 1);

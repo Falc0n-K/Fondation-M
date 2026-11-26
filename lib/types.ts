@@ -22,11 +22,22 @@ export type Utilisateur = {
   photo?: string;
 };
 
+export type Compteur = "aTraiter" | "aValider" | "alertes" | "propositions" | "sessionsEcole" | "aConfirmerUniv";
+
 export type LienMenu = {
   libelle: string;
   href: string;
   icone: IconName;
-  pastille?: number;
+  /** Compteur calculé depuis le monde de la démo */
+  compteur?: Compteur;
+  /** Routes supplémentaires où l'entrée reste allumée (onglets) */
+  actifSur?: string[];
+  /** Entrée du menu Fondation, pour le filtrage par rôle */
+  entree?: import("./roles").EntreeFondation;
+  /** Présente dans la barre du bas sur mobile */
+  mobile?: boolean;
+  /** Fonction en bêta, masquée en production */
+  beta?: boolean;
 };
 
 export type Statut = "alerte" | "doux" | "ok";

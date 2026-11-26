@@ -18,6 +18,8 @@ export function Vivant() {
   useEffect(() => {
     const clic = (e: MouseEvent) => {
       const cible = e.target as HTMLElement;
+      // Les composants React gèrent eux-mêmes leur état : on ne touche pas à leurs éléments.
+      if (cible.closest("[data-gere]")) return;
 
       // Bannière cookies : le choix ferme la bannière et reste mémorisé sur cet appareil
       const cookie = cible.closest<HTMLElement>(".s-cookie a, .s-cookie button");

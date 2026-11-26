@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Partager } from "@/components/partager";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
@@ -64,11 +65,7 @@ export default async function SiteArticle() {
           </div>
           <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
             <b>Partager</b>
-            {d.chips.map((x, i) => (
-              <a key={i} href="#" className="s-chip s-chip--d">
-                {x.chip}
-              </a>
-            ))}
+            <Partager titre="Au bord de la mer, une classe pas comme les autres" />
           </div>
         </div>
       </section>

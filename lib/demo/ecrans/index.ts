@@ -11,16 +11,11 @@ import { EcoleReserver2 } from "./ecole/EcoleReserver2";
 import { EcoleSuiviEleve } from "./ecole/EcoleSuiviEleve";
 import { EntrepriseAccueil } from "./entreprise/EntrepriseAccueil";
 import { EntrepriseProposer } from "./entreprise/EntrepriseProposer";
-import { Evaluation } from "./etudiant/Evaluation";
 import { Evaluation2 } from "./etudiant/Evaluation2";
 import { AdminParametres } from "./fondation/AdminParametres";
 import { AdminUtilisateurs } from "./fondation/AdminUtilisateurs";
 import { AdminValidations } from "./fondation/AdminValidations";
-import { Alertes } from "./fondation/Alertes";
 import { AssistantFondation } from "./fondation/AssistantFondation";
-import { DemandeDetail } from "./fondation/DemandeDetail";
-import { DemandeProposer } from "./fondation/DemandeProposer";
-import { Demandes } from "./fondation/Demandes";
 import { Equipe } from "./fondation/Equipe";
 import { Evaluations } from "./fondation/Evaluations";
 import { FondationBailleurs } from "./fondation/FondationBailleurs";
@@ -28,7 +23,6 @@ import { Impact } from "./fondation/Impact";
 import { IntervenantFiche } from "./fondation/IntervenantFiche";
 import { Intervenants } from "./fondation/Intervenants";
 import { InviterEcole } from "./fondation/InviterEcole";
-import { NotifFondation } from "./fondation/NotifFondation";
 import { RapportGenerer } from "./fondation/RapportGenerer";
 import { SessionNouvelle } from "./fondation/SessionNouvelle";
 import { Sessions } from "./fondation/Sessions";
@@ -39,7 +33,6 @@ import { IntProfil } from "./intervenant/IntProfil";
 import { IntProposer } from "./intervenant/IntProposer";
 import { IntSessions } from "./intervenant/IntSessions";
 import { IntSupport } from "./intervenant/IntSupport";
-import { NotifInt } from "./intervenant/NotifInt";
 import { EcoleActiv1 } from "./onboarding/EcoleActiv1";
 import { EcoleActiv2 } from "./onboarding/EcoleActiv2";
 import { EcoleActiv3 } from "./onboarding/EcoleActiv3";
@@ -55,20 +48,16 @@ import { InscUniv4 } from "./onboarding/InscUniv4";
 import { InscUniv5 } from "./onboarding/InscUniv5";
 import { OnbBailleur } from "./onboarding/OnbBailleur";
 import { SiteAccueil } from "./site/SiteAccueil";
-import { SiteAccueilMobile } from "./site/SiteAccueilMobile";
 import { SiteActualites } from "./site/SiteActualites";
 import { SiteArticle } from "./site/SiteArticle";
 import { SiteFaq } from "./site/SiteFaq";
 import { SiteFondation } from "./site/SiteFondation";
-import { SiteFondationMobile } from "./site/SiteFondationMobile";
 import { SiteIntervenant } from "./site/SiteIntervenant";
-import { SiteIntervenantMobile } from "./site/SiteIntervenantMobile";
 import { SiteLegal } from "./site/SiteLegal";
 import { SiteSoutenir } from "./site/SiteSoutenir";
 import { SiteUniversites } from "./site/SiteUniversites";
 import { AssistantUniv } from "./universite/AssistantUniv";
 import { Demande } from "./universite/Demande";
-import { NotifUniv } from "./universite/NotifUniv";
 import { ProposerIntervenant } from "./universite/ProposerIntervenant";
 import { UnivAccueil } from "./universite/UnivAccueil";
 import { UnivBilan } from "./universite/UnivBilan";
@@ -95,16 +84,11 @@ export const ecrans = {
   EcoleSuiviEleve,
   EntrepriseAccueil,
   EntrepriseProposer,
-  Evaluation,
   Evaluation2,
   AdminParametres,
   AdminUtilisateurs,
   AdminValidations,
-  Alertes,
   AssistantFondation,
-  DemandeDetail,
-  DemandeProposer,
-  Demandes,
   Equipe,
   Evaluations,
   FondationBailleurs,
@@ -112,7 +96,6 @@ export const ecrans = {
   IntervenantFiche,
   Intervenants,
   InviterEcole,
-  NotifFondation,
   RapportGenerer,
   SessionNouvelle,
   Sessions,
@@ -123,7 +106,6 @@ export const ecrans = {
   IntProposer,
   IntSessions,
   IntSupport,
-  NotifInt,
   EcoleActiv1,
   EcoleActiv2,
   EcoleActiv3,
@@ -139,20 +121,16 @@ export const ecrans = {
   InscUniv5,
   OnbBailleur,
   SiteAccueil,
-  SiteAccueilMobile,
   SiteActualites,
   SiteArticle,
   SiteFaq,
   SiteFondation,
-  SiteFondationMobile,
   SiteIntervenant,
-  SiteIntervenantMobile,
   SiteLegal,
   SiteSoutenir,
   SiteUniversites,
   AssistantUniv,
   Demande,
-  NotifUniv,
   ProposerIntervenant,
   UnivAccueil,
   UnivBilan,

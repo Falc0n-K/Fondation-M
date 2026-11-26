@@ -77,7 +77,7 @@ export default async function UnivBilan() {
             Je ne savais pas qu'un juriste pouvait travailler en entreprise.<small>Anonyme</small>
           </p>
           <p className="m-quote">
-            Les exemples de contrats étaient utiles.<small>Anonyme</small>
+            Les cas pratiques de contrats étaient utiles.<small>Anonyme</small>
           </p>
           <p className="m-aide">Les commentaires sont relus par la Fondation avant d'être partagés.</p>
         </section>

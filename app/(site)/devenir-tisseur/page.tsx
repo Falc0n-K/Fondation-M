@@ -5,13 +5,12 @@ import { SiteEntete, SitePied } from "@/components/site";
 
 export const metadata: Metadata = { title: "Devenir tisseur de destin" };
 
-// Maquettes de référence : design/screens/site__SiteIntervenantMobile.jpg (mobile) et design/screens/site__SiteIntervenant.jpg
+// Maquettes de référence : design/screens/site__SiteIntervenantMobile.jpg (mobile, même structure responsive) et design/screens/site__SiteIntervenant.jpg
 export default async function SiteIntervenant() {
   const d = await getEcran("SiteIntervenant");
-  const m = await getEcran("SiteIntervenantMobile");
   return (
     <>
-      <div className="s-vue-desk">
+      <div>
         <section
           className="s-hero"
           style={{ backgroundImage: "url(/images/photos/mer2.jpg)", backgroundPosition: "center 60%" }}
@@ -138,63 +137,6 @@ export default async function SiteIntervenant() {
                 </Link>
               </div>
             </div>
-          </div>
-        </section>
-        <SitePied />
-      </div>
-      {/* Version mobile : textes courts de la maquette SiteIntervenantMobile */}
-      <div className="s-vue-mob">
-        <section
-          className="s-hero"
-          style={{ backgroundImage: "url(/images/photos/mer2.jpg)", backgroundPosition: "center 60%" }}
-        >
-          <SiteEntete />
-          <div className="s-hero-body">
-            <div className="s-wrap">
-              <p className="s-eyebrow">Devenir tisseur de destin</p>
-              <h1 className="s-h1">Quelqu'un vous a ouvert une porte. À votre tour.</h1>
-              <p className="s-lead">
-                Votre parcours peut éclairer des années de vie d'un jeune qui hésite encore.
-              </p>
-              <div className="s-btns">
-                <Link href="/inscription/intervenant" className="s-btn s-btn--a">
-                  Devenir tisseur de destin
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className="s-sec s-white" style={{}}>
-          <div className="s-wrap">
-            <p className="s-eyebrow">Comment ça se passe</p>
-            <h2 className="s-h2">Quatre étapes</h2>
-            <div>
-              {m.threads.map((x, i) => (
-                <div key={i} className="s-thread">
-                  <b>{x.titre}</b>
-                  <div>
-                    <h3>{x.titre2}</h3>
-                    <p>{x.texte}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section className="s-sec " style={{}}>
-          <div className="s-wrap">
-            <h2 className="s-h2">Questions fréquentes</h2>
-            <div className="s-faq">
-              {m.detailss.map((x, i) => (
-                <details key={i} open={x.open}>
-                  <summary>{x.summary}</summary>
-                  <p>{x.texte}</p>
-                </details>
-              ))}
-            </div>
-            <Link href="/inscription/intervenant" className="s-btn s-btn--a">
-              Devenir tisseur de destin
-            </Link>
           </div>
         </section>
         <SitePied />

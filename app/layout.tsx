@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Hanken_Grotesk, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Vivant } from "@/components/vivant";
+import { EtatDemo } from "@/lib/demo/etat";
+import { RoleDemo } from "@/lib/demo/role";
 
 const hanken = Hanken_Grotesk({
   subsets: ["latin"],
@@ -30,7 +32,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr" className={`${hanken.variable} ${schibsted.variable}`}>
       <body>
-        {children}
+        <EtatDemo>
+          <RoleDemo>{children}</RoleDemo>
+        </EtatDemo>
         <Vivant />
       </body>
     </html>

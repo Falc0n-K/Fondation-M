@@ -74,7 +74,7 @@ export default async function InviterEcole() {
             <div className="x-r2">
               <div className="m-champ">
                 <label>E-mail</label>
-                <input className="m-in" type="email" defaultValue="referente@lycee-exemple.sn" />
+                <input className="m-in" type="email" defaultValue="i.sene@filaos.demo.sn" />
               </div>
               <div className="m-champ">
                 <label>Téléphone</label>

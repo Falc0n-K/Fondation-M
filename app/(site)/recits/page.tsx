@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
+import { FiltreRecits, ListeRecits } from "@/components/recits";
 
 export const metadata: Metadata = { title: "Récits et actualités" };
 
@@ -22,13 +23,7 @@ export default async function SiteActualites() {
             <p className="s-lead">
               Les histoires des jeunes, des tisseurs de destin et des universités qui font vivre le programme.
             </p>
-            <div className="s-btns">
-              {d.chips.map((x, i) => (
-                <a key={i} href="#" className="s-chip" aria-current={x.courant}>
-                  {x.chip}
-                </a>
-              ))}
-            </div>
+            <FiltreRecits />
           </div>
         </div>
       </section>
@@ -55,67 +50,13 @@ export default async function SiteActualites() {
               </Link>
             </div>
           </article>
-          <div className="s-grid3">
-            {d.newss.map((x, i) => (
-              <article key={i} className="s-news">
-                <img src={x.photo} alt={x.alt} style={x.styleImg} />
-                <div>
-                  <span className="s-cat">{x.cat}</span>
-                  <h3 className="s-h3">
-                    <Link href="/recits/article">{x.lien}</Link>
-                  </h3>
-                  <span className="s-date">{x.date}</span>
-                </div>
-              </article>
-            ))}
-          </div>
+          <ListeRecits groupe="principal" photos={d.newss} />
         </div>
       </section>
       <section className="s-sec s-white" style={{}}>
         <div className="s-wrap">
-          <div className="s-grid3">
-            {d.newss2.map((x, i) => (
-              <article key={i} className="s-news">
-                <label className="ph" aria-label={x.libelle} style={{ height: "220px", borderRadius: "0px" }}>
-                  <img alt={x.alt} />
-                  <span className="ph-lab">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M14 3H6v18h12V7zM14 3v4h4" />
-                    </svg>
-                    {x.lab}
-                    <br />
-                    <small>Cliquer pour ajouter votre photo</small>
-                  </span>
-                  <input type="file" accept="image/*" style={{ display: "none" }} />
-                </label>
-                <div>
-                  <span className="s-cat">{x.cat}</span>
-                  <h3 className="s-h3">
-                    <Link href="/recits/article">{x.lien}</Link>
-                  </h3>
-                  <span className="s-date">{x.date}</span>
-                </div>
-              </article>
-            ))}
-          </div>
-          <div style={{ display: "flex", justifyContent: "center", gap: "10px" }}>
-            {d.chips2.map((x, i) => (
-              <a key={i} href="#" className="s-chip s-chip--d" aria-current={x.courant}>
-                {x.chip}
-              </a>
-            ))}
-          </div>
-          
+          <ListeRecits groupe="appels" sansPhoto={d.newss2} />
+
           <div className="s-band">
             <div className="s-stack" style={{ gap: "12px" }}>
               <h2 className="s-h2" style={{ fontSize: "38px", lineHeight: "42px" }}>

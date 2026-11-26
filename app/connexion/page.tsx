@@ -7,6 +7,14 @@ export const metadata: Metadata = { title: "Se connecter" };
 // Maquette de référence : design/screens/onboarding__Connexion.jpg
 // L'authentification réelle arrivera avec Supabase. En attendant, le mode démonstration
 // permet d'entrer dans chaque espace.
+const PERSONAS = [
+  { espace: "Fondation", qui: "Samirath Ndiaye, direction (rôle modifiable)", href: "/fondation" },
+  { espace: "Université", qui: "Moussa Sarr, Université Gaston Berger", href: "/universite" },
+  { espace: "École", qui: "Mme Lemare, lycée Les Manguiers", href: "/ecole" },
+  { espace: "Tisseur", qui: "Baïla Diallo, juriste en droit social", href: "/intervenant" },
+  { espace: "Étudiant", qui: "Page de session ouverte par QR code", href: "/etudiant/session" },
+];
+
 export default function Connexion() {
   return (
     <div className="a">
@@ -30,7 +38,7 @@ export default function Connexion() {
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 26, maxWidth: 460 }}>
           <div className="a-head">
             <h1>Se connecter</h1>
-            <p>Universités, tisseurs de destin et équipe de la Fondation.</p>
+            <p>Universités, écoles, tisseurs de destin et équipe de la Fondation.</p>
           </div>
           <div className="a-form" style={{ flex: "none" }}>
             <div className="a-f">
@@ -60,13 +68,13 @@ export default function Connexion() {
               La connexion sera active dès que la base de données sera branchée. En attendant, ouvrez un espace
               de démonstration :
             </p>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <Link href="/fondation" className="a-btn a-btn--i">
-                Espace Fondation
-              </Link>
-              <Link href="/ecole" className="a-btn">
-                Espace École
-              </Link>
+            <div className="a-demos" role="group" aria-labelledby="demo-info">
+              {PERSONAS.map((p) => (
+                <Link key={p.href} href={p.href} className="a-demo">
+                  <b>{p.espace}</b>
+                  <span>{p.qui}</span>
+                </Link>
+              ))}
             </div>
           </div>
           <div className="a-box" style={{ flexDirection: "row", gap: 12, alignItems: "flex-start" }}>

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./astre.css";
+@import "./astre-plus.css";
 
 /* Tokens Astre (design/maquettes/ds/astre/tokens.json) exposés à Tailwind */
 @theme {

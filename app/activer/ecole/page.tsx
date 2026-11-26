@@ -52,7 +52,7 @@ export default async function EcoleActiv1() {
         <div className="a-form">
           <div className="a-f">
             <label>Adresse e-mail</label>
-            <input className="a-in" type="email" defaultValue="referente@lycee-exemple.sn" placeholder="" />
+            <input className="a-in" type="email" defaultValue="i.sene@filaos.demo.sn" placeholder="" />
             <small>Invitation envoyée par Awa Diop, coordination.</small>
           </div>
           <div className="a-f">

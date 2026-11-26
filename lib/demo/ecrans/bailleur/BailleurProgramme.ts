@@ -16,7 +16,7 @@ export const BailleurProgramme = {
       universite: "Université Gaston Berger",
       presents: "À venir",
       classeTd: "m-doux",
-      note: "–",
+      note: "Pas encore notée",
     },
     {
       date: "21 nov.",

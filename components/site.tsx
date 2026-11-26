@@ -14,11 +14,40 @@ const liens = [
   { href: "/contact", libelle: "Contact" },
 ];
 
+/** Rouvre la bannière cookies pour changer son choix. */
+function GererCookies() {
+  return (
+    <button
+      type="button"
+      className="s-lien-bouton"
+      onClick={() => {
+        try {
+          localStorage.removeItem("fm-cookies");
+        } catch {}
+        document.querySelectorAll(".s-cookie").forEach((b) => b.removeAttribute("hidden"));
+      }}
+    >
+      Gérer les cookies
+    </button>
+  );
+}
+
+/** Bandeau discret sur tout le site public. */
+export function BandeauDemo() {
+  return (
+    <p className="s-bandeau-demo" role="note">
+      Version de démonstration : noms et chiffres fictifs
+    </p>
+  );
+}
+
 export function SiteEntete() {
   const chemin = usePathname();
   const [ouvert, setOuvert] = useState(false);
   const actif = (href: string) => chemin === href || chemin.startsWith(href + "/");
   return (
+    <>
+    <BandeauDemo />
     <header className="s-nav">
       <div className="s-wrap">
         <Link href="/" className="s-logo">
@@ -51,6 +80,7 @@ export function SiteEntete() {
         </button>
       </div>
     </header>
+    </>
   );
 }
 
@@ -74,12 +104,6 @@ function SitePiedMobile() {
             Fondation M
           </span>
           <p>Les tisseurs de destin : relier chaque jeune à celles et ceux qui ont déjà fait le chemin.</p>
-          <div className="s-social">
-            <a href="#" aria-label="LinkedIn">in</a>
-            <a href="#" aria-label="Facebook">f</a>
-            <a href="#" aria-label="Instagram">ig</a>
-            <a href="#" aria-label="YouTube">yt</a>
-          </div>
         </div>
         <ul>
           <li><Link href="/la-fondation">La Fondation</Link></li>
@@ -91,7 +115,7 @@ function SitePiedMobile() {
         <div className="s-legal">
           <span>© 2026 Fondation M</span>
           <span>
-            <Link href="/mentions-legales">Mentions légales</Link> · <Link href="/mentions-legales">Confidentialité</Link>
+            <Link href="/mentions-legales">Mentions légales</Link> · <Link href="/mentions-legales#donnees-personnelles">Confidentialité</Link> · <GererCookies />
           </span>
         </div>
       </div>
@@ -112,13 +136,6 @@ function SitePiedDesktop() {
             <p style={{ maxWidth: 340 }}>
               Les tisseurs de destin : relier chaque jeune à celles et ceux qui ont déjà fait le chemin.
             </p>
-            <div className="s-social" aria-label="Réseaux sociaux">
-              <a href="#" aria-label="LinkedIn">in</a>
-              <a href="#" aria-label="Facebook">f</a>
-              <a href="#" aria-label="Instagram">ig</a>
-              <a href="#" aria-label="YouTube">yt</a>
-              <a href="#" aria-label="X">x</a>
-            </div>
           </div>
           <div>
             <h4>Agir</h4>
@@ -150,8 +167,8 @@ function SitePiedDesktop() {
         <div className="s-legal">
           <span>© 2026 Fondation M</span>
           <span>
-            <Link href="/mentions-legales">Mentions légales</Link> · <Link href="/mentions-legales">Confidentialité</Link> ·{" "}
-            <a href="#">Gérer les cookies</a>
+            <Link href="/mentions-legales">Mentions légales</Link> · <Link href="/mentions-legales#donnees-personnelles">Confidentialité</Link> ·{" "}
+            <GererCookies />
           </span>
         </div>
       </div>
