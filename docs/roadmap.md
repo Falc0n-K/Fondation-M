@@ -52,6 +52,36 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
 | 6. Impact et suivi | Tableau d'impact, historique par élève, partage d'impact sur les réseaux, accueil humain (spotlight, fil d'activité) | Lot 4 | Premiers chiffres du pilote | [ ] |
 | 7. Bêta | Espace bailleur, rapports, espace entreprise, assistant | Lot 6 | Ouverture aux bailleurs et entreprises | [ ] |
 
+## Audit du 26 novembre 2026 et lots A à D
+
+Audit de la production v0.1.0 (doc « Audit plateforme Fondation M v0.1.0 » sur claude.ai). Décisions de Falcon le 26 novembre :
+
+- [x] **5 espaces conservés, un par persona du MVP**, chacun avec son interface et son parcours (journey map) : Fondation, Université, École (collèges et lycées), Intervenant, Étudiant. Bailleurs et entreprises restent en bêta, masqués en production.
+- [x] **Menu Fondation en 7 entrées** : Accueil, Demandes (avec les alertes), Agenda, Réseau (intervenants, établissements, validations), Impact (indicateurs, évaluations, rapports), Partenaires (bêta), Réglages (équipe, administration, paramètres, journal).
+- [x] **Lycées et collèges dans le pilote** avec les universités (décision déjà prise le 23 novembre, confirmée).
+- [x] **Pas encore de Supabase** : données fictives cohérentes partout, issues d'un seul jeu de données (`lib/demo/monde.ts`), compteurs calculés.
+- [x] **Aspect humain renforcé** au-delà du ton : visages plutôt qu'initiales, un contact nommé à la Fondation dans chaque espace, la parole des jeunes à côté des chiffres, remerciements après chaque session.
+
+### Rôles de l'équipe Fondation (proposition du 26 novembre, à valider)
+
+| Rôle (code) | Nom proposé | Ce que le rôle fait | Entrées du menu |
+| --- | --- | --- | --- |
+| `fondation_admin` | Direction et administration | Équipe, rôles, paramètres, validation des établissements, vue complète | Les 7 |
+| `fondation_coordination` | Coordination des sessions | Demandes, agenda, alertes, proposition et réaffectation des tisseurs | Accueil, Demandes, Agenda, Réseau (lecture) |
+| `fondation_intervenants` | Réseau des tisseurs | Candidatures, validation et suivi des intervenants, modération des avis | Accueil, Réseau, Agenda (lecture), Impact (évaluations) |
+| `fondation_impact` | Impact et partenariats | Indicateurs, évaluations, rapports, relation bailleurs | Accueil, Impact, Partenaires |
+
+### Lots
+
+| Lot | Contenu | Statut |
+| --- | --- | --- |
+| A. Nettoyer | Textes provisoires retirés, jeu de données fictif unique et cohérent, entrées non prêtes masquées, bêta masquée, SEO (titres, robots, sitemap, noindex), avis étudiant sans note présélectionnée | En cours |
+| B. Simplifier | Menu Fondation en 7 entrées et filtré par rôle, statuts de demande unifiés, demande université en 2 étapes, aspect humain dans chaque espace | À faire |
+| C. Rendre réel (sans base) | Routes par identifiant, filtres et recherche actifs, décisions avec motif, confirmation, message de succès et historique, validation bloquée tant que les vérifications manquent, mot de passe oublié | À faire |
+| D. Mobile | Barre de navigation en bas sous 768 px, barre d'action fixe sur les pages de décision | À faire |
+
+Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabase n'est pas validé : l'état vit dans le navigateur (données fictives), avec la même interface de données que celle qui servira à Supabase.
+
 ## Avancement du front (23 novembre 2026)
 
 - [x] Projet Next.js qui compile (typecheck et build sans erreur)
@@ -74,7 +104,7 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
   - Conservation : identité des mineurs jusqu'à la fin de l'année scolaire + 1 an ; émargements nominatifs des mineurs 1 an, puis anonymisés ; étudiants majeurs 3 ans.
   - Protection : charte de l'intervenant (aucun échange de coordonnées, aucun contact hors session), un adulte de l'école présent à chaque session, visios par le lien de l'école. Pas d'extrait de casier judiciaire demandé : les intervenants sont des professionnels qualifiés, validés par la Fondation.
   - À faire valider par un juriste ou la CDP (Commission de protection des données personnelles) : déclaration du traitement (loi 2008-12), convention Fondation et école sur la responsabilité des données, lieu d'hébergement et transferts hors du Sénégal.
-- [ ] Noms et droits des 4 rôles de l'équipe Fondation.
+- [ ] Noms et droits des 4 rôles de l'équipe Fondation : proposition du 26 novembre ci-dessus, à valider.
 - [ ] Bailleurs sur invitation uniquement ou inscription libre.
 - [ ] Preuve du rôle d'un représentant d'université à l'inscription.
 - [x] Stack technique : Next.js et Vercel (23 novembre). Supabase en attente de validation.
