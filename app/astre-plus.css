@@ -200,3 +200,9 @@ img.m-av{display:block}
 .m-conv{background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 .c-hist .m-conv{padding:9px 10px;border-radius:10px;color:var(--ink2);min-height:40px}
 .c-hist .m-conv[aria-current="true"]{background:var(--tint);color:var(--ink);font-weight:600}
+@media (max-width:767px){
+  .m-main:has(.m-actions-fixes){padding-bottom:220px}
+  .rv-wrap{grid-template-columns:1fr}
+  .rv-it{grid-template-columns:48px 1fr}
+  .rv-it>.m-btns,.rv-it>.m-st{grid-column:1 / -1}
+}

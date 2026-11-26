@@ -1,5 +1,7 @@
 # Index des écrans
 
+> Mise à jour du 27 novembre (lots A et B) : routes par identifiant (`/fondation/demandes/[id]`, `/fondation/intervenants/[id]`, `/fondation/etablissements/[id]`, `/universite/demandes/[id]`, `/ecole/sessions/[id]`), demande en 2 étapes (université et école), QR unique, nouvelles pages sans maquette : mot de passe oublié, fiche établissement, journal, notifications de l'école, liste complète des demandes université. Les écrans fusionnés ou remplacés sont marqués « fusionné » ci-dessous.
+
 102 écrans, regroupés par onglet de la maquette. Chaque ligne renvoie à la maquette HTML et à sa capture.
 
 ## Fondation
@@ -33,12 +35,12 @@
 
 | Écran | Fichier | Capture | Taille | Statut |
 | --- | --- | --- | --- | --- |
-| Demande, étape 2 : le besoin | [Demande.dc.html](../design/maquettes/Demande.dc.html) | [voir](../design/screens/universite__Demande.jpg) | 1440×1140 | fait |
+| Demande, étape 1 : le besoin (fusionné, 2 étapes) | [Demande.dc.html](../design/maquettes/Demande.dc.html) | [voir](../design/screens/universite__Demande.jpg) | 1440×1140 | fait |
 | Accueil de l'université | [UnivAccueil.dc.html](../design/maquettes/UnivAccueil.dc.html) | [voir](../design/screens/universite__UnivAccueil.jpg) | 1440×900 | fait |
 | Mes demandes (état vide) | [UnivDemandesVide.dc.html](../design/maquettes/UnivDemandesVide.dc.html) | [voir](../design/screens/universite__UnivDemandesVide.jpg) | 1440×900 | fait |
-| Demande, étape 1 : votre université | [UnivDemande1.dc.html](../design/maquettes/UnivDemande1.dc.html) | [voir](../design/screens/universite__UnivDemande1.jpg) | 1440×900 | fait |
-| Demande, étape 3 : l'intervenant | [UnivDemande3.dc.html](../design/maquettes/UnivDemande3.dc.html) | [voir](../design/screens/universite__UnivDemande3.jpg) | 1440×980 | fait |
-| Demande, étape 4 : envoi | [UnivDemande4.dc.html](../design/maquettes/UnivDemande4.dc.html) | [voir](../design/screens/universite__UnivDemande4.jpg) | 1440×900 | fait |
+| Demande : votre université (fusionné, vient du compte) | [UnivDemande1.dc.html](../design/maquettes/UnivDemande1.dc.html) | [voir](../design/screens/universite__UnivDemande1.jpg) | 1440×900 | fait |
+| Demande, étape 2 : le tisseur et l'envoi (fusionné) | [UnivDemande3.dc.html](../design/maquettes/UnivDemande3.dc.html) | [voir](../design/screens/universite__UnivDemande3.jpg) | 1440×980 | fait |
+| Demande : envoi (fusionné dans l'étape 2) | [UnivDemande4.dc.html](../design/maquettes/UnivDemande4.dc.html) | [voir](../design/screens/universite__UnivDemande4.jpg) | 1440×900 | fait |
 | Demande envoyée | [UnivConfirmation.dc.html](../design/maquettes/UnivConfirmation.dc.html) | [voir](../design/screens/universite__UnivConfirmation.jpg) | 1440×900 | fait |
 | Catalogue des intervenants | [UnivCatalogue.dc.html](../design/maquettes/UnivCatalogue.dc.html) | [voir](../design/screens/universite__UnivCatalogue.jpg) | 1440×900 | fait |
 | Suivi d'une demande | [UnivDemandeDetail.dc.html](../design/maquettes/UnivDemandeDetail.dc.html) | [voir](../design/screens/universite__UnivDemandeDetail.jpg) | 1440×900 | fait |
@@ -73,9 +75,9 @@
 | École : mes élèves | [EcoleEleves.dc.html](../design/maquettes/EcoleEleves.dc.html) | [voir](../design/screens/ecole__EcoleEleves.jpg) | 1440×900 | fait |
 | École : importer des élèves (CSV) | [EcoleImport.dc.html](../design/maquettes/EcoleImport.dc.html) | [voir](../design/screens/ecole__EcoleImport.jpg) | 1440×900 | fait |
 | École : réserver un rendez-vous | [EcoleReserver.dc.html](../design/maquettes/EcoleReserver.dc.html) | [voir](../design/screens/ecole__EcoleReserver.jpg) | 1440×900 | fait |
-| École : choisir les élèves et confirmer | [EcoleReserver2.dc.html](../design/maquettes/EcoleReserver2.dc.html) | [voir](../design/screens/ecole__EcoleReserver2.jpg) | 1440×900 | fait |
+| École : choisir les élèves et confirmer (fusionné dans la demande en 2 étapes) | [EcoleReserver2.dc.html](../design/maquettes/EcoleReserver2.dc.html) | [voir](../design/screens/ecole__EcoleReserver2.jpg) | 1440×900 | fait |
 | École : rendez-vous et convocations | [EcoleRendezVous.dc.html](../design/maquettes/EcoleRendezVous.dc.html) | [voir](../design/screens/ecole__EcoleRendezVous.jpg) | 1440×900 | fait |
-| École : annuler ou reprogrammer un rendez-vous | [EcoleAnnuler.dc.html](../design/maquettes/EcoleAnnuler.dc.html) | [voir](../design/screens/ecole__EcoleAnnuler.jpg) | 1440×900 | fait |
+| École : annuler ou reprogrammer (fenêtre motivée dans Sessions) | [EcoleAnnuler.dc.html](../design/maquettes/EcoleAnnuler.dc.html) | [voir](../design/screens/ecole__EcoleAnnuler.jpg) | 1440×900 | fait |
 | École : suivi d'un élève | [EcoleSuiviEleve.dc.html](../design/maquettes/EcoleSuiviEleve.dc.html) | [voir](../design/screens/ecole__EcoleSuiviEleve.jpg) | 1440×900 | fait |
 
 ## Étudiant (mobile)

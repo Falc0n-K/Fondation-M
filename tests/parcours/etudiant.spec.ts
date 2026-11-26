@@ -6,6 +6,6 @@ test.describe("Étudiant", () => {
     await expect(page.locator(".x-stars label.on")).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Choisis une note pour continuer" })).toBeDisabled();
     await page.getByLabel("4 sur 5").check({ force: true });
-    await expect(page.getByRole("link", { name: "Continuer" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Continuer" })).toBeEnabled();
   });
 });

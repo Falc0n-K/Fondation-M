@@ -76,7 +76,7 @@ Audit de la production v0.1.0 (doc « Audit plateforme Fondation M v0.1.0 » sur
 | Lot | Contenu | Statut |
 | --- | --- | --- |
 | A. Nettoyer | Textes provisoires retirés, jeu de données fictif unique et cohérent, entrées non prêtes masquées, bêta masquée, SEO (titres, robots, sitemap, noindex), avis étudiant sans note présélectionnée | Fait (27 nov.) |
-| B. Simplifier | Menu Fondation en 7 entrées et filtré par rôle, statuts de demande unifiés, demande université en 2 étapes, aspect humain dans chaque espace | À faire |
+| B. Simplifier | Menu Fondation en 7 entrées et filtré par rôle, statuts de demande unifiés, demande université en 2 étapes, aspect humain dans chaque espace | Fait (27 nov.) |
 | C. Rendre réel (sans base) | Routes par identifiant, filtres et recherche actifs, décisions avec motif, confirmation, message de succès et historique, validation bloquée tant que les vérifications manquent, mot de passe oublié | À faire |
 | D. Mobile | Barre de navigation en bas sous 768 px, barre d'action fixe sur les pages de décision | À faire |
 
@@ -93,6 +93,20 @@ Audit de la production v0.1.0 (doc « Audit plateforme Fondation M v0.1.0 » sur
 - [x] Avis étudiant sans note présélectionnée
 - [x] Site : un seul h1 par page (structure responsive unique), liens « # » remplacés (partage, agenda, cookies, sommaire), bandeau « Version de démonstration »
 - [ ] Écrans restant sur leurs données d'écran (`getEcran`) : inscription, activation, bailleurs, entreprises, élèves et suivi de l'école, pages secondaires de l'université et de l'intervenant. À basculer au fil des lots B et C.
+
+#### Lot B, ce qui est fait
+
+- [x] Menu Fondation en 7 entrées (Accueil, Demandes, Agenda, Réseau, Impact, Partenaires bêta, Réglages), onglets regroupés, entrée allumée sur tous ses onglets, anciennes routes valides (redirections)
+- [x] Rôles Fondation et menus filtrés ; sélecteur de rôle sous le nom, mémorisé ; écran Équipe et rôles avec la matrice de droits ; bandeau « lecture seule » selon le rôle
+- [x] Statuts unifiés (`lib/statuts.ts` : propriétaire, délai, couleur, action), composant `StatutDemande`, filtres de la file et timeline du détail
+- [x] Demande en 2 étapes (le besoin ; le tisseur et l'envoi), « Laisser la Fondation choisir » par défaut, accord de relais et envoi sur la même page. Même moteur pour l'école.
+- [x] Université : un seul QR code par session (émargement puis avis à la clôture), QR d'avis de secours
+- [x] Proposer un tisseur : thème d'abord, puis distance ; carte en vue secondaire
+- [x] Visages partout (photos des tisseurs, avatars chaleureux pour l'équipe et les établissements), contact nommé « Awa Diop » avec « Écrire à Awa » dans les espaces Université, École et Intervenant
+- [x] « Derrière ce chiffre » à côté des indicateurs (accueils, impact)
+- [x] Gratitude : « Ce que les jeunes retiennent de vous » et merci signé pour le tisseur ; l'établissement voit le visage du tisseur et lui laisse un mot relayé par la Fondation
+- [x] Étapes fêtées (première session, 100 jeunes, un an), confirmations rassurantes, refus motivés avec une suite proposée
+- [x] Accueil Université sur le même moteur que l'accueil École (spotlight, fil d'activité avec visages, prochaines rencontres)
 
 Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabase n'est pas validé : l'état vit dans le navigateur (données fictives), avec la même interface de données que celle qui servira à Supabase.
 
@@ -118,7 +132,7 @@ Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabas
   - Conservation : identité des mineurs jusqu'à la fin de l'année scolaire + 1 an ; émargements nominatifs des mineurs 1 an, puis anonymisés ; étudiants majeurs 3 ans.
   - Protection : charte de l'intervenant (aucun échange de coordonnées, aucun contact hors session), un adulte de l'école présent à chaque session, visios par le lien de l'école. Pas d'extrait de casier judiciaire demandé : les intervenants sont des professionnels qualifiés, validés par la Fondation.
   - À faire valider par un juriste ou la CDP (Commission de protection des données personnelles) : déclaration du traitement (loi 2008-12), convention Fondation et école sur la responsabilité des données, lieu d'hébergement et transferts hors du Sénégal.
-- [ ] Noms et droits des 4 rôles de l'équipe Fondation : proposition du 26 novembre ci-dessus, à valider.
+- [ ] Noms et droits des 4 rôles de l'équipe Fondation : appliqués en démo (proposition du 26 novembre), à valider.
 - [ ] Adresses des comptes LinkedIn, Facebook, Instagram, YouTube et X de la Fondation (icônes retirées du pied du site en attendant).
 - [ ] Bailleurs sur invitation uniquement ou inscription libre.
 - [ ] Preuve du rôle d'un représentant d'université à l'inscription.
@@ -128,6 +142,7 @@ Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabas
 
 - Lot A (26 et 27 novembre) : la demande 0142 de l'UGB est reçue le 24 novembre (et non le 11) pour que l'échéance de 72 h soit vraisemblable au jour de la démo ; elle est « En recherche » (la Fondation n'a pas encore proposé de tisseur). Les intervenants fictifs des maquettes (Fatou Sow, Mamadou Diallo) deviennent des candidatures ; seuls les 7 tisseurs photographiés sont validés. Le compteur « 38 validés » des maquettes devient le vrai compte (7).
 - Site public : les versions mobiles courtes des maquettes (accueil, la Fondation, devenir tisseur, contact) sont remplacées par la version longue rendue responsive, pour n'avoir qu'un h1 et une seule structure.
+- Lot B : la demande université passe de 4 à 2 étapes (maquettes Demande, UnivDemande1, 3 et 4 fusionnées) ; l'école utilise le même formulaire (classe et effectif, sans noms d'élèves) au lieu de la réservation directe et du choix des élèves (EcoleReserver, EcoleReserver2). L'annulation de l'école se fait dans une fenêtre motivée (EcoleAnnuler). Le QR d'avis projeté (UnivQR) devient le QR unique de la session.
 - Pied du site : les icônes des réseaux sociaux sont retirées tant que les adresses réelles des comptes de la Fondation ne sont pas fournies.
 
 - Espace école : les maquettes montrent une réservation directe d'un créneau. L'application applique la décision « sessions pour tout le monde » : menus « Demander » et « Sessions » (routes `/ecole/demander` et `/ecole/sessions`), bouton « Envoyer la demande à la Fondation », étapes « La Fondation étudie votre demande, elle sollicite l'intervenant, session validée, mise en relation ». Les maquettes et captures de l'école sont à mettre à jour dans le même sens.
@@ -141,7 +156,7 @@ Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabas
 - [ ] Aide et paramètres par rôle
 - [ ] Modèles de notifications (e-mail, SMS, WhatsApp)
 - [ ] Fil de messages autour d'une demande
-- [ ] Liste complète des demandes côté université
+- [x] Liste complète des demandes côté université (développée sans maquette, gabarit de la file)
 - [ ] Exports CSV et PDF
 - [ ] États d'erreur, de chargement et de liste vide restants
 - [ ] Versions tablette et mobile des espaces Fondation et université

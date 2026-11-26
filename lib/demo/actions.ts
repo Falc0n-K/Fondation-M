@@ -32,7 +32,10 @@ export type Action =
   | { type: "marquerLue"; notificationId: string }
   | { type: "toutMarquerLu"; espace: EspaceNotif }
   | { type: "envoyerMessage"; de: string; a: string; texte: string; demandeId?: string }
-  | { type: "remercierTisseur"; sessionId: string; texte: string; de: string };
+  | { type: "remercierTisseur"; sessionId: string; texte: string; de: string }
+  | { type: "emarger"; sessionId: string }
+  | { type: "cloreEmargement"; sessionId: string }
+  | { type: "donnerAvis"; sessionId: string; note: number; recommande: boolean; phrase?: string };
 
 export type ActionAvecActeur = Action & { acteur?: Acteur; quand?: string };
 
@@ -313,6 +316,27 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
           espace: "intervenant", categorie: "avis", quand, lien: "/intervenant/sessions",
           texte: `**${action.de}** vous remercie, par la Fondation : « ${action.texte.slice(0, 80)} »`,
         });
+      return m;
+    }
+    case "emarger": {
+      const s = m.sessions.find((x) => x.id === action.sessionId);
+      if (!s || s.mineurs || s.phase === "avis") return etat;
+      s.presents += 1;
+      return m;
+    }
+    case "cloreEmargement": {
+      const s = m.sessions.find((x) => x.id === action.sessionId);
+      if (!s || s.mineurs) return etat;
+      s.phase = "avis";
+      journal(m, qui, `a clos l'émargement de la session ${s.demandeId} : ${s.presents} présents`, quand);
+      return m;
+    }
+    case "donnerAvis": {
+      const s = m.sessions.find((x) => x.id === action.sessionId);
+      if (!s) return etat;
+      s.notes[Math.min(5, Math.max(1, action.note)) - 1] += 1;
+      if (action.recommande) s.recommandent += 1;
+      if (action.phrase?.trim()) m.phrases.push({ sessionId: s.id, texte: action.phrase.trim() });
       return m;
     }
   }

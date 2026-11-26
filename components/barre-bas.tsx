@@ -35,7 +35,7 @@ export function BarreBas({ espace, utilisateur, beta }: { espace: Espace; utilis
               <Icon name={l.icone} size={22} />
               <Pastille compteur={l.compteur} />
             </span>
-            {l.libelle.replace(/^Mes |^Mon /, "")}
+            {(() => { const c = l.libelle.replace(/^Mes |^Mon /, ""); return c.charAt(0).toUpperCase() + c.slice(1); })()}
           </Link>
         ))}
         <button type="button" onClick={() => setPlus(true)} aria-haspopup="dialog" aria-current={autres.some((l) => l.href === actif) ? "page" : undefined}>

@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { useMonde } from "@/lib/demo/etat";
+import { useDispatch, useMonde } from "@/lib/demo/etat";
 import * as M from "@/lib/moteur";
 
 export const SESSION_ETUDIANT = "s0135";
@@ -30,7 +30,10 @@ function Echelle({ nom, legende, valeur, onChange }: { nom: string; legende: str
 // Aucune réponse n'est présélectionnée : l'avis appartient à l'étudiant.
 export function EvaluationEtudiant() {
   const m = useMonde();
-  const s = M.session(m, SESSION_ETUDIANT)!;
+  const dispatch = useDispatch();
+  const router = useRouter();
+  const params = useSearchParams();
+  const s = M.session(m, params.get("s") ?? SESSION_ETUDIANT) ?? M.session(m, SESSION_ETUDIANT)!;
   const t = M.tisseur(m, s.tisseurId);
   const [note, setNote] = useState(0);
   const [clair, setClair] = useState(0);
@@ -81,9 +84,17 @@ export function EvaluationEtudiant() {
             </div>
           </fieldset>
           {note ? (
-            <Link href="/etudiant/evaluation/appris" className="x-btn">
+            <button
+              type="button"
+              className="x-btn"
+              style={{ border: 0, width: "100%" }}
+              onClick={() => {
+                dispatch({ type: "donnerAvis", sessionId: s.id, note, recommande: reco === "Oui, sans hésiter" });
+                router.push("/etudiant/evaluation/appris");
+              }}
+            >
               Continuer
-            </Link>
+            </button>
           ) : (
             <button type="button" className="x-btn" disabled style={{ border: 0, opacity: 0.55 }}>
               Choisis une note pour continuer

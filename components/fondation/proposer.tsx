@@ -21,7 +21,9 @@ export function ProposerTisseur({ id }: { id: string }) {
   const router = useRouter();
   const d = M.demande(m, id);
   const candidats = d ? M.candidatsPour(m, d) : [];
-  const [choisi, setChoisi] = useState(candidats.find((c) => !c.occupe)?.tisseur.id ?? "");
+  const [choix, setChoisi] = useState("");
+  // Par défaut, le premier profil libre (calculé à chaque rendu : l'état de démo se charge après l'hydratation).
+  const choisi = choix || (candidats.find((c) => !c.occupe)?.tisseur.id ?? "");
   const [vue, setVue] = useState<"liste" | "carte">("liste");
   const [message, setMessage] = useState("");
   const idMsg = useId();

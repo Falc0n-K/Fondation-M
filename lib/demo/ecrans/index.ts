@@ -6,8 +6,6 @@ import { BailleurProgramme } from "./bailleur/BailleurProgramme";
 import { BailleurRapports } from "./bailleur/BailleurRapports";
 import { EcoleEleves } from "./ecole/EcoleEleves";
 import { EcoleImport } from "./ecole/EcoleImport";
-import { EcoleReserver } from "./ecole/EcoleReserver";
-import { EcoleReserver2 } from "./ecole/EcoleReserver2";
 import { EcoleSuiviEleve } from "./ecole/EcoleSuiviEleve";
 import { EntrepriseAccueil } from "./entreprise/EntrepriseAccueil";
 import { EntrepriseProposer } from "./entreprise/EntrepriseProposer";
@@ -49,19 +47,12 @@ import { SiteLegal } from "./site/SiteLegal";
 import { SiteSoutenir } from "./site/SiteSoutenir";
 import { SiteUniversites } from "./site/SiteUniversites";
 import { AssistantUniv } from "./universite/AssistantUniv";
-import { Demande } from "./universite/Demande";
 import { ProposerIntervenant } from "./universite/ProposerIntervenant";
-import { UnivAccueil } from "./universite/UnivAccueil";
 import { UnivBilan } from "./universite/UnivBilan";
 import { UnivCatalogue } from "./universite/UnivCatalogue";
-import { UnivDemande1 } from "./universite/UnivDemande1";
-import { UnivDemande3 } from "./universite/UnivDemande3";
-import { UnivDemande4 } from "./universite/UnivDemande4";
-import { UnivDemandeDetail } from "./universite/UnivDemandeDetail";
 import { UnivEmargement } from "./universite/UnivEmargement";
 import { UnivLienSession } from "./universite/UnivLienSession";
 import { UnivPresence } from "./universite/UnivPresence";
-import { UnivQR } from "./universite/UnivQR";
 
 export const ecrans = {
   BailleurAccueil,
@@ -71,8 +62,6 @@ export const ecrans = {
   BailleurRapports,
   EcoleEleves,
   EcoleImport,
-  EcoleReserver,
-  EcoleReserver2,
   EcoleSuiviEleve,
   EntrepriseAccueil,
   EntrepriseProposer,
@@ -114,17 +103,10 @@ export const ecrans = {
   SiteSoutenir,
   SiteUniversites,
   AssistantUniv,
-  Demande,
   ProposerIntervenant,
-  UnivAccueil,
   UnivBilan,
   UnivCatalogue,
-  UnivDemande1,
-  UnivDemande3,
-  UnivDemande4,
-  UnivDemandeDetail,
   UnivEmargement,
   UnivLienSession,
   UnivPresence,
-  UnivQR,
 };

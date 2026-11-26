@@ -156,6 +156,8 @@ export type Session = {
   /** Nombre d'avis qui recommanderaient la session à un ami */
   recommandent: number;
   remerciement?: string;
+  /** Université : le QR unique sert d'abord à émarger, puis aux avis une fois l'émargement clos. */
+  phase?: "emargement" | "avis";
 };
 
 export type Phrase = { sessionId: string; texte: string };
