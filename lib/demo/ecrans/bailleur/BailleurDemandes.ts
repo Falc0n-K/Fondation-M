@@ -14,7 +14,7 @@ export const BailleurDemandes = {
       classeAv: "m-av m-av--t ",
       av: "VT",
       n: "Visite de terrain",
-      t: "Session du 4 décembre à l'UGB",
+      t: "Session du 2 décembre à l'UGB",
       classeP: "m-s m-doux",
       s: "En cours",
       btn: "Suivre",

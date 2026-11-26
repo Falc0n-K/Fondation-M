@@ -1,11 +1,5 @@
 // Données de démonstration de l'écran EntrepriseAccueil (maquette design/maquettes/EntrepriseAccueil.dc.html).
 export const EntrepriseAccueil = {
-  cards: [
-    { lab: "Collaborateurs engagés", big: "2", evol: "2 en cours de validation" },
-    { lab: "Rencontres animées", big: "6", evol: "Dans 3 universités" },
-    { lab: "Étudiants inspirés", big: "255", evol: "Émargés sur place" },
-    { lab: "Heures données", big: "14 h", evol: "Note moyenne 4,7 sur 5" },
-  ],
   lignes: [
     {
       classeAv: "m-av  ",

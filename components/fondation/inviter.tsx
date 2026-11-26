@@ -59,7 +59,7 @@ export function InviterEtablissement() {
             e.preventDefault();
             setTouche(true);
             if (!ok) return;
-            const id = sigle.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-");
+            const id = sigle.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[^a-z0-9]+/g, "-");
             decider({ type: "inviterEtablissement", nom: f.nom.trim(), sigle, nature: f.type, ville: f.ville.trim(), referent: f.referent.trim(), email: f.email.trim() }, `Invitation envoyée à ${f.referent.trim()}.`);
             setLien(`/activer/ecole?e=${id}`);
           }}

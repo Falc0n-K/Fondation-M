@@ -117,8 +117,9 @@ Audit de la production v0.1.0 (doc « Audit plateforme Fondation M v0.1.0 » sur
 - [x] Garde-fous de validation (établissement et tisseur) avec info-bulle de ce qui manque
 - [x] Chaque personne reste dans son espace (« Voir le suivi », « Voir le profil » ouvrent des fiches Fondation)
 - [x] Parcours rejoués en démo et testés (`tests/parcours`) : onboarding d'un établissement (inviter, activer, valider), validation ou refus d'un tisseur, rendez-vous de bout en bout avec alerte et réaffectation, impact, rapport publié côté bailleur, demande université en 2 étapes, QR unique, import CSV avec autorisation parentale, demande et annulation de l'école, réponse du tisseur, avis étudiant
-- [ ] Listes secondaires encore statiques : catalogue des tisseurs côté université, évaluations université, sessions et supports du tisseur, listes bailleur et entreprise
-- [ ] Candidature de tisseur (inscription) : les écrans restent ceux des maquettes, sans création de candidature dans l'état de démo
+- [x] Listes secondaires sur le moteur : catalogue des tisseurs côté université (domaine, recherche, tri dans l'URL, « Demander ce tisseur »), évaluations université (même moteur que la Fondation), sessions du tisseur (à venir, passées, gratitude), supports déposés par session, chiffres bailleur et programme santé calculés, totaux entreprise calculés depuis la liste
+- [x] Candidature de tisseur : les étapes d'inscription gardent un brouillon, bloquent la suite tant qu'un champ obligatoire ou la charte manque, et la dernière étape crée la candidature (vérifications « charte » faite, « métier » et « entretien » à faire) visible dans les validations de la Fondation
+- [x] Agenda façon calendrier classique : vues jour, semaine (grille horaire) et mois, mini-calendrier, filtre par établissement, carte détaillée qui s'ouvre au clic (statut, lieu, référent, tisseur, public ou effectif, bilan, supports, alerte, lien vers la demande ou réaffectation)
 
 #### Lot D et qualité, ce qui est fait
 

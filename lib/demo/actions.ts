@@ -35,6 +35,8 @@ export type Action =
   | { type: "remercierTisseur"; sessionId: string; texte: string; de: string }
   | { type: "publierRapport"; rapport: import("@/lib/demo/monde").Rapport }
   | { type: "ajouterEleves"; eleves: Omit<import("@/lib/demo/monde").Eleve, "id" | "sessions">[] }
+  | { type: "creerCandidature"; prenom: string; nom: string; civilite: "Madame" | "Monsieur"; metier: string; employeur: string; domaine: import("@/lib/demo/monde").Domaine; ville: string; presentation: string; charte: boolean }
+  | { type: "ajouterSupport"; sessionId: string; fichier: string }
   | { type: "emarger"; sessionId: string }
   | { type: "cloreEmargement"; sessionId: string }
   | { type: "donnerAvis"; sessionId: string; note: number; recommande: boolean; phrase?: string };
@@ -234,7 +236,7 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
       return m;
     }
     case "inviterEtablissement": {
-      const id = action.sigle.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-");
+      const id = action.sigle.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[^a-z0-9]+/g, "-");
       if (m.etablissements.some((e) => e.id === id)) return etat;
       const refId = `ref-${id}`;
       const [prenom, ...reste] = action.referent.trim().split(/\s+/);
@@ -329,6 +331,32 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
       const base = m.eleves.length;
       action.eleves.forEach((e, i) => m.eleves.push({ ...e, id: `el-${base + i + 1}-${Date.now().toString(36)}`, sessions: 0 }));
       journal(m, qui, `a enregistré ${action.eleves.length} élèves`, quand);
+      return m;
+    }
+    case "creerCandidature": {
+      const base = `${action.prenom}-${action.nom}`.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      let id = base || "candidat";
+      let k = 2;
+      while (m.tisseurs.some((t) => t.id === id)) id = `${base}-${k++}`;
+      m.tisseurs.push({
+        id, civilite: action.civilite, prenom: action.prenom, nom: action.nom, metier: action.metier, metierLong: action.employeur ? `${action.metier}, ${action.employeur}` : action.metier,
+        domaines: [action.domaine], ville: action.ville, lat: 14.7, lng: -17.45, teinte: "j",
+        disponibilite: "À préciser avec la Fondation", formats: ["Conférence"], presentation: action.presentation || "Candidature reçue depuis le site.",
+        parcours: action.employeur ? [{ titre: action.employeur, detail: action.metier }] : [],
+        statut: "candidature", candidatureLe: quand, verifications: { metier: false, entretien: false, charte: action.charte },
+      });
+      journal(m, `${action.prenom} ${action.nom}`, "a envoyé sa candidature de tisseur", quand);
+      notifier(m, {
+        espace: "fondation", categorie: "comptes", quand, lien: `/fondation/intervenants/${id}`,
+        texte: `**${action.prenom} ${action.nom}**, ${action.metier.toLowerCase()}, a envoyé sa candidature de tisseur.`,
+      });
+      return m;
+    }
+    case "ajouterSupport": {
+      const s = m.sessions.find((x) => x.id === action.sessionId);
+      if (!s) return etat;
+      s.supports = [...(s.supports ?? []), action.fichier];
+      journal(m, qui, `a déposé le support « ${action.fichier} » pour la session ${s.demandeId}`, quand);
       return m;
     }
     case "emarger": {

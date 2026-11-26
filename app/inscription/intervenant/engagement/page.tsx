@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EtapeCandidature } from "@/components/inscription/candidature";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
@@ -44,6 +45,7 @@ export default async function InscInt3() {
         </div>
         <div className="a-head">
           <h1>Votre engagement</h1>
+          <EtapeCandidature requis={["charte"]} libelles={{ charte: "votre accord avec la charte" }} />
           <p>Vous choisissez votre rythme. La Fondation s'adapte.</p>
         </div>
         <div className="a-form">
@@ -85,8 +87,8 @@ export default async function InscInt3() {
               ))}
             </ul>
           </div>
-          <label className="a-check">
-            <input type="checkbox" defaultChecked />
+          <label className="a-check" htmlFor="charte">
+            <input id="charte" type="checkbox" />
             <span>J'accepte la charte du tisseur de destin.</span>
           </label>
           <div className="a-actions">

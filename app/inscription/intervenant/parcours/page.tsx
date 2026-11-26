@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EtapeCandidature } from "@/components/inscription/candidature";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
@@ -46,6 +47,7 @@ export default async function InscInt2() {
         </div>
         <div className="a-head">
           <h1>Votre parcours</h1>
+          <EtapeCandidature requis={["metier-actuel"]} libelles={{ "metier-actuel": "votre métier actuel" }} />
           <p>Ce que vous faites, et ce que vous aimeriez transmettre.</p>
         </div>
         <div className="a-form">
@@ -55,7 +57,7 @@ export default async function InscInt2() {
               <div className="a-row">
                 <div className="a-f">
                   <label htmlFor="metier-actuel">Métier actuel</label>
-                  <input id="metier-actuel" className="a-in" type="text" defaultValue="Juriste en droit social" placeholder="" />
+                  <input id="metier-actuel" className="a-in" type="text" defaultValue="" placeholder="" />
                 </div>
                 <div className="a-f">
                   <label htmlFor="annees-d-experience">Années d'expérience</label>
@@ -70,7 +72,7 @@ export default async function InscInt2() {
               <div className="a-row">
                 <div className="a-f">
                   <label htmlFor="entreprise">Entreprise</label>
-                  <input id="entreprise" className="a-in" type="text" defaultValue="Cabinet Diallo Conseil" placeholder="" />
+                  <input id="entreprise" className="a-in" type="text" defaultValue="" placeholder="" />
                 </div>
                 <div className="a-f">
                   <label htmlFor="secteur-d-activite">Secteur d'activité</label>
@@ -102,7 +104,7 @@ export default async function InscInt2() {
             <label htmlFor="pourquoi-voulez-vous-interveni">Pourquoi voulez-vous intervenir&nbsp;?</label>
             <textarea id="pourquoi-voulez-vous-interveni"
               className="a-in"
-              defaultValue="On m'a aidé à trouver ma voie après un premier échec. Je veux rendre la pareille."
+              defaultValue=""
             />
           </div>
           <div className="a-actions">

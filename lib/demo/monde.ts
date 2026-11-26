@@ -158,6 +158,8 @@ export type Session = {
   remerciement?: string;
   /** Université : le QR unique sert d'abord à émarger, puis aux avis une fois l'émargement clos. */
   phase?: "emargement" | "avis";
+  /** Supports déposés par le tisseur pour préparer la session */
+  supports?: string[];
 };
 
 export type Phrase = { sessionId: string; texte: string };

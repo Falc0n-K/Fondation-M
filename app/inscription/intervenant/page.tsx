@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EtapeCandidature } from "@/components/inscription/candidature";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
@@ -46,27 +47,28 @@ export default async function InscInt1() {
         </div>
         <div className="a-head">
           <h1>Faisons connaissance</h1>
+          <EtapeCandidature requis={["prenom", "nom", "e-mail"]} libelles={{ prenom: "votre prénom", nom: "votre nom", "e-mail": "votre e-mail" }} />
           <p>Vos coordonnées restent connues de la Fondation seule.</p>
         </div>
         <div className="a-form">
           <div className="a-row">
             <div className="a-f">
               <label htmlFor="prenom">Prénom</label>
-              <input id="prenom" className="a-in" type="text" defaultValue="Baïla" placeholder="" />
+              <input id="prenom" className="a-in" type="text" defaultValue="" placeholder="" />
             </div>
             <div className="a-f">
               <label htmlFor="nom">Nom</label>
-              <input id="nom" className="a-in" type="text" defaultValue="Diallo" placeholder="" />
+              <input id="nom" className="a-in" type="text" defaultValue="" placeholder="" />
             </div>
           </div>
           <div className="a-row">
             <div className="a-f">
               <label htmlFor="e-mail">E-mail</label>
-              <input id="e-mail" className="a-in" type="email" defaultValue="baila.diallo@mail.com" placeholder="" />
+              <input id="e-mail" className="a-in" type="email" defaultValue="" placeholder="" />
             </div>
             <div className="a-f">
               <label htmlFor="telephone">Téléphone</label>
-              <input id="telephone" className="a-in" type="tel" defaultValue="+221 76 000 00 00" placeholder="" />
+              <input id="telephone" className="a-in" type="tel" defaultValue="" placeholder="" />
               <small>Jamais transmis aux étudiants.</small>
             </div>
           </div>
@@ -77,13 +79,13 @@ export default async function InscInt1() {
             </div>
             <div className="a-f">
               <label htmlFor="quartier">Quartier</label>
-              <input id="quartier" className="a-in" type="text" defaultValue="Mermoz" placeholder="" />
+              <input id="quartier" className="a-in" type="text" defaultValue="" placeholder="" />
               <small>Pour vous proposer des sessions proches.</small>
             </div>
           </div>
           <div className="a-f">
             <label htmlFor="mot-de-passe">Mot de passe</label>
-            <input id="mot-de-passe" className="a-in" type="password" defaultValue="motdepasse" placeholder="" />
+            <input id="mot-de-passe" className="a-in" type="password" defaultValue="" placeholder="" />
             <small>10 caractères au moins.</small>
           </div>
           <div className="a-actions">

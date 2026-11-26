@@ -16,8 +16,6 @@ import { SessionNouvelle } from "./fondation/SessionNouvelle";
 import { IntPartager } from "./intervenant/IntPartager";
 import { IntProfil } from "./intervenant/IntProfil";
 import { IntProposer } from "./intervenant/IntProposer";
-import { IntSessions } from "./intervenant/IntSessions";
-import { IntSupport } from "./intervenant/IntSupport";
 import { EcoleActiv1 } from "./onboarding/EcoleActiv1";
 import { EcoleActiv2 } from "./onboarding/EcoleActiv2";
 import { EcoleActiv3 } from "./onboarding/EcoleActiv3";
@@ -43,8 +41,6 @@ import { SiteSoutenir } from "./site/SiteSoutenir";
 import { SiteUniversites } from "./site/SiteUniversites";
 import { AssistantUniv } from "./universite/AssistantUniv";
 import { ProposerIntervenant } from "./universite/ProposerIntervenant";
-import { UnivBilan } from "./universite/UnivBilan";
-import { UnivCatalogue } from "./universite/UnivCatalogue";
 import { UnivEmargement } from "./universite/UnivEmargement";
 import { UnivLienSession } from "./universite/UnivLienSession";
 import { UnivPresence } from "./universite/UnivPresence";
@@ -67,8 +63,6 @@ export const ecrans = {
   IntPartager,
   IntProfil,
   IntProposer,
-  IntSessions,
-  IntSupport,
   EcoleActiv1,
   EcoleActiv2,
   EcoleActiv3,
@@ -94,8 +88,6 @@ export const ecrans = {
   SiteUniversites,
   AssistantUniv,
   ProposerIntervenant,
-  UnivBilan,
-  UnivCatalogue,
   UnivEmargement,
   UnivLienSession,
   UnivPresence,

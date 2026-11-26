@@ -35,8 +35,14 @@ test("de la demande de l'université à la session planifiée dans l'agenda", as
   await expect(page.locator(".m-sous .m-st")).toHaveText("Planifiée");
 
   // Fondation : la session est dans l'agenda de sa semaine
-  await page.goto("/fondation/agenda?semaine=2026-12-14");
-  await expect(page.locator(".m-creneau", { hasText: "Droit et insertion" })).toContainText("Baïla Diallo");
+  await page.goto("/fondation/agenda?date=2026-12-16");
+  await page.locator(".ag-ev", { hasText: "Droit et insertion" }).click();
+  const carte = page.getByRole("dialog");
+  await expect(carte).toContainText("Baïla Diallo");
+  await expect(carte).toContainText("Planifiée");
+  await carte.getByRole("button", { name: "Fermer", exact: true }).click();
+  await page.goto("/fondation/agenda?vue=mois&date=2026-12-01");
+  await expect(page.locator(".ag-puce", { hasText: "Droit et insertion" }).first()).toBeVisible();
 });
 
 test("alerte d'annulation tardive puis réaffectation", async ({ page }) => {
