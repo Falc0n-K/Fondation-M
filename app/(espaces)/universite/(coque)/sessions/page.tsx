@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
+import { PartagerLien } from "@/components/liens-utiles";
 
 export const metadata: Metadata = { title: "Lien de la session pour les étudiants" };
 
@@ -62,11 +63,7 @@ export default async function UnivLienSession() {
               </button>
             </div>
             <div className="l-share">
-              {d.btns.map((x, i) => (
-                <a key={i} href="#" className="m-btn">
-                  {x.btn}
-                </a>
-              ))}
+              <PartagerLien texte="Votre session avec la Fondation M : inscrivez-vous et venez avec vos questions." url="https://fondation-m.vercel.app/etudiant/session" canaux={["WhatsApp", "E-mail", "SMS"]} />
               <Link href="/universite/sessions/qr" className="m-btn">
                 <svg
                   width="14"
@@ -178,12 +175,12 @@ export default async function UnivLienSession() {
                   <label>Une question à lui poser à l'avance&nbsp;?</label>
                   <input className="m-in" defaultValue="Comment négocier son premier salaire ?" />
                 </div>{" "}
-                <a href="#" className="x-btn">
+                <span className="x-btn" aria-hidden="true">
                   Je participe
-                </a>
-                <a href="#" style={{ textAlign: "center", fontWeight: "700", fontSize: "14px" }}>
+                </span>
+                <span style={{ textAlign: "center", fontWeight: "700", fontSize: "14px" }} aria-hidden="true">
                   Ajouter à mon agenda
-                </a>
+                </span>
               </div>
             </div>
           </div>

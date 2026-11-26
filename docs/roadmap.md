@@ -75,10 +75,24 @@ Audit de la production v0.1.0 (doc « Audit plateforme Fondation M v0.1.0 » sur
 
 | Lot | Contenu | Statut |
 | --- | --- | --- |
-| A. Nettoyer | Textes provisoires retirés, jeu de données fictif unique et cohérent, entrées non prêtes masquées, bêta masquée, SEO (titres, robots, sitemap, noindex), avis étudiant sans note présélectionnée | En cours |
+| A. Nettoyer | Textes provisoires retirés, jeu de données fictif unique et cohérent, entrées non prêtes masquées, bêta masquée, SEO (titres, robots, sitemap, noindex), avis étudiant sans note présélectionnée | Fait (27 nov.) |
 | B. Simplifier | Menu Fondation en 7 entrées et filtré par rôle, statuts de demande unifiés, demande université en 2 étapes, aspect humain dans chaque espace | À faire |
 | C. Rendre réel (sans base) | Routes par identifiant, filtres et recherche actifs, décisions avec motif, confirmation, message de succès et historique, validation bloquée tant que les vérifications manquent, mot de passe oublié | À faire |
 | D. Mobile | Barre de navigation en bas sous 768 px, barre d'action fixe sur les pages de décision | À faire |
+
+#### Lot A, ce qui est fait
+
+- [x] Compilation vérifiée (typecheck, lint, build) avant toute fonctionnalité
+- [x] `npm run check:contenu` : échoue si « [ ... ] », « à remplacer », « exemple », « Exemples de valeurs » ou un tiret long reviennent dans `app/`, `lib/`, `components/`. Lancé dans la CI.
+- [x] `lib/demo/monde.ts`, source unique : 7 établissements (UGB, UCAD, UASZ, UADB, UIDT, Lycée Les Manguiers, Collège Les Filaos), référents, équipe (Awa Diop, Samirath Ndiaye, Pape Lo, Marième Touré), 7 tisseurs et 2 candidatures, demandes avec historique daté, sessions, émargements, avis, alertes, notifications, journal
+- [x] `lib/moteur.ts` : tous les compteurs, taux et totaux calculés ; `lib/data.ts` les expose côté serveur, `lib/demo/etat.tsx` côté navigateur
+- [x] Test de cohérence (`npm test`) : demande 0142 identique partout, 371 émargés à l'UGB, 744 avis et 42 sessions ce trimestre, compteurs égaux aux listes
+- [x] Écrans passés par le moteur : accueils Fondation, Université, École, Intervenant ; file, détail et proposition des demandes ; alertes ; notifications (4 espaces) ; réseau (tisseurs, établissements, validations) ; impact ; évaluations ; agenda ; équipe et rôles ; journal
+- [x] Entrées masquées : Aide, Paramètres (sans écran), assistant et cloche là où l'écran n'existe pas ; écran « Cet écran arrive bientôt » supprimé
+- [x] Mot de passe oublié (`/mot-de-passe-oublie`), un bouton de démo par persona sur la connexion
+- [x] Avis étudiant sans note présélectionnée
+- [x] Site : un seul h1 par page (structure responsive unique), liens « # » remplacés (partage, agenda, cookies, sommaire), bandeau « Version de démonstration »
+- [ ] Écrans restant sur leurs données d'écran (`getEcran`) : inscription, activation, bailleurs, entreprises, élèves et suivi de l'école, pages secondaires de l'université et de l'intervenant. À basculer au fil des lots B et C.
 
 Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabase n'est pas validé : l'état vit dans le navigateur (données fictives), avec la même interface de données que celle qui servira à Supabase.
 
@@ -105,11 +119,16 @@ Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabas
   - Protection : charte de l'intervenant (aucun échange de coordonnées, aucun contact hors session), un adulte de l'école présent à chaque session, visios par le lien de l'école. Pas d'extrait de casier judiciaire demandé : les intervenants sont des professionnels qualifiés, validés par la Fondation.
   - À faire valider par un juriste ou la CDP (Commission de protection des données personnelles) : déclaration du traitement (loi 2008-12), convention Fondation et école sur la responsabilité des données, lieu d'hébergement et transferts hors du Sénégal.
 - [ ] Noms et droits des 4 rôles de l'équipe Fondation : proposition du 26 novembre ci-dessus, à valider.
+- [ ] Adresses des comptes LinkedIn, Facebook, Instagram, YouTube et X de la Fondation (icônes retirées du pied du site en attendant).
 - [ ] Bailleurs sur invitation uniquement ou inscription libre.
 - [ ] Preuve du rôle d'un représentant d'université à l'inscription.
 - [x] Stack technique : Next.js et Vercel (23 novembre). Supabase en attente de validation.
 
 ## Écarts assumés avec les maquettes
+
+- Lot A (26 et 27 novembre) : la demande 0142 de l'UGB est reçue le 24 novembre (et non le 11) pour que l'échéance de 72 h soit vraisemblable au jour de la démo ; elle est « En recherche » (la Fondation n'a pas encore proposé de tisseur). Les intervenants fictifs des maquettes (Fatou Sow, Mamadou Diallo) deviennent des candidatures ; seuls les 7 tisseurs photographiés sont validés. Le compteur « 38 validés » des maquettes devient le vrai compte (7).
+- Site public : les versions mobiles courtes des maquettes (accueil, la Fondation, devenir tisseur, contact) sont remplacées par la version longue rendue responsive, pour n'avoir qu'un h1 et une seule structure.
+- Pied du site : les icônes des réseaux sociaux sont retirées tant que les adresses réelles des comptes de la Fondation ne sont pas fournies.
 
 - Espace école : les maquettes montrent une réservation directe d'un créneau. L'application applique la décision « sessions pour tout le monde » : menus « Demander » et « Sessions » (routes `/ecole/demander` et `/ecole/sessions`), bouton « Envoyer la demande à la Fondation », étapes « La Fondation étudie votre demande, elle sollicite l'intervenant, session validée, mise en relation ». Les maquettes et captures de l'école sont à mettre à jour dans le même sens.
 - File des demandes de la Fondation : ajout du type « École vers Fondation » et d'un filtre « Écoles ».
@@ -118,7 +137,7 @@ Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabas
 
 ## Reste à maquetter avant ou pendant le développement
 
-- [ ] Mot de passe oublié
+- [x] Mot de passe oublié (développé sans maquette, gabarit de la connexion)
 - [ ] Aide et paramètres par rôle
 - [ ] Modèles de notifications (e-mail, SMS, WhatsApp)
 - [ ] Fil de messages autour d'une demande

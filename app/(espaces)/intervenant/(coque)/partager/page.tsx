@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PartagerLien } from "@/components/liens-utiles";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
@@ -163,11 +164,7 @@ export default async function IntPartager() {
             </Link>
           </div>
           <div className="sh-act">
-            {d.btns.map((x, i) => (
-              <a key={i} href="#" className="m-btn m-btn--petit">
-                {x.btn}
-              </a>
-            ))}
+            <PartagerLien texte="Cette année, j'ai rencontré des jeunes avec la Fondation M, les tisseurs de destin." url="https://fondation-m.vercel.app/devenir-tisseur" canaux={["LinkedIn", "Facebook", "WhatsApp", "X"]} />
           </div>
           <p className="m-note">La Fondation voit combien de partages ont été faits, pas leur contenu. Les visuels ne montrent jamais d'élève : seulement vous et vos chiffres.</p>
         </div>

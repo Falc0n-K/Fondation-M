@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { AjouterAgenda } from "@/components/liens-utiles";
 
 export const metadata: Metadata = { title: "Page de la session" };
 
@@ -59,12 +61,10 @@ export default async function EtuSession() {
             <label>Une question à lui poser à l'avance&nbsp;?</label>
             <input className="m-in" defaultValue="Comment négocier son premier salaire ?" />
           </div>{" "}
-          <a href="#" className="x-btn">
+          <Link href="/etudiant/emargement" className="x-btn">
             Je participe
-          </a>
-          <a href="#" style={{ textAlign: "center", fontWeight: "700", fontSize: "14px" }}>
-            Ajouter à mon agenda
-          </a>
+          </Link>
+          <AjouterAgenda titre="Droit et insertion : tes premiers contrats" debut="2026-12-02T15:00" fin="2026-12-02T16:30" lieu="Amphithéâtre B, campus de Sanar" style={{ textAlign: "center", fontWeight: 700, fontSize: 14 }} />
         </div>
       </div>
     </div>

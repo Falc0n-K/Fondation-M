@@ -21,11 +21,7 @@ export default async function AssistantFondation() {
       </header>
       <div className="c-wrap">
         <aside className="c-hist">
-          <a
-            href="#"
-            className="m-btn m-btn--plein"
-            style={{ justifyContent: "center", marginBottom: "10px", color: "#fff" }}
-          >
+          <button type="button" className="m-btn m-btn--plein" style={{ justifyContent: "center", marginBottom: "10px", color: "#fff" }}>
             <svg
               width="14"
               height="14"
@@ -40,14 +36,14 @@ export default async function AssistantFondation() {
               <path d="M12 5v14M5 12h14" />
             </svg>
             Nouvelle question
-          </a>
+          </button>
           <p className="m-lab" style={{ padding: "4px 10px" }}>
             Récemment
           </p>
           {d.liens.map((x, i) => (
-            <a key={i} href="#" aria-current={x.courant}>
+            <button key={i} type="button" className="m-conv" aria-current={x.courant}>
               {x.lien}
-            </a>
+            </button>
           ))}
         </aside>
         <section className="c-main">
@@ -72,7 +68,7 @@ export default async function AssistantFondation() {
               </span>
               <div className="c-msg">
                 <p>
-                  <span className="c-big">371 étudiants</span> émargés à l'UGB depuis septembre, sur 421
+                  <span className="c-big">371 étudiants</span> émargés à l'UGB depuis septembre, sur 423
                   inscrits, soit un taux de présence de 88 %.
                 </p>
                 <ul>

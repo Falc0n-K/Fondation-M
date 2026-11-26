@@ -721,7 +721,7 @@ const notifications: Notification[] = [
   // Université (UGB, Moussa Sarr)
   { id: "nu1", espace: "universite", categorie: "demandes", quand: "2026-11-24T10:00", texte: "**Awa Diop** a pris en charge votre demande 0142, métiers de la santé. Elle cherche le bon tisseur.", lien: "/universite/demandes/0142", lue: false, demandeId: "0142" },
   { id: "nu2", espace: "universite", categorie: "avis", quand: "2026-11-23T15:00", texte: "Le bilan de la session de **Rokhaya Gueye** est prêt : 45 étudiants présents, 24 avis.", lien: "/universite/sessions", lue: false },
-  { id: "nu3", espace: "universite", categorie: "sessions", quand: "2026-11-20T09:00", texte: "Rappel : session « Réussir son premier entretien » aujourd'hui à 15 h, amphithéâtre B.", lien: "/universite/sessions", lue: true },
+  { id: "nu3", espace: "universite", categorie: "sessions", quand: "2026-11-20T09:00", texte: "Rappel : session « Réussir son premier entretien » le vendredi 20 novembre à 15 h, amphithéâtre B.", lien: "/universite/sessions", lue: true },
   // École (Mme Lemare)
   { id: "ne1", espace: "ecole", categorie: "sessions", quand: "2026-11-26T07:30", texte: "**Baïla Diallo** a confirmé la session du jeudi 3 décembre avec la Première S2.", lien: "/ecole/sessions", lue: false },
   { id: "ne2", espace: "ecole", categorie: "demandes", quand: "2026-11-26T08:15", texte: "Votre demande « Les métiers de la naissance » est bien arrivée. **Awa** vous répond sous 48 h.", lien: "/ecole/sessions", lue: false, demandeId: "0144" },

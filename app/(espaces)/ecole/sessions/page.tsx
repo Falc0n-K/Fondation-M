@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BoutonImprimer } from "@/components/liens-utiles";
 import Link from "next/link";
 
 export const metadata: Metadata = { title: "Sessions et convocations" };
@@ -184,9 +185,7 @@ export default async function EcoleRendezVous() {
               </svg>
               Télécharger la convocation
             </Link>
-            <a href="#" className="m-btn">
-              Imprimer pour la classe
-            </a>
+            <BoutonImprimer>Imprimer pour la classe</BoutonImprimer>
           </div>
           <p className="m-note">
             La convocation est remise aux élèves par l'école. Le jour J, vous faites l'émargement sur la feuille de

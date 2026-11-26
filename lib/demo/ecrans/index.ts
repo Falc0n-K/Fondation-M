@@ -20,7 +20,6 @@ import { Impact } from "./fondation/Impact";
 import { InviterEcole } from "./fondation/InviterEcole";
 import { RapportGenerer } from "./fondation/RapportGenerer";
 import { SessionNouvelle } from "./fondation/SessionNouvelle";
-import { IntAccueil } from "./intervenant/IntAccueil";
 import { IntPartager } from "./intervenant/IntPartager";
 import { IntProfil } from "./intervenant/IntProfil";
 import { IntProposer } from "./intervenant/IntProposer";
@@ -86,7 +85,6 @@ export const ecrans = {
   InviterEcole,
   RapportGenerer,
   SessionNouvelle,
-  IntAccueil,
   IntPartager,
   IntProfil,
   IntProposer,

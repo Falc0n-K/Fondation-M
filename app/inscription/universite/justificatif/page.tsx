@@ -73,9 +73,9 @@ export default async function InscUniv3() {
             </svg>
             <b>attestation-referent.pdf</b>
             <small style={{ color: "var(--ink2)" }}>320 Ko</small>
-            <a href="#" style={{ fontWeight: "700", borderBottom: "1.5px solid currentColor" }}>
-              Retirer
-            </a>
+            <button type="button" className="s-lien-bouton" style={{ fontWeight: 700 }}>
+              Retirer le fichier
+            </button>
           </div>
           <div className="a-box">
             <b>La charte des universités partenaires</b>
