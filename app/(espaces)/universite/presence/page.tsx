@@ -27,7 +27,7 @@ export default async function UnivPresence() {
         </button>
         <div>
           <p className="m-lab">Droit et insertion</p>
-          <b>Mercredi 2 déc., 15 h</b>
+          <h1 style={{ font: "inherit", fontWeight: 700, margin: 0 }}>Feuille de présence, mercredi 2 déc., 15 h</h1>
         </div>
       </header>
       <main style={{ flex: "1", display: "flex", flexDirection: "column", gap: "14px", minHeight: "0" }}>

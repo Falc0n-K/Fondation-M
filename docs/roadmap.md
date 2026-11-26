@@ -77,7 +77,7 @@ Audit de la production v0.1.0 (doc « Audit plateforme Fondation M v0.1.0 » sur
 | --- | --- | --- |
 | A. Nettoyer | Textes provisoires retirés, jeu de données fictif unique et cohérent, entrées non prêtes masquées, bêta masquée, SEO (titres, robots, sitemap, noindex), avis étudiant sans note présélectionnée | Fait (27 nov.) |
 | B. Simplifier | Menu Fondation en 7 entrées et filtré par rôle, statuts de demande unifiés, demande université en 2 étapes, aspect humain dans chaque espace | Fait (27 nov.) |
-| C. Rendre réel (sans base) | Routes par identifiant, filtres et recherche actifs, décisions avec motif, confirmation, message de succès et historique, validation bloquée tant que les vérifications manquent, mot de passe oublié | À faire |
+| C. Rendre réel (sans base) | Routes par identifiant, filtres et recherche actifs, décisions avec motif, confirmation, message de succès et historique, validation bloquée tant que les vérifications manquent, mot de passe oublié | Fait (27 nov.), listes secondaires à finir |
 | D. Mobile | Barre de navigation en bas sous 768 px, barre d'action fixe sur les pages de décision | À faire |
 
 #### Lot A, ce qui est fait
@@ -107,6 +107,18 @@ Audit de la production v0.1.0 (doc « Audit plateforme Fondation M v0.1.0 » sur
 - [x] Gratitude : « Ce que les jeunes retiennent de vous » et merci signé pour le tisseur ; l'établissement voit le visage du tisseur et lui laisse un mot relayé par la Fondation
 - [x] Étapes fêtées (première session, 100 jeunes, un an), confirmations rassurantes, refus motivés avec une suite proposée
 - [x] Accueil Université sur le même moteur que l'accueil École (spotlight, fil d'activité avec visages, prochaines rencontres)
+
+#### Lot C, ce qui est fait
+
+- [x] État de démonstration navigateur (`lib/demo/etat.tsx` : contexte, réducteur `lib/demo/actions.ts`, sauvegarde locale, synchronisation entre onglets), initialisé depuis `monde.ts` ; « Réinitialiser la démo » dans Réglages (onglet Équipe et rôles)
+- [x] Routes par identifiant : `/fondation/demandes/[id]`, `/fondation/intervenants/[id]`, `/fondation/etablissements/[id]`, `/universite/demandes/[id]`, `/ecole/sessions/[id]` ; `/detail`, `/fiche`, anciennes étapes et validations redirigent
+- [x] Filtres, onglets et recherche dans l'URL, pagination exacte : demandes, alertes, tisseurs, établissements, mes demandes, élèves, agenda (semaine)
+- [x] Décisions : fenêtre nommée, motif obligatoire (décliner, refuser, annuler, suspendre), récapitulatif du message et du destinataire, message de succès avec « Annuler » 5 s, ligne d'historique et de journal, compteurs mis à jour
+- [x] Garde-fous de validation (établissement et tisseur) avec info-bulle de ce qui manque
+- [x] Chaque personne reste dans son espace (« Voir le suivi », « Voir le profil » ouvrent des fiches Fondation)
+- [x] Parcours rejoués en démo et testés (`tests/parcours`) : onboarding d'un établissement (inviter, activer, valider), validation ou refus d'un tisseur, rendez-vous de bout en bout avec alerte et réaffectation, impact, rapport publié côté bailleur, demande université en 2 étapes, QR unique, import CSV avec autorisation parentale, demande et annulation de l'école, réponse du tisseur, avis étudiant
+- [ ] Listes secondaires encore statiques : catalogue des tisseurs côté université, évaluations université, sessions et supports du tisseur, listes bailleur et entreprise
+- [ ] Candidature de tisseur (inscription) : les écrans restent ceux des maquettes, sans création de candidature dans l'état de démo
 
 Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabase n'est pas validé : l'état vit dans le navigateur (données fictives), avec la même interface de données que celle qui servira à Supabase.
 

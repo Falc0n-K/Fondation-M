@@ -49,12 +49,12 @@ export default async function EcoleActiv2() {
         <div className="a-form">
           <div className="a-row">
             <div className="a-f">
-              <label>Établissement</label>
-              <input className="a-in" type="text" defaultValue="Lycée Les Manguiers" placeholder="" />
+              <label htmlFor="etablissement">Établissement</label>
+              <input id="etablissement" className="a-in" type="text" defaultValue="Lycée Les Manguiers" placeholder="" />
             </div>
             <div className="a-f">
-              <label>Ville</label>
-              <input className="a-in" type="text" defaultValue="Dakar" placeholder="" />
+              <label htmlFor="ville">Ville</label>
+              <input id="ville" className="a-in" type="text" defaultValue="Dakar" placeholder="" />
             </div>
           </div>
           <div className="a-f">
@@ -81,12 +81,12 @@ export default async function EcoleActiv2() {
           </div>
           <div className="a-row">
             <div className="a-f">
-              <label>Contact de l'école</label>
-              <input className="a-in" type="tel" defaultValue="+221 33 000 00 00" placeholder="" />
+              <label htmlFor="contact-de-l-ecole">Contact de l'école</label>
+              <input id="contact-de-l-ecole" className="a-in" type="tel" defaultValue="+221 33 000 00 00" placeholder="" />
             </div>
             <div className="a-f">
-              <label>Effectif concerné</label>
-              <select className="a-in">
+              <label htmlFor="effectif-concerne">Effectif concerné</label>
+              <select id="effectif-concerne" className="a-in">
                 <option>200 à 500 élèves</option>
                 <option>Moins de 200</option>
                 <option>Plus de 500</option>

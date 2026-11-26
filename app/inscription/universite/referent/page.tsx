@@ -52,12 +52,12 @@ export default async function InscUniv2() {
         <div className="a-form">
           <div className="a-row">
             <div className="a-f">
-              <label>Prénom et nom</label>
-              <input className="a-in" type="text" defaultValue="Moussa Sarr" placeholder="" />
+              <label htmlFor="prenom-et-nom">Prénom et nom</label>
+              <input id="prenom-et-nom" className="a-in" type="text" defaultValue="Moussa Sarr" placeholder="" />
             </div>
             <div className="a-f">
-              <label>Fonction</label>
-              <input
+              <label htmlFor="fonction">Fonction</label>
+              <input id="fonction"
                 className="a-in"
                 type="text"
                 defaultValue="Responsable insertion professionnelle"
@@ -67,19 +67,19 @@ export default async function InscUniv2() {
           </div>
           <div className="a-row">
             <div className="a-f">
-              <label>E-mail professionnel</label>
-              <input className="a-in" type="email" defaultValue="moussa.sarr@ugb.edu.sn" placeholder="" />
+              <label htmlFor="e-mail-professionnel">E-mail professionnel</label>
+              <input id="e-mail-professionnel" className="a-in" type="email" defaultValue="moussa.sarr@ugb.edu.sn" placeholder="" />
               <small>Une adresse de l'université accélère la validation.</small>
             </div>
             <div className="a-f">
-              <label>Téléphone</label>
-              <input className="a-in" type="tel" defaultValue="+221 77 000 00 00" placeholder="" />
+              <label htmlFor="telephone">Téléphone</label>
+              <input id="telephone" className="a-in" type="tel" defaultValue="+221 77 000 00 00" placeholder="" />
               <small>Visible par la Fondation seulement.</small>
             </div>
           </div>
           <div className="a-f">
-            <label>Mot de passe</label>
-            <input className="a-in" type="password" defaultValue="motdepasse" placeholder="" />
+            <label htmlFor="mot-de-passe">Mot de passe</label>
+            <input id="mot-de-passe" className="a-in" type="password" defaultValue="motdepasse" placeholder="" />
             <small>10 caractères au moins.</small>
           </div>
           <div className="a-actions">

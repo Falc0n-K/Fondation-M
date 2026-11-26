@@ -71,13 +71,13 @@ export default async function OnbFondation() {
           </div>
           <div className="a-form" style={{ flex: "none" }}>
             <div className="a-f">
-              <label>Mot de passe</label>
-              <input className="a-in" type="password" defaultValue="motdepasse" placeholder="" />
+              <label htmlFor="mot-de-passe">Mot de passe</label>
+              <input id="mot-de-passe" className="a-in" type="password" defaultValue="motdepasse" placeholder="" />
               <small>10 caractères au moins.</small>
             </div>
             <div className="a-f">
-              <label>Confirmer le mot de passe</label>
-              <input className="a-in" type="password" defaultValue="motdepasse" placeholder="" />
+              <label htmlFor="confirmer-le-mot-de-passe">Confirmer le mot de passe</label>
+              <input id="confirmer-le-mot-de-passe" className="a-in" type="password" defaultValue="motdepasse" placeholder="" />
             </div>
             <label className="a-check">
               <input type="checkbox" defaultChecked />

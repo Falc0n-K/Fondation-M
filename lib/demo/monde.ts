@@ -200,6 +200,11 @@ export type Message = {
   demandeId?: string;
 };
 
+/** Élève d'une école : données minimales (décision 3), visibles par l'école seulement. */
+export type Eleve = { id: string; prenom: string; nom: string; classe: string; filiere: string; autorisation: boolean; photos: boolean; sessions: number };
+
+export type Rapport = { id: string; titre: string; perimetre: string; texte: string; publieLe: string; pour: string; jeunes: number; presence: number; note: number };
+
 export type Monde = {
   etablissements: Etablissement[];
   referents: Referent[];
@@ -212,6 +217,8 @@ export type Monde = {
   notifications: Notification[];
   journal: EntreeJournal[];
   messages: Message[];
+  rapports: Rapport[];
+  eleves: Eleve[];
 };
 
 /* ------------------------------------------------------------------ */
@@ -743,6 +750,27 @@ const journal: EntreeJournal[] = [
   { quand: "2026-11-23T09:00", qui: "Samirath Ndiaye", quoi: "a invité le collège Les Filaos" },
 ];
 
+/* ------------------------------------------------------------------ */
+/* Élèves du lycée Les Manguiers (prénom, nom, classe, filière visée)    */
+/* ------------------------------------------------------------------ */
+
+const PRENOMS = ["Awa", "Moussa", "Seynabou", "Ibrahima", "Fatou", "Omar", "Aminata", "Cheikh", "Mariama", "Abdou", "Khadija", "Mamadou", "Ndèye", "Pape", "Coumba", "Lamine", "Rama", "Babacar", "Astou", "Serigne", "Aïssatou", "Modou", "Bineta", "Ousseynou"];
+const NOMS = ["Ndiaye", "Faye", "Diouf", "Ba", "Guèye", "Sow", "Diallo", "Sarr", "Fall", "Mbaye", "Ndoye", "Sy", "Cissé", "Kane", "Thiam", "Seck", "Diop", "Camara", "Gaye", "Niang"];
+const CLASSES = ["Seconde 4", "Seconde C", "Première S2", "Première L1", "Terminale S1", "Terminale S2", "Terminale L", "Terminale G"];
+const FILIERES = ["Médecine", "Droit", "Ingénierie", "Numérique", "Pharmacie", "Gestion", "Sage-femme", "Arts", "Pas encore décidé"];
+
+const eleves = Array.from({ length: 212 }, (_, i) => ({
+  id: `el-${i + 1}`,
+  prenom: PRENOMS[(i * 7) % PRENOMS.length],
+  nom: NOMS[(i * 11 + 3) % NOMS.length],
+  classe: CLASSES[i % CLASSES.length],
+  filiere: FILIERES[(i * 5) % FILIERES.length],
+  // Autorisation parentale recueillie par l'école ; sans elle, l'élève n'est compté que dans l'effectif.
+  autorisation: i % 9 !== 4,
+  photos: i % 3 === 0,
+  sessions: (i * 13) % 4,
+}));
+
 export function mondeInitial(): Monde {
   // Copie profonde : l'état de la démo peut évoluer sans toucher à la source.
   return structuredClone({
@@ -757,5 +785,10 @@ export function mondeInitial(): Monde {
     notifications,
     journal,
     messages: [] as Message[],
+    rapports: [
+      { id: "r-2026-t3", titre: "Trimestre 3, 2026", perimetre: "Santé et orientation", texte: "Premier trimestre du pilote : les tisseurs de destin ont rencontré les étudiants de cinq universités.", publieLe: "2026-10-10T10:00", pour: "Fonds Teranga", jeunes: 512, presence: 0.86, note: 4.5 },
+      { id: "r-2025", titre: "Bilan 2025", perimetre: "Insertion", texte: "L'année de préfiguration du programme.", publieLe: "2026-01-15T10:00", pour: "Fonds Teranga", jeunes: 230, presence: 0.84, note: 4.4 },
+    ] as Rapport[],
+    eleves,
   });
 }

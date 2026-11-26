@@ -125,7 +125,7 @@ export default async function UnivLienSession() {
             <div className="x" style={{ height: "760px" }}>
               <div className="x-top">
                 <small>Université Gaston Berger · Fondation M</small>
-                <h1>Droit et insertion : tes premiers contrats</h1>
+                <p className="x-titre" role="presentation">Droit et insertion : tes premiers contrats</p>
                 <p>Mercredi 2 décembre, 15 h à 17 h, amphi A, campus de Sanar.</p>
               </div>
               <div className="x-body">
@@ -172,8 +172,8 @@ export default async function UnivLienSession() {
                   <span style={{ fontSize: "12px", color: "#5b4a73" }}>Disponible</span>
                 </div>
                 <div className="m-champ">
-                  <label>Une question à lui poser à l'avance&nbsp;?</label>
-                  <input className="m-in" defaultValue="Comment négocier son premier salaire ?" />
+                  <label htmlFor="une-question-a-lui-poser-a-l-a">Une question à lui poser à l'avance&nbsp;?</label>
+                  <input id="une-question-a-lui-poser-a-l-a" className="m-in" defaultValue="Comment négocier son premier salaire ?" />
                 </div>{" "}
                 <span className="x-btn" aria-hidden="true">
                   Je participe

@@ -33,6 +33,8 @@ export type Action =
   | { type: "toutMarquerLu"; espace: EspaceNotif }
   | { type: "envoyerMessage"; de: string; a: string; texte: string; demandeId?: string }
   | { type: "remercierTisseur"; sessionId: string; texte: string; de: string }
+  | { type: "publierRapport"; rapport: import("@/lib/demo/monde").Rapport }
+  | { type: "ajouterEleves"; eleves: Omit<import("@/lib/demo/monde").Eleve, "id" | "sessions">[] }
   | { type: "emarger"; sessionId: string }
   | { type: "cloreEmargement"; sessionId: string }
   | { type: "donnerAvis"; sessionId: string; note: number; recommande: boolean; phrase?: string };
@@ -316,6 +318,17 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
           espace: "intervenant", categorie: "avis", quand, lien: "/intervenant/sessions",
           texte: `**${action.de}** vous remercie, par la Fondation : « ${action.texte.slice(0, 80)} »`,
         });
+      return m;
+    }
+    case "publierRapport": {
+      m.rapports.unshift(action.rapport);
+      journal(m, qui, `a publié le rapport « ${action.rapport.titre} » pour ${action.rapport.pour}`, quand);
+      return m;
+    }
+    case "ajouterEleves": {
+      const base = m.eleves.length;
+      action.eleves.forEach((e, i) => m.eleves.push({ ...e, id: `el-${base + i + 1}-${Date.now().toString(36)}`, sessions: 0 }));
+      journal(m, qui, `a enregistré ${action.eleves.length} élèves`, quand);
       return m;
     }
     case "emarger": {

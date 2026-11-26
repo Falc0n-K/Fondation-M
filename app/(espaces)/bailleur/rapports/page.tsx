@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RapportsPublies } from "@/components/fondation/rapport";
 import { getEcran } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Rapports" };
@@ -15,6 +16,7 @@ export default async function BailleurRapports() {
           <p className="m-sous">Les rapports d'impact préparés par la Fondation pour vos programmes.</p>
         </div>
       </header>
+      <RapportsPublies />
       <div className="m-cards">
         {d.cards.map((x, i) => (
           <article key={i} className="m-card m-pc">

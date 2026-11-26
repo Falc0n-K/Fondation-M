@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FinaliserActivation } from "@/components/fondation/activation";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
@@ -9,6 +10,7 @@ export default async function EcoleActiv3() {
   const d = await getEcran("EcoleActiv3");
   return (
     <div className="a">
+      <FinaliserActivation />
       <aside
         className="a-photo"
         style={{ backgroundImage: "url(/images/photos/foule1.jpg)", backgroundPosition: "center 40%" }}

@@ -4,9 +4,6 @@ import { BailleurDemandes } from "./bailleur/BailleurDemandes";
 import { BailleurNouvelle } from "./bailleur/BailleurNouvelle";
 import { BailleurProgramme } from "./bailleur/BailleurProgramme";
 import { BailleurRapports } from "./bailleur/BailleurRapports";
-import { EcoleEleves } from "./ecole/EcoleEleves";
-import { EcoleImport } from "./ecole/EcoleImport";
-import { EcoleSuiviEleve } from "./ecole/EcoleSuiviEleve";
 import { EntrepriseAccueil } from "./entreprise/EntrepriseAccueil";
 import { EntrepriseProposer } from "./entreprise/EntrepriseProposer";
 import { Evaluation2 } from "./etudiant/Evaluation2";
@@ -15,8 +12,6 @@ import { AdminUtilisateurs } from "./fondation/AdminUtilisateurs";
 import { AssistantFondation } from "./fondation/AssistantFondation";
 import { FondationBailleurs } from "./fondation/FondationBailleurs";
 import { Impact } from "./fondation/Impact";
-import { InviterEcole } from "./fondation/InviterEcole";
-import { RapportGenerer } from "./fondation/RapportGenerer";
 import { SessionNouvelle } from "./fondation/SessionNouvelle";
 import { IntPartager } from "./intervenant/IntPartager";
 import { IntProfil } from "./intervenant/IntProfil";
@@ -60,9 +55,6 @@ export const ecrans = {
   BailleurNouvelle,
   BailleurProgramme,
   BailleurRapports,
-  EcoleEleves,
-  EcoleImport,
-  EcoleSuiviEleve,
   EntrepriseAccueil,
   EntrepriseProposer,
   Evaluation2,
@@ -71,8 +63,6 @@ export const ecrans = {
   AssistantFondation,
   FondationBailleurs,
   Impact,
-  InviterEcole,
-  RapportGenerer,
   SessionNouvelle,
   IntPartager,
   IntProfil,

@@ -30,16 +30,16 @@ export default async function AdminParametres() {
           <section className="ad-sec">
             <h2>Règles du programme</h2>
             <div className="m-champ">
-              <label>Délai de réponse aux demandes</label>
-              <select className="m-in">
+              <label htmlFor="delai-de-reponse-aux-demandes">Délai de réponse aux demandes</label>
+              <select id="delai-de-reponse-aux-demandes" className="m-in">
                 <option>72 heures</option>
                 <option>48 heures</option>
                 <option>5 jours</option>
               </select>
             </div>
             <div className="m-champ">
-              <label>Seuil d'anonymat des avis</label>
-              <select className="m-in">
+              <label htmlFor="seuil-d-anonymat-des-avis">Seuil d'anonymat des avis</label>
+              <select id="seuil-d-anonymat-des-avis" className="m-in">
                 <option>5 réponses minimum</option>
                 <option>3 réponses</option>
                 <option>10 réponses</option>
@@ -47,16 +47,16 @@ export default async function AdminParametres() {
               <p className="m-aide">En dessous, la synthèse reste masquée.</p>
             </div>
             <div className="m-champ">
-              <label>Rayon de recherche par défaut sur la carte</label>
-              <select className="m-in">
+              <label htmlFor="rayon-de-recherche-par-defaut-">Rayon de recherche par défaut sur la carte</label>
+              <select id="rayon-de-recherche-par-defaut-" className="m-in">
                 <option>25 km</option>
                 <option>50 km</option>
                 <option>100 km</option>
               </select>
             </div>
             <div className="m-champ">
-              <label>Ouverture du support aux étudiants</label>
-              <select className="m-in">
+              <label htmlFor="ouverture-du-support-aux-etudi">Ouverture du support aux étudiants</label>
+              <select id="ouverture-du-support-aux-etudi" className="m-in">
                 <option>2 jours avant la session</option>
                 <option>La veille</option>
                 <option>Après la session</option>

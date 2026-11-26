@@ -60,16 +60,16 @@ export default async function InscInt3() {
           </div>
           <div className="a-row">
             <div className="a-f">
-              <label>Sessions par trimestre</label>
-              <select className="a-in">
+              <label htmlFor="sessions-par-trimestre">Sessions par trimestre</label>
+              <select id="sessions-par-trimestre" className="a-in">
                 <option>1 à 2</option>
                 <option>3 à 4</option>
                 <option>Plus de 4</option>
               </select>
             </div>
             <div className="a-f">
-              <label>Distance maximale</label>
-              <select className="a-in">
+              <label htmlFor="distance-maximale">Distance maximale</label>
+              <select id="distance-maximale" className="a-in">
                 <option>Dans ma ville</option>
                 <option>Jusqu'à 50 km</option>
                 <option>Partout au Sénégal</option>

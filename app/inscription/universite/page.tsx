@@ -48,8 +48,8 @@ export default async function InscUniv1() {
         </div>
         <div className="a-form">
           <div className="a-f">
-            <label>Nom de l'université</label>
-            <select className="a-in">
+            <label htmlFor="nom-de-l-universite">Nom de l'université</label>
+            <select id="nom-de-l-universite" className="a-in">
               <option>Université Gaston Berger</option>
               <option>Université Cheikh Anta Diop</option>
               <option>Université Assane Seck</option>
@@ -60,8 +60,8 @@ export default async function InscUniv1() {
           </div>
           <div className="a-row">
             <div className="a-f">
-              <label>UFR ou service</label>
-              <input
+              <label htmlFor="ufr-ou-service">UFR ou service</label>
+              <input id="ufr-ou-service"
                 className="a-in"
                 type="text"
                 defaultValue="UFR Sciences économiques et de gestion"
@@ -69,8 +69,8 @@ export default async function InscUniv1() {
               />
             </div>
             <div className="a-f">
-              <label>Étudiants concernés</label>
-              <select className="a-in">
+              <label htmlFor="etudiants-concernes">Étudiants concernés</label>
+              <select id="etudiants-concernes" className="a-in">
                 <option>500 à 2 000</option>
                 <option>Moins de 500</option>
                 <option>Plus de 2 000</option>
@@ -78,8 +78,8 @@ export default async function InscUniv1() {
             </div>
           </div>
           <div className="a-f">
-            <label>Adresse du campus</label>
-            <input
+            <label htmlFor="adresse-du-campus">Adresse du campus</label>
+            <input id="adresse-du-campus"
               className="a-in"
               type="text"
               defaultValue="Route de Ngallèle, Saint-Louis"

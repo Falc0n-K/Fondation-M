@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MemoriserActivation } from "@/components/fondation/inviter";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
@@ -9,6 +10,7 @@ export default async function EcoleActiv1() {
   const d = await getEcran("EcoleActiv1");
   return (
     <div className="a">
+      <MemoriserActivation />
       <aside
         className="a-photo"
         style={{ backgroundImage: "url(/images/photos/enfants.jpg)", backgroundPosition: "center" }}
@@ -51,18 +53,18 @@ export default async function EcoleActiv1() {
         </div>
         <div className="a-form">
           <div className="a-f">
-            <label>Adresse e-mail</label>
-            <input className="a-in" type="email" defaultValue="i.sene@filaos.demo.sn" placeholder="" />
+            <label htmlFor="adresse-e-mail">Adresse e-mail</label>
+            <input id="adresse-e-mail" className="a-in" type="email" defaultValue="i.sene@filaos.demo.sn" placeholder="" />
             <small>Invitation envoyée par Awa Diop, coordination.</small>
           </div>
           <div className="a-f">
-            <label>Mot de passe</label>
-            <input className="a-in" type="password" defaultValue="motdepasse" placeholder="" />
+            <label htmlFor="mot-de-passe">Mot de passe</label>
+            <input id="mot-de-passe" className="a-in" type="password" defaultValue="motdepasse" placeholder="" />
             <small>10 caractères au moins.</small>
           </div>
           <div className="a-f">
-            <label>Confirmer le mot de passe</label>
-            <input className="a-in" type="password" defaultValue="motdepasse" placeholder="" />
+            <label htmlFor="confirmer-le-mot-de-passe">Confirmer le mot de passe</label>
+            <input id="confirmer-le-mot-de-passe" className="a-in" type="password" defaultValue="motdepasse" placeholder="" />
           </div>
           <label className="a-check">
             <input type="checkbox" defaultChecked />

@@ -51,39 +51,39 @@ export default async function InscInt1() {
         <div className="a-form">
           <div className="a-row">
             <div className="a-f">
-              <label>Prénom</label>
-              <input className="a-in" type="text" defaultValue="Baïla" placeholder="" />
+              <label htmlFor="prenom">Prénom</label>
+              <input id="prenom" className="a-in" type="text" defaultValue="Baïla" placeholder="" />
             </div>
             <div className="a-f">
-              <label>Nom</label>
-              <input className="a-in" type="text" defaultValue="Diallo" placeholder="" />
+              <label htmlFor="nom">Nom</label>
+              <input id="nom" className="a-in" type="text" defaultValue="Diallo" placeholder="" />
             </div>
           </div>
           <div className="a-row">
             <div className="a-f">
-              <label>E-mail</label>
-              <input className="a-in" type="email" defaultValue="baila.diallo@mail.com" placeholder="" />
+              <label htmlFor="e-mail">E-mail</label>
+              <input id="e-mail" className="a-in" type="email" defaultValue="baila.diallo@mail.com" placeholder="" />
             </div>
             <div className="a-f">
-              <label>Téléphone</label>
-              <input className="a-in" type="tel" defaultValue="+221 76 000 00 00" placeholder="" />
+              <label htmlFor="telephone">Téléphone</label>
+              <input id="telephone" className="a-in" type="tel" defaultValue="+221 76 000 00 00" placeholder="" />
               <small>Jamais transmis aux étudiants.</small>
             </div>
           </div>
           <div className="a-row">
             <div className="a-f">
-              <label>Ville</label>
-              <input className="a-in" type="text" defaultValue="Dakar" placeholder="" />
+              <label htmlFor="ville">Ville</label>
+              <input id="ville" className="a-in" type="text" defaultValue="Dakar" placeholder="" />
             </div>
             <div className="a-f">
-              <label>Quartier</label>
-              <input className="a-in" type="text" defaultValue="Mermoz" placeholder="" />
+              <label htmlFor="quartier">Quartier</label>
+              <input id="quartier" className="a-in" type="text" defaultValue="Mermoz" placeholder="" />
               <small>Pour vous proposer des sessions proches.</small>
             </div>
           </div>
           <div className="a-f">
-            <label>Mot de passe</label>
-            <input className="a-in" type="password" defaultValue="motdepasse" placeholder="" />
+            <label htmlFor="mot-de-passe">Mot de passe</label>
+            <input id="mot-de-passe" className="a-in" type="password" defaultValue="motdepasse" placeholder="" />
             <small>10 caractères au moins.</small>
           </div>
           <div className="a-actions">

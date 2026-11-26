@@ -109,8 +109,8 @@ export default async function IntSupport() {
             </label>
           </div>
           <div className="m-champ">
-            <label>Un mot pour les étudiants avant la session</label>
-            <textarea
+            <label htmlFor="un-mot-pour-les-etudiants-avan">Un mot pour les étudiants avant la session</label>
+            <textarea id="un-mot-pour-les-etudiants-avan"
               className="m-in"
               defaultValue="Venez avec vos questions sur vos contrats de stage. Pas besoin de connaître le droit."
             />

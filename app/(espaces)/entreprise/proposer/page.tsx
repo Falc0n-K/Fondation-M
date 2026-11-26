@@ -32,32 +32,32 @@ export default async function EntrepriseProposer() {
             <h2>Qui proposez-vous&nbsp;?</h2>
             <div className="f-2">
               <div className="m-champ">
-                <label>Prénom et nom</label>
-                <input className="m-in" type="text" defaultValue="Dr Aminata Sow" />
+                <label htmlFor="prenom-et-nom">Prénom et nom</label>
+                <input id="prenom-et-nom" className="m-in" type="text" defaultValue="Dr Aminata Sow" />
               </div>
               <div className="m-champ">
-                <label>Métier</label>
-                <input className="m-in" type="text" defaultValue="Médecin généraliste" />
-              </div>
-            </div>
-            <div className="f-2">
-              <div className="m-champ">
-                <label>E-mail</label>
-                <input className="m-in" type="email" defaultValue="aminata.sow@mail.com" />
-              </div>
-              <div className="m-champ">
-                <label>Téléphone</label>
-                <input className="m-in" type="tel" defaultValue="+221 77 000 00 00" />
+                <label htmlFor="metier">Métier</label>
+                <input id="metier" className="m-in" type="text" defaultValue="Médecin généraliste" />
               </div>
             </div>
             <div className="f-2">
               <div className="m-champ">
-                <label>Ville</label>
-                <input className="m-in" type="text" defaultValue="Saint-Louis" />
+                <label htmlFor="e-mail">E-mail</label>
+                <input id="e-mail" className="m-in" type="email" defaultValue="aminata.sow@mail.com" />
               </div>
               <div className="m-champ">
-                <label>Années d'expérience</label>
-                <select className="m-in">
+                <label htmlFor="telephone">Téléphone</label>
+                <input id="telephone" className="m-in" type="tel" defaultValue="+221 77 000 00 00" />
+              </div>
+            </div>
+            <div className="f-2">
+              <div className="m-champ">
+                <label htmlFor="ville">Ville</label>
+                <input id="ville" className="m-in" type="text" defaultValue="Saint-Louis" />
+              </div>
+              <div className="m-champ">
+                <label htmlFor="annees-d-experience">Années d'expérience</label>
+                <select id="annees-d-experience" className="m-in">
                   <option>10 à 15 ans</option>
                   <option>5 à 10 ans</option>
                   <option>Plus de 15 ans</option>
@@ -68,8 +68,8 @@ export default async function EntrepriseProposer() {
           <section className="f-sec">
             <h2>Pourquoi cette personne&nbsp;?</h2>
             <div className="m-champ">
-              <label>Son lien avec vous</label>
-              <select className="m-in">
+              <label htmlFor="son-lien-avec-vous">Son lien avec vous</label>
+              <select id="son-lien-avec-vous" className="m-in">
                 <option>Collaborateur volontaire</option>
                 <option>Programme d'engagement de l'entreprise</option>
                 <option>Alternant ou jeune diplômé</option>
@@ -87,8 +87,8 @@ export default async function EntrepriseProposer() {
               </div>
             </div>
             <div className="m-champ">
-              <label>Ce qu'elle apporterait aux étudiants</label>
-              <textarea
+              <label htmlFor="ce-qu-elle-apporterait-aux-etu">Ce qu'elle apporterait aux étudiants</label>
+              <textarea id="ce-qu-elle-apporterait-aux-etu"
                 className="m-in"
                 defaultValue="Ancienne étudiante de l'UGB, elle a ouvert son cabinet à 30 ans. Son parcours parle aux étudiants en santé."
               />

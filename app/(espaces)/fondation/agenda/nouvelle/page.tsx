@@ -32,12 +32,12 @@ export default async function SessionNouvelle() {
             <h2>L'essentiel</h2>
             <div className="f-2">
               <div className="m-champ">
-                <label>Titre de la session</label>
-                <input className="m-in" type="text" defaultValue="Métiers de la santé : par où commencer ?" />
+                <label htmlFor="titre-de-la-session">Titre de la session</label>
+                <input id="titre-de-la-session" className="m-in" type="text" defaultValue="Métiers de la santé : par où commencer ?" />
               </div>
               <div className="m-champ">
-                <label>Rattachée à</label>
-                <select className="m-in">
+                <label htmlFor="rattachee-a">Rattachée à</label>
+                <select id="rattachee-a" className="m-in">
                   <option>Demande 0142, UGB</option>
                   <option>Événement de la Fondation</option>
                   <option>Aucune demande</option>
@@ -46,8 +46,8 @@ export default async function SessionNouvelle() {
             </div>
             <div className="f-3">
               <div className="m-champ">
-                <label>Thème</label>
-                <select className="m-in">
+                <label htmlFor="theme">Thème</label>
+                <select id="theme" className="m-in">
                   <option>Santé</option>
                   <option>Numérique</option>
                   <option>Droit</option>
@@ -56,8 +56,8 @@ export default async function SessionNouvelle() {
                 </select>
               </div>
               <div className="m-champ">
-                <label>Format</label>
-                <select className="m-in">
+                <label htmlFor="format">Format</label>
+                <select id="format" className="m-in">
                   <option>Rencontre en amphi</option>
                   <option>Atelier en petit groupe</option>
                   <option>Panel</option>
@@ -65,8 +65,8 @@ export default async function SessionNouvelle() {
                 </select>
               </div>
               <div className="m-champ">
-                <label>Répétition</label>
-                <select className="m-in">
+                <label htmlFor="repetition">Répétition</label>
+                <select id="repetition" className="m-in">
                   <option>Une seule fois</option>
                   <option>Chaque semaine</option>
                   <option>Chaque mois</option>
@@ -78,8 +78,8 @@ export default async function SessionNouvelle() {
             <h2>Université et public</h2>
             <div className="f-3">
               <div className="m-champ">
-                <label>Université</label>
-                <select className="m-in">
+                <label htmlFor="universite">Université</label>
+                <select id="universite" className="m-in">
                   <option>Université Gaston Berger</option>
                   <option>UCAD</option>
                   <option>UASZ</option>
@@ -87,12 +87,12 @@ export default async function SessionNouvelle() {
                 </select>
               </div>
               <div className="m-champ">
-                <label>Promotion</label>
-                <input className="m-in" type="text" defaultValue="Licence 3, sciences de la santé" />
+                <label htmlFor="promotion">Promotion</label>
+                <input id="promotion" className="m-in" type="text" defaultValue="Licence 3, sciences de la santé" />
               </div>
               <div className="m-champ">
-                <label>Places</label>
-                <input className="m-in" type="number" defaultValue="150" />
+                <label htmlFor="places">Places</label>
+                <input id="places" className="m-in" type="number" defaultValue="150" />
               </div>
             </div>
           </section>
@@ -100,8 +100,8 @@ export default async function SessionNouvelle() {
             <h2>Le tisseur de destin</h2>
             <div className="f-2">
               <div className="m-champ">
-                <label>Intervenant</label>
-                <select className="m-in">
+                <label htmlFor="intervenant">Intervenant</label>
+                <select id="intervenant" className="m-in">
                   <option>Mame Diarra Fall, sage-femme (14 km)</option>
                   <option>Baïla Diallo (8 km)</option>
                   <option>Ousmane Sy (19 km)</option>
@@ -109,8 +109,8 @@ export default async function SessionNouvelle() {
                 <p className="m-aide">Triés par distance au campus.</p>
               </div>
               <div className="m-champ">
-                <label>Co-intervenant (facultatif)</label>
-                <select className="m-in">
+                <label htmlFor="co-intervenant-facultatif">Co-intervenant (facultatif)</label>
+                <select id="co-intervenant-facultatif" className="m-in">
                   <option>Aucun</option>
                   <option>Khady Ba</option>
                   <option>Cheikh Ndao</option>
@@ -144,19 +144,19 @@ export default async function SessionNouvelle() {
             <div className="f-3">
               {d.champs.map((x, i) => (
                 <div key={i} className="m-champ">
-                  <label>{x.libelle}</label>
-                  <input className="m-in" type="text" defaultValue={x.valeur} />
+                  <label htmlFor={`creneau-${i}`}>{x.libelle}</label>
+                  <input id={`creneau-${i}`} className="m-in" type="text" defaultValue={x.valeur} />
                 </div>
               ))}
             </div>
             <div className="f-2">
               <div className="m-champ">
-                <label>Lieu</label>
-                <input className="m-in" type="text" defaultValue="Campus de Sanar, Saint-Louis" />
+                <label htmlFor="lieu">Lieu</label>
+                <input id="lieu" className="m-in" type="text" defaultValue="Campus de Sanar, Saint-Louis" />
               </div>
               <div className="m-champ">
-                <label>Salle</label>
-                <input className="m-in" type="text" defaultValue="Amphi B" />
+                <label htmlFor="salle">Salle</label>
+                <input id="salle" className="m-in" type="text" defaultValue="Amphi B" />
               </div>
             </div>
           </section>

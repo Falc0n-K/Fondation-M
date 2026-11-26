@@ -58,8 +58,8 @@ export default async function EtuSession() {
             <span style={{ fontSize: "12px", color: "#5b4a73" }}>Disponible</span>
           </div>
           <div className="m-champ">
-            <label>Une question à lui poser à l'avance&nbsp;?</label>
-            <input className="m-in" defaultValue="Comment négocier son premier salaire ?" />
+            <label htmlFor="une-question-a-lui-poser-a-l-a">Une question à lui poser à l'avance&nbsp;?</label>
+            <input id="une-question-a-lui-poser-a-l-a" className="m-in" defaultValue="Comment négocier son premier salaire ?" />
           </div>{" "}
           <Link href="/etudiant/emargement" className="x-btn">
             Je participe

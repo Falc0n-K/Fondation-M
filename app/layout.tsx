@@ -4,6 +4,7 @@ import "./globals.css";
 import { Vivant } from "@/components/vivant";
 import { EtatDemo } from "@/lib/demo/etat";
 import { RoleDemo } from "@/lib/demo/role";
+import { ZoneToast } from "@/components/demo";
 
 const hanken = Hanken_Grotesk({
   subsets: ["latin"],
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <EtatDemo>
           <RoleDemo>{children}</RoleDemo>
+          <ZoneToast />
         </EtatDemo>
         <Vivant />
       </body>

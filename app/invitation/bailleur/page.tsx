@@ -52,17 +52,17 @@ export default async function OnbBailleur() {
           <div className="a-form" style={{ flex: "none" }}>
             <div className="a-row">
               <div className="a-f">
-                <label>Organisation</label>
-                <input className="a-in" type="text" defaultValue="Fonds Teranga" placeholder="" />
+                <label htmlFor="organisation">Organisation</label>
+                <input id="organisation" className="a-in" type="text" defaultValue="Fonds Teranga" placeholder="" />
               </div>
               <div className="a-f">
-                <label>Votre nom</label>
-                <input className="a-in" type="text" defaultValue="Binta Sall" placeholder="" />
+                <label htmlFor="votre-nom">Votre nom</label>
+                <input id="votre-nom" className="a-in" type="text" defaultValue="Binta Sall" placeholder="" />
               </div>
             </div>
             <div className="a-f">
-              <label>Choisissez un mot de passe</label>
-              <input className="a-in" type="password" defaultValue="motdepasse" placeholder="" />
+              <label htmlFor="choisissez-un-mot-de-passe">Choisissez un mot de passe</label>
+              <input id="choisissez-un-mot-de-passe" className="a-in" type="password" defaultValue="motdepasse" placeholder="" />
               <small>10 caractères au moins.</small>
             </div>
             <div className="a-f">

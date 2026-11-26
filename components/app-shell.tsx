@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Icon } from "./icons";
 import { Sidebar } from "./sidebar";
-import { PastilleDemo, ZoneToast } from "./demo";
+import { PastilleDemo } from "./demo";
 import { BarreBas } from "./barre-bas";
 import { assistant, notificationsPage } from "@/lib/navigation";
 import { useMonde } from "@/lib/demo/etat";
@@ -43,7 +43,6 @@ export function AppShell({ espace, utilisateur, beta, children }: Props) {
         {children}
       </main>
       <BarreBas espace={espace} utilisateur={utilisateur} beta={beta} />
-      <ZoneToast />
     </div>
   );
 }
