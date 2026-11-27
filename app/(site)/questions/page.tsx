@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
+import { FondHero } from "@/components/photo";
 
 export const metadata: Metadata = { title: "Questions fréquentes" };
 
@@ -10,10 +11,8 @@ export default async function SiteFaq() {
   const d = await getEcran("SiteFaq");
   return (
     <>
-      <section
-        className="s-hero"
-        style={{ backgroundImage: "url(/images/photos/foule1.jpg)", backgroundPosition: "center 40%" }}
-      >
+      <section className="s-hero">
+        <FondHero src="/images/photos/foule1.jpg" position="center 40%" />
         <SiteEntete />
         <div className="s-hero-body">
           <div className="s-wrap">

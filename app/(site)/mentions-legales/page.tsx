@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
+import { FondHero } from "@/components/photo";
 
 export const metadata: Metadata = { title: "Mentions légales et confidentialité" };
 
@@ -11,10 +12,8 @@ export default async function SiteLegal() {
   const d = await getEcran("SiteLegal");
   return (
     <>
-      <section
-        className="s-hero"
-        style={{ backgroundImage: "url(/images/photos/stlouis.jpg)", backgroundPosition: "center 40%" }}
-      >
+      <section className="s-hero">
+        <FondHero src="/images/photos/stlouis.jpg" position="center 40%" />
         <SiteEntete />
         <div className="s-hero-body">
           <div className="s-wrap">

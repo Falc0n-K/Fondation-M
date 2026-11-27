@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
+import { FondHero, Photo, TAILLES } from "@/components/photo";
 
 export const metadata: Metadata = { title: "Universités" };
 
@@ -10,10 +11,8 @@ export default async function SiteUniversites() {
   const d = await getEcran("SiteUniversites");
   return (
     <>
-      <section
-        className="s-hero"
-        style={{ backgroundImage: "url(/images/photos/foule1.jpg)", backgroundPosition: "center 40%" }}
-      >
+      <section className="s-hero">
+        <FondHero src="/images/photos/foule1.jpg" position="center 40%" />
         <SiteEntete />
         <div className="s-hero-body">
           <div className="s-wrap">
@@ -57,8 +56,9 @@ export default async function SiteUniversites() {
       <section className="s-sec s-white" style={{}}>
         <div className="s-wrap">
           <div className="s-split s-split--photo">
-            <img
+            <Photo
               className="s-img"
+              sizes={TAILLES.colonne}
               src="/images/photos/foule2.jpg"
               alt="Des centaines d'étudiants réunis lors d'une cérémonie"
               style={{ height: "620px", objectPosition: "center 45%", borderRadius: "24px" }}

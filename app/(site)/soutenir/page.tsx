@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
+import { FondHero, Photo, TAILLES } from "@/components/photo";
 
 export const metadata: Metadata = { title: "Soutenir" };
 
@@ -10,10 +11,8 @@ export default async function SiteSoutenir() {
   const d = await getEcran("SiteSoutenir");
   return (
     <>
-      <section
-        className="s-hero"
-        style={{ backgroundImage: "url(/images/photos/remise.jpg)", backgroundPosition: "center 40%" }}
-      >
+      <section className="s-hero">
+        <FondHero src="/images/photos/remise.jpg" position="center 40%" />
         <SiteEntete />
         <div className="s-hero-body">
           <div className="s-wrap">
@@ -44,7 +43,7 @@ export default async function SiteSoutenir() {
           <div className="s-grid3">
             {d.ways.map((x, i) => (
               <article key={i} className="s-way">
-                <img src={x.photo} alt={x.alt} style={x.styleImg} />
+                <Photo src={x.photo} alt={x.alt} style={x.styleImg} sizes={TAILLES.carte} />
                 <div>
                   <span className="s-cat">{x.cat}</span>
                   <h3 className="s-h3">{x.h3}</h3>
@@ -106,8 +105,9 @@ export default async function SiteSoutenir() {
       <section className="s-sec s-white" style={{}}>
         <div className="s-wrap">
           <div className="s-split s-split--photo">
-            <img
+            <Photo
               className="s-img"
+              sizes={TAILLES.colonne}
               src="/images/photos/remise.jpg"
               alt="Une remise de cadeau lors d'une cérémonie"
               style={{ height: "520px", objectPosition: "center 40%", borderRadius: "24px" }}

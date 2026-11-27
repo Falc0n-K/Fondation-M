@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
+import { FondHero, Photo, TAILLES } from "@/components/photo";
 
 export const metadata: Metadata = { title: "La Fondation" };
 
@@ -11,10 +12,8 @@ export default async function SiteFondation() {
   return (
     <>
       <div>
-        <section
-          className="s-hero"
-          style={{ backgroundImage: "url(/images/photos/foule2.jpg)", backgroundPosition: "center 45%" }}
-        >
+        <section className="s-hero">
+          <FondHero src="/images/photos/foule2.jpg" position="center 45%" />
           <SiteEntete />
           <div className="s-hero-body">
             <div className="s-wrap">
@@ -30,8 +29,9 @@ export default async function SiteFondation() {
         <section className="s-sec s-white" style={{}}>
           <div className="s-wrap">
             <div className="s-split s-split--photo">
-              <img
+              <Photo
                 className="s-img"
+                sizes={TAILLES.colonne}
                 src="/images/photos/diaw.jpg"
                 alt="Amadou Diaw, président fondateur du Groupe ISM et de la Fondation M"
                 style={{ height: "640px", objectPosition: "center 30%", borderRadius: "24px" }}
@@ -112,8 +112,9 @@ export default async function SiteFondation() {
                   ))}
                 </div>
               </div>
-              <img
+              <Photo
                 className="s-img"
+                sizes={TAILLES.colonne}
                 src="/images/photos/mer3.jpg"
                 alt="Un intervenant face à des étudiants assis au bord de la mer"
                 style={{ height: "620px", objectPosition: "center 60%", borderRadius: "24px" }}
@@ -124,8 +125,9 @@ export default async function SiteFondation() {
         <section className="s-sec s-white" style={{}}>
           <div className="s-wrap">
             <div className="s-split s-split--photo">
-              <img
+              <Photo
                 className="s-img"
+                sizes={TAILLES.colonne}
                 src="/images/photos/enfants.jpg"
                 alt="Des enfants dans une rue de Saint-Louis"
                 style={{ height: "560px", objectPosition: "center", borderRadius: "24px" }}

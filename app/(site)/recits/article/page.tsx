@@ -3,6 +3,7 @@ import { Partager } from "@/components/partager";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
+import { FondHero, Photo, TAILLES } from "@/components/photo";
 
 export const metadata: Metadata = { title: "Article" };
 
@@ -11,10 +12,8 @@ export default async function SiteArticle() {
   const d = await getEcran("SiteArticle");
   return (
     <>
-      <section
-        className="s-hero"
-        style={{ backgroundImage: "url(/images/photos/mer3.jpg)", backgroundPosition: "center 60%" }}
-      >
+      <section className="s-hero">
+        <FondHero src="/images/photos/mer3.jpg" position="center 60%" />
         <SiteEntete />
         <div className="s-hero-body">
           <div className="s-wrap">
@@ -82,7 +81,7 @@ export default async function SiteArticle() {
           <div className="s-grid3">
             {d.newss.map((x, i) => (
               <article key={i} className="s-news">
-                <img src={x.photo} alt={x.alt} style={x.styleImg} />
+                <Photo src={x.photo} alt={x.alt} style={x.styleImg} sizes={TAILLES.carte} />
                 <div>
                   <span className="s-cat">{x.cat}</span>
                   <h3 className="s-h3">

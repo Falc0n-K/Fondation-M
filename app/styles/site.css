@@ -1,0 +1,6 @@
+/* Site public : compléments à astre.css (photos next/image, mobile, contraste, textes légaux). */
+
+/* Photo de fond du bandeau : même cadrage que l'ancien background (cover + position) */
+.s .s-hero>.s-hero-img{position:absolute;z-index:0}
+.s .s-hero::before{z-index:1}
+.s .s-hero>:not(.s-hero-img):not(.s-cookie){z-index:2}

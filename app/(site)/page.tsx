@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
+import { FondHero, Photo, TAILLES } from "@/components/photo";
 
 export const metadata: Metadata = { title: { absolute: "Fondation M · Les tisseurs de destin" } };
 
@@ -11,10 +12,8 @@ export default async function SiteAccueil() {
   return (
     <>
       <div>
-        <section
-          className="s-hero"
-          style={{ backgroundImage: "url(/images/photos/mer3.jpg)", backgroundPosition: "center 70%" }}
-        >
+        <section className="s-hero">
+          <FondHero src="/images/photos/mer3.jpg" position="center 70%" />
           <SiteEntete />
           <div className="s-hero-body">
             <div className="s-wrap">
@@ -181,8 +180,9 @@ export default async function SiteAccueil() {
         <section className="s-sec " style={{}}>
           <div className="s-wrap">
             <div className="s-split s-split--photo">
-              <img
+              <Photo
                 className="s-img"
+                sizes={TAILLES.colonne}
                 src="/images/photos/mer1.jpg"
                 alt="Un intervenant explique son métier à un groupe d'étudiants, face à la mer"
                 style={{ height: "620px", objectPosition: "center 55%", borderRadius: "24px" }}
@@ -212,8 +212,9 @@ export default async function SiteAccueil() {
         <section className="s-sec s-terra" style={{}}>
           <div className="s-wrap">
             <div className="s-split s-split--photo">
-              <img
+              <Photo
                 className="s-img"
+                sizes={TAILLES.colonne}
                 src="/images/photos/etu_coach.jpg"
                 alt="Portrait d'une étudiante souriante en tenue de cérémonie"
                 style={{ height: "620px", objectPosition: "center 30%", borderRadius: "24px" }}
@@ -264,8 +265,9 @@ export default async function SiteAccueil() {
         <section className="s-sec s-white" style={{}}>
           <div className="s-wrap">
             <div className="s-split s-split--photo">
-              <img
+              <Photo
                 className="s-img"
+                sizes={TAILLES.colonne}
                 src="/images/photos/diaw.jpg"
                 alt="Amadou Diaw, président fondateur du Groupe ISM et de la Fondation M"
                 style={{ height: "620px", objectPosition: "center 30%", borderRadius: "24px" }}
@@ -306,7 +308,7 @@ export default async function SiteAccueil() {
             <div className="s-grid3">
               {d.ways.map((x, i) => (
                 <article key={i} className="s-way">
-                  <img src={x.photo} alt={x.alt} style={x.styleImg} />
+                  <Photo src={x.photo} alt={x.alt} style={x.styleImg} sizes={TAILLES.carte} />
                   <div>
                     <span className="s-cat">{x.cat}</span>
                     <h3 className="s-h3">{x.h3}</h3>
@@ -345,7 +347,7 @@ export default async function SiteAccueil() {
             <div className="s-grid3">
               {d.newss.map((x, i) => (
                 <article key={i} className="s-news">
-                  <img src={x.photo} alt={x.alt} style={x.styleImg} />
+                  <Photo src={x.photo} alt={x.alt} style={x.styleImg} sizes={TAILLES.carte} />
                   <div>
                     <span className="s-cat">{x.cat}</span>
                     <h3 className="s-h3">

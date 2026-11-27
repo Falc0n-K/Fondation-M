@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 import { FiltreRecits, ListeRecits } from "@/components/recits";
+import { FondHero, Photo, TAILLES } from "@/components/photo";
 
 export const metadata: Metadata = { title: "Récits et actualités" };
 
@@ -11,10 +12,8 @@ export default async function SiteActualites() {
   const d = await getEcran("SiteActualites");
   return (
     <>
-      <section
-        className="s-hero"
-        style={{ backgroundImage: "url(/images/photos/mer1.jpg)", backgroundPosition: "center 55%" }}
-      >
+      <section className="s-hero">
+        <FondHero src="/images/photos/mer1.jpg" position="center 55%" />
         <SiteEntete />
         <div className="s-hero-body">
           <div className="s-wrap">
@@ -30,7 +29,8 @@ export default async function SiteActualites() {
       <section className="s-sec " style={{}}>
         <div className="s-wrap">
           <article className="s-news" style={{ flexDirection: "row", minHeight: "0" }}>
-            <img
+            <Photo
+              sizes={TAILLES.moitie}
               src="/images/photos/mer2.jpg"
               alt="Un intervenant face à des étudiants au bord de la mer"
               style={{ width: "50%", height: "340px", objectPosition: "center 60%" }}
