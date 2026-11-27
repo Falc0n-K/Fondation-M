@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useId } from "react";
 import { Etoile, Icon } from "./icons";
 import { Pastille, Visage } from "./demo";
-import { hrefActif, menus } from "@/lib/navigation";
+import { hrefActif, menus, pagesCompte } from "@/lib/navigation";
 import { useRole } from "@/lib/demo/role";
 import { useMonde } from "@/lib/demo/etat";
 import { nomComplet, initiales } from "@/lib/moteur";
@@ -40,6 +40,7 @@ export function Sidebar({ espace, utilisateur, beta }: Props) {
   const personne = usePersonne(espace, utilisateur);
   const { role, choisir } = useRole();
   const idRole = useId();
+  const compte = pagesCompte[espace];
 
   return (
     <nav className="m-side" aria-label="Menu principal">
@@ -78,6 +79,18 @@ export function Sidebar({ espace, utilisateur, beta }: Props) {
         ))}
       </div>
       <div className="m-bas">
+        {compte ? (
+          <>
+            <Link href={compte.aide} aria-current={chemin === compte.aide ? "page" : undefined}>
+              <Icon name="aide" />
+              Aide
+            </Link>
+            <Link href={compte.parametres} aria-current={chemin === compte.parametres ? "page" : undefined}>
+              <Icon name="parametres" />
+              Paramètres
+            </Link>
+          </>
+        ) : null}
         <Link href="/connexion">
           <Icon name="sortie" />
           Se déconnecter

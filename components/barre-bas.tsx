@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { Icon } from "./icons";
 import { Dialogue, Pastille } from "./demo";
 import { useLiens, usePersonne } from "./sidebar";
-import { hrefActif } from "@/lib/navigation";
+import { hrefActif, pagesCompte } from "@/lib/navigation";
 import { useRole } from "@/lib/demo/role";
 import { ROLES } from "@/lib/roles";
 import type { RoleFondation } from "@/lib/demo/monde";
@@ -20,6 +20,8 @@ export function BarreBas({ espace, utilisateur, beta }: { espace: Espace; utilis
   const { role, choisir } = useRole();
   const [plus, setPlus] = useState(false);
   const actif = hrefActif(liens, chemin, `/${espace}`);
+  const compte = pagesCompte[espace];
+  const surCompte = !!compte && (chemin === compte.aide || chemin === compte.parametres);
   const principaux = liens.filter((l) => l.mobile).slice(0, 4);
   const autres = liens.filter((l) => !principaux.includes(l));
 
@@ -38,7 +40,7 @@ export function BarreBas({ espace, utilisateur, beta }: { espace: Espace; utilis
             {(() => { const c = l.libelle.replace(/^Mes |^Mon /, ""); return c.charAt(0).toUpperCase() + c.slice(1); })()}
           </Link>
         ))}
-        <button type="button" onClick={() => setPlus(true)} aria-haspopup="dialog" aria-current={autres.some((l) => l.href === actif) ? "page" : undefined}>
+        <button type="button" onClick={() => setPlus(true)} aria-haspopup="dialog" aria-current={surCompte || autres.some((l) => l.href === actif) ? "page" : undefined}>
           <span className="m-barre-ico">
             <Icon name="plusMenu" size={22} />
           </span>
@@ -68,6 +70,18 @@ export function BarreBas({ espace, utilisateur, beta }: { espace: Espace; utilis
               <Pastille compteur={l.compteur} />
             </Link>
           ))}
+          {compte ? (
+            <>
+              <Link href={compte.aide} aria-current={chemin === compte.aide ? "page" : undefined}>
+                <Icon name="aide" />
+                Aide
+              </Link>
+              <Link href={compte.parametres} aria-current={chemin === compte.parametres ? "page" : undefined}>
+                <Icon name="parametres" />
+                Paramètres
+              </Link>
+            </>
+          ) : null}
           <Link href="/connexion">
             <Icon name="sortie" />
             Se déconnecter

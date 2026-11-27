@@ -52,6 +52,10 @@ a.f-pastille-msg:focus-visible{outline:3px solid #23003f;outline-offset:2px}
   .f-modeles{grid-template-columns:minmax(0,1fr)}
 }
 
+/* Aide et Paramètres en bas du menu latéral */
+.m-bas a[aria-current]{background:#fff;color:#c9400c;font-weight:700}
+.m-bas a:focus-visible{outline:3px solid #fffdb4;outline-offset:2px}
+
 /* Zones visibles seulement à l'impression */
 .f-seul-impression{display:none}
 
