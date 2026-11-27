@@ -448,7 +448,7 @@ export function FicheEtablissement({ id }: { id: string }) {
             <p className="m-eye">{e.type === "universite" ? "Université" : e.type === "lycee" ? "Lycée" : "Collège"}, {e.ville}</p>
             <h1 className="m-h1">{e.nom}</h1>
             <p className="m-sous">
-              Référent : {ref.affichage}, {ref.fonction.toLowerCase()}. Invité le {dateCourte(e.inviteLe, false)}
+              Référent : {ref.affichage}, {ref.fonction.toLowerCase()}. {e.origine === "inscription" ? "Inscription reçue" : "Invité"} le {dateCourte(e.inviteLe, false)}
               {e.activeLe ? `, compte activé le ${dateCourte(e.activeLe, false)}` : ""}.
             </p>
           </div>
@@ -513,9 +513,16 @@ export function FicheEtablissement({ id }: { id: string }) {
           </section>
         </div>
         <aside style={{ flex: "1 1 300px", display: "flex", flexDirection: "column", gap: 20 }}>
+          <PreuveDuRole e={e} />
           <section className="m-card" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             <p className="m-lab">Vérifications avant validation</p>
             <Verifications items={verifs} lecture={lecture || e.statutCompte !== "a_valider"} onChange={(cle, v) => dispatch({ type: "cocherVerifEtab", etablissementId: e.id, cle: cle as "roleVerifie", valeur: v })} />
+            {e.statutCompte === "a_valider" && !e.verifications.roleVerifie ? (
+              <p className="m-aide" id={`aide-role-${e.id}`}>
+                Appelez le standard de l&apos;université avant de cocher « Rôle du référent vérifié » : demandez si {ref.affichage} est bien {ref.fonction.toLowerCase()}
+                {e.justificatif ? ` et si la lettre signée par ${e.justificatif.signataire.toLowerCase()} est authentique` : ""}.
+              </p>
+            ) : null}
           </section>
           <section className="m-card">
             <p className="m-lab">Lieu habituel</p>
@@ -527,6 +534,51 @@ export function FicheEtablissement({ id }: { id: string }) {
         </aside>
       </div>
     </>
+  );
+}
+
+/** Preuve du rôle du référent (décision du 27 novembre) : domaine, justificatif signé, signalement. */
+function PreuveDuRole({ e }: { e: Etablissement }) {
+  const m = useMonde();
+  const ref = M.referentDe(m, e.id);
+  const auDomaine = e.domaine ? M.emailAuDomaine(ref.email, e.domaine) : null;
+  return (
+    <section className="m-card m-preuve" aria-labelledby={`preuve-${e.id}`}>
+      <p className="m-lab" id={`preuve-${e.id}`}>
+        Preuve du rôle du référent
+      </p>
+      {e.signalement ? (
+        <div className="m-signal" role="note">
+          <b>Vérification renforcée</b>
+          <span>{e.signalement.motif} Confirmez le rôle par un appel au standard avant de valider.</span>
+        </div>
+      ) : null}
+      <dl>
+        <dt>Arrivée</dt>
+        <dd>{e.origine === "inscription" ? `Inscription depuis le site, le ${dateCourte(e.inviteLe, false)}` : `Invitation de la Fondation, le ${dateCourte(e.inviteLe, false)}`}</dd>
+        <dt>Domaine</dt>
+        <dd>{e.domaine ?? "Non renseigné"}</dd>
+        <dt>E-mail</dt>
+        <dd>
+          {ref.email}
+          {auDomaine === null ? "" : auDomaine ? ", au domaine de l'université" : ", hors domaine"}
+        </dd>
+        {ref.telephone ? (
+          <>
+            <dt>Téléphone</dt>
+            <dd>{ref.telephone}</dd>
+          </>
+        ) : null}
+        <dt>Justificatif</dt>
+        <dd>
+          {e.justificatif
+            ? `${e.justificatif.fichier}${e.justificatif.taille ? `, ${e.justificatif.taille}` : ""}. Lettre de désignation signée par ${e.justificatif.signataire.toLowerCase()}.`
+            : e.origine === "inscription"
+              ? "Aucun document déposé"
+              : "Non demandé : l'établissement a été invité par la Fondation"}
+        </dd>
+      </dl>
+    </section>
   );
 }
 
@@ -557,6 +609,7 @@ export function Validations() {
                 {M.referentDe(m, e.id).affichage}, {e.ville}. Compte activé le {e.activeLe ? dateCourte(e.activeLe) : "pas encore"}.
               </p>
               <p className="m-note">{M.manque(v) || "Toutes les vérifications sont faites."}</p>
+              {e.signalement ? <span className="m-st m-alerte">Vérification renforcée</span> : null}
             </div>
             <Link href={`/fondation/etablissements/${e.id}`} className="m-btn m-btn--petit">
               {lecture ? "Consulter la fiche" : "Vérifier et valider"}

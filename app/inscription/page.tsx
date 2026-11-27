@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChoixProfil } from "@/components/inscription/choix";
 
 export const metadata: Metadata = { title: "Choisir son profil" };
 
 // Maquette de référence : design/screens/onboarding__InscChoix.jpg
-export default async function InscChoix() {
+export default function InscChoix() {
   return (
     <div className="a">
       <aside
@@ -43,45 +44,7 @@ export default async function InscChoix() {
             <h1>Créer votre compte</h1>
             <p>Dites-nous qui vous êtes, nous adaptons la suite.</p>
           </div>
-          <div className="a-form" style={{ flex: "none", gap: "12px" }}>
-            <label className="a-choice">
-              <input type="radio" name="p" defaultChecked />
-              <span>
-                <b>Une université</b>
-                <p>
-                  Vous demandez des tisseurs de destin pour vos étudiants, proposez des intervenants et suivez
-                  les sessions.
-                </p>
-              </span>
-            </label>
-            <label className="a-choice">
-              <input type="radio" name="p" />
-              <span>
-                <b>Un professionnel</b>
-                <p>
-                  Vous partagez votre parcours bénévolement, lors de sessions organisées par la Fondation.
-                </p>
-              </span>
-            </label>
-            <label className="a-choice">
-              <input type="radio" name="p" />
-              <span>
-                <b>
-                  Une entreprise{" "}
-                  <span style={{ fontSize: "12px", fontWeight: "700", color: "#c9400c", marginLeft: "6px" }}>
-                    Bientôt
-                  </span>
-                </b>
-                <p>Vous proposez des collaborateurs comme intervenants et suivez leur engagement.</p>
-              </span>
-            </label>
-          </div>
-          <div className="a-actions" style={{ marginTop: "8px" }}>
-            <span />
-            <Link href="/inscription/universite" className="a-btn a-btn--a">
-              Continuer
-            </Link>
-          </div>
+          <ChoixProfil />
         </div>
       </main>
     </div>
