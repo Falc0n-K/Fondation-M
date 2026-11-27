@@ -86,6 +86,9 @@ export default async function InscInt3() {
                 <li key={i}>{x.texte}</li>
               ))}
             </ul>
+            <Link href="/documents/charte" target="_blank" rel="noopener" style={{ fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>
+              Lire la charte complète
+            </Link>
           </div>
           <label className="a-check" htmlFor="charte">
             <input id="charte" type="checkbox" />
