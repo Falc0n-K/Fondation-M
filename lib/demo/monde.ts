@@ -193,14 +193,63 @@ export type Notification = {
 
 export type EntreeJournal = { quand: string; qui: string; quoi: string };
 
+/** Les trois parties d'un fil de messages : la Fondation est toujours au milieu. */
+export type Cote = "fondation" | "etablissement" | "tisseur";
+
 export type Message = {
   id: string;
   quand: string;
+  /** Nom affiché de l'auteur : « Moussa Sarr, UGB », « Awa Diop » */
   de: string;
+  /** Nom affiché du destinataire */
   a: string;
   texte: string;
+  /** Fil de la demande (un fil par demande) */
   demandeId?: string;
+  /** Qui écrit : l'établissement et le tisseur écrivent toujours à la Fondation */
+  auteur: Cote;
+  /** Établissement ou tisseur auteur, pour ne montrer à chacun que son fil */
+  auteurId?: string;
+  destinataire: Cote;
+  destinataireId?: string;
+  /** Message relayé par la Fondation : qui l'avait écrit, et qui l'a relayé */
+  relaye?: { origineId: string; deCote: Cote; deNom: string; par: string };
+  /** Pour un message reçu par la Fondation : parties à qui il a déjà été relayé */
+  relayeVers?: Cote[];
+  /** Lu par son destinataire */
+  lu: boolean;
 };
+
+/* Modèles des messages automatiques (e-mail, SMS, WhatsApp) */
+export type Canal = "email" | "sms" | "whatsapp";
+export type DestinataireModele = "etablissement" | "eleves_par_ecole" | "tisseur" | "fondation" | "partenaire";
+export type EvenementModele =
+  | "demande_recue"
+  | "prise_en_charge"
+  | "proposition_tisseur"
+  | "acceptation"
+  | "confirmation_creneau"
+  | "rappel_j2"
+  | "annulation"
+  | "remerciement"
+  | "invitation_etablissement"
+  | "invitation_partenaire";
+
+export type ModeleMessage = {
+  id: string;
+  evenement: EvenementModele;
+  canal: Canal;
+  destinataire: DestinataireModele;
+  /** Objet, pour les e-mails seulement */
+  objet?: string;
+  texte: string;
+  actif: boolean;
+  modifieLe?: string;
+  modifiePar?: string;
+};
+
+/** Préférences personnelles de notification, par espace connecté */
+export type Preferences = { plateforme: boolean; email: boolean; sms: boolean; whatsapp: boolean; resume: "immediat" | "quotidien" };
 
 /** Élève d'une école : données minimales (décision 3), visibles par l'école seulement. */
 export type Eleve = { id: string; prenom: string; nom: string; classe: string; filiere: string; autorisation: boolean; photos: boolean; sessions: number };
@@ -221,6 +270,8 @@ export type Monde = {
   messages: Message[];
   rapports: Rapport[];
   eleves: Eleve[];
+  modeles: ModeleMessage[];
+  preferences: Record<EspaceNotif, Preferences>;
 };
 
 /* ------------------------------------------------------------------ */
@@ -773,6 +824,111 @@ const eleves = Array.from({ length: 212 }, (_, i) => ({
   sessions: (i * 13) % 4,
 }));
 
+/* ------------------------------------------------------------------ */
+/* Messages : un fil par demande, la Fondation au milieu                 */
+/* ------------------------------------------------------------------ */
+
+const messages: Message[] = [
+  {
+    id: "msg-0144-1", quand: "2026-11-26T08:20", de: "Mme Lemare, Les Manguiers", a: "Awa Diop", demandeId: "0144",
+    auteur: "etablissement", auteurId: "manguiers", destinataire: "fondation", lu: false,
+    texte: "Bonjour Awa, les élèves de Terminale S1 ont déjà préparé leurs questions pour Mme Fall. Si le 8 décembre ne lui convient pas, le 10 au matin est aussi possible pour nous.",
+  },
+  {
+    id: "msg-0145-1", quand: "2026-11-25T12:30", de: "Baïla Diallo", a: "Awa Diop", demandeId: "0145",
+    auteur: "tisseur", auteurId: "baila", destinataire: "fondation", lu: true,
+    texte: "Bonjour Awa, merci pour cette proposition. Savez-vous si les étudiants ont déjà signé des conventions de stage ? Cela m'aide à choisir mes cas pratiques.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Modèles des messages automatiques                                    */
+/* ------------------------------------------------------------------ */
+
+// Règle (décision 3) : jamais de SMS ni de WhatsApp vers un mineur ou un parent.
+// Les rappels aux élèves passent par l'école ; pas de relance à 3 mois pour les mineurs.
+const modeles: ModeleMessage[] = [
+  {
+    id: "demande_recue-email", evenement: "demande_recue", canal: "email", destinataire: "etablissement", actif: true,
+    objet: "Votre demande « {theme} » est bien arrivée",
+    texte: "Bonjour {prenom}, merci d'ouvrir des portes à vos jeunes. Votre demande « {theme} » du {date} est bien arrivée à la Fondation. {contact} la prend en charge sous 24 h et vous répond sous 72 h. Suivre la demande : {lien}",
+  },
+  {
+    id: "prise_en_charge-email", evenement: "prise_en_charge", canal: "email", destinataire: "etablissement", actif: true,
+    objet: "{contact} s'occupe de votre demande",
+    texte: "Bonjour {prenom}, {contact} a pris en charge votre demande « {theme} ». Elle cherche le tisseur le plus juste pour {etablissement}. Vous découvrirez son visage dès qu'il aura dit oui. {lien}",
+  },
+  {
+    id: "proposition_tisseur-email", evenement: "proposition_tisseur", canal: "email", destinataire: "tisseur", actif: true,
+    objet: "{etablissement} a besoin de vous le {date}",
+    texte: "Bonjour {prenom}, la Fondation vous propose une session à {etablissement} : « {theme} », le {date} à {heure}, {lieu}. Un oui ou un non nous aide autant. Répondre : {lien}",
+  },
+  {
+    id: "proposition_tisseur-sms", evenement: "proposition_tisseur", canal: "sms", destinataire: "tisseur", actif: true,
+    texte: "Fondation M : une session vous attend à {etablissement} le {date}. Répondez sur votre espace : {lien}",
+  },
+  {
+    id: "acceptation-email", evenement: "acceptation", canal: "email", destinataire: "etablissement", actif: true,
+    objet: "{tisseur} a dit oui pour « {theme} »",
+    texte: "Bonjour {prenom}, bonne nouvelle : {tisseur} accepte de venir pour « {theme} » le {date}. Il vous reste à confirmer le créneau : {lien}",
+  },
+  {
+    id: "confirmation_creneau-email", evenement: "confirmation_creneau", canal: "email", destinataire: "tisseur", actif: true,
+    objet: "C'est confirmé : {etablissement}, le {date}",
+    texte: "Bonjour {prenom}, {etablissement} confirme votre venue le {date} à {heure}, {lieu}. Merci pour votre engagement au quotidien. Préparer la session : {lien}",
+  },
+  {
+    id: "confirmation_creneau-whatsapp", evenement: "confirmation_creneau", canal: "whatsapp", destinataire: "tisseur", actif: false,
+    texte: "Fondation M : {etablissement} confirme votre venue le {date} à {heure}. Merci {prenom} !",
+  },
+  {
+    id: "rappel_j2-email-ecole", evenement: "rappel_j2", canal: "email", destinataire: "eleves_par_ecole", actif: true,
+    objet: "Dans deux jours : « {theme} » avec vos élèves",
+    texte: "Bonjour {prenom}, la session « {theme} » a lieu le {date} à {heure}, {lieu}. Merci de rappeler la rencontre à vos élèves et de préparer la feuille de présence. Un adulte de l'école reste présent. La convocation à remettre : {lien}",
+  },
+  {
+    id: "rappel_j2-email-etab", evenement: "rappel_j2", canal: "email", destinataire: "etablissement", actif: true,
+    objet: "Dans deux jours : « {theme} »",
+    texte: "Bonjour {prenom}, la session « {theme} » avec {tisseur} a lieu le {date} à {heure}, {lieu}. Le lien d'émargement est prêt à partager à vos étudiants : {lien}",
+  },
+  {
+    id: "rappel_j2-sms", evenement: "rappel_j2", canal: "sms", destinataire: "tisseur", actif: true,
+    texte: "Fondation M : rappel, session « {theme} » le {date} à {heure}, {lieu}. Les jeunes vous attendent.",
+  },
+  {
+    id: "annulation-email", evenement: "annulation", canal: "email", destinataire: "etablissement", actif: true,
+    objet: "La session « {theme} » est annulée",
+    texte: "Bonjour {prenom}, la session « {theme} » du {date} est annulée. Motif : {motif} La Fondation revient vers vous pour une nouvelle date. {contact}, Fondation M.",
+  },
+  {
+    id: "annulation-sms", evenement: "annulation", canal: "sms", destinataire: "tisseur", actif: true,
+    texte: "Fondation M : la session du {date} à {etablissement} est annulée. Motif : {motif} Merci de votre compréhension.",
+  },
+  {
+    id: "remerciement-email", evenement: "remerciement", canal: "email", destinataire: "tisseur", actif: true,
+    objet: "Merci {prenom}, voici ce que les jeunes retiennent de vous",
+    texte: "Bonjour {prenom}, merci d'avoir rencontré les jeunes de {etablissement} le {date}. Leurs avis anonymes vous attendent sur votre espace : {lien}",
+  },
+  {
+    id: "invitation_etablissement-email", evenement: "invitation_etablissement", canal: "email", destinataire: "etablissement", actif: true,
+    objet: "{etablissement} rejoint Les tisseurs de destin",
+    texte: "Bonjour {prenom}, la Fondation M vous invite à ouvrir l'espace de {etablissement} sur la plateforme Les tisseurs de destin. Activer votre compte : {lien} Ce lien est personnel et valable 7 jours.",
+  },
+  {
+    id: "invitation_partenaire-email", evenement: "invitation_partenaire", canal: "email", destinataire: "partenaire", actif: true,
+    objet: "Suivez l'impact de votre soutien",
+    texte: "Bonjour {prenom}, merci de tisser avec nous. La Fondation M vous invite à suivre l'impact de votre soutien sur la plateforme : {lien} Ce lien est personnel et valable 7 jours.",
+  },
+];
+
+const prefsDefaut: Preferences = { plateforme: true, email: true, sms: false, whatsapp: false, resume: "immediat" };
+const preferences: Record<EspaceNotif, Preferences> = {
+  fondation: { ...prefsDefaut, resume: "quotidien" },
+  universite: { ...prefsDefaut },
+  ecole: { ...prefsDefaut },
+  intervenant: { ...prefsDefaut, sms: true },
+};
+
 export function mondeInitial(): Monde {
   // Copie profonde : l'état de la démo peut évoluer sans toucher à la source.
   return structuredClone({
@@ -786,7 +942,9 @@ export function mondeInitial(): Monde {
     alertes,
     notifications,
     journal,
-    messages: [] as Message[],
+    messages,
+    modeles,
+    preferences,
     rapports: [
       { id: "r-2026-t3", titre: "Trimestre 3, 2026", perimetre: "Santé et orientation", texte: "Premier trimestre du pilote : les tisseurs de destin ont rencontré les étudiants de cinq universités.", publieLe: "2026-10-10T10:00", pour: "Fonds Teranga", jeunes: 512, presence: 0.86, note: 4.5 },
       { id: "r-2025", titre: "Bilan 2025", perimetre: "Insertion", texte: "L'année de préfiguration du programme.", publieLe: "2026-01-15T10:00", pour: "Fonds Teranga", jeunes: 230, presence: 0.84, note: 4.4 },

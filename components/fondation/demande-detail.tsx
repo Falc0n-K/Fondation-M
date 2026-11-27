@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { DecisionMotivee, StatutDemande, VisageTisseur } from "@/components/demo";
 import { FriseDemande } from "@/components/frise";
+import { FilFondation } from "@/components/messages";
 import { useDecider, useMonde } from "@/lib/demo/etat";
 import { useRole } from "@/lib/demo/role";
 import { peutModifier } from "@/lib/roles";
@@ -46,6 +47,7 @@ export function DetailDemandeFondation({ id }: { id: string }) {
   const peut = peutModifier(role, "demandes");
   const candidats = M.candidatsPour(m, d).slice(0, 3);
   const actif = !["tenue", "evaluee", "annulee"].includes(d.statut);
+  const nonLus = M.messagesNonLus(m, d.id).length;
 
   return (
     <>
@@ -60,6 +62,14 @@ export function DetailDemandeFondation({ id }: { id: string }) {
           <h1 className="m-h1">{d.theme}</h1>
           <p className="m-sous">
             {e.nom}, demande {d.id}, reçue le {dateCourte(d.recueLe)}. <StatutDemande code={d.statut} />
+            {nonLus ? (
+              <>
+                {" "}
+                <a href="#messages" className="f-pastille-msg">
+                  {nonLus} message{nonLus > 1 ? "s" : ""} non lu{nonLus > 1 ? "s" : ""}
+                </a>
+              </>
+            ) : null}
           </p>
         </div>
         {peut && actif ? (
@@ -170,6 +180,8 @@ export function DetailDemandeFondation({ id }: { id: string }) {
               </>
             ) : null}
           </section>
+
+          <FilFondation demandeId={d.id} />
 
           {t ? (
             <section className="m-card" style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>

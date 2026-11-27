@@ -188,7 +188,7 @@ export function AccueilEtablissement({ etablissementId, espace, titre, base, lie
           ))}
         </section>
         <div style={{ flex: "1 1 300px", display: "flex", flexDirection: "column", gap: 16 }}>
-          <ContactFondation de={`${ref.affichage}, ${e.sigle}`} />
+          <ContactFondation de={`${ref.affichage}, ${e.sigle}`} auteurId={e.id} />
           <DerriereCeChiffre etablissementId={etablissementId} index={2} />
         </div>
       </div>

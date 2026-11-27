@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { ContactFondation, DecisionMotivee, Dialogue, StatutDemande, VisageTisseur } from "@/components/demo";
+import { FilPartie } from "@/components/messages";
 import { FriseDemande } from "@/components/frise";
 import { useDecider, useMonde } from "@/lib/demo/etat";
 import { dateCourte, dateLongue, echeance, heure, versMs } from "@/lib/dates";
@@ -317,7 +318,8 @@ export function SuiviDemande({ id, base = "/universite/demandes" }: { id: string
             </p>
             <FriseDemande d={d} vue="etablissement" />
           </section>
-          <ContactFondation de={`${ref.affichage}, ${e.sigle}`} demandeId={d.id} />
+          <FilPartie demandeId={d.id} vue={{ cote: "etablissement", id: e.id }} />
+          <ContactFondation de={`${ref.affichage}, ${e.sigle}`} demandeId={d.id} auteurId={e.id} />
         </aside>
       </div>
     </>

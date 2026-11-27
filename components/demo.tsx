@@ -287,10 +287,17 @@ export function BoutonGarde({
 
 /* ------------------------ Contact nommé à la Fondation ------------------------ */
 
-export function ContactFondation({ de, demandeId, delai = "48 h" }: { de: string; demandeId?: string; delai?: string }) {
+/**
+ * Contact nommé à la Fondation. Ouvert depuis une demande, le message rejoint le fil de cette demande ;
+ * `cote` dit qui écrit (l'établissement ou le tisseur), `auteurId` lequel.
+ */
+export function ContactFondation({
+  de, demandeId, delai = "48 h", cote = "etablissement", auteurId,
+}: { de: string; demandeId?: string; delai?: string; cote?: "etablissement" | "tisseur"; auteurId?: string }) {
   const m = useMonde();
   const decider = useDecider();
   const awa = M.contactFondation(m);
+  const d = demandeId ? M.demande(m, demandeId) : undefined;
   const [ouvert, setOuvert] = useState(false);
   const [texte, setTexte] = useState("");
   const idT = useId();
@@ -321,7 +328,10 @@ export function ContactFondation({ de, demandeId, delai = "48 h" }: { de: string
               disabled={!texte.trim()}
               onClick={() => {
                 decider(
-                  { type: "envoyerMessage", de, a: M.nomComplet(awa), texte: texte.trim(), demandeId },
+                  {
+                    type: "envoyerMessage", de, a: M.nomComplet(awa), texte: texte.trim(), demandeId, auteur: cote,
+                    auteurId: auteurId ?? (cote === "etablissement" ? d?.etablissementId : d?.tisseurId), destinataire: "fondation",
+                  },
                   `Merci, votre message est entre de bonnes mains. ${awa.prenom} vous répond sous ${delai}.`,
                 );
                 setTexte("");
@@ -333,6 +343,11 @@ export function ContactFondation({ de, demandeId, delai = "48 h" }: { de: string
           </>
         }
       >
+        {d ? (
+          <p className="m-note">
+            À propos de la demande {d.id}, « {d.theme} ». Votre message rejoint le fil de cette demande.
+          </p>
+        ) : null}
         <div className="m-champ">
           <label htmlFor={idT}>Votre message</label>
           <textarea id={idT} className="m-in" rows={5} value={texte} onChange={(e) => setTexte(e.target.value)} />

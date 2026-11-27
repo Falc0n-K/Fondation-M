@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ContactFondation, DecisionMotivee, StatutDemande, VisageTisseur } from "@/components/demo";
+import { FilPartie } from "@/components/messages";
 import { BoutonImprimer } from "@/components/liens-utiles";
 import { Remercier } from "@/components/universite/suivi";
 import { useDecider, useMonde } from "@/lib/demo/etat";
@@ -125,7 +126,8 @@ export function SessionsEcole() {
               </p>
             </>
           ) : null}
-          <ContactFondation de={`${ref.affichage}, Les Manguiers`} />
+          {s ? <FilPartie demandeId={s.demandeId} vue={{ cote: "etablissement", id: ETAB }} titre="Vos échanges sur cette session" /> : null}
+          <ContactFondation de={`${ref.affichage}, Les Manguiers`} demandeId={s?.demandeId} auteurId={ETAB} />
         </aside>
       </div>
     </>

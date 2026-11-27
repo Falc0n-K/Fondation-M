@@ -1,9 +1,14 @@
 // Le moteur : toutes les règles et tous les calculs, sur un Monde donné.
 // Fonctions pures, partagées par le serveur (lib/data.ts) et l'état de démo du navigateur
 // (lib/demo/etat.tsx). Aucun écran ne calcule ni ne recopie un chiffre lui-même.
-import { ajouterHeures, estPasse, MAINTENANT, semaine, trimestre, versMs } from "@/lib/dates";
+import { ajouterHeures, estPasse, heure, jourLong, MAINTENANT, semaine, trimestre, versMs } from "@/lib/dates";
 import type {
   Alerte,
+  Canal,
+  DestinataireModele,
+  EvenementModele,
+  Message,
+  ModeleMessage,
   Demande,
   Domaine,
   Etablissement,
@@ -398,3 +403,119 @@ export function indicateursDetail(m: Monde) {
 
 export const pct = (x: number) => `${Math.round(x * 100)} %`;
 export const note1 = (x: number) => x.toFixed(1).replace(".", ",");
+
+/* ------------------------------------------------------------------ */
+/* Fils de messages : un fil par demande, la Fondation au milieu        */
+/* ------------------------------------------------------------------ */
+
+/** Qui regarde le fil : la Fondation voit tout ; l'établissement et le tisseur ne voient que leurs échanges. */
+export type VueFil = { cote: "fondation" } | { cote: "etablissement"; id: string } | { cote: "tisseur"; id: string };
+
+export function filDe(m: Monde, demandeId: string, vue: VueFil): Message[] {
+  const fil = m.messages.filter((x) => x.demandeId === demandeId).sort((a, b) => versMs(a.quand) - versMs(b.quand));
+  if (vue.cote === "fondation") return fil;
+  return fil.filter(
+    (x) => (x.auteur === vue.cote && x.auteurId === vue.id) || (x.destinataire === vue.cote && x.destinataireId === vue.id),
+  );
+}
+
+/** Messages adressés à la Fondation et pas encore lus (sur une demande, ou partout). */
+export const messagesNonLus = (m: Monde, demandeId?: string) =>
+  m.messages.filter((x) => x.destinataire === "fondation" && !x.lu && (!demandeId || x.demandeId === demandeId));
+
+/** Un numéro de téléphone ou une adresse e-mail : jamais relayés entre établissement et tisseur. */
+export function contientCoordonnees(texte: string) {
+  const email = /[\w.+-]+@[\w-]+\.[\w.]+/;
+  const tel = /(\+?\d[\d .-]{7,}\d)/;
+  return email.test(texte) || tel.test(texte);
+}
+
+/** Le tisseur n'est montré à l'établissement qu'une fois qu'il a dit oui. */
+export const tisseurVisiblePourEtab = (d: Demande) => ["a_confirmer", "planifiee", "tenue", "evaluee"].includes(d.statut);
+
+/* ------------------------------------------------------------------ */
+/* Modèles de messages automatiques                                     */
+/* ------------------------------------------------------------------ */
+
+export const EVENEMENTS: { code: EvenementModele; libelle: string; quand: string }[] = [
+  { code: "demande_recue", libelle: "Demande reçue", quand: "Dès qu'un établissement envoie une demande" },
+  { code: "prise_en_charge", libelle: "Prise en charge", quand: "Quand la coordination prend la demande en main" },
+  { code: "proposition_tisseur", libelle: "Proposition au tisseur", quand: "Quand la Fondation sollicite un tisseur" },
+  { code: "acceptation", libelle: "Acceptation du tisseur", quand: "Quand le tisseur dit oui" },
+  { code: "confirmation_creneau", libelle: "Confirmation du créneau", quand: "Quand l'établissement confirme" },
+  { code: "rappel_j2", libelle: "Rappel deux jours avant", quand: "Deux jours avant la session, à 9 h" },
+  { code: "annulation", libelle: "Annulation avec motif", quand: "Quand une session est annulée" },
+  { code: "remerciement", libelle: "Remerciement après la session", quand: "Le lendemain de la session" },
+  { code: "invitation_etablissement", libelle: "Invitation d'établissement", quand: "Quand la Fondation invite un établissement" },
+  { code: "invitation_partenaire", libelle: "Invitation de partenaire", quand: "Quand la Fondation invite un partenaire" },
+];
+
+export const CANAUX: Record<Canal, string> = { email: "E-mail", sms: "SMS", whatsapp: "WhatsApp" };
+
+export const DESTINATAIRES: Record<DestinataireModele, string> = {
+  etablissement: "Référent de l'établissement",
+  eleves_par_ecole: "Élèves, par le référent de l'école",
+  tisseur: "Tisseur",
+  fondation: "Équipe de la Fondation",
+  partenaire: "Partenaire",
+};
+
+export const VARIABLES: { cle: string; libelle: string }[] = [
+  { cle: "prenom", libelle: "Prénom du destinataire" },
+  { cle: "etablissement", libelle: "Nom de l'établissement" },
+  { cle: "theme", libelle: "Thème de la session" },
+  { cle: "date", libelle: "Date de la session" },
+  { cle: "heure", libelle: "Heure de début" },
+  { cle: "lieu", libelle: "Lieu" },
+  { cle: "tisseur", libelle: "Nom du tisseur" },
+  { cle: "motif", libelle: "Motif de l'annulation" },
+  { cle: "contact", libelle: "Contact à la Fondation" },
+  { cle: "lien", libelle: "Lien vers la plateforme" },
+];
+
+/** Un destinataire mineur ou un parent ne reçoit jamais de SMS ni de WhatsApp. */
+export const canalAutorise = (destinataire: DestinataireModele, canal: Canal) => canal === "email" || destinataire !== "eleves_par_ecole";
+
+/** Variables remplies avec une vraie session du monde, pour l'aperçu. */
+export function variablesApercu(m: Monde, modele: Pick<ModeleMessage, "destinataire" | "evenement">): Record<string, string> {
+  const ecole = modele.destinataire === "eleves_par_ecole";
+  const d =
+    m.demandes.find((x) => x.statut === "planifiee" && x.tisseurId === "baila" && (ecole ? x.etablissementId === "manguiers" : x.etablissementId === "ugb")) ??
+    m.demandes[0];
+  const e = etablissement(m, d.etablissementId);
+  const ref = referentDe(m, e.id);
+  const t = tisseur(m, d.tisseurId) ?? m.tisseurs[0];
+  const awa = contactFondation(m);
+  const prenom: Record<DestinataireModele, string> = {
+    etablissement: ref.civilite ? `${ref.civilite} ${ref.nom}` : ref.prenom,
+    eleves_par_ecole: ref.civilite ? `${ref.civilite} ${ref.nom}` : ref.prenom,
+    tisseur: t.prenom,
+    fondation: awa.prenom,
+    partenaire: "Madame Sène",
+  };
+  const liens: Record<DestinataireModele, string> = {
+    etablissement: modele.evenement === "invitation_etablissement" ? "fondation-m.sn/activer" : `fondation-m.sn/universite/demandes/${d.id}`,
+    eleves_par_ecole: "fondation-m.sn/ecole/sessions",
+    tisseur: modele.evenement === "proposition_tisseur" ? "fondation-m.sn/intervenant/propositions" : "fondation-m.sn/intervenant/sessions",
+    fondation: `fondation-m.sn/fondation/demandes/${d.id}`,
+    partenaire: "fondation-m.sn/invitation",
+  };
+  return {
+    prenom: prenom[modele.destinataire],
+    etablissement: e.nom,
+    theme: d.theme,
+    date: jourLong(d.date),
+    heure: heure(d.date),
+    lieu: d.lieu,
+    tisseur: nomComplet(t),
+    motif: "les examens ont été avancés d'une semaine.",
+    contact: nomComplet(awa),
+    lien: liens[modele.destinataire],
+  };
+}
+
+/** Remplace {variable} par sa valeur ; une variable inconnue reste visible pour être corrigée. */
+export const remplir = (texte: string, valeurs: Record<string, string>) => texte.replace(/\{(\w+)\}/g, (tout, cle: string) => valeurs[cle] ?? tout);
+
+export const variablesInconnues = (texte: string) =>
+  [...texte.matchAll(/\{(\w+)\}/g)].map((x) => x[1]).filter((c) => !VARIABLES.some((v) => v.cle === c));
