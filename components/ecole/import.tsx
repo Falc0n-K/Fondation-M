@@ -129,6 +129,9 @@ export function ImportEleves() {
         <p style={{ marginTop: 8 }}>
           Chaque année, vous recueillez l&apos;autorisation écrite des parents avec le modèle de lettre de la Fondation, puis vous la cochez ici. Sans autorisation, l&apos;élève participe et compte dans l&apos;effectif, sans son nom. L&apos;accord photos est séparé et refusé par défaut.
         </p>
+        <Link href="/documents/lettre-parents" className="m-btn m-btn--petit" style={{ marginTop: 12, alignSelf: "flex-start" }}>
+          Télécharger le modèle de lettre aux parents
+        </Link>
       </aside>
     </div>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Onglets } from "@/components/onglets";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
+import { MENTION_PROJET, documentsConformite } from "@/lib/documents";
 
 export const metadata: Metadata = { title: "Administration, paramètres" };
 
@@ -127,6 +128,26 @@ export default async function AdminParametres() {
               <span>Identité des élèves mineurs</span>
               <b>Fin d'année scolaire + 1 an</b>
             </div>
+          </section>
+          <section className="ad-sec" aria-labelledby="documents-conformite">
+            <h2 id="documents-conformite">Documents de conformité</h2>
+            <p className="m-aide">{MENTION_PROJET}.</p>
+            {documentsConformite.map((d) => (
+              <div key={d.fichier} className="ad-row">
+                <span>
+                  <b>{d.titre}</b>
+                  <br />
+                  <small style={{ color: "var(--ink2)" }}>{d.lien ? d.pour : `${d.pour}, dans le dépôt : ${d.fichier}`}</small>
+                </span>
+                {d.lien ? (
+                  <Link href={d.lien} className="m-btn m-btn--petit" aria-label={`Ouvrir le document : ${d.titre}`}>
+                    Ouvrir le document
+                  </Link>
+                ) : (
+                  <b>Interne</b>
+                )}
+              </div>
+            ))}
           </section>
         </div>
       </div>

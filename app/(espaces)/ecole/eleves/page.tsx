@@ -16,6 +16,9 @@ export default function PageEleves() {
           <p className="m-sous">Vous seule voyez les noms. Les tisseurs voient la classe et l&apos;effectif, la Fondation des chiffres agrégés.</p>
         </div>
         <div className="m-btns">
+          <Link href="/documents/lettre-parents" className="m-btn">
+            Télécharger le modèle de lettre aux parents
+          </Link>
           <Link href="/ecole/eleves/import" className="m-btn m-btn--accent">
             Enregistrer des élèves
           </Link>
