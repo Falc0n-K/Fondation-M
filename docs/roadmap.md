@@ -159,7 +159,7 @@ Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabas
 - [x] Noms et droits des 4 rôles de l'équipe Fondation : validés par Falcon le 27 novembre (Direction et administration, Coordination des sessions, Réseau des tisseurs, Impact et partenariats).
 - [ ] Adresses des comptes LinkedIn, Facebook, Instagram, YouTube et X de la Fondation (icônes retirées du pied du site en attendant).
 - [x] Bailleurs : sur invitation uniquement (décision du 27 novembre). Pas d'inscription libre.
-- [x] Preuve du rôle d'un représentant d'université (proposition appliquée le 27 novembre) : 1) adresse e-mail institutionnelle au domaine de l'université ; 2) lettre de désignation signée par le recteur, le doyen ou le chef de service, déposée en PDF à l'étape « justificatif » ; 3) appel de vérification de la Fondation au standard de l'université avant de cocher « rôle du référent vérifié ». Une adresse hors domaine ne bloque pas l'inscription mais la signale pour une vérification renforcée.
+- [x] Preuve du rôle d'un représentant d'université (proposition validée par Falcon le 27 novembre) : 1) adresse e-mail institutionnelle au domaine de l'université ; 2) lettre de désignation signée par le recteur, le doyen ou le chef de service, déposée en PDF à l'étape « justificatif » ; 3) appel de vérification de la Fondation au standard de l'université avant de cocher « rôle du référent vérifié ». Une adresse hors domaine ne bloque pas l'inscription mais la signale pour une vérification renforcée.
 - [x] Stack technique : Next.js et Vercel (23 novembre). Supabase en attente de validation.
 
 ## Écarts assumés avec les maquettes
