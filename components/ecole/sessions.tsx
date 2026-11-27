@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ContactFondation, DecisionMotivee, StatutDemande, VisageTisseur } from "@/components/demo";
 import { FilPartie } from "@/components/messages";
-import { BoutonImprimer } from "@/components/liens-utiles";
+import { AidePdf, BoutonPdf } from "@/components/exports";
 import { Remercier } from "@/components/universite/suivi";
 import { useDecider, useMonde } from "@/lib/demo/etat";
 import { dateCourte, dateLongue, heure, versMs } from "@/lib/dates";
@@ -98,7 +98,7 @@ export function SessionsEcole() {
           {s && t ? (
             <>
               <p className="m-lab">La convocation à remettre aux élèves</p>
-              <div className="rv-conv">
+              <div className="rv-conv" data-zone-pdf="convocation">
                 <div className="rv-conv-h">
                   <small>Convocation · {M.etablissement(m, ETAB).nom}</small>
                   <b>
@@ -116,11 +116,13 @@ export function SessionsEcole() {
                   <p>Prépare deux questions pour cette rencontre :</p>
                   <div className="rv-q">1. Qu&apos;est-ce qui t&apos;attire, ou t&apos;inquiète, dans ce métier ?</div>
                   <div className="rv-q">2. Quelle question n&apos;as-tu jamais osé poser sur ton orientation ?</div>
+                  <p className="f-seul-impression">Rencontre organisée avec la Fondation M, Les tisseurs de destin. Un adulte de l&apos;école reste présent pendant toute la session.</p>
                 </div>
               </div>
               <div className="m-btns">
-                <BoutonImprimer>Imprimer la convocation</BoutonImprimer>
+                <BoutonPdf zone="convocation">Télécharger en PDF</BoutonPdf>
               </div>
+              <AidePdf />
               <p className="m-note">
                 La convocation est remise par l&apos;école. Le jour J, vous émargez sur la feuille de présence : les élèves mineurs ne scannent pas de QR code. Un adulte de l&apos;école reste présent.
               </p>
