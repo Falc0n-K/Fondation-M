@@ -59,7 +59,7 @@ export function DetailDemandeFondation({ id }: { id: string }) {
           <p className="m-eye">Une demande à tisser</p>
           <h1 className="m-h1">{d.theme}</h1>
           <p className="m-sous">
-            {e.nom}, demande {d.id}, reçue le {dateCourte(d.recueLe)}. <StatutDemande code={d.statut} />
+            {e.nom}, demande {d.id}, {d.origine === "fondation" ? "organisée par la Fondation le" : "reçue le"} {dateCourte(d.recueLe)}. <StatutDemande code={d.statut} />
           </p>
         </div>
         {peut && actif ? (
@@ -99,7 +99,7 @@ export function DetailDemandeFondation({ id }: { id: string }) {
               </Link>
             ) : null}
             {d.statut === "planifiee" ? (
-              <Link href="/fondation/agenda" className="m-btn m-btn--accent">
+              <Link href={`/fondation/agenda?date=${d.date.slice(0, 10)}`} className="m-btn m-btn--accent">
                 Voir dans l&apos;agenda
               </Link>
             ) : null}

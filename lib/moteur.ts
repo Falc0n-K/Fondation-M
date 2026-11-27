@@ -5,14 +5,17 @@ import { ajouterHeures, estPasse, MAINTENANT, semaine, trimestre, versMs } from 
 import type {
   Alerte,
   Demande,
+  DemandeBailleur,
   Domaine,
   Etablissement,
   MembreFondation,
   Monde,
   Notification,
   EspaceNotif,
+  Programme,
   Referent,
   Session,
+  Teinte,
   Tisseur,
 } from "@/lib/demo/monde";
 import { A_TRAITER, EN_ATTENTE, statut, STATUTS, type StatutDemande } from "@/lib/statuts";
@@ -398,3 +401,125 @@ export function indicateursDetail(m: Monde) {
 
 export const pct = (x: number) => `${Math.round(x * 100)} %`;
 export const note1 = (x: number) => x.toFixed(1).replace(".", ",");
+
+/* ------------------------------ Règles fixes ------------------------------ */
+
+/** En dessous de ce nombre d'avis, la synthèse d'une session reste masquée (anonymat). */
+export const SEUIL_AVIS = 5;
+
+/** Délai de réponse promis à un partenaire, en heures. */
+export const DELAI_PARTENAIRE_H = 72;
+
+/* ------------------------------ Utilisateurs ------------------------------ */
+
+export type FamilleUtilisateur = "fondation" | "etablissement" | "tisseur" | "partenaire";
+export type StatutUtilisateur = "actif" | "invite" | "a_valider" | "suspendu" | "refuse";
+
+export type Utilisateur = {
+  id: string;
+  prenom: string;
+  nom: string;
+  structure: string;
+  famille: FamilleUtilisateur;
+  role: string;
+  statut: StatutUtilisateur;
+  /** Dernier événement connu du compte, et son libellé */
+  depuis: { libelle: string; quand: string };
+  lien: string;
+  photo?: string;
+  teinte: Teinte;
+};
+
+export const LIBELLES_STATUT_UTILISATEUR: Record<StatutUtilisateur, { libelle: string; couleur: string }> = {
+  actif: { libelle: "Actif", couleur: "m-ok" },
+  invite: { libelle: "Invité", couleur: "m-doux" },
+  a_valider: { libelle: "En validation", couleur: "m-alerte" },
+  suspendu: { libelle: "Suspendu", couleur: "m-neutre" },
+  refuse: { libelle: "Refusé", couleur: "m-neutre" },
+};
+
+const ROLES_EQUIPE: Record<MembreFondation["role"], string> = {
+  fondation_admin: "Direction et administration",
+  fondation_coordination: "Coordination",
+  fondation_intervenants: "Réseau des tisseurs",
+  fondation_impact: "Impact et partenariats",
+};
+
+/** Tous les comptes de la plateforme : équipe, référents, tisseurs et partenaires. */
+export function utilisateurs(m: Monde): Utilisateur[] {
+  const equipe: Utilisateur[] = m.equipe.map((p) => ({
+    id: `equipe-${p.id}`, prenom: p.prenom, nom: p.nom, structure: "Fondation M", famille: "fondation", role: ROLES_EQUIPE[p.role],
+    statut: "actif", depuis: { libelle: "Dernière connexion", quand: p.derniereConnexion }, lien: "/fondation/equipe", teinte: p.teinte,
+  }));
+  const refs: Utilisateur[] = m.referents.map((r) => {
+    const e = etablissement(m, r.etablissementId);
+    const statutU: StatutUtilisateur =
+      e.statutCompte === "valide" ? "actif" : e.statutCompte === "a_valider" ? "a_valider" : e.statutCompte === "invite" ? "invite" : "refuse";
+    const depuis = e.valideLe
+      ? { libelle: "Validé le", quand: e.valideLe }
+      : e.activeLe
+        ? { libelle: "Activé le", quand: e.activeLe }
+        : { libelle: "Invité le", quand: e.inviteLe };
+    return {
+      id: `ref-${r.id}`, prenom: r.prenom, nom: r.nom, structure: e.nom, famille: "etablissement",
+      role: e.type === "universite" ? "Référent université" : "Référent école", statut: statutU, depuis,
+      lien: `/fondation/etablissements/${e.id}`, teinte: e.teinte,
+    };
+  });
+  const tiss: Utilisateur[] = m.tisseurs.map((t) => ({
+    id: `tis-${t.id}`, prenom: t.prenom, nom: t.nom, structure: t.proposePar ? `${t.metier}, proposé par ${t.proposePar}` : t.metier,
+    famille: "tisseur", role: "Tisseur de destin",
+    statut: t.statut === "valide" ? "actif" : t.statut === "candidature" ? "a_valider" : t.statut === "suspendu" ? "suspendu" : "refuse",
+    depuis: t.engageDepuis ? { libelle: "Engagé depuis le", quand: t.engageDepuis } : { libelle: "Candidature le", quand: t.candidatureLe },
+    lien: `/fondation/intervenants/${t.id}`, photo: t.photo, teinte: t.teinte,
+  }));
+  const part: Utilisateur[] = m.bailleurs.map((b) => ({
+    id: `bai-${b.id}`, prenom: b.contact.prenom, nom: b.contact.nom, structure: b.nom, famille: "partenaire", role: "Partenaire financier",
+    statut: b.statut === "actif" ? "actif" : "invite",
+    depuis: b.activeLe ? { libelle: "Activé le", quand: b.activeLe } : { libelle: "Invité le", quand: b.inviteLe },
+    lien: "/fondation/bailleurs?onglet=partenaires", teinte: "j",
+  }));
+  return [...equipe, ...refs, ...tiss, ...part];
+}
+
+export function utilisateursFiltres(m: Monde, f: { famille?: FamilleUtilisateur | "tous"; q?: string }) {
+  const q = f.q ? normaliser(f.q.trim()) : "";
+  return utilisateurs(m).filter(
+    (u) =>
+      (!f.famille || f.famille === "tous" || u.famille === f.famille) &&
+      (!q || q.split(/\s+/).every((mot) => normaliser(`${u.prenom} ${u.nom} ${u.structure} ${u.role}`).includes(mot))),
+  );
+}
+
+/* ------------------------------ Partenaires ------------------------------ */
+
+export const bailleur = (m: Monde, id: string) => m.bailleurs.find((b) => b.id === id);
+
+export const demandesDuBailleur = (m: Monde, bailleurId: string) =>
+  m.demandesBailleurs.filter((d) => d.bailleurId === bailleurId).sort((a, b) => versMs(b.recueLe) - versMs(a.recueLe));
+
+export const echeanceDemandeBailleur = (d: DemandeBailleur) => ajouterHeures(d.recueLe, DELAI_PARTENAIRE_H);
+
+export const demandesBailleursOuvertes = (m: Monde) => m.demandesBailleurs.filter((d) => d.statut !== "repondue");
+
+/** Sessions d'un programme : celles des domaines qu'il finance, sur son année, hors annulées. */
+export function sessionsProgramme(m: Monde, p: Programme) {
+  return m.sessions
+    .filter((s) => {
+      const d = demande(m, s.demandeId);
+      return !!d && d.statut !== "annulee" && p.domaines.includes(d.domaine) && s.debut.startsWith(String(p.annee));
+    })
+    .sort((a, b) => b.debut.localeCompare(a.debut));
+}
+
+export function statsProgramme(m: Monde, p: Programme) {
+  const toutes = sessionsProgramme(m, p);
+  const tenues = toutes.filter(sessionTenue);
+  return { sessions: toutes.length, tenues: tenues.length, jeunes: jeunesEmarges(tenues), note: noteMoyenne(tenues), avis: avisRecus(tenues) };
+}
+
+/** Paroles anonymes reliées aux sessions d'un programme (jamais à un nom). */
+export function parolesProgramme(m: Monde, p: Programme) {
+  const ids = new Set(sessionsProgramme(m, p).map((s) => s.id));
+  return m.phrases.filter((ph) => ids.has(ph.sessionId));
+}

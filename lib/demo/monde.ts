@@ -94,6 +94,9 @@ export type Tisseur = {
   candidatureLe: string;
   engageDepuis?: string;
   verifications: { metier: boolean; entretien: boolean; charte: boolean };
+  /** Entreprise qui a proposé ce collaborateur (bêta entreprises) */
+  proposePar?: string;
+  email?: string;
 };
 
 export type OrigineDemande = "universite" | "ecole" | "fondation" | "tisseur";
@@ -130,6 +133,8 @@ export type Demande = {
   recueLe: string;
   historique: EvenementHistorique[];
   motifAnnulation?: string;
+  /** Format choisi quand la Fondation organise elle-même la session */
+  format?: string;
 };
 
 export type Session = {
@@ -207,6 +212,53 @@ export type Eleve = { id: string; prenom: string; nom: string; classe: string; f
 
 export type Rapport = { id: string; titre: string; perimetre: string; texte: string; publieLe: string; pour: string; jeunes: number; presence: number; note: number };
 
+/* Partenaires financiers (bêta) : sur invitation uniquement (décision du 27 novembre 2026). */
+export type Programme = {
+  id: string;
+  nom: string;
+  /** Domaines des sessions comptées dans le programme */
+  domaines: Domaine[];
+  annee: number;
+  statut: "en_cours" | "termine";
+  /** Nombre de sessions prévues à la convention */
+  objectifSessions: number;
+  /** Montants en FCFA, fournis par le partenaire et la comptabilité de la Fondation */
+  engage: number;
+  utilise: number;
+  repartition: { poste: string; part: number }[];
+};
+
+export type Bailleur = {
+  id: string;
+  nom: string;
+  contact: { prenom: string; nom: string; fonction: string; email: string };
+  statut: "invite" | "actif";
+  inviteLe: string;
+  activeLe?: string;
+  invitePar: string;
+  programmes: Programme[];
+};
+
+export type SujetDemandeBailleur = "fonds" | "financer" | "visite";
+
+export type DemandeBailleur = {
+  id: string;
+  bailleurId: string;
+  sujet: SujetDemandeBailleur;
+  titre: string;
+  programme: string;
+  message: string;
+  recueLe: string;
+  statut: "nouvelle" | "en_cours" | "repondue";
+  reponse?: string;
+  reponduLe?: string;
+};
+
+/** Réglages modifiables par la direction ; les règles du programme, elles, viennent des décisions. */
+export type Parametres = {
+  canaux: { email: boolean; sms: boolean; whatsapp: boolean; assistant: boolean };
+};
+
 export type Monde = {
   etablissements: Etablissement[];
   referents: Referent[];
@@ -221,6 +273,9 @@ export type Monde = {
   messages: Message[];
   rapports: Rapport[];
   eleves: Eleve[];
+  bailleurs: Bailleur[];
+  demandesBailleurs: DemandeBailleur[];
+  parametres: Parametres;
 };
 
 /* ------------------------------------------------------------------ */
@@ -773,6 +828,53 @@ const eleves = Array.from({ length: 212 }, (_, i) => ({
   sessions: (i * 13) % 4,
 }));
 
+/* ------------------------------------------------------------------ */
+/* Partenaires financiers (bêta)                                         */
+/* ------------------------------------------------------------------ */
+
+const bailleurs: Bailleur[] = [
+  {
+    id: "teranga", nom: "Fonds Teranga",
+    contact: { prenom: "Binta", nom: "Sall", fonction: "Chargée de programmes", email: "binta.sall@fonds-teranga.demo.sn" },
+    statut: "actif", inviteLe: "2026-09-20T10:00", activeLe: "2026-09-22T09:30", invitePar: "Samirath Ndiaye",
+    programmes: [
+      {
+        id: "sante", nom: "Santé et orientation", domaines: ["sante"], annee: 2026, statut: "en_cours", objectifSessions: 20,
+        engage: 25_000_000, utilise: 18_400_000,
+        repartition: [{ poste: "Logistique", part: 0.45 }, { poste: "Coordination", part: 0.35 }, { poste: "Outils", part: 0.2 }],
+      },
+      {
+        id: "numerique", nom: "Numérique pour tous", domaines: ["numerique"], annee: 2026, statut: "en_cours", objectifSessions: 12,
+        engage: 12_000_000, utilise: 5_100_000,
+        repartition: [{ poste: "Logistique", part: 0.5 }, { poste: "Coordination", part: 0.3 }, { poste: "Outils", part: 0.2 }],
+      },
+      {
+        id: "insertion-2025", nom: "Insertion 2025", domaines: ["rh", "droit"], annee: 2025, statut: "termine", objectifSessions: 10,
+        engage: 8_000_000, utilise: 8_000_000,
+        repartition: [{ poste: "Logistique", part: 0.4 }, { poste: "Coordination", part: 0.4 }, { poste: "Outils", part: 0.2 }],
+      },
+    ],
+  },
+];
+
+const demandesBailleurs: DemandeBailleur[] = [
+  {
+    id: "db-1", bailleurId: "teranga", sujet: "fonds", titre: "Usage des fonds du T3", programme: "Santé et orientation",
+    message: "Pourriez-vous nous détailler les dépenses logistiques du troisième trimestre ?", recueLe: "2026-11-18T10:00",
+    statut: "repondue", reponduLe: "2026-11-19T16:00",
+    reponse: "Le détail est joint au rapport du trimestre 3 : transport des tisseurs, location de salles et impression des supports.",
+  },
+  {
+    id: "db-2", bailleurId: "teranga", sujet: "visite", titre: "Visite de terrain", programme: "Santé et orientation",
+    message: "Nous aimerions assister à la session du 2 décembre à l'UGB.", recueLe: "2026-11-23T11:00", statut: "en_cours",
+  },
+  {
+    id: "db-3", bailleurId: "teranga", sujet: "financer", titre: "Financer un nouveau programme", programme: "Entrepreneuriat féminin 2027",
+    message: "Le conseil du Fonds souhaite étudier un programme dédié à l'entrepreneuriat des jeunes femmes en 2027.", recueLe: "2026-11-25T15:00",
+    statut: "nouvelle",
+  },
+];
+
 export function mondeInitial(): Monde {
   // Copie profonde : l'état de la démo peut évoluer sans toucher à la source.
   return structuredClone({
@@ -792,5 +894,8 @@ export function mondeInitial(): Monde {
       { id: "r-2025", titre: "Bilan 2025", perimetre: "Insertion", texte: "L'année de préfiguration du programme.", publieLe: "2026-01-15T10:00", pour: "Fonds Teranga", jeunes: 230, presence: 0.84, note: 4.4 },
     ] as Rapport[],
     eleves,
+    bailleurs,
+    demandesBailleurs,
+    parametres: { canaux: { email: true, sms: true, whatsapp: true, assistant: true } } as Parametres,
   });
 }
