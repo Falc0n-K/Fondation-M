@@ -88,7 +88,7 @@ export function EquipeEtRoles() {
           </tbody>
         </table>
         <p className="m-aide" style={{ marginTop: 12 }}>
-          Proposition du 26 novembre, à valider par la direction. En démonstration, changez de rôle sous votre nom, dans le menu.
+          Rôles validés le 27 novembre. En démonstration, changez de rôle sous votre nom, dans le menu.
         </p>
       </section>
     </>

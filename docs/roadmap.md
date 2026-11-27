@@ -62,7 +62,7 @@ Audit de la production v0.1.0 (doc « Audit plateforme Fondation M v0.1.0 » sur
 - [x] **Pas encore de Supabase** : données fictives cohérentes partout, issues d'un seul jeu de données (`lib/demo/monde.ts`), compteurs calculés.
 - [x] **Aspect humain renforcé** au-delà du ton : visages plutôt qu'initiales, un contact nommé à la Fondation dans chaque espace, la parole des jeunes à côté des chiffres, remerciements après chaque session.
 
-### Rôles de l'équipe Fondation (proposition du 26 novembre, à valider)
+### Rôles de l'équipe Fondation (validés le 27 novembre)
 
 | Rôle (code) | Nom proposé | Ce que le rôle fait | Entrées du menu |
 | --- | --- | --- | --- |
@@ -156,10 +156,10 @@ Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabas
   - Conservation : identité des mineurs jusqu'à la fin de l'année scolaire + 1 an ; émargements nominatifs des mineurs 1 an, puis anonymisés ; étudiants majeurs 3 ans.
   - Protection : charte de l'intervenant (aucun échange de coordonnées, aucun contact hors session), un adulte de l'école présent à chaque session, visios par le lien de l'école. Pas d'extrait de casier judiciaire demandé : les intervenants sont des professionnels qualifiés, validés par la Fondation.
   - À faire valider par un juriste ou la CDP (Commission de protection des données personnelles) : déclaration du traitement (loi 2008-12), convention Fondation et école sur la responsabilité des données, lieu d'hébergement et transferts hors du Sénégal.
-- [ ] Noms et droits des 4 rôles de l'équipe Fondation : appliqués en démo (proposition du 26 novembre), à valider.
+- [x] Noms et droits des 4 rôles de l'équipe Fondation : validés par Falcon le 27 novembre (Direction et administration, Coordination des sessions, Réseau des tisseurs, Impact et partenariats).
 - [ ] Adresses des comptes LinkedIn, Facebook, Instagram, YouTube et X de la Fondation (icônes retirées du pied du site en attendant).
-- [ ] Bailleurs sur invitation uniquement ou inscription libre.
-- [ ] Preuve du rôle d'un représentant d'université à l'inscription.
+- [x] Bailleurs : sur invitation uniquement (décision du 27 novembre). Pas d'inscription libre.
+- [x] Preuve du rôle d'un représentant d'université (proposition appliquée le 27 novembre) : 1) adresse e-mail institutionnelle au domaine de l'université ; 2) lettre de désignation signée par le recteur, le doyen ou le chef de service, déposée en PDF à l'étape « justificatif » ; 3) appel de vérification de la Fondation au standard de l'université avant de cocher « rôle du référent vérifié ». Une adresse hors domaine ne bloque pas l'inscription mais la signale pour une vérification renforcée.
 - [x] Stack technique : Next.js et Vercel (23 novembre). Supabase en attente de validation.
 
 ## Écarts assumés avec les maquettes
