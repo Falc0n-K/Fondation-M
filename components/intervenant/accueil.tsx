@@ -6,6 +6,7 @@ import { Icon } from "@/components/icons";
 import { useMonde } from "@/lib/demo/etat";
 import { dateCourte, dateLongue, echeance, heure, nombre, versMs } from "@/lib/dates";
 import * as M from "@/lib/moteur";
+import { Vide } from "@/components/etats";
 
 export const MOI = "baila";
 
@@ -109,9 +110,7 @@ export function AccueilIntervenant() {
               </Link>
             </div>
             {props.length === 0 ? (
-              <p className="m-note" style={{ padding: "12px 0" }}>
-                Aucune proposition en attente. La Fondation vous écrit dès qu&apos;un établissement a besoin de vous.
-              </p>
+              <Vide titre="Aucune proposition en attente" texte="La Fondation vous écrit dès qu'un établissement a besoin de vous. Des disponibilités à jour l'aident à penser à vous." action={{ libelle: "Mettre à jour mon profil", href: "/intervenant/profil" }} />
             ) : null}
             {props.map((d) => {
               const e = M.etablissement(m, d.etablissementId);

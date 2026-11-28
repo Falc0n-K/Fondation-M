@@ -11,6 +11,7 @@ import { dateCourte, dateLongue, echeance, heure } from "@/lib/dates";
 import * as M from "@/lib/moteur";
 import { libelleProprietaire, statut as defStatut } from "@/lib/statuts";
 import { DOMAINES } from "@/lib/demo/monde";
+import { Vide } from "@/components/etats";
 
 const SUITES = [
   "Une autre date, la semaine suivante",
@@ -195,6 +196,9 @@ export function DetailDemandeFondation({ id }: { id: string }) {
                   Voir tous les profils
                 </Link>
               </div>
+              {candidats.length === 0 ? (
+                <Vide titre="Pas encore de tisseur pour ce thème" texte="Élargissez la recherche à d'autres domaines ou à d'autres villes, ou invitez un professionnel à rejoindre le réseau." action={{ libelle: "Voir tous les profils", href: `/fondation/demandes/${d.id}/proposer` }} />
+              ) : null}
               {candidats.map((c) => (
                 <div className="m-choice" key={c.tisseur.id}>
                   <span style={{ flex: 1, display: "flex", gap: 12, alignItems: "flex-start" }}>

@@ -4,6 +4,7 @@ import { DerriereCeChiffre } from "@/components/demo";
 import { useMonde } from "@/lib/demo/etat";
 import { nombre } from "@/lib/dates";
 import * as M from "@/lib/moteur";
+import { Vide } from "@/components/etats";
 
 // Bêta bailleurs : les chiffres du trimestre et l'historique des rapports publiés, calculés depuis le monde.
 export function ChiffresBailleur() {
@@ -101,6 +102,9 @@ export function ProgrammeSante() {
           <p className="m-evol">Note des jeunes : {M.note1(M.noteMoyenne(tenues))} sur 5</p>
         </div>
       </div>
+      {sessions.length === 0 ? (
+        <Vide carte titre="Les premières sessions du programme se préparent" texte="Dès qu'une rencontre financée par votre soutien est planifiée, elle apparaît ici avec son bilan." />
+      ) : (
       <section className="m-card m-table-wrap">
         <table className="m-table">
           <caption>Sessions du programme</caption>
@@ -126,6 +130,7 @@ export function ProgrammeSante() {
           </tbody>
         </table>
       </section>
+      )}
     </>
   );
 }

@@ -10,6 +10,7 @@ import { peutVoir } from "@/lib/roles";
 import { jourCourt, nombre, versMs } from "@/lib/dates";
 import * as M from "@/lib/moteur";
 import type { Utilisateur } from "@/lib/types";
+import { Vide } from "@/components/etats";
 
 const COULEURS = ["#bcacce", "#23003f", "#bcacce", "#ece6f3", "#c9400c"];
 
@@ -124,6 +125,9 @@ export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) 
               </Link>
             ) : null}
           </div>
+          {dernieres.length === 0 ? (
+            <Vide titre="Aucune demande reçue pour l'instant" texte="Invitez un établissement : chaque nouvelle porte ouverte, ce sont des jeunes qui rencontrent un métier." action={{ libelle: "Inviter un établissement", href: "/fondation/etablissements/inviter" }} />
+          ) : null}
           {dernieres.map((d) => {
             const e = M.etablissement(m, d.etablissementId);
             return (

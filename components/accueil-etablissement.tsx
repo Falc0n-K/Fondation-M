@@ -10,6 +10,7 @@ import { useMonde } from "@/lib/demo/etat";
 import { dateCourte, jourCourt, heure, quand, versMs } from "@/lib/dates";
 import * as M from "@/lib/moteur";
 import type { EspaceNotif } from "@/lib/demo/monde";
+import { Vide } from "@/components/etats";
 
 type Props = {
   etablissementId: string;
@@ -112,6 +113,9 @@ export function AccueilEtablissement({ etablissementId, espace, titre, base, lie
               Tout voir
             </Link>
           </div>
+          {fil.length === 0 ? (
+            <Vide titre="Rien de neuf pour l'instant" texte="Les nouvelles de vos demandes et de vos sessions s'afficheront ici dès qu'il y en aura." />
+          ) : null}
           {fil.map(({ n, morceaux, t, p }) => (
             <div className="ea-f" key={n.id}>
               {t ? (
@@ -200,6 +204,9 @@ export function AccueilEtablissement({ etablissementId, espace, titre, base, lie
             Voir tous les profils
           </Link>
         </div>
+        {proches.length === 0 ? (
+          <Vide titre="Les premiers tisseurs arrivent bientôt" texte="La Fondation valide de nouveaux profils chaque semaine. Vous pouvez déjà décrire votre besoin : elle trouvera la bonne personne." action={{ libelle: "Décrire mon besoin", href: lienDemander }} />
+        ) : null}
         <div className="ea-row">
           {proches.map(({ t, d }) => (
             <Link href={`${lienDemander}?tisseur=${t.id}`} className="ea-p" key={t.id}>

@@ -8,6 +8,7 @@ import { useDecider, useMonde } from "@/lib/demo/etat";
 import { ajouterHeures, dateLongue, heure } from "@/lib/dates";
 import * as M from "@/lib/moteur";
 import { DOMAINES, type Domaine } from "@/lib/demo/monde";
+import { Vide } from "@/components/etats";
 
 const THEMES: { theme: string; domaine: Domaine }[] = [
   { theme: "Métiers de la santé", domaine: "sante" },
@@ -225,6 +226,9 @@ export function DemandeUniversite({ etablissementId = "ugb", base = "/universite
             {choix === "etablissement" ? (
               <fieldset className="k-list" style={{ border: 0, padding: 0, margin: 0 }}>
                 <legend className="m-vh">Choisir un tisseur</legend>
+                {catalogue.length === 0 ? (
+                  <Vide titre="Aucun tisseur disponible pour l'instant" texte="Laissez la Fondation choisir pour vous : elle trouvera le bon profil." />
+                ) : null}
                 {catalogue.map(({ t, d, ok }) => (
                   <label key={t.id} className="k-card" aria-current={tisseurId === t.id ? "true" : undefined} style={{ cursor: "pointer" }}>
                     <VisageTisseur t={t} taille="l" decoratif />

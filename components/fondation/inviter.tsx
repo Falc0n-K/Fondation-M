@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { useDecider, useMonde } from "@/lib/demo/etat";
 import { dateCourte } from "@/lib/dates";
+import { Vide } from "@/components/etats";
 
 const TYPES = [
   { v: "lycee", l: "Lycée" },
@@ -142,7 +143,7 @@ export function InviterEtablissement() {
           <p className="m-lab" style={{ marginBottom: 8 }}>
             Invitations en cours
           </p>
-          {enCours.length === 0 ? <p className="m-note">Aucune invitation en attente.</p> : null}
+          {enCours.length === 0 ? <Vide titre="Aucune invitation en attente" texte="Toutes les invitations envoyées ont trouvé réponse. Merci !" /> : null}
           {enCours.map((e) => (
             <div className="m-ligne" key={e.id}>
               <p className="m-n">{e.nom}</p>
