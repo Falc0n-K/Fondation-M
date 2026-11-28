@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./astre.css";
 @import "./astre-plus.css";
+/* Importé en dernier : états, tablette, contraste et mouvements réduits. */
+@import "./styles/qualite.css";
 
 /* Tokens Astre (design/maquettes/ds/astre/tokens.json) exposés à Tailwind */
 @theme {

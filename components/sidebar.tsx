@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useId } from "react";
+import { useEffect, useId, useState } from "react";
 import { Etoile, Icon } from "./icons";
 import { Pastille, Visage } from "./demo";
 import { hrefActif, menus } from "@/lib/navigation";
@@ -40,9 +40,39 @@ export function Sidebar({ espace, utilisateur, beta }: Props) {
   const personne = usePersonne(espace, utilisateur);
   const { role, choisir } = useRole();
   const idRole = useId();
+  // Tablette (768 à 1100 px) : le menu est un rail d'icônes, déplié au survol, au clavier ou par le bouton.
+  const [deplie, setDeplie] = useState(false);
+  const survol = (v: boolean) => {
+    if (window.matchMedia("(hover: hover)").matches) setDeplie(v);
+  };
+
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- le rail se replie quand on change de page
+  useEffect(() => setDeplie(false), [chemin]);
 
   return (
-    <nav className="m-side" aria-label="Menu principal">
+    <nav
+      className={`m-side${deplie ? " m-side--deplie" : ""}`}
+      aria-label="Menu principal"
+      onMouseEnter={() => survol(true)}
+      onMouseLeave={() => survol(false)}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setDeplie(false);
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDeplie(false);
+      }}
+    >
+      <button
+        type="button"
+        className="m-side-bascule"
+        aria-expanded={deplie}
+        aria-label={deplie ? "Réduire le menu" : "Afficher le menu complet"}
+        onClick={() => setDeplie((v) => !v)}
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          {deplie ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+        </svg>
+      </button>
       <Link href={accueil} className="m-logo">
         <Etoile />
         Fondation M

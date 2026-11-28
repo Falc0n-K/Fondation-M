@@ -1,0 +1,152 @@
+/* Qualité : états (erreur, chargement), version tablette, corrections de contraste et
+   mouvements réduits. Importé en dernier dans globals.css : ses règles l'emportent sur
+   astre.css et astre-plus.css, qui restent fidèles aux maquettes et ne sont pas modifiés.
+   Toutes les couleurs restent dans la palette Astre. */
+
+/* ------------------------------------------------------------------ */
+/* 1. États : erreur, page introuvable, chargement                     */
+/* ------------------------------------------------------------------ */
+
+.q-page,.q-etat,.q-squelette{--ink:#23003f;--ink2:#5b4a73;--line:#ece8f0;--tint:#ece6f3;--accent:#c9400c}
+.q-page{min-height:100vh;display:grid;place-items:center;padding:32px 16px;background:#f7f5f2;color:#23003f;font:400 15px/22px var(--font-hanken),system-ui,sans-serif;box-sizing:border-box}
+.q-etat{box-sizing:border-box;width:100%;max-width:600px;margin:32px auto;display:flex;flex-direction:column;align-items:flex-start;gap:16px;background:#fff;border-radius:24px;padding:32px;box-shadow:0 1px 2px rgba(35,0,63,.06),0 4px 16px rgba(35,0,63,.06);color:#23003f}
+.q-etat--large{max-width:640px}
+.q-etat p{margin:0;color:#5b4a73;font-size:16px;line-height:24px}
+.q-etat .m-eye{margin:0;color:#a93409;font-size:13px}
+.q-etat .m-note{font-size:13px;line-height:19px}
+.q-etat-titre{margin:0;font:800 28px/34px var(--font-schibsted),sans-serif;color:#23003f}
+.q-etat .m-ico{width:56px;height:56px;border-radius:50%;background:#ece6f3;display:grid;place-items:center;color:#23003f}
+.q-etat a{text-decoration:none;color:#23003f}
+.q-etat a.m-btn--accent{color:#fff}
+.q-etat .m-btn{min-height:44px}
+.q-etat--mobile{margin:0;min-height:100vh;border-radius:0;box-shadow:none;justify-content:center;padding:24px 20px;background:#f7f5f2}
+@media (max-width:600px){.q-etat{padding:24px 20px}.q-etat-titre{font-size:24px;line-height:30px}}
+
+/* Squelettes : ils n'apparaissent qu'après 400 ms, pour ne rien faire clignoter sur un chargement court. */
+.q-squelette{display:flex;flex-direction:column;gap:16px;width:100%;opacity:0;animation:q-apparait 0s linear .4s forwards}
+.q-squelette--mobile{padding:20px;min-height:100vh;background:#f7f5f2;box-sizing:border-box}
+.q-os{border-radius:16px;background:#ece6f3}
+.q-os--titre{height:36px;width:min(420px,70%);border-radius:10px}
+.q-os--ligne{height:16px;border-radius:8px}
+.q-os--carte{height:120px}
+.q-os--bloc{height:260px}
+.q-os--bouton{height:52px;border-radius:999px}
+.q-os-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+@keyframes q-apparait{to{opacity:1}}
+@keyframes q-respire{50%{opacity:.55}}
+.q-squelette .q-os{animation:q-respire 1.6s ease-in-out infinite}
+
+/* ------------------------------------------------------------------ */
+/* 2. Tablette, de 768 à 1100 px : menu latéral réduit en rail         */
+/*    d'icônes (le même jeu d'icônes que la barre du bas sous 768 px), */
+/*    déplié au survol, au clavier ou avec le bouton « Menu ».         */
+/* ------------------------------------------------------------------ */
+
+.m-side-bascule{display:none}
+
+@media (min-width:768px) and (max-width:1100px){
+  .m-side{position:fixed;left:0;top:0;bottom:0;height:100vh;width:72px;flex:none;z-index:55;padding:16px 12px;overflow-x:hidden;overflow-y:auto;transition:width .18s ease-out,box-shadow .18s ease-out}
+  .m-side a,.m-side b{white-space:nowrap}
+  .m-side-bascule{display:grid;place-items:center;width:48px;height:44px;margin:0 0 8px;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer;flex:none}
+  .m-side-bascule:hover{background:#a93409}
+  .m-side-bascule:focus-visible{outline:3px solid #fffdb4;outline-offset:2px}
+  .m-main{margin-left:72px;padding:24px}
+  .m-ask{min-width:0;flex:1 1 auto;max-width:440px}
+
+  /* Rail replié : icônes seules, les libellés restent lus par les lecteurs d'écran. */
+  .m-side:not(.m-side--deplie):not(:has(:focus-visible)) .m-logo{font-size:0;gap:0;padding:0 0 16px 12px}
+  .m-side:not(.m-side--deplie):not(:has(:focus-visible)) .m-user{padding:12px 4px;justify-content:flex-start}
+  .m-side:not(.m-side--deplie):not(:has(:focus-visible)) .m-user>div{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .m-side:not(.m-side--deplie):not(:has(:focus-visible)) .m-nav a,.m-side:not(.m-side--deplie):not(:has(:focus-visible)) .m-bas a{font-size:0;gap:0;position:relative;width:48px}
+  .m-side:not(.m-side--deplie):not(:has(:focus-visible)) .m-nav a small{display:none}
+  .m-side:not(.m-side--deplie):not(:has(:focus-visible)) .m-nav a i{position:absolute;top:0;right:-2px;margin:0;font-size:10px;line-height:16px;padding:0 5px}
+
+  /* Rail déplié : il passe par-dessus le contenu, sans le décaler. */
+  .m-side--deplie,.m-side:has(:focus-visible){width:240px;box-shadow:0 8px 32px rgba(35,0,63,.18)}
+}
+
+/* Tablette : grilles à deux colonnes et colonnes latérales sous le contenu */
+@media (min-width:768px) and (max-width:1023px){
+  .x-2,.el-wrap,.rv-wrap,.f-wrap,.s2-wrap,.n-wrap,.sh-wrap,.l-wrap,.em-wrap,.k-wrap,.c-wrap,.g-wrap{grid-template-columns:minmax(0,1fr)}
+  .f-aside,.x-aside{position:static}
+  .k-map{min-height:420px}
+}
+@media (min-width:1024px) and (max-width:1100px){
+  .x-2,.el-wrap,.rv-wrap,.f-wrap,.s2-wrap,.n-wrap{grid-template-columns:minmax(0,1fr) 320px}
+  .sh-wrap,.l-wrap,.em-wrap,.k-wrap{grid-template-columns:minmax(0,1fr) minmax(0,400px)}
+  .c-wrap{grid-template-columns:220px minmax(0,1fr)}
+  .g-wrap{grid-template-columns:180px minmax(0,1fr)}
+  .g-wrap>:last-child{grid-column:1 / -1}
+}
+@media (min-width:768px) and (max-width:1100px){
+  .ad-sys,.ea-k,.im-g,.x-r3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ad-2{grid-template-columns:minmax(0,1fr)}
+  .m-week{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ea-top{grid-template-columns:minmax(0,1fr)}
+  .ea-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .m-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .m-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v-it{grid-template-columns:48px minmax(0,1fr) auto}
+  .v-it>.v-chk{grid-column:2 / -1}
+  .su-it{grid-template-columns:96px 48px minmax(0,1fr)}
+  .su-it>:last-child{grid-column:3}
+  .k-list{overflow:visible}
+
+  /* Aperçus à taille fixe des maquettes (publication, téléphone) : ils se réduisent avec la colonne. */
+  .sh-post{width:100%;max-width:520px;height:auto;aspect-ratio:1/1}
+  .l-phone{width:100%;max-width:390px}
+  .em-qr .m-qr{width:min(260px,100%);height:auto;aspect-ratio:1/1}
+
+  /* Tableaux : ils défilent dans leur propre cadre, jamais la page. */
+  .m-table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+  .m-table th,.m-table td{padding-left:10px;padding-right:10px}
+
+  /* Fenêtres de dialogue : plus larges qu'un téléphone, jamais plus hautes que l'écran. */
+  .m-dialogue{width:min(600px,calc(100vw - 96px));max-height:calc(100vh - 64px)}
+  .m-voile{padding:32px}
+
+  /* Agenda : la grille tient sans défilement, les filtres passent au-dessus en ligne. */
+  .ag{grid-template-columns:minmax(0,1fr)}
+  .ag-principal{order:-1}
+  .ag-cote{position:static;flex-direction:row;flex-wrap:wrap}
+  .ag-cote>*{flex:1 1 260px}
+  .ag-entetes,.ag-corps{grid-template-columns:48px repeat(var(--cols),minmax(76px,1fr));min-width:calc(48px + var(--cols) * 76px)}
+  .ag-ev{padding:4px 5px}
+  .ag-case{min-height:96px}
+  .ag-barre h2{font-size:18px;line-height:24px}
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Contraste AA (vérifié par npm run check:contraste)               */
+/* ------------------------------------------------------------------ */
+
+/* Mentions « bêta » et compteurs des filtres : plus d'opacité réduite sur du texte de 10 à 11 px. */
+.m-beta{opacity:1}
+.m-filtres i{opacity:1}
+/* Sélecteur de rôle sur la barre terracotta : fond terracotta foncé plutôt qu'un voile blanc. */
+.m-role select{background:#a93409}
+/* Jours hors du mois (mini-calendrier, vue mois) : prune grisée lisible. */
+.ag-mini-grille a.hors{color:#6f6480}
+.ag-case.hors .ag-num{color:#6f6480}
+.g-mini td.o{color:#6f6480}
+/* Pastille « à valider » terracotta sur fond terracotta clair : terracotta foncé. */
+.x-chip--a{color:#a93409}
+/* Icône « non » des matrices et étoiles vides de l'évaluation : visibles sur blanc. */
+.m-no-ico{color:#6f6480}
+.x-stars label{color:#85779a}
+/* Interrupteur éteint : son contour doit se distinguer du fond (3:1). */
+.m-switch input{background:#85779a}
+/* Alerte de niveau moyen : icône ocre plus soutenue sur fond jaune. */
+.al-it.lv-m .al-ic{color:#8a6d00}
+
+/* ------------------------------------------------------------------ */
+/* 4. Mouvements réduits : aucune animation ni transition imposée      */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  html{scroll-behavior:auto!important}
+  /* Les squelettes gardent leur délai d'apparition (pas de mouvement), mais ne « respirent » plus. */
+  .q-squelette{animation:q-apparait 0s linear .4s forwards!important}
+  .q-squelette .q-os{animation:none!important}
+}
