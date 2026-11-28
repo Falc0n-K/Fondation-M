@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteEntete, SitePied } from "@/components/site";
 import { FondHero } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = metaSite({
+  titre: "Contact",
+  description:
+    "Université, professionnel, entreprise ou partenaire : écrivez à la Fondation M, elle vous répond sous 48 à 72 h.",
+  chemin: "/contact",
+});
 
 // Maquettes de référence : design/screens/site__SiteContactMobile.jpg (mobile, même structure responsive) et design/screens/site__SiteContact.jpg
 export default async function SiteContact() {

@@ -3,8 +3,14 @@ import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 import { FondHero, Photo, TAILLES } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: "Soutenir" };
+export const metadata: Metadata = metaSite({
+  titre: "Soutenir la Fondation",
+  description:
+    "Financez des sessions, parrainez une promotion ou engagez vos équipes : chaque soutien offre un fil de plus à un destin, avec des résultats visibles.",
+  chemin: "/soutenir",
+});
 
 // Maquette de référence : design/screens/site__SiteSoutenir.jpg
 export default async function SiteSoutenir() {

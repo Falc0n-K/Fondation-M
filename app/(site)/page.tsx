@@ -3,8 +3,15 @@ import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 import { FondHero, Photo, TAILLES } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: { absolute: "Fondation M · Les tisseurs de destin" } };
+export const metadata: Metadata = metaSite({
+  titre: "Fondation M · Les tisseurs de destin",
+  description:
+    "Des professionnels engagés rencontrent des jeunes du Sénégal pour les aider à choisir leur voie. Parfois, une seule rencontre suffit à tout changer.",
+  chemin: "/",
+  titreAbsolu: true,
+});
 
 // Maquettes de référence : design/screens/site__SiteAccueilMobile.jpg (mobile, même structure responsive) et design/screens/site__SiteAccueil.jpg
 export default async function SiteAccueil() {
@@ -30,22 +37,6 @@ export default async function SiteAccueil() {
                 <Link href="/universites" className="s-btn s-btn--w">
                   Inscrire mon université
                 </Link>
-              </div>
-            </div>
-          </div>
-          <div className="s-cookie">
-            <div className="s-wrap">
-              <div role="dialog" aria-label="Cookies">
-                <p>
-                  <b>Vos données, votre choix.</b> Nous utilisons uniquement les cookies nécessaires au site
-                  et une mesure d'audience anonyme si vous l'acceptez.
-                </p>
-                <button type="button" className="s-btn s-btn--sm">
-                  Refuser
-                </button>
-                <button type="button" className="s-btn s-btn--i s-btn--sm">
-                  Accepter
-                </button>
               </div>
             </div>
           </div>

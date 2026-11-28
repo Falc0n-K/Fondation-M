@@ -1,6 +1,105 @@
-/* Site public : compléments à astre.css (photos next/image, mobile, contraste, textes légaux). */
+/* Site public : compléments à astre.css (photos next/image, mobile, contraste, textes légaux).
+   Chargé après astre.css et astre-plus.css, qu'on ne modifie pas. */
 
 /* Photo de fond du bandeau : même cadrage que l'ancien background (cover + position) */
 .s .s-hero>.s-hero-img{position:absolute;z-index:0}
 .s .s-hero::before{z-index:1}
 .s .s-hero>:not(.s-hero-img):not(.s-cookie){z-index:2}
+
+/* Contraste AA (calculs : node scripts/contraste-site.mjs) */
+.s .s-terra .s-p,.s .s-terra .s-lead,.s .s-terra .s-thread p,.s .s-terra .s-who small{color:#fff}
+.s .m-av{color:var(--ink);font-size:13px}
+.s .m-av--i{color:var(--sun)}
+.s .s-chip--d{border-color:#85779a}
+.s .ph-lab small{font-size:12px;line-height:16px}
+
+/* Bandeau cookies : lien vers la section Cookies */
+.s .s-cookie-lien{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.s .s-cookie-lien:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.s .s-cookie button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* Récits : article à la une */
+.s .s-une{flex-direction:row;min-height:0}
+.s .s-une img{width:50%;height:340px}
+.s .s-une>div{justify-content:center;gap:14px;padding:40px;flex:1}
+.s .s-une .s-h2{font-size:34px;line-height:38px}
+.s .s-partage{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* Sections au contenu libre (page légale) : hauteur selon le texte */
+.s .s-sec--libre{height:auto;padding:80px 0 96px;align-items:flex-start}
+.s .s-hero--court{height:560px}
+
+/* Page légale */
+.s .s-avert{background:var(--sun);color:var(--ink);border:1px solid #e4dccb;border-radius:16px;padding:16px 20px;font-size:15px;line-height:23px;max-width:860px}
+.s .s-legaux-grille{display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:start;width:100%}
+.s .s-toc--legal{position:sticky;top:24px}
+.s .s-toc--legal ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.s .s-toc--legal ol ol{padding-left:14px;margin:2px 0 8px}
+.s .s-toc--legal a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;font-weight:600;color:var(--ink2);background:none}
+.s .s-toc--legal>ol>li>a{color:var(--ink);font-weight:700}
+.s .s-toc--legal ol ol a{font-weight:500;font-size:15px}
+.s .s-toc--legal a:hover{background:var(--tint);color:var(--ink)}
+.s .s-toc--legal a:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.s .s-legaux{display:flex;flex-direction:column;gap:56px;max-width:760px;font-size:16px;line-height:27px;color:var(--ink2)}
+.s .s-legaux section{display:flex;flex-direction:column;gap:14px}
+.s .s-legaux h2,.s .s-legaux h3{color:var(--ink);scroll-margin-top:24px}
+.s .s-legaux h2{font:800 32px/38px var(--font-schibsted),sans-serif;margin:0 0 4px}
+.s .s-legaux h3{font:800 21px/27px var(--font-schibsted),sans-serif;margin:18px 0 0}
+.s .s-legaux b{color:var(--ink)}
+.s .s-legaux ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px}
+.s .s-legaux li::marker{color:var(--accent)}
+.s .s-legaux a:not(.s-btn){color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.s .s-legaux a:not(.s-btn):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.s .s-fiche{display:grid;grid-template-columns:minmax(180px,1fr) 2fr;gap:0;margin:0;border-top:1px solid var(--line)}
+.s .s-fiche dt,.s .s-fiche dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.s .s-fiche dt{font-weight:700;color:var(--ink);padding-right:16px}
+.s .s-a-completer{background:var(--sun);color:var(--ink);font-weight:700;border-radius:6px;padding:1px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.s .s-table-defile{overflow-x:auto;border-radius:16px;border:1px solid var(--line)}
+.s .s-table-defile:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.s .s-table{width:100%;border-collapse:collapse;font-size:15px;line-height:22px}
+.s .s-table th,.s .s-table td{text-align:left;vertical-align:top;padding:12px 16px;border-top:1px solid var(--line)}
+.s .s-table thead th{border-top:0;background:var(--tint);color:var(--ink)}
+.s .s-table tbody th{color:var(--ink);font-weight:700}
+
+@media (max-width:900px){
+  .s .s-legaux-grille{grid-template-columns:1fr;gap:32px}
+  .s .s-toc--legal{position:static;background:#f7f5f2;border-radius:16px;padding:8px}
+}
+
+/* Site mobile (390 et 375 px) : cibles de 44 px, pas de débordement, rythme des maquettes *Mobile */
+@media (max-width:600px){
+  .s .s-sec{padding:56px 0}
+  .s .s-sec--libre{padding:40px 0 64px}
+  .s .s-hero--court{min-height:560px}
+  .s .s-logo{min-height:44px}
+  .s .s-burger{height:44px;min-width:44px}
+  .s .s-links[data-ouvert] a{min-height:44px;display:flex;align-items:center}
+  .s .s-btn--sm{height:44px}
+  .s .s-more{display:inline-flex;align-items:flex-end;min-height:44px;white-space:nowrap}
+  .s .s-faq summary{min-height:44px;align-items:center}
+  .s .s-chip{min-height:44px}
+  .s .s-btns[role=group]{flex-direction:row}
+  .s .s-btns[role=group] .s-btn,.s .s-btns[role=group] .s-chip{width:auto}
+  .s .s-foot ul{gap:0}
+  .s .s-foot ul a,.s .s-foot .s-legal a,.s .s-foot .s-lien-bouton{display:inline-flex;align-items:center;min-height:44px}
+  .s .s-foot .s-legal>span:last-child{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px}
+  .s .s-logos{flex-wrap:wrap}
+  .s .s-logos span{flex:1 1 40%;height:64px;text-align:center;padding:0 8px}
+  .s .s-une{flex-direction:column}
+  .s .s-une img{width:100%;height:220px}
+  .s .s-une>div{padding:22px 22px 26px;gap:10px}
+  .s .s-une .s-h2{font-size:26px;line-height:30px}
+  .s .s-prose{columns:1}
+  .s .ph-lab{flex-direction:column;gap:2px}
+  .s .ph-lab br{display:none}
+  .s .ph--dark[style*="520px"]{height:260px!important}
+  .s .s-band .s-h2{font-size:28px!important;line-height:32px!important}
+  .s .s-legaux{gap:40px;font-size:15px;line-height:25px}
+  .s .s-legaux h2{font-size:26px;line-height:31px}
+  .s .s-legaux h3{font-size:19px;line-height:25px}
+  .s .s-fiche{grid-template-columns:1fr}
+  .s .s-fiche dt{border-bottom:0;padding-bottom:0}
+  .s .s-fiche dd{padding-top:2px}
+  .s .s-cookie div{padding:14px 16px;gap:10px}
+  .s .s-cookie p{flex-basis:100%}
+}

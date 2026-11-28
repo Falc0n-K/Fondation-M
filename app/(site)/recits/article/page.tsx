@@ -4,8 +4,14 @@ import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 import { FondHero, Photo, TAILLES } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: "Article" };
+export const metadata: Metadata = metaSite({
+  titre: "Au bord de la mer, une classe pas comme les autres",
+  description:
+    "Un tableau blanc, quelques chaises et l'océan pour horizon : récit d'une rencontre où des étudiants ont osé poser les questions qui comptent.",
+  chemin: "/recits/article",
+});
 
 // Maquette de référence : design/screens/site__SiteArticle.jpg
 export default async function SiteArticle() {
@@ -62,7 +68,7 @@ export default async function SiteArticle() {
               </p>
             ))}
           </div>
-          <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+          <div className="s-partage">
             <b>Partager</b>
             <Partager titre="Au bord de la mer, une classe pas comme les autres" />
           </div>

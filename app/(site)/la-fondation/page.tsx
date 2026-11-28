@@ -3,8 +3,14 @@ import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 import { FondHero, Photo, TAILLES } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: "La Fondation" };
+export const metadata: Metadata = metaSite({
+  titre: "La Fondation",
+  description:
+    "Créée à l'initiative d'Amadou Diaw, la Fondation M relie les jeunes à celles et ceux qui ont déjà fait le chemin, avec le programme Les tisseurs de destin.",
+  chemin: "/la-fondation",
+});
 
 // Maquettes de référence : design/screens/site__SiteFondationMobile.jpg (mobile, même structure responsive) et design/screens/site__SiteFondation.jpg
 export default async function SiteFondation() {

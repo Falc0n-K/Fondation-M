@@ -3,8 +3,14 @@ import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 import { FondHero, Photo, TAILLES } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: "Universités" };
+export const metadata: Metadata = metaSite({
+  titre: "Universités",
+  description:
+    "Ouvrez vos amphis à des parcours réels : la Fondation M amène à vos étudiants des professionnels validés, de la demande au bilan.",
+  chemin: "/universites",
+});
 
 // Maquette de référence : design/screens/site__SiteUniversites.jpg
 export default async function SiteUniversites() {

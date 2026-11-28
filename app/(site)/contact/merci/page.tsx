@@ -2,8 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteEntete, SitePied } from "@/components/site";
 import { FondHero } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: "Contact envoyé" };
+export const metadata: Metadata = metaSite({
+  titre: "Message envoyé",
+  description:
+    "Merci de vouloir tisser avec nous : la Fondation M vous répond sous 48 à 72 h.",
+  chemin: "/contact/merci",
+  indexer: false,
+});
 
 // Maquette de référence : design/screens/site__SiteContactMerci.jpg
 export default async function SiteContactMerci() {

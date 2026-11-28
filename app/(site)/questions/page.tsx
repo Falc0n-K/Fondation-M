@@ -3,8 +3,14 @@ import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 import { FondHero } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: "Questions fréquentes" };
+export const metadata: Metadata = metaSite({
+  titre: "Questions fréquentes",
+  description:
+    "Coût, choix de l'intervenant, comptes, anonymat des avis, données : les réponses aux questions sur Les tisseurs de destin.",
+  chemin: "/questions",
+});
 
 // Maquette de référence : design/screens/site__SiteFaq.jpg
 export default async function SiteFaq() {
