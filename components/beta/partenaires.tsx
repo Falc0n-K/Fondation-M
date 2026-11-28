@@ -3,7 +3,7 @@
 // Partenaires financiers (bêta), côté Fondation : sur invitation uniquement (décision du 27 novembre 2026).
 // Demandes des partenaires, liste des partenaires invités ou actifs, rapports publiés.
 import Link from "next/link";
-import { useId, useRef, useState } from "react";
+import { useCallback, useId, useRef, useState } from "react";
 import { Dialogue, Visage } from "@/components/demo";
 import { Icon } from "@/components/icons";
 import { useDecider, useMonde } from "@/lib/demo/etat";
@@ -45,6 +45,7 @@ export function Partenaires() {
   const id = useId();
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
   const [inviter, setInviter] = useState(false);
+  const fermerInvitation = useCallback(() => setInviter(false), []);
   const compte: Record<Onglet, number> = {
     demandes: M.demandesBailleursOuvertes(m).length,
     partenaires: m.bailleurs.length,
@@ -113,7 +114,7 @@ export function Partenaires() {
           <p>Ces écrans arrivent après le pilote. Aucun partenaire ne s&apos;inscrit seul : la Fondation invite, puis ouvre l&apos;espace.</p>
         </div>
       </div>
-      <InviterPartenaire ouvert={inviter} onFermer={() => setInviter(false)} onInvite={() => aller("partenaires")} />
+      <InviterPartenaire ouvert={inviter} onFermer={fermerInvitation} onInvite={() => aller("partenaires")} />
     </>
   );
 }
@@ -128,11 +129,12 @@ function DemandesPartenaires({ peut }: { peut: boolean }) {
   const liste = [...m.demandesBailleurs].sort((a, b) => Number(a.statut === "repondue") - Number(b.statut === "repondue") || b.recueLe.localeCompare(a.recueLe));
   const court = reponse.trim().length < 10;
   const b = enCours ? M.bailleur(m, enCours.bailleurId) : undefined;
-  const fermer = () => {
+  // Fonction stable : la fenêtre ne redonne pas le focus au premier champ à chaque frappe.
+  const fermer = useCallback(() => {
     setEnCours(null);
     setReponse("");
     setTouche(false);
-  };
+  }, []);
 
   return (
     <section className="m-card" aria-label="Demandes des partenaires">
@@ -288,13 +290,15 @@ function RapportsPartenaires() {
   );
 }
 
+const VIDE_INVITATION = { nom: "", prenom: "", nomContact: "", fonction: "", email: "" };
+
 type ChampInvit = "nom" | "prenom" | "nomContact" | "email";
 
 function InviterPartenaire({ ouvert, onFermer, onInvite }: { ouvert: boolean; onFermer: () => void; onInvite: () => void }) {
   const m = useMonde();
   const decider = useDecider();
   const id = useId();
-  const vide = { nom: "", prenom: "", nomContact: "", fonction: "", email: "" };
+  const vide = VIDE_INVITATION;
   const [f, setF] = useState(vide);
   const [touches, setTouches] = useState<Set<ChampInvit>>(new Set());
   const [envoye, setEnvoye] = useState(false);
@@ -330,12 +334,13 @@ function InviterPartenaire({ ouvert, onFermer, onInvite }: { ouvert: boolean; on
       </div>
     );
   };
-  const fermer = () => {
-    setF(vide);
+  // Fonction stable : la fenêtre ne redonne pas le focus au premier champ à chaque frappe.
+  const fermer = useCallback(() => {
+    setF(VIDE_INVITATION);
     setTouches(new Set());
     setEnvoye(false);
     onFermer();
-  };
+  }, [onFermer]);
 
   return (
     <Dialogue

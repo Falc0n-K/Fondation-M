@@ -7,21 +7,21 @@ test.describe("Fondation, sessions et partenaires", () => {
     await expect(page).toHaveURL(/agenda\/nouvelle/);
 
     // Validation à la perte du focus
-    const titre = page.getByLabel("Titre de la session");
+    const titre = page.getByLabel("Titre de la session", { exact: true });
     await titre.focus();
     await titre.blur();
     await expect(page.getByText("Donnez un titre à la session")).toBeVisible();
 
     await titre.fill("Les métiers du soin, racontés de près");
     await expect(page.getByText("Donnez un titre à la session")).toHaveCount(0);
-    await page.getByLabel("Établissement").selectOption({ label: "Université Gaston Berger" });
-    await page.getByLabel("Promotion").fill("Licence 1, sciences de la santé");
-    await page.getByLabel("Places").fill("60");
+    await page.getByLabel("Établissement", { exact: true }).selectOption({ label: "Université Gaston Berger" });
+    await page.getByLabel("Promotion", { exact: true }).fill("Licence 1, sciences de la santé");
+    await page.getByLabel("Places", { exact: true }).fill("60");
     // Thème santé : le premier tisseur proposé exerce un métier de la santé.
-    const tisseur = page.getByLabel("Tisseur");
+    const tisseur = page.getByLabel("Tisseur", { exact: true });
     await expect(tisseur.locator("option").nth(1)).toHaveText(/Sage-femme|Pharmacien|Pharmacienne/i);
     await tisseur.selectOption({ index: 1 });
-    await page.getByLabel("Date").fill("2026-12-16");
+    await page.getByLabel("Date", { exact: true }).fill("2026-12-16");
     await page.getByRole("button", { name: "Créer et prévenir les participants" }).click();
 
     await expect(page).toHaveURL(/fondation\/demandes\/\d{4}$/);
@@ -39,7 +39,8 @@ test.describe("Fondation, sessions et partenaires", () => {
     await page.getByRole("button", { name: "Inviter un partenaire" }).click();
     const dialogue = page.getByRole("dialog");
     await expect(dialogue).toContainText("Inviter un partenaire");
-    await dialogue.getByRole("button", { name: "Envoyer l'invitation" }).click();
+    await dialogue.getByLabel("Organisation").focus();
+    await dialogue.getByLabel("Organisation").blur();
     await expect(dialogue.getByText("Le nom de l'organisation est nécessaire.")).toBeVisible();
 
     await dialogue.getByLabel("Organisation").fill("Fondation Baobab");
