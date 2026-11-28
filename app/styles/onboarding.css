@@ -37,6 +37,14 @@
 .m-pills button{min-height:44px}
 .m-switch{min-height:44px}
 
+/* Écrans du jour J et formulaires des espaces : une colonne sur petit écran */
+@media (max-width:900px){
+  .l-wrap,.em-wrap,.f-wrap{grid-template-columns:minmax(0,1fr)}
+  .l-phone{width:100%;max-width:390px}
+  .em-qr svg{max-width:100%;height:auto}
+}
+.l-link{flex-wrap:wrap}
+
 .a>*{min-width:0}
 @media (max-width:600px){
   .a-photo{padding:24px 16px;min-height:260px}
