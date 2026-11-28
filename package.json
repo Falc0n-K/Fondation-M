@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "check:contenu": "node scripts/check-contenu.mjs",
+    "check:contraste": "node scripts/contraste.mjs",
     "test": "vitest run",
     "test:parcours": "playwright test --trace off"
   },

@@ -10,8 +10,10 @@ import { peutVoir } from "@/lib/roles";
 import { jourCourt, nombre, versMs } from "@/lib/dates";
 import * as M from "@/lib/moteur";
 import type { Utilisateur } from "@/lib/types";
+import { Vide } from "@/components/etats";
 
-const COULEURS = ["#bcacce", "#23003f", "#bcacce", "#ece6f3", "#c9400c"];
+// Couleurs des barres : toutes au moins à 3:1 sur le blanc de la carte (check:contraste).
+const COULEURS = ["#85779a", "#23003f", "#85779a", "#5b4a73", "#c9400c"];
 
 // Maquette de référence : design/screens/fondation__Minimal.jpg
 export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) {
@@ -124,6 +126,9 @@ export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) 
               </Link>
             ) : null}
           </div>
+          {dernieres.length === 0 ? (
+            <Vide titre="Aucune demande reçue pour l'instant" texte="Invitez un établissement : chaque nouvelle porte ouverte, ce sont des jeunes qui rencontrent un métier." action={{ libelle: "Inviter un établissement", href: "/fondation/etablissements/inviter" }} />
+          ) : null}
           {dernieres.map((d) => {
             const e = M.etablissement(m, d.etablissementId);
             return (
@@ -198,7 +203,7 @@ export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) 
               {parJour.map((d, i) => {
                 const h = barre(d.valeur);
                 return (
-                  <rect key={d.jour} x={57 + i * 70.5} y={170 - h} width="28" height={h} rx="6" fill={COULEURS[i]} stroke={COULEURS[i] === "#ece6f3" ? "#bcacce" : undefined} />
+                  <rect key={d.jour} x={57 + i * 70.5} y={170 - h} width="28" height={h} rx="6" fill={COULEURS[i]} />
                 );
               })}
               <g textAnchor="middle">

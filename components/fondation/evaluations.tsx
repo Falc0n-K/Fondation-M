@@ -5,6 +5,7 @@ import { VisageTisseur } from "@/components/demo";
 import { useMonde } from "@/lib/demo/etat";
 import { dateCourte, nombre, versMs } from "@/lib/dates";
 import * as M from "@/lib/moteur";
+import { Vide } from "@/components/etats";
 
 const SEUIL = 5;
 
@@ -44,6 +45,9 @@ export function Evaluations({ etablissementId, tisseurId }: { etablissementId?: 
             Sessions tenues
           </p>
           <div role="listbox" aria-label="Choisir une session" style={{ display: "flex", flexDirection: "column" }}>
+            {tenues.length === 0 ? (
+              <Vide titre="Aucune session tenue pour ce filtre" texte="Les avis des jeunes arrivent après chaque session. Essayez un autre établissement ou un autre tisseur." />
+            ) : null}
             {tenues.map((x) => {
               const t = M.tisseur(m, x.tisseurId);
               return (

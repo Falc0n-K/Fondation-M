@@ -13,6 +13,7 @@ import { dateCourte, nombre } from "@/lib/dates";
 import * as M from "@/lib/moteur";
 import { useFiltresUrl } from "@/lib/useFiltresUrl";
 import { DOMAINES, type Etablissement, type Tisseur } from "@/lib/demo/monde";
+import { Vide } from "@/components/etats";
 
 const ONGLETS_T = [
   { slug: "", libelle: "Validés", statut: "valide" },
@@ -524,7 +525,7 @@ export function FicheEtablissement({ id }: { id: string }) {
           </section>
           <section className="m-card">
             <p className="m-lab">Demandes</p>
-            {demandes.length === 0 ? <p className="m-note" style={{ marginTop: 8 }}>Aucune demande pour l&apos;instant.</p> : null}
+            {demandes.length === 0 ? <Vide titre="Aucune demande pour l'instant" texte="Quand cet établissement exprimera un besoin, sa demande apparaîtra ici." action={{ libelle: "Organiser une session", href: "/fondation/agenda/nouvelle" }} /> : null}
             {demandes.map((d) => (
               <div className="m-ligne" key={d.id}>
                 <p className="m-n" style={{ flex: "2 1 0" }}>

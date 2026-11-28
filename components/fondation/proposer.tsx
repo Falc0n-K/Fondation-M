@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { VisageTisseur } from "@/components/demo";
+import { Vide } from "@/components/etats";
 import { Icon } from "@/components/icons";
 import { useDecider, useMonde } from "@/lib/demo/etat";
 import { dateCourte } from "@/lib/dates";
@@ -69,7 +70,7 @@ export function ProposerTisseur({ id }: { id: string }) {
                 <circle cx={pe.x} cy={pe.y} r="2.4" fill="#23003f" />
                 {candidats.map((c, i) => {
                   const p = projeter(c.tisseur.lat, c.tisseur.lng);
-                  return <circle key={c.tisseur.id} cx={p.x + i * 0.4} cy={p.y} r="1.6" fill={c.correspond ? "#c9400c" : "#bcacce"} />;
+                  return <circle key={c.tisseur.id} cx={p.x + i * 0.4} cy={p.y} r="1.6" fill={c.correspond ? "#c9400c" : "#85779a"} />;
                 })}
               </svg>
               <div className="k-legend">
@@ -80,10 +81,13 @@ export function ProposerTisseur({ id }: { id: string }) {
                   <i style={{ background: "#c9400c" }} /> Même domaine
                 </span>
                 <span>
-                  <i style={{ background: "#bcacce" }} /> Autre domaine
+                  <i style={{ background: "#85779a" }} /> Autre domaine
                 </span>
               </div>
             </div>
+          ) : null}
+          {candidats.length === 0 ? (
+            <Vide carte titre="Aucun tisseur ne correspond encore" texte="Le réseau grandit chaque semaine. Invitez un professionnel du domaine ou revenez à la demande pour ajuster le thème." action={{ libelle: "Inviter un professionnel", href: "/fondation/intervenants" }} />
           ) : null}
           {candidats.map((c, i) => (
             <label key={c.tisseur.id} className="k-card" aria-current={choisi === c.tisseur.id ? "true" : undefined} style={{ cursor: "pointer" }}>
