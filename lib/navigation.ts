@@ -73,6 +73,14 @@ export const notificationsPage: Partial<Record<Espace, string>> = {
   ecole: "/ecole/notifications",
 };
 
+// Aide et paramètres personnels, en bas du menu latéral et dans le tiroir « Plus » mobile.
+export const pagesCompte: Partial<Record<Espace, { aide: string; parametres: string }>> = {
+  fondation: { aide: "/fondation/aide", parametres: "/fondation/parametres" },
+  universite: { aide: "/universite/aide", parametres: "/universite/parametres" },
+  intervenant: { aide: "/intervenant/aide", parametres: "/intervenant/parametres" },
+  ecole: { aide: "/ecole/aide", parametres: "/ecole/parametres" },
+};
+
 // Onglets des entrées regroupées de la Fondation.
 export type Onglet = { libelle: string; href: string; compteur?: LienMenu["compteur"]; actifSur?: string[]; niveauMin?: "evaluations" };
 
@@ -106,6 +114,7 @@ export const onglets: Record<"demandes" | "reseau" | "impact" | "reglages", { en
       { libelle: "Équipe et rôles", href: "/fondation/equipe" },
       { libelle: "Administration", href: "/fondation/administration" },
       { libelle: "Paramètres", href: "/fondation/administration/parametres" },
+      { libelle: "Modèles de messages", href: "/fondation/administration/modeles" },
       { libelle: "Journal", href: "/fondation/journal" },
     ],
   },

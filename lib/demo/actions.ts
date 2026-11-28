@@ -3,9 +3,10 @@
 // et les notifications des personnes concernées. Supabase remplacera ce fichier
 // par des appels serveur, avec la même forme d'actions.
 import { ajouterHeures, dateCourte, MAINTENANT } from "@/lib/dates";
-import type { Demande, EspaceNotif, Monde, Notification } from "@/lib/demo/monde";
+import type { Canal, Cote, Demande, EspaceNotif, Monde, Notification, Preferences, RoleFondation } from "@/lib/demo/monde";
+import { peutModifier } from "@/lib/roles";
 import { mondeInitial } from "@/lib/demo/monde";
-import { etablissement, nomComplet, referentDe, tisseur } from "@/lib/moteur";
+import { canalAutorise, contientCoordonnees, etablissement, nomComplet, referentDe, tisseur, tisseurVisiblePourEtab } from "@/lib/moteur";
 
 export type Acteur = { nom: string; espace: EspaceNotif | "systeme" };
 
@@ -31,7 +32,15 @@ export type Action =
   | { type: "resoudreAlerte"; alerteId: string; resolution: string }
   | { type: "marquerLue"; notificationId: string }
   | { type: "toutMarquerLu"; espace: EspaceNotif }
-  | { type: "envoyerMessage"; de: string; a: string; texte: string; demandeId?: string }
+  | {
+      type: "envoyerMessage"; de: string; a: string; texte: string; demandeId?: string;
+      /** Par défaut : l'établissement écrit à la Fondation */
+      auteur?: Cote; auteurId?: string; destinataire?: Cote; destinataireId?: string;
+    }
+  | { type: "relayerMessage"; messageId: string; vers: "etablissement" | "tisseur"; texte?: string }
+  | { type: "marquerMessagesLus"; demandeId: string; lecteur: Cote; lecteurId?: string }
+  | { type: "majModele"; modeleId: string; objet?: string; texte: string; canal: Canal; actif: boolean; role: RoleFondation }
+  | { type: "majPreferences"; espace: EspaceNotif; preferences: Preferences }
   | { type: "remercierTisseur"; sessionId: string; texte: string; de: string }
   | { type: "publierRapport"; rapport: import("@/lib/demo/monde").Rapport }
   | { type: "ajouterEleves"; eleves: Omit<import("@/lib/demo/monde").Eleve, "id" | "sessions">[] }
@@ -61,6 +70,18 @@ function lienEtab(m: Monde, d: Demande) {
   return espaceEtab(m, d.etablissementId) === "universite" ? `/universite/demandes/${d.id}` : `/ecole/sessions`;
 }
 
+/** Nouveau message dans le fil pour l'établissement ou le tisseur (seul Baïla Diallo a un espace de démo). */
+function notifierFil(m: Monde, d: Demande, vers: Cote, texte: string, quand: string) {
+  if (vers === "etablissement") {
+    const espace = espaceEtab(m, d.etablissementId);
+    const lien = espace === "universite" ? `/universite/demandes/${d.id}#messages` : `/ecole/sessions/${d.id}#messages`;
+    notifier(m, { espace, categorie: "demandes", quand, demandeId: d.id, lien, texte });
+  } else if (vers === "tisseur" && d.tisseurId === "baila") {
+    const lien = d.statut === "proposee" ? "/intervenant/propositions#messages" : "/intervenant/sessions#messages";
+    notifier(m, { espace: "intervenant", categorie: "demandes", quand, demandeId: d.id, lien, texte });
+  }
+}
+
 function changerStatut(m: Monde, d: Demande, statut: Demande["statut"], quoi: string, qui: string, quand: string, motif?: string) {
   d.statut = statut;
   d.historique.push({ quand, quoi, qui, statut, motif });
@@ -68,7 +89,8 @@ function changerStatut(m: Monde, d: Demande, statut: Demande["statut"], quoi: st
 
 export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
   if (action.type === "reinitialiser") return mondeInitial();
-  if (action.type === "restaurer") return action.monde;
+  // Une sauvegarde plus ancienne peut manquer de champs récents : on complète avec le monde initial.
+  if (action.type === "restaurer") return { ...mondeInitial(), ...action.monde };
 
   const m = structuredClone(etat);
   const quand = action.quand ?? MAINTENANT;
@@ -303,11 +325,86 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
       return m;
     }
     case "envoyerMessage": {
-      m.messages.push({ id: nouvelId("msg"), quand, de: action.de, a: action.a, texte: action.texte, demandeId: action.demandeId });
-      notifier(m, {
-        espace: "fondation", categorie: "demandes", quand, demandeId: action.demandeId, lien: action.demandeId ? `/fondation/demandes/${action.demandeId}` : "/fondation",
-        texte: `**${action.de}** vous écrit : « ${action.texte.slice(0, 80)}${action.texte.length > 80 ? "…" : ""} »`,
+      const auteur = action.auteur ?? "etablissement";
+      const destinataire = action.destinataire ?? "fondation";
+      const d = action.demandeId ? m.demandes.find((x) => x.id === action.demandeId) : undefined;
+      // Établissement et tisseur n'écrivent qu'à la Fondation ; la Fondation ne transmet jamais de coordonnées.
+      if (auteur !== "fondation" && destinataire !== "fondation") return etat;
+      if (auteur === "fondation" && destinataire !== "fondation" && (!d || contientCoordonnees(action.texte))) return etat;
+      const destinataireId =
+        action.destinataireId ?? (d && destinataire === "etablissement" ? d.etablissementId : d && destinataire === "tisseur" ? d.tisseurId : undefined);
+      if (destinataire === "tisseur" && !destinataireId) return etat;
+      m.messages.push({
+        id: nouvelId("msg"), quand, de: action.de, a: action.a, texte: action.texte, demandeId: action.demandeId,
+        auteur, auteurId: action.auteurId, destinataire, destinataireId, lu: false,
       });
+      const extrait = `« ${action.texte.slice(0, 80)}${action.texte.length > 80 ? "…" : ""} »`;
+      if (destinataire === "fondation") {
+        // Écrire à la Fondation, c'est aussi avoir lu ce qu'elle vous avait écrit.
+        m.messages
+          .filter((x) => x.demandeId === action.demandeId && x.destinataire === auteur && x.destinataireId === action.auteurId)
+          .forEach((x) => (x.lu = true));
+        notifier(m, {
+          espace: "fondation", categorie: "demandes", quand, demandeId: action.demandeId,
+          lien: action.demandeId ? `/fondation/demandes/${action.demandeId}#messages` : "/fondation",
+          texte: `**${action.de}** vous écrit : ${extrait}`,
+        });
+      } else if (d) {
+        m.messages.filter((x) => x.demandeId === d.id && x.destinataire === "fondation" && x.auteur === destinataire).forEach((x) => (x.lu = true));
+        notifierFil(m, d, destinataire, `**La Fondation** vous écrit à propos de « ${d.theme} » : ${extrait}`, quand);
+      }
+      return m;
+    }
+    case "relayerMessage": {
+      const o = m.messages.find((x) => x.id === action.messageId);
+      if (!o || o.destinataire !== "fondation" || !o.demandeId || o.auteur === action.vers || o.auteur === "fondation") return etat;
+      const d = m.demandes.find((x) => x.id === o.demandeId);
+      if (!d) return etat;
+      const texte = (action.texte ?? o.texte).trim();
+      if (!texte || contientCoordonnees(texte)) return etat;
+      const e = etablissement(m, d.etablissementId);
+      const t = tisseur(m, d.tisseurId);
+      if (action.vers === "tisseur" && !t) return etat;
+      // Le nom du tisseur n'est montré à l'établissement qu'une fois qu'il a dit oui.
+      const deNom = o.auteur === "etablissement" ? e.nom : t && tisseurVisiblePourEtab(d) ? nomComplet(t) : "Le tisseur sollicité";
+      m.messages.push({
+        id: nouvelId("msg"), quand, de: `${qui}, Fondation M`, a: action.vers === "tisseur" && t ? nomComplet(t) : e.nom, texte, demandeId: d.id,
+        auteur: "fondation", destinataire: action.vers, destinataireId: action.vers === "tisseur" && t ? t.id : e.id, lu: false,
+        relaye: { origineId: o.id, deCote: o.auteur, deNom, par: qui },
+      });
+      o.lu = true;
+      o.relayeVers = [...(o.relayeVers ?? []), action.vers];
+      journal(m, qui, `a relayé un message de la demande ${d.id} ${action.vers === "tisseur" ? "au tisseur" : "à l'établissement"}`, quand);
+      const source = action.vers === "tisseur" ? e.sigle : deNom === "Le tisseur sollicité" ? "le tisseur sollicité" : deNom;
+      notifierFil(m, d, action.vers, `**La Fondation** vous relaie un message de ${source} : « ${texte.slice(0, 80)}${texte.length > 80 ? "…" : ""} »`, quand);
+      return m;
+    }
+    case "marquerMessagesLus": {
+      const cibles = m.messages.filter(
+        (x) =>
+          x.demandeId === action.demandeId && x.destinataire === action.lecteur && !x.lu &&
+          (action.lecteur === "fondation" || x.destinataireId === action.lecteurId),
+      );
+      if (!cibles.length) return etat;
+      cibles.forEach((x) => (x.lu = true));
+      return m;
+    }
+    case "majModele": {
+      const mo = m.modeles.find((x) => x.id === action.modeleId);
+      if (!mo || !peutModifier(action.role, "reglages") || !action.texte.trim()) return etat;
+      // Jamais de SMS ni de WhatsApp vers un mineur ou un parent : les rappels passent par l'école.
+      if (!canalAutorise(mo.destinataire, action.canal)) return etat;
+      mo.texte = action.texte.trim();
+      mo.objet = action.canal === "email" ? action.objet?.trim() : undefined;
+      mo.canal = action.canal;
+      mo.actif = action.actif;
+      mo.modifieLe = quand;
+      mo.modifiePar = qui;
+      journal(m, qui, `a modifié un modèle de message (${mo.id})`, quand);
+      return m;
+    }
+    case "majPreferences": {
+      m.preferences[action.espace] = { ...action.preferences };
       return m;
     }
     case "remercierTisseur": {

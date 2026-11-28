@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { BoutonGarde, DecisionMotivee, StatutDemande, VisageEtab, VisageTisseur } from "@/components/demo";
 import { Icon } from "@/components/icons";
+import { BoutonCsv } from "@/components/exports";
+import { nomFichier } from "@/lib/export";
 import { useDecider, useDispatch, useMonde } from "@/lib/demo/etat";
 import { useRole } from "@/lib/demo/role";
 import { peutModifier } from "@/lib/roles";
@@ -70,6 +72,19 @@ export function ListeIntervenants() {
             ))}
           </select>
         </label>
+        <BoutonCsv
+          nom={nomFichier(["tisseurs", onglet.slug || "valides", domaine, q].filter(Boolean).join("-"))}
+          entetes={["Prénom", "Nom", "Métier", "Domaines", "Ville", "Statut", "Engagé depuis", "Sessions animées", "Jeunes rencontrés", "Note moyenne"]}
+          lignes={() =>
+            liste.map((t) => {
+              const s = M.statsTisseur(m, t.id);
+              return [
+                t.prenom, t.nom, t.metierLong, t.domaines.map((d) => DOMAINES[d]).join(", "), t.ville, onglet.libelle,
+                t.engageDepuis ?? "", s.sessions, s.jeunes, s.avis ? M.note1(s.note) : "",
+              ];
+            })
+          }
+        />
       </div>
       <p className="m-note" aria-live="polite">
         {liste.length} {liste.length > 1 ? "profils" : "profil"}
@@ -361,6 +376,20 @@ export function ListeEtablissements() {
             </Link>
           ))}
         </div>
+        <BoutonCsv
+          nom={nomFichier(["etablissements", type, q].filter(Boolean).join("-"))}
+          entetes={["Établissement", "Sigle", "Type", "Ville", "Référent", "Fonction du référent", "Statut du compte", "Sessions tenues", "Jeunes émargés"]}
+          lignes={() =>
+            liste.map((e) => {
+              const st = M.statsEtablissement(m, e.id);
+              const r = M.referentDe(m, e.id);
+              return [
+                e.nom, e.sigle, e.type === "universite" ? "Université" : e.type === "lycee" ? "Lycée" : "Collège", e.ville, r.affichage, r.fonction,
+                libelleCompte[e.statutCompte][0], st.sessions, st.jeunes,
+              ];
+            })
+          }
+        />
       </div>
       <div className="m-card m-table-wrap">
         <table className="m-table">

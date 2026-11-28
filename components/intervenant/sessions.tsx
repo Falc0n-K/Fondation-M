@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useId } from "react";
-import { StatutDemande, VisageEtab } from "@/components/demo";
+import { ContactFondation, StatutDemande, VisageEtab } from "@/components/demo";
+import { FilPartie } from "@/components/messages";
 import { Gratitude, MOI } from "@/components/intervenant/accueil";
 import { useDecider, useMonde } from "@/lib/demo/etat";
 import { dateCourte, dateLongue, heure, nombre, versMs } from "@/lib/dates";
@@ -88,7 +89,31 @@ export function SessionsTisseur() {
           <Gratitude tisseurId={MOI} />
         </div>
       </div>
+      <MessagesDesSessions />
     </>
+  );
+}
+
+/** Les fils de messages des sessions à venir et des propositions : la Fondation relaie, jamais de coordonnées. */
+function MessagesDesSessions() {
+  const m = useMonde();
+  const ids = m.demandes
+    .filter((d) => d.tisseurId === MOI && ["a_confirmer", "planifiee"].includes(d.statut))
+    .sort((a, b) => versMs(a.date) - versMs(b.date))
+    .filter((d) => M.filDe(m, d.id, { cote: "tisseur", id: MOI }).length > 0);
+  return (
+    <section id="messages" style={{ display: "flex", flexDirection: "column", gap: 16 }} aria-labelledby="titre-messages-tisseur">
+      <h2 className="m-lab" id="titre-messages-tisseur">
+        Messages de la Fondation sur vos sessions
+      </h2>
+      {ids.length === 0 ? (
+        <p className="m-note">Aucun message pour l&apos;instant. La Fondation vous écrit ici, et vous relaie ce que l&apos;établissement souhaite vous dire.</p>
+      ) : null}
+      {ids.map((d) => (
+        <FilPartie key={d.id} demandeId={d.id} vue={{ cote: "tisseur", id: MOI }} ancre={false} titre={`${d.theme}, ${M.etablissement(m, d.etablissementId).sigle}, ${dateCourte(d.date, false)}`} />
+      ))}
+      <ContactFondation de={M.nomComplet(M.tisseur(m, MOI)!)} cote="tisseur" auteurId={MOI} />
+    </section>
   );
 }
 

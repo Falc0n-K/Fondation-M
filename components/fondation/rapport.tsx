@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Dialogue, VisageTisseur } from "@/components/demo";
+import { AidePdf, BoutonPdf } from "@/components/exports";
 import { useDecider, useMonde } from "@/lib/demo/etat";
 import { useRole } from "@/lib/demo/role";
 import { peutModifier } from "@/lib/roles";
@@ -90,7 +91,7 @@ export function GenererRapport({ beta }: { beta: boolean }) {
       </div>
       <aside className="x-aside">
         <p className="m-lab">Aperçu</p>
-        <div className="rp-prev">
+        <div className="rp-prev" data-zone-pdf="rapport">
           <div className="rp-cov" style={{ backgroundImage: "url(/images/photos/mer3.jpg)", backgroundPosition: "center 60%" }}>
             <small style={{ color: "#fffdb4", fontWeight: 700 }}>Fondation M · Trimestre 4, 2026</small>
             <b>Ce que votre soutien a fait naître</b>
@@ -120,8 +121,12 @@ export function GenererRapport({ beta }: { beta: boolean }) {
             ) : null}
             {phrase ? <p className="m-quote">« {phrase.texte} »</p> : null}
             <p className="m-note">{nombre(d.heures)} heures données par {i.tisseursActifs} tisseurs.</p>
+            <p className="f-seul-impression">{texte || texteAuto}</p>
+            <p className="f-seul-impression m-note">Fondation M, Les tisseurs de destin. Rapport établi le {dateCourte(MAINTENANT, false)} pour {POUR}, à partir des émargements et des avis anonymes.</p>
           </div>
         </div>
+        <BoutonPdf zone="rapport" />
+        <AidePdf />
       </aside>
       <Dialogue
         ouvert={confirmer}

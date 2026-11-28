@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/icons";
+import { Dialogue } from "@/components/demo";
+import { BoutonCsv } from "@/components/exports";
+import { nomFichier } from "@/lib/export";
 import { useMonde } from "@/lib/demo/etat";
 import { paginer, useFiltresUrl } from "@/lib/useFiltresUrl";
 
@@ -20,6 +23,7 @@ export function ListeEleves() {
   const { lire, ecrire, lien } = useFiltresUrl();
   const niveau = lire("classe");
   const [saisie, setSaisie] = useState(lire("q"));
+  const [exportOuvert, setExport] = useState(false);
   const q = lire("q").toLowerCase();
   const liste = m.eleves.filter(
     (e) =>
@@ -48,6 +52,39 @@ export function ListeEleves() {
             </Link>
           ))}
         </div>
+        <button type="button" className="m-btn" onClick={() => setExport(true)}>
+          <Icon name="telecharger" size={16} />
+          Exporter en CSV
+        </button>
+        <Dialogue
+        ouvert={exportOuvert}
+        titre="Exporter la liste des élèves"
+        onFermer={() => setExport(false)}
+        pied={
+          <>
+            <button type="button" className="m-btn" onClick={() => setExport(false)}>
+              Revenir sans exporter
+            </button>
+            <span onClickCapture={() => setExport(false)}>
+              <BoutonCsv
+                className="m-btn m-btn--accent"
+                libelle={`Télécharger ${liste.length} élève${liste.length > 1 ? "s" : ""}`}
+                nom={nomFichier(["eleves", niveau, q].filter(Boolean).join("-"))}
+                entetes={["Prénom", "Nom", "Classe", "Filière visée", "Autorisation parentale", "Photos et partage", "Sessions suivies"]}
+                lignes={() => liste.map((e) => [e.prenom, e.nom, e.classe, e.filiere, e.autorisation ? "Reçue" : "À recueillir", e.photos ? "Accord donné" : "Refusé", e.sessions])}
+                message="Fichier des élèves téléchargé. Il contient des données de mineurs : rangez-le selon les règles de l'école."
+              />
+            </span>
+          </>
+        }
+      >
+        <div className="m-info" role="note">
+          <b>Données de mineurs.</b> Ce fichier contient les noms de vos élèves. Conservez-le selon les règles de l&apos;école, ne le partagez pas hors de l&apos;équipe éducative et supprimez-le quand il ne sert plus.
+        </div>
+        <p className="m-note">
+          Le fichier reprend les filtres actifs : {liste.length} élève{liste.length > 1 ? "s" : ""}. Il ne contient aucun téléphone ni aucune adresse, la plateforme n&apos;en garde pas.
+        </p>
+        </Dialogue>
       </div>
       <div className="m-card m-table-wrap">
         <table className="m-table">

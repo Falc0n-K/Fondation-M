@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { StatutDemande, VisageEtab } from "@/components/demo";
 import { Icon } from "@/components/icons";
+import { BoutonCsv } from "@/components/exports";
+import { nomFichier } from "@/lib/export";
 import { useMonde } from "@/lib/demo/etat";
 import { dateCourte, echeance } from "@/lib/dates";
 import * as M from "@/lib/moteur";
@@ -42,6 +44,7 @@ export function FileDemandes() {
   const liste = M.demandesFiltrees(m, { ...base, statut: filtreStatut ?? "toutes" });
   const c = M.compteursDemandes(m, base);
   const { items, page, pages, de, a, total } = paginer(liste, Number(lire("page", "1")), PAR_PAGE);
+  const nonLus = (id: string) => M.messagesNonLus(m, id).length;
 
   const filtres = [
     { slug: "a-traiter", libelle: "À traiter", n: c.aTraiter },
@@ -91,6 +94,22 @@ export function FileDemandes() {
             </Link>
           ))}
         </div>
+        <BoutonCsv
+          nom={nomFichier(["demandes", slugStatut, origine.slug, q].filter(Boolean).join("-"))}
+          entetes={["Numéro", "Établissement", "Demandeur", "Thème", "Type", "Public", "Places", "Date souhaitée", "Statut", "Tisseur", "Échéance"]}
+          lignes={() =>
+            liste.map((d) => {
+              const e = M.etablissement(m, d.etablissementId);
+              const t = M.tisseur(m, d.tisseurId);
+              const demandeur = d.origine === "tisseur" ? M.tisseur(m, d.tisseurSouhaiteId) : undefined;
+              const ech = M.echeanceDemande(d);
+              return [
+                d.id, e.nom, demandeur ? M.nomComplet(demandeur) : M.referentDe(m, e.id).affichage, d.theme, libelleOrigine[d.origine],
+                d.public, d.places, d.date.replace("T", " "), defStatut(d.statut).libelle, t ? M.nomComplet(t) : "", ech ? ech.replace("T", " ") : "",
+              ];
+            })
+          }
+        />
       </div>
       <div className="m-card m-table-wrap">
         <table className="m-table">
@@ -130,6 +149,11 @@ export function FileDemandes() {
                   <td>
                     {d.theme}
                     <span className="m-sub">Demande {d.id} · {d.places} places</span>
+                    {nonLus(d.id) ? (
+                      <span className="f-pastille-msg">
+                        {nonLus(d.id)} message{nonLus(d.id) > 1 ? "s" : ""} non lu{nonLus(d.id) > 1 ? "s" : ""}
+                      </span>
+                    ) : null}
                   </td>
                   <td className="m-doux" data-label="Type">{libelleOrigine[d.origine]}</td>
                   <td data-label="Date">{dateCourte(d.date)}</td>

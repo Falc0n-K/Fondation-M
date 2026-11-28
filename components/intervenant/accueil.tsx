@@ -158,7 +158,7 @@ export function AccueilIntervenant() {
               </div>
             </section>
           ) : null}
-          <ContactFondation de={M.nomComplet(t)} />
+          <ContactFondation de={M.nomComplet(t)} cote="tisseur" auteurId={t.id} />
         </div>
       </div>
     </>

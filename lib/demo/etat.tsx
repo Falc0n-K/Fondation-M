@@ -7,7 +7,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useReducer,
 import { mondeInitial, type Monde } from "./monde";
 import { reducteur, type ActionAvecActeur } from "./actions";
 
-const CLE = "fm-demo-v2";
+const CLE = "fm-demo-v3";
 
 type Toast = { id: number; texte: string; precedent?: Monde };
 
@@ -104,6 +104,11 @@ export function useDecider() {
     },
     [monde, dispatch, montrer],
   );
+}
+
+/** Message de succès sans décision (téléchargement, impression). */
+export function useMessage() {
+  return useCtx().montrer;
 }
 
 /** Action silencieuse (lecture d'une notification, case cochée). */

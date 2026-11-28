@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { ContactFondation, DecisionMotivee, Dialogue, VisageEtab } from "@/components/demo";
+import { FilPartie } from "@/components/messages";
 import { useDecider, useMonde } from "@/lib/demo/etat";
 import { dateCourte, dateLongue, echeance, heure, versMs } from "@/lib/dates";
 import * as M from "@/lib/moteur";
@@ -93,7 +94,8 @@ export function Propositions() {
           <p className="m-aide">Les échanges passent par la Fondation. Les coordonnées du référent vous sont transmises une fois la session confirmée.</p>
         </section>
         <aside style={{ flex: "1 1 300px", display: "flex", flexDirection: "column", gap: 16 }}>
-          <ContactFondation de={M.nomComplet(moi)} demandeId={d.id} />
+          <FilPartie demandeId={d.id} vue={{ cote: "tisseur", id: MOI }} />
+          <ContactFondation de={M.nomComplet(moi)} demandeId={d.id} cote="tisseur" auteurId={MOI} />
         </aside>
       </div>
       <div className="m-btns m-actions-fixes">
