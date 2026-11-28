@@ -92,7 +92,8 @@ Audit de la production v0.1.0 (doc « Audit plateforme Fondation M v0.1.0 » sur
 - [x] Mot de passe oublié (`/mot-de-passe-oublie`), un bouton de démo par persona sur la connexion
 - [x] Avis étudiant sans note présélectionnée
 - [x] Site : un seul h1 par page (structure responsive unique), liens « # » remplacés (partage, agenda, cookies, sommaire), bandeau « Version de démonstration »
-- [ ] Écrans restant sur leurs données d'écran (`getEcran`) : inscription, activation, bailleurs, entreprises, élèves et suivi de l'école, pages secondaires de l'université et de l'intervenant. À basculer au fil des lots B et C.
+- [x] Écrans basculés sur le moteur (28 novembre) : inscription université, activation école, invitations, université (lien, émargement, présence, proposer un profil), tisseur (profil, proposer une intervention, accueil mobile), Fondation (créer une session, administration, paramètres, partenaires, assistants), bêta bailleurs et entreprises. `getEcran` ne sert plus qu'à des textes (site public, FAQ, listes d'options), sauf deux exceptions notées ci-dessous.
+- [ ] Encore figés : les cartes T1 et T2 2026 des rapports du bailleur et la liste des collaborateurs de l'accueil entreprise (bêta).
 
 #### Lot B, ce qui est fait
 
@@ -129,8 +130,8 @@ Audit de la production v0.1.0 (doc « Audit plateforme Fondation M v0.1.0 » sur
 - [x] Accessibilité : 77 champs reliés à leur label (plus aucun champ sans nom sur l'ensemble des routes), un seul h1 par page, focus visible, fenêtres qui gardent puis rendent le focus (Échap pour fermer), icônes seules nommées, lien d'évitement « Aller au contenu »
 - [x] Un seul bouton principal par écran (vérifié automatiquement sur les espaces connectés)
 - [x] Images : `next/image` pour les visages et le spotlight ; og:image générée pour le site (carte sans photo, pour ne jamais recadrer la signature Falcon)
-- [ ] Photos du site vitrine encore en `<img>` (cadrages fins des maquettes) : à passer en `next/image` avec un contrôle visuel page par page
-- [ ] Contraste : couleurs Astre conformes AA pour le texte ; à revérifier avec un outil dédié sur les pastilles et les graphiques
+- [x] Photos du site vitrine servies par `next/image` (composant `Photo`), cadrages et signature Falcon contrôlés en 1440, 390 et 375 px ; une seule image préchargée par page
+- [x] Contraste : `npm run check:contraste` (113 paires des espaces connectés, dans la CI) et `scripts/contraste-site.mjs` (34 paires du site) ; toutes au niveau AA. Limite : les couleurs propres aux media queries et le texte posé sur photo ne sont pas mesurés.
 
 Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabase n'est pas validé : l'état vit dans le navigateur (données fictives), avec la même interface de données que celle qui servira à Supabase.
 
@@ -167,6 +168,7 @@ Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabas
 - Lot A (26 et 27 novembre) : la demande 0142 de l'UGB est reçue le 24 novembre (et non le 11) pour que l'échéance de 72 h soit vraisemblable au jour de la démo ; elle est « En recherche » (la Fondation n'a pas encore proposé de tisseur). Les intervenants fictifs des maquettes (Fatou Sow, Mamadou Diallo) deviennent des candidatures ; seuls les 7 tisseurs photographiés sont validés. Le compteur « 38 validés » des maquettes devient le vrai compte (7).
 - Site public : les versions mobiles courtes des maquettes (accueil, la Fondation, devenir tisseur, contact) sont remplacées par la version longue rendue responsive, pour n'avoir qu'un h1 et une seule structure.
 - Lot B : la demande université passe de 4 à 2 étapes (maquettes Demande, UnivDemande1, 3 et 4 fusionnées) ; l'école utilise le même formulaire (classe et effectif, sans noms d'élèves) au lieu de la réservation directe et du choix des élèves (EcoleReserver, EcoleReserver2). L'annulation de l'école se fait dans une fenêtre motivée (EcoleAnnuler). Le QR d'avis projeté (UnivQR) devient le QR unique de la session.
+- 28 novembre : à l'inscription université, le domaine de l'université et la lettre de désignation remplacent la « lettre de mission » des maquettes (décision sur la preuve du rôle). Les indicateurs sans donnée (« Vues », « +6 en 5 minutes ») et quelques éléments de maquette restés figés (signalements, état de la plateforme, co-intervenant) sont retirés. La convention Fondation et école contient trois clauses à confirmer : gratuité, tacite reconduction annuelle, préavis d'un mois.
 - Pied du site : les icônes des réseaux sociaux sont retirées tant que les adresses réelles des comptes de la Fondation ne sont pas fournies.
 
 - Espace école : les maquettes montrent une réservation directe d'un créneau. L'application applique la décision « sessions pour tout le monde » : menus « Demander » et « Sessions » (routes `/ecole/demander` et `/ecole/sessions`), bouton « Envoyer la demande à la Fondation », étapes « La Fondation étudie votre demande, elle sollicite l'intervenant, session validée, mise en relation ». Les maquettes et captures de l'école sont à mettre à jour dans le même sens.
@@ -177,14 +179,14 @@ Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabas
 ## Reste à maquetter avant ou pendant le développement
 
 - [x] Mot de passe oublié (développé sans maquette, gabarit de la connexion)
-- [ ] Aide et paramètres par rôle
-- [ ] Modèles de notifications (e-mail, SMS, WhatsApp)
-- [ ] Fil de messages autour d'une demande
+- [x] Aide et paramètres personnels par espace (Fondation adaptée au rôle de démo), entrées remises dans le menu et le tiroir mobile
+- [x] Modèles de messages par événement dans Réglages (15 modèles, aperçu rempli, jamais de SMS ni de WhatsApp vers un mineur ou un parent, pas de relance à 3 mois) ; aucun envoi réel tant qu'il n'y a pas de serveur
+- [x] Fil de messages par demande : l'établissement et le tisseur écrivent à la Fondation, qui relaie ; coordonnées bloquées ; non-lus comptés
 - [x] Liste complète des demandes côté université (développée sans maquette, gabarit de la file)
-- [ ] Exports CSV et PDF
-- [ ] États d'erreur, de chargement et de liste vide restants
-- [ ] Versions tablette et mobile des espaces Fondation et université
-- [ ] Versions mobiles des pages restantes du site
-- [ ] Textes légaux (mentions, confidentialité, cookies)
-- [ ] Modèle de lettre d'autorisation parentale et charte de l'intervenant (volet protection des mineurs)
-- [ ] Déclaration à la CDP et convention type Fondation et école
+- [x] Exports CSV (file des demandes, établissements, tisseurs, utilisateurs, élèves avec avertissement) et PDF par impression (rapport, convocation)
+- [x] Pages d'erreur et de chargement par espace, page introuvable, erreur globale, états vides rassurants sur les listes
+- [x] Tablette (768 à 1100 px) : menu en rail d'icônes dépliable, grilles en 2 colonnes, agenda tenu sans défilement ; aucun débordement à 768, 820 et 1024 px
+- [x] Pages restantes du site vérifiées à 390 et 375 px (cibles 44 px, menu burger corrigé, bandeau cookies sur toutes les pages)
+- [x] Textes légaux rédigés en projet (mentions, confidentialité, cookies), à valider par un juriste ; informations réelles « À compléter par la Fondation »
+- [x] Lettre d'autorisation parentale et charte du tisseur (projets, `docs/conformite/`), imprimables sous `/documents`
+- [x] Dossier de déclaration CDP, registre des traitements et convention type Fondation et école (projets, `docs/conformite/`) ; 11 questions pour le juriste à la fin de `declaration-cdp.md`
