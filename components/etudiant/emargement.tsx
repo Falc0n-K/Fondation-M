@@ -22,6 +22,7 @@ export function EmargementEtudiant() {
   const [emarge, setEmarge] = useState(false);
   const [nom, setNom] = useState("");
   const [numero, setNumero] = useState("");
+  const [filiere, setFiliere] = useState("");
   const [touche, setTouche] = useState(false);
   const ids = { nom: useId(), num: useId(), fil: useId() };
   useEffect(() => {
@@ -96,7 +97,7 @@ export function EmargementEtudiant() {
             ev.preventDefault();
             setTouche(true);
             if (vide) return;
-            dispatch({ type: "emarger", sessionId: s.id });
+            dispatch({ type: "emarger", sessionId: s.id, nom, numero, filiere: filiere || s.public });
             try {
               localStorage.setItem(cle, "1");
             } catch {}
@@ -117,7 +118,7 @@ export function EmargementEtudiant() {
           </div>
           <div className="m-champ">
             <label htmlFor={ids.fil}>Filière et année</label>
-            <select id={ids.fil} className="m-in" defaultValue="">
+            <select id={ids.fil} className="m-in" value={filiere} onChange={(x) => setFiliere(x.target.value)}>
               <option value="">Choisis ta filière</option>
               <option>{s.public}</option>
               <option>Autre filière</option>
