@@ -1,12 +1,5 @@
-// Données de démonstration de l'écran EntrepriseProposer (maquette design/maquettes/EntrepriseProposer.dc.html).
+// Textes de l'écran EntrepriseProposer (maquette design/maquettes/EntrepriseProposer.dc.html).
 export const EntrepriseProposer = {
-  boutons: [
-    { presse: "true", bouton: "Santé" },
-    { presse: undefined, bouton: "Numérique" },
-    { presse: undefined, bouton: "Droit" },
-    { presse: "true", bouton: "Insertion" },
-    { presse: undefined, bouton: "Entrepreneuriat" },
-  ],
   elements: [
     { titre: "La Fondation reçoit votre proposition", detail: "Aujourd'hui" },
     {

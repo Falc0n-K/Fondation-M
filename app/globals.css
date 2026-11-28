@@ -3,6 +3,7 @@
 @import "./astre-plus.css";
 @import "./styles/documents.css";
 @import "./styles/fonctions.css";
+@import "./styles/fondation-beta.css";
 
 /* Tokens Astre (design/maquettes/ds/astre/tokens.json) exposés à Tailwind */
 @theme {

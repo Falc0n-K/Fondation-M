@@ -1,18 +1,10 @@
 // Index généré : données de démonstration de chaque écran porté depuis les maquettes.
-import { BailleurAccueil } from "./bailleur/BailleurAccueil";
-import { BailleurDemandes } from "./bailleur/BailleurDemandes";
 import { BailleurNouvelle } from "./bailleur/BailleurNouvelle";
-import { BailleurProgramme } from "./bailleur/BailleurProgramme";
 import { BailleurRapports } from "./bailleur/BailleurRapports";
 import { EntrepriseAccueil } from "./entreprise/EntrepriseAccueil";
 import { EntrepriseProposer } from "./entreprise/EntrepriseProposer";
 import { Evaluation2 } from "./etudiant/Evaluation2";
-import { AdminParametres } from "./fondation/AdminParametres";
-import { AdminUtilisateurs } from "./fondation/AdminUtilisateurs";
-import { AssistantFondation } from "./fondation/AssistantFondation";
-import { FondationBailleurs } from "./fondation/FondationBailleurs";
 import { Impact } from "./fondation/Impact";
-import { SessionNouvelle } from "./fondation/SessionNouvelle";
 import { IntPartager } from "./intervenant/IntPartager";
 import { IntProfil } from "./intervenant/IntProfil";
 import { IntProposer } from "./intervenant/IntProposer";
@@ -39,27 +31,18 @@ import { SiteIntervenant } from "./site/SiteIntervenant";
 import { SiteLegal } from "./site/SiteLegal";
 import { SiteSoutenir } from "./site/SiteSoutenir";
 import { SiteUniversites } from "./site/SiteUniversites";
-import { AssistantUniv } from "./universite/AssistantUniv";
 import { ProposerIntervenant } from "./universite/ProposerIntervenant";
 import { UnivEmargement } from "./universite/UnivEmargement";
 import { UnivLienSession } from "./universite/UnivLienSession";
 import { UnivPresence } from "./universite/UnivPresence";
 
 export const ecrans = {
-  BailleurAccueil,
-  BailleurDemandes,
   BailleurNouvelle,
-  BailleurProgramme,
   BailleurRapports,
   EntrepriseAccueil,
   EntrepriseProposer,
   Evaluation2,
-  AdminParametres,
-  AdminUtilisateurs,
-  AssistantFondation,
-  FondationBailleurs,
   Impact,
-  SessionNouvelle,
   IntPartager,
   IntProfil,
   IntProposer,
@@ -86,7 +69,6 @@ export const ecrans = {
   SiteLegal,
   SiteSoutenir,
   SiteUniversites,
-  AssistantUniv,
   ProposerIntervenant,
   UnivEmargement,
   UnivLienSession,

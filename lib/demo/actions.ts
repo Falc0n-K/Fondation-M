@@ -3,7 +3,7 @@
 // et les notifications des personnes concernées. Supabase remplacera ce fichier
 // par des appels serveur, avec la même forme d'actions.
 import { ajouterHeures, dateCourte, MAINTENANT } from "@/lib/dates";
-import type { Canal, Cote, Demande, EspaceNotif, Monde, Notification, Preferences, RoleFondation } from "@/lib/demo/monde";
+import type { Canal, Cote, Demande, Domaine, EspaceNotif, Monde, Notification, Parametres, Preferences, RoleFondation, SujetDemandeBailleur } from "@/lib/demo/monde";
 import { peutModifier } from "@/lib/roles";
 import { mondeInitial } from "@/lib/demo/monde";
 import { canalAutorise, contientCoordonnees, etablissement, nomComplet, referentDe, tisseur, tisseurVisiblePourEtab } from "@/lib/moteur";
@@ -44,11 +44,48 @@ export type Action =
   | { type: "remercierTisseur"; sessionId: string; texte: string; de: string }
   | { type: "publierRapport"; rapport: import("@/lib/demo/monde").Rapport }
   | { type: "ajouterEleves"; eleves: Omit<import("@/lib/demo/monde").Eleve, "id" | "sessions">[] }
-  | { type: "creerCandidature"; prenom: string; nom: string; civilite: "Madame" | "Monsieur"; metier: string; employeur: string; domaine: import("@/lib/demo/monde").Domaine; ville: string; presentation: string; charte: boolean }
+  | { type: "creerCandidature"; prenom: string; nom: string; civilite: "Madame" | "Monsieur"; metier: string; employeur: string; domaine: import("@/lib/demo/monde").Domaine; ville: string; presentation: string; charte: boolean; domaines?: Domaine[]; proposePar?: string; email?: string }
+  | { type: "creerSession"; session: CreationSession }
+  | { type: "inviterBailleur"; nom: string; prenom: string; nomContact: string; fonction: string; email: string }
+  | { type: "creerDemandeBailleur"; bailleurId: string; sujet: SujetDemandeBailleur; programme: string; message: string }
+  | { type: "repondreDemandeBailleur"; demandeId: string; reponse: string }
+  | { type: "enregistrerParametres"; parametres: Parametres; resume: string }
   | { type: "ajouterSupport"; sessionId: string; fichier: string }
   | { type: "emarger"; sessionId: string }
   | { type: "cloreEmargement"; sessionId: string }
   | { type: "donnerAvis"; sessionId: string; note: number; recommande: boolean; phrase?: string };
+
+/** Session organisée par la Fondation elle-même : demande d'origine « fondation », déjà planifiée. */
+export type CreationSession = {
+  etablissementId: string;
+  tisseurId: string;
+  theme: string;
+  domaine: Domaine;
+  format: string;
+  public: string;
+  places: number;
+  date: string;
+  fin: string;
+  lieu: string;
+  precisions: string;
+};
+
+export const SUJETS_BAILLEUR: Record<SujetDemandeBailleur, string> = {
+  fonds: "Usage des fonds",
+  financer: "Financer un programme",
+  visite: "Visite de terrain",
+};
+
+/** Numéro de la prochaine demande : le même calcul pour le réducteur et pour l'écran qui redirige. */
+export function prochainIdDemande(m: Monde) {
+  const max = Math.max(...m.demandes.map((d) => Number(d.id)).filter((n) => !Number.isNaN(n)));
+  return String(max + 1).padStart(4, "0");
+}
+
+/** Identifiant lisible tiré d'un nom : « Fonds Teranga » devient « fonds-teranga ». */
+export function slug(texte: string) {
+  return texte.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
 
 export type ActionAvecActeur = Action & { acteur?: Acteur; quand?: string };
 
@@ -220,8 +257,7 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
       return m;
     }
     case "creerDemande": {
-      const max = Math.max(...m.demandes.map((d) => Number(d.id)).filter((n) => !Number.isNaN(n)));
-      const id = String(max + 1).padStart(4, "0");
+      const id = prochainIdDemande(m);
       const e = etablissement(m, action.demande.etablissementId);
       const ref = referentDe(m, e.id);
       const nouvelle: Demande = {
@@ -437,16 +473,102 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
       while (m.tisseurs.some((t) => t.id === id)) id = `${base}-${k++}`;
       m.tisseurs.push({
         id, civilite: action.civilite, prenom: action.prenom, nom: action.nom, metier: action.metier, metierLong: action.employeur ? `${action.metier}, ${action.employeur}` : action.metier,
-        domaines: [action.domaine], ville: action.ville, lat: 14.7, lng: -17.45, teinte: "j",
+        domaines: action.domaines?.length ? action.domaines : [action.domaine], ville: action.ville, lat: 14.7, lng: -17.45, teinte: "j",
         disponibilite: "À préciser avec la Fondation", formats: ["Conférence"], presentation: action.presentation || "Candidature reçue depuis le site.",
         parcours: action.employeur ? [{ titre: action.employeur, detail: action.metier }] : [],
         statut: "candidature", candidatureLe: quand, verifications: { metier: false, entretien: false, charte: action.charte },
+        proposePar: action.proposePar, email: action.email,
       });
+      if (action.proposePar) {
+        journal(m, action.proposePar, `a proposé ${action.prenom} ${action.nom} comme tisseur`, quand);
+        notifier(m, {
+          espace: "fondation", categorie: "comptes", quand, lien: `/fondation/intervenants/${id}`,
+          texte: `**${action.proposePar}** propose ${action.prenom} ${action.nom}, ${action.metier.toLowerCase()}, comme tisseur.`,
+        });
+        return m;
+      }
       journal(m, `${action.prenom} ${action.nom}`, "a envoyé sa candidature de tisseur", quand);
       notifier(m, {
         espace: "fondation", categorie: "comptes", quand, lien: `/fondation/intervenants/${id}`,
         texte: `**${action.prenom} ${action.nom}**, ${action.metier.toLowerCase()}, a envoyé sa candidature de tisseur.`,
       });
+      return m;
+    }
+    case "creerSession": {
+      const c = action.session;
+      const e = m.etablissements.find((x) => x.id === c.etablissementId);
+      const t = tisseur(m, c.tisseurId);
+      if (!e || !t || t.statut !== "valide") return etat;
+      const id = prochainIdDemande(m);
+      const ecole = e.type !== "universite";
+      m.demandes.push({
+        id, origine: "fondation", etablissementId: e.id, theme: c.theme, domaine: c.domaine, public: c.public, places: c.places,
+        date: c.date, fin: c.fin, lieu: c.lieu, precisions: c.precisions, documents: [], choix: "fondation", tisseurId: t.id,
+        statut: "planifiee", suiviPar: "awa", recueLe: quand, format: c.format,
+        historique: [
+          { quand, quoi: `Session organisée par la Fondation, avec ${nomComplet(t)}`, qui: `${qui}, coordination`, statut: "planifiee" },
+        ],
+      });
+      m.sessions.push({
+        id: `s${id}`, demandeId: id, etablissementId: e.id, tisseurId: t.id, theme: c.theme, debut: c.date, fin: c.fin, lieu: c.lieu,
+        public: c.public, inscrits: ecole ? c.places : 0, presents: 0, notes: [0, 0, 0, 0, 0], mineurs: ecole,
+        avant: 0, apres: 0, etapeDefinie: 0, recommandent: 0,
+      });
+      journal(m, qui, `a créé la session ${id} « ${c.theme} » avec ${e.sigle} et ${nomComplet(t)}`, quand);
+      notifier(m, {
+        espace: espaceEtab(m, e.id), categorie: "sessions", quand, demandeId: id, lien: ecole ? "/ecole/sessions" : "/universite/sessions",
+        texte: `La Fondation organise une session chez vous : **${c.theme}**, ${dateCourte(c.date)}, avec ${nomComplet(t)}. Merci de l'accueillir.`,
+      });
+      if (t.id === "baila")
+        notifier(m, {
+          espace: "intervenant", categorie: "sessions", quand, demandeId: id, lien: "/intervenant/sessions",
+          texte: `La Fondation vous a inscrit à une session à **${e.sigle}** : ${c.theme.toLowerCase()}, ${dateCourte(c.date)}. Merci pour votre engagement.`,
+        });
+      return m;
+    }
+    case "inviterBailleur": {
+      const nom = action.nom.trim();
+      if (!nom || m.bailleurs.some((b) => b.nom.toLowerCase() === nom.toLowerCase())) return etat;
+      const base = slug(nom) || "partenaire";
+      let id = base;
+      let k = 2;
+      while (m.bailleurs.some((b) => b.id === id)) id = `${base}-${k++}`;
+      m.bailleurs.push({
+        id, nom, statut: "invite", inviteLe: quand, invitePar: qui, programmes: [],
+        contact: { prenom: action.prenom.trim(), nom: action.nomContact.trim(), fonction: action.fonction.trim(), email: action.email.trim() },
+      });
+      journal(m, qui, `a invité le partenaire ${nom} (${action.prenom.trim()} ${action.nomContact.trim()})`, quand);
+      return m;
+    }
+    case "creerDemandeBailleur": {
+      const b = m.bailleurs.find((x) => x.id === action.bailleurId);
+      if (!b) return etat;
+      const id = `db-${m.demandesBailleurs.length + 1}-${Date.now().toString(36)}`;
+      m.demandesBailleurs.unshift({
+        id, bailleurId: b.id, sujet: action.sujet, titre: SUJETS_BAILLEUR[action.sujet], programme: action.programme,
+        message: action.message, recueLe: quand, statut: "nouvelle",
+      });
+      const contact = `${b.contact.prenom} ${b.contact.nom}`;
+      journal(m, contact, `a écrit à la Fondation : ${SUJETS_BAILLEUR[action.sujet].toLowerCase()}, ${action.programme}`, quand);
+      notifier(m, {
+        espace: "fondation", categorie: "demandes", quand, lien: "/fondation/bailleurs",
+        texte: `**${b.nom}** vous écrit : ${SUJETS_BAILLEUR[action.sujet].toLowerCase()}, ${action.programme}. Réponse attendue sous 72 h.`,
+      });
+      return m;
+    }
+    case "repondreDemandeBailleur": {
+      const d = m.demandesBailleurs.find((x) => x.id === action.demandeId);
+      if (!d || d.statut === "repondue") return etat;
+      d.statut = "repondue";
+      d.reponse = action.reponse;
+      d.reponduLe = quand;
+      const b = m.bailleurs.find((x) => x.id === d.bailleurId);
+      journal(m, qui, `a répondu à ${b?.nom ?? "un partenaire"} : ${d.titre.toLowerCase()}`, quand);
+      return m;
+    }
+    case "enregistrerParametres": {
+      m.parametres = action.parametres;
+      journal(m, qui, `a modifié les paramètres : ${action.resume}`, quand);
       return m;
     }
     case "ajouterSupport": {
