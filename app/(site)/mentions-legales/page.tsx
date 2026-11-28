@@ -24,7 +24,7 @@ export default async function SiteLegal() {
   const d = await getEcran("SiteLegal");
   return (
     <>
-      <section className="s-hero s-hero--court">
+      <section className="s-hero">
         <FondHero src="/images/photos/stlouis.jpg" position="center 40%" />
         <SiteEntete />
         <div className="s-hero-body">

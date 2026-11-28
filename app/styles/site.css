@@ -5,6 +5,7 @@
 .s .s-hero>.s-hero-img{position:absolute;z-index:0}
 .s .s-hero::before{z-index:1}
 .s .s-hero>:not(.s-hero-img):not(.s-cookie){z-index:2}
+.s .s-hero>.s-nav:not(.s-hero-img):not(.s-cookie){z-index:3} /* le menu ouvert passe au-dessus du texte du bandeau */
 
 /* Contraste AA (calculs : node scripts/contraste-site.mjs) */
 .s .s-terra .s-p,.s .s-terra .s-lead,.s .s-terra .s-thread p,.s .s-terra .s-who small{color:#fff}
@@ -27,7 +28,6 @@
 
 /* Sections au contenu libre (page légale) : hauteur selon le texte */
 .s .s-sec--libre{height:auto;padding:80px 0 96px;align-items:flex-start}
-.s .s-hero--court{height:560px}
 
 /* Page légale */
 .s .s-avert{background:var(--sun);color:var(--ink);border:1px solid #e4dccb;border-radius:16px;padding:16px 20px;font-size:15px;line-height:23px;max-width:860px}
@@ -70,7 +70,6 @@
 @media (max-width:600px){
   .s .s-sec{padding:56px 0}
   .s .s-sec--libre{padding:40px 0 64px}
-  .s .s-hero--court{min-height:560px}
   .s .s-logo{min-height:44px}
   .s .s-burger{height:44px;min-width:44px}
   .s .s-links[data-ouvert] a{min-height:44px;display:flex;align-items:center}
