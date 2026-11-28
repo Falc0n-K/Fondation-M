@@ -2,8 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
+import { FondHero, Photo, TAILLES } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: "Devenir tisseur de destin" };
+export const metadata: Metadata = metaSite({
+  titre: "Devenir tisseur de destin",
+  description:
+    "Médecin, juriste, artisane, ingénieur : donnez une heure pour raconter votre parcours à des jeunes qui hésitent encore. La Fondation gère le reste.",
+  chemin: "/devenir-tisseur",
+});
 
 // Maquettes de référence : design/screens/site__SiteIntervenantMobile.jpg (mobile, même structure responsive) et design/screens/site__SiteIntervenant.jpg
 export default async function SiteIntervenant() {
@@ -11,10 +18,8 @@ export default async function SiteIntervenant() {
   return (
     <>
       <div>
-        <section
-          className="s-hero"
-          style={{ backgroundImage: "url(/images/photos/mer2.jpg)", backgroundPosition: "center 60%" }}
-        >
+        <section className="s-hero">
+          <FondHero src="/images/photos/mer2.jpg" position="center 60%" />
           <SiteEntete />
           <div className="s-hero-body">
             <div className="s-wrap">
@@ -83,8 +88,9 @@ export default async function SiteIntervenant() {
                   ))}
                 </div>
               </div>
-              <img
+              <Photo
                 className="s-img"
+                sizes={TAILLES.colonne}
                 src="/images/photos/mer1.jpg"
                 alt="Un intervenant explique son métier devant des étudiants"
                 style={{ height: "620px", objectPosition: "center 55%", borderRadius: "24px" }}

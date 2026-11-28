@@ -3,18 +3,23 @@ import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
 import { FiltreRecits, ListeRecits } from "@/components/recits";
+import { FondHero, Photo, TAILLES } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: "Récits et actualités" };
+export const metadata: Metadata = metaSite({
+  titre: "Récits et actualités",
+  description:
+    "Les histoires des jeunes, des tisseurs de destin et des établissements qui font vivre le programme.",
+  chemin: "/recits",
+});
 
 // Maquette de référence : design/screens/site__SiteActualites.jpg
 export default async function SiteActualites() {
   const d = await getEcran("SiteActualites");
   return (
     <>
-      <section
-        className="s-hero"
-        style={{ backgroundImage: "url(/images/photos/mer1.jpg)", backgroundPosition: "center 55%" }}
-      >
+      <section className="s-hero">
+        <FondHero src="/images/photos/mer1.jpg" position="center 55%" />
         <SiteEntete />
         <div className="s-hero-body">
           <div className="s-wrap">
@@ -29,15 +34,16 @@ export default async function SiteActualites() {
       </section>
       <section className="s-sec " style={{}}>
         <div className="s-wrap">
-          <article className="s-news" style={{ flexDirection: "row", minHeight: "0" }}>
-            <img
+          <article className="s-news s-une">
+            <Photo
+              sizes={TAILLES.moitie}
               src="/images/photos/mer2.jpg"
               alt="Un intervenant face à des étudiants au bord de la mer"
-              style={{ width: "50%", height: "340px", objectPosition: "center 60%" }}
+              style={{ objectPosition: "center 60%" }}
             />
-            <div style={{ justifyContent: "center", gap: "14px", padding: "40px", flex: "1" }}>
+            <div>
               <span className="s-cat">À la une · Récit</span>
-              <h2 className="s-h2" style={{ fontSize: "34px", lineHeight: "38px" }}>
+              <h2 className="s-h2">
                 <Link href="/recits/article">Au bord de la mer, une classe pas comme les autres</Link>
               </h2>
               <p className="s-p">

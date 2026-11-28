@@ -14,12 +14,12 @@ const liens = [
   { href: "/contact", libelle: "Contact" },
 ];
 
-/** Rouvre la bannière cookies pour changer son choix. */
-function GererCookies() {
+/** Rouvre la bannière cookies pour changer son choix (pied de page et page Cookies). */
+export function GererCookies({ className = "s-lien-bouton", libelle = "Gérer les cookies" }: { className?: string; libelle?: string }) {
   return (
     <button
       type="button"
-      className="s-lien-bouton"
+      className={className}
       onClick={() => {
         try {
           localStorage.removeItem("fm-cookies");
@@ -27,7 +27,7 @@ function GererCookies() {
         document.querySelectorAll(".s-cookie").forEach((b) => b.removeAttribute("hidden"));
       }}
     >
-      Gérer les cookies
+      {libelle}
     </button>
   );
 }
@@ -84,11 +84,40 @@ export function SiteEntete() {
   );
 }
 
+/**
+ * Bandeau cookies, présent sur toutes les pages du site (masqué une fois le choix fait,
+ * rouvert par « Gérer les cookies »). Son contenu reprend la section Cookies de /mentions-legales.
+ */
+function BandeauCookies() {
+  return (
+    <div className="s-cookie" hidden>
+      <div className="s-wrap">
+        <div role="dialog" aria-label="Cookies">
+          <p>
+            <b>Vos données, votre choix.</b> Nous utilisons uniquement les cookies nécessaires au site et une
+            mesure d'audience anonyme si vous l'acceptez.{" "}
+            <Link href="/mentions-legales#cookies" className="s-cookie-lien">
+              En savoir plus
+            </Link>
+          </p>
+          <button type="button" className="s-btn s-btn--sm">
+            Refuser
+          </button>
+          <button type="button" className="s-btn s-btn--i s-btn--sm">
+            Accepter
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function SitePied() {
   return (
     <>
       <SitePiedDesktop />
       <SitePiedMobile />
+      <BandeauCookies />
     </>
   );
 }
@@ -115,7 +144,7 @@ function SitePiedMobile() {
         <div className="s-legal">
           <span>© 2026 Fondation M</span>
           <span>
-            <Link href="/mentions-legales">Mentions légales</Link> · <Link href="/mentions-legales#donnees-personnelles">Confidentialité</Link> · <GererCookies />
+            <Link href="/mentions-legales">Mentions légales</Link> · <Link href="/mentions-legales#confidentialite">Confidentialité</Link> · <GererCookies />
           </span>
         </div>
       </div>
@@ -167,7 +196,7 @@ function SitePiedDesktop() {
         <div className="s-legal">
           <span>© 2026 Fondation M</span>
           <span>
-            <Link href="/mentions-legales">Mentions légales</Link> · <Link href="/mentions-legales#donnees-personnelles">Confidentialité</Link> ·{" "}
+            <Link href="/mentions-legales">Mentions légales</Link> · <Link href="/mentions-legales#confidentialite">Confidentialité</Link> ·{" "}
             <GererCookies />
           </span>
         </div>

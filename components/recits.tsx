@@ -3,6 +3,7 @@
 // Filtre des récits par catégorie, partagé entre les deux grilles de la page.
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { Photo, TAILLES } from "@/components/photo";
 
 const FILTRES = [
   { libelle: "Tous", cats: [] as string[] },
@@ -55,7 +56,7 @@ export function ListeRecits({ photos, sansPhoto }: { groupe: string; photos?: re
       {liste.map((x) => (
         <article key={x.lien} className="s-news">
           {x.photo ? (
-            <img src={x.photo} alt={x.alt} style={x.styleImg} loading="lazy" />
+            <Photo src={x.photo} alt={x.alt} style={x.styleImg} sizes={TAILLES.carte} />
           ) : (
             <label className="ph" style={{ height: 220, borderRadius: 0 }}>
               <span className="m-vh">Ajouter une photo : {x.alt}</span>

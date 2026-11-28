@@ -3,18 +3,23 @@ import { Partager } from "@/components/partager";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
+import { FondHero, Photo, TAILLES } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: "Article" };
+export const metadata: Metadata = metaSite({
+  titre: "Au bord de la mer, une classe pas comme les autres",
+  description:
+    "Un tableau blanc, quelques chaises et l'océan pour horizon : récit d'une rencontre où des étudiants ont osé poser les questions qui comptent.",
+  chemin: "/recits/article",
+});
 
 // Maquette de référence : design/screens/site__SiteArticle.jpg
 export default async function SiteArticle() {
   const d = await getEcran("SiteArticle");
   return (
     <>
-      <section
-        className="s-hero"
-        style={{ backgroundImage: "url(/images/photos/mer3.jpg)", backgroundPosition: "center 60%" }}
-      >
+      <section className="s-hero">
+        <FondHero src="/images/photos/mer3.jpg" position="center 60%" />
         <SiteEntete />
         <div className="s-hero-body">
           <div className="s-wrap">
@@ -63,7 +68,7 @@ export default async function SiteArticle() {
               </p>
             ))}
           </div>
-          <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+          <div className="s-partage">
             <b>Partager</b>
             <Partager titre="Au bord de la mer, une classe pas comme les autres" />
           </div>
@@ -82,7 +87,7 @@ export default async function SiteArticle() {
           <div className="s-grid3">
             {d.newss.map((x, i) => (
               <article key={i} className="s-news">
-                <img src={x.photo} alt={x.alt} style={x.styleImg} />
+                <Photo src={x.photo} alt={x.alt} style={x.styleImg} sizes={TAILLES.carte} />
                 <div>
                   <span className="s-cat">{x.cat}</span>
                   <h3 className="s-h3">

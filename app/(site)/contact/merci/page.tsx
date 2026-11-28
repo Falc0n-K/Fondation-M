@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteEntete, SitePied } from "@/components/site";
+import { FondHero } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: "Contact envoyé" };
+export const metadata: Metadata = metaSite({
+  titre: "Message envoyé",
+  description:
+    "Merci de vouloir tisser avec nous : la Fondation M vous répond sous 48 à 72 h.",
+  chemin: "/contact/merci",
+  indexer: false,
+});
 
 // Maquette de référence : design/screens/site__SiteContactMerci.jpg
 export default async function SiteContactMerci() {
   return (
     <>
-      <section
-        className="s-hero"
-        style={{ backgroundImage: "url(/images/photos/stlouis.jpg)", backgroundPosition: "center 40%" }}
-      >
+      <section className="s-hero">
+        <FondHero src="/images/photos/stlouis.jpg" position="center 40%" />
         <SiteEntete />
         <div className="s-hero-body">
           <div className="s-wrap">

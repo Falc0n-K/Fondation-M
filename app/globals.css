@@ -4,6 +4,7 @@
 @import "./styles/documents.css";
 @import "./styles/fonctions.css";
 @import "./styles/fondation-beta.css";
+@import "./styles/site.css";
 /* Importé en dernier : états, tablette, contraste et mouvements réduits. */
 @import "./styles/qualite.css";
 
