@@ -20,7 +20,7 @@ export default function AdminParametres() {
       <Onglets groupe="reglages" />
       <BandeauLecture entree="reglages" />
       <ParametresPlateforme />
-      <section className="ad-sec">
+      <section className="ad-sec" aria-labelledby="documents-conformite">
         <h2 id="documents-conformite">Documents de conformité</h2>
         <p className="m-aide">{MENTION_PROJET}.</p>
         {documentsConformite.map((d) => (
