@@ -90,7 +90,7 @@ export function EvaluationEtudiant() {
               style={{ border: 0, width: "100%" }}
               onClick={() => {
                 dispatch({ type: "donnerAvis", sessionId: s.id, note, recommande: reco === "Oui, sans hésiter" });
-                router.push("/etudiant/evaluation/appris");
+                router.push(`/etudiant/evaluation/appris?s=${s.id}`);
               }}
             >
               Continuer
@@ -101,6 +101,87 @@ export function EvaluationEtudiant() {
             </button>
           )}
         </div>
+      </div>
+    </div>
+  );
+}
+
+const APPRIS = ["Le quotidien du métier", "Les études pour y arriver", "Les salaires", "Les débouchés", "Un contact utile"];
+const ETAPES = ["Chercher un stage", "Me renseigner sur une filière", "Rien pour l'instant"];
+
+// Maquette de référence : design/screens/etudiant__Evaluation2.jpg
+// La phrase « ce que j'ai appris » rejoint les paroles des jeunes sans aucun nom : seule la session est gardée.
+export function EvaluationAppris() {
+  const m = useMonde();
+  const dispatch = useDispatch();
+  const router = useRouter();
+  const params = useSearchParams();
+  const s = M.session(m, params.get("s") ?? SESSION_ETUDIANT) ?? M.session(m, SESSION_ETUDIANT)!;
+  const [avant, setAvant] = useState(0);
+  const [apres, setApres] = useState(0);
+  const [appris, setAppris] = useState<string[]>([]);
+  const [etape, setEtape] = useState("");
+  const [phrase, setPhrase] = useState("");
+  return (
+    <div className="e m" data-gere style={{ flexWrap: "nowrap", padding: 0 }}>
+      <div className="x">
+        <div className="x-top">
+          <div className="x-prog" aria-hidden="true">
+            <span className="on" />
+            <span className="on" />
+          </div>
+          <small>Ton avis, anonyme · 2 sur 2</small>
+          <h1>Qu&apos;est-ce que tu repars avec&nbsp;?</h1>
+          <p>C&apos;est la question la plus importante pour nous.</p>
+        </div>
+        <form
+          className="x-body"
+          noValidate
+          onSubmit={(e) => {
+            e.preventDefault();
+            dispatch({ type: "completerAvis", sessionId: s.id, avant: avant || 1, apres: apres || avant || 1, etape: !!etape && etape !== "Rien pour l'instant", phrase });
+            router.push("/etudiant/merci");
+          }}
+        >
+          <Echelle nom="avant" legende="Avant la session, tu connaissais ce métier" valeur={avant} onChange={setAvant} />
+          <Echelle nom="apres" legende="Maintenant, tu le connais" valeur={apres} onChange={setApres} />
+          <fieldset className="x-q" style={{ border: 0, padding: 0, margin: 0 }}>
+            <legend>
+              <b>Ce que tu as appris</b>
+            </legend>
+            <div className="x-chips">
+              {APPRIS.map((r) => (
+                <label key={r} className={appris.includes(r) ? "on" : ""} style={{ cursor: "pointer" }}>
+                  <input type="checkbox" className="m-vh" checked={appris.includes(r)} onChange={(e) => setAppris((l) => (e.target.checked ? [...l, r] : l.filter((x) => x !== r)))} />
+                  {r}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset className="x-q" style={{ border: 0, padding: 0, margin: 0 }}>
+            <legend>
+              <b>Ta prochaine étape</b>
+            </legend>
+            <div className="x-chips">
+              {ETAPES.map((r) => (
+                <label key={r} className={etape === r ? "on" : ""} style={{ cursor: "pointer" }}>
+                  <input type="radio" name="etape" className="m-vh" checked={etape === r} onChange={() => setEtape(r)} />
+                  {r}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div className="m-champ">
+            <label htmlFor="appris-phrase">En une phrase, ce que tu retiens (facultatif)</label>
+            <textarea id="appris-phrase" className="m-in" value={phrase} onChange={(e) => setPhrase(e.target.value)} maxLength={280} aria-describedby="appris-aide" />
+            <p className="m-aide" id="appris-aide">
+              Ta phrase est anonyme : elle n&apos;est jamais reliée à ton nom.
+            </p>
+          </div>
+          <button type="submit" className="x-btn" style={{ border: 0, width: "100%" }}>
+            Envoyer mon avis
+          </button>
+        </form>
       </div>
     </div>
   );

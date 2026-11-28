@@ -73,7 +73,7 @@ export default async function SiteSoutenir() {
               <h2 className="s-h2">Voyez ce que votre soutien fait naître</h2>
               <p className="s-p">
                 Sessions financées, jeunes rencontrés, avis recueillis : tout est visible depuis votre espace
-                partenaire, avec des rapports à télécharger.
+                partenaire, avec des rapports à télécharger. L&apos;espace s&apos;ouvre sur invitation de la Fondation.
               </p>
               <Link href="/connexion" className="s-btn s-btn--w" style={{ alignSelf: "flex-start" }}>
                 Accéder à mon espace

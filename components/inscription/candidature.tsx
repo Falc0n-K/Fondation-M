@@ -8,6 +8,7 @@ import { useDecider } from "@/lib/demo/etat";
 import type { Domaine } from "@/lib/demo/monde";
 
 const CLE = "fm-candidature";
+const CLE_ENVOI = "fm-candidature-envoyee";
 type Brouillon = Record<string, string>;
 
 const lire = (): Brouillon => {
@@ -113,8 +114,25 @@ export function FinaliserCandidature() {
       "Merci, votre candidature est arrivée à la Fondation. Pape Lo vous appelle sous une semaine.",
     );
     try {
+      sessionStorage.setItem(CLE_ENVOI, JSON.stringify({ prenom: b.prenom.trim(), nom: b.nom.trim(), civilite: b.civilite ?? "" }));
       sessionStorage.removeItem(CLE);
     } catch {}
   }, [decider]);
   return prenom ? <p className="a-merci-prenom">Merci {prenom}.</p> : null;
+}
+
+/**
+ * Accueil des premiers pas : personnalisé depuis la candidature envoyée sur ce navigateur
+ * (« Bienvenue, Madame Sow »), sinon une formule neutre et chaleureuse.
+ */
+export function BienvenueTisseur() {
+  const [nom, setNom] = useState<string | null>(null);
+  useEffect(() => {
+    try {
+      const e = JSON.parse(sessionStorage.getItem(CLE_ENVOI) ?? "null") as { prenom: string; nom: string; civilite: string } | null;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- candidature relue après l'hydratation
+      if (e?.nom) setNom(e.civilite === "Madame" || e.civilite === "Monsieur" ? `${e.civilite} ${e.nom}` : `${e.prenom} ${e.nom}`);
+    } catch {}
+  }, []);
+  return <>{nom ? `Bienvenue, ${nom}. Merci pour votre engagement.` : "Bienvenue parmi les tisseurs de destin. Merci pour votre engagement."}</>;
 }

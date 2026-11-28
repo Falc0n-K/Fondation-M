@@ -8,7 +8,7 @@ import * as M from "@/lib/moteur";
 import { SESSION_ETUDIANT } from "@/components/etudiant/evaluation";
 
 /** Motif de QR code de démonstration, déterministe (la vraie génération viendra avec la base). */
-function MotifQR({ graine, libelle }: { graine: string; libelle: string }) {
+export function MotifQR({ graine, libelle }: { graine: string; libelle: string }) {
   const n = 25;
   let h = [...graine].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   const cases: [number, number][] = [];

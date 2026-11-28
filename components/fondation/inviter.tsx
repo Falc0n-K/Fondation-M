@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { useDecider, useMonde } from "@/lib/demo/etat";
 import { dateCourte } from "@/lib/dates";
 import { Vide } from "@/components/etats";
@@ -156,15 +156,4 @@ export function InviterEtablissement() {
       </aside>
     </div>
   );
-}
-
-/** Mémorise l'établissement en cours d'activation (lien ?e=) pour la dernière étape. */
-export function MemoriserActivation() {
-  useEffect(() => {
-    const e = new URLSearchParams(window.location.search).get("e");
-    try {
-      if (e) sessionStorage.setItem("fm-activation", e);
-    } catch {}
-  }, []);
-  return null;
 }

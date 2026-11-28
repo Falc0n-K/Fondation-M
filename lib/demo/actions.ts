@@ -3,10 +3,10 @@
 // et les notifications des personnes concernées. Supabase remplacera ce fichier
 // par des appels serveur, avec la même forme d'actions.
 import { ajouterHeures, dateCourte, MAINTENANT } from "@/lib/dates";
-import type { Canal, Cote, Demande, Domaine, EspaceNotif, Monde, Notification, Parametres, Preferences, RoleFondation, SujetDemandeBailleur } from "@/lib/demo/monde";
+import type { Canal, Cote, Demande, Domaine, EspaceNotif, Etablissement, Monde, Notification, Parametres, Preferences, RoleFondation, SujetDemandeBailleur, Tisseur } from "@/lib/demo/monde";
 import { peutModifier } from "@/lib/roles";
 import { mondeInitial } from "@/lib/demo/monde";
-import { canalAutorise, contientCoordonnees, etablissement, nomComplet, referentDe, tisseur, tisseurVisiblePourEtab } from "@/lib/moteur";
+import { canalAutorise, contientCoordonnees, distanceKm, emailAuDomaine, etablissement, identifiantLibre, nbAvis, nomComplet, normaliserDomaine, referentDe, tisseur, tisseurVisiblePourEtab } from "@/lib/moteur";
 
 export type Acteur = { nom: string; espace: EspaceNotif | "systeme" };
 
@@ -24,7 +24,20 @@ export type Action =
   | { type: "validerEtablissement"; etablissementId: string }
   | { type: "refuserEtablissement"; etablissementId: string; motif: string }
   | { type: "inviterEtablissement"; nom: string; sigle: string; nature: "universite" | "lycee" | "college"; ville: string; referent: string; email: string }
-  | { type: "activerEtablissement"; etablissementId: string }
+  | { type: "activerEtablissement"; etablissementId: string; profil?: Etablissement["profil"] }
+  | {
+      type: "inscrireUniversite";
+      nom: string; sigle: string; ville: string; adresse: string; service: string; effectif: string; domaine: string;
+      referent: { prenom: string; nom: string; fonction: string; email: string; telephone: string };
+      justificatif: { fichier: string; taille: string; signataire: string };
+    }
+  | { type: "activerBailleur"; bailleurId: string; interets: string[] }
+  | { type: "activerMembre"; membreId: string }
+  | { type: "majProfilTisseur"; tisseurId: string; metierLong: string; presentation: string; disponibilite: string; jours: string[]; preferences: NonNullable<Tisseur["preferences"]> }
+  | { type: "proposerIntervention"; tisseurId: string; etablissementId?: string; theme: string; format: string; periode: string; places: number; objectif: string }
+  | { type: "participerSession"; sessionId: string; question?: string }
+  | { type: "enregistrerPresence"; sessionId: string; garder: number[] }
+  | { type: "completerAvis"; sessionId: string; avant: number; apres: number; etape: boolean; phrase?: string }
   | { type: "cocherVerifTisseur"; tisseurId: string; cle: "metier" | "entretien" | "charte"; valeur: boolean }
   | { type: "validerTisseur"; tisseurId: string }
   | { type: "refuserTisseur"; tisseurId: string; motif: string }
@@ -44,14 +57,14 @@ export type Action =
   | { type: "remercierTisseur"; sessionId: string; texte: string; de: string }
   | { type: "publierRapport"; rapport: import("@/lib/demo/monde").Rapport }
   | { type: "ajouterEleves"; eleves: Omit<import("@/lib/demo/monde").Eleve, "id" | "sessions">[] }
-  | { type: "creerCandidature"; prenom: string; nom: string; civilite: "Madame" | "Monsieur"; metier: string; employeur: string; domaine: import("@/lib/demo/monde").Domaine; ville: string; presentation: string; charte: boolean; domaines?: Domaine[]; proposePar?: string; email?: string }
+  | { type: "creerCandidature"; prenom: string; nom: string; civilite: "Madame" | "Monsieur"; metier: string; employeur: string; domaine: import("@/lib/demo/monde").Domaine; ville: string; presentation: string; charte: boolean; domaines?: Domaine[]; proposePar?: string; email?: string; telephone?: string }
   | { type: "creerSession"; session: CreationSession }
   | { type: "inviterBailleur"; nom: string; prenom: string; nomContact: string; fonction: string; email: string }
   | { type: "creerDemandeBailleur"; bailleurId: string; sujet: SujetDemandeBailleur; programme: string; message: string }
   | { type: "repondreDemandeBailleur"; demandeId: string; reponse: string }
   | { type: "enregistrerParametres"; parametres: Parametres; resume: string }
   | { type: "ajouterSupport"; sessionId: string; fichier: string }
-  | { type: "emarger"; sessionId: string }
+  | { type: "emarger"; sessionId: string; nom?: string; numero?: string; filiere?: string; main?: boolean }
   | { type: "cloreEmargement"; sessionId: string }
   | { type: "donnerAvis"; sessionId: string; note: number; recommande: boolean; phrase?: string };
 
@@ -314,6 +327,7 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
       e.activeLe = quand;
       e.verifications.compteActive = true;
       e.verifications.profilComplet = true;
+      if (action.profil) e.profil = action.profil;
       notifier(m, {
         espace: "fondation", categorie: "comptes", quand, lien: "/fondation/reseau/validations",
         texte: `**${e.nom}** a activé son compte. Il attend votre validation.`,
@@ -477,13 +491,15 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
         disponibilite: "À préciser avec la Fondation", formats: ["Conférence"], presentation: action.presentation || "Candidature reçue depuis le site.",
         parcours: action.employeur ? [{ titre: action.employeur, detail: action.metier }] : [],
         statut: "candidature", candidatureLe: quand, verifications: { metier: false, entretien: false, charte: action.charte },
-        proposePar: action.proposePar, email: action.email,
+        proposePar: action.proposePar, email: action.email, telephone: action.telephone,
       });
       if (action.proposePar) {
-        journal(m, action.proposePar, `a proposé ${action.prenom} ${action.nom} comme tisseur`, quand);
+        const parEtab = m.etablissements.find((e) => e.id === action.proposePar);
+        const proposant = parEtab ? parEtab.sigle : action.proposePar;
+        journal(m, parEtab ? qui : action.proposePar, `a proposé ${action.prenom} ${action.nom} comme tisseur`, quand);
         notifier(m, {
           espace: "fondation", categorie: "comptes", quand, lien: `/fondation/intervenants/${id}`,
-          texte: `**${action.proposePar}** propose ${action.prenom} ${action.nom}, ${action.metier.toLowerCase()}, comme tisseur.`,
+          texte: `**${proposant}** propose ${action.prenom} ${action.nom}, ${action.metier.toLowerCase()}, comme tisseur.`,
         });
         return m;
       }
@@ -571,6 +587,117 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
       journal(m, qui, `a modifié les paramètres : ${action.resume}`, quand);
       return m;
     }
+    case "inscrireUniversite": {
+      const id = identifiantLibre(action.sigle || action.nom, (x) => m.etablissements.some((e) => e.id === x));
+      const domaine = normaliserDomaine(action.domaine);
+      const r = action.referent;
+      const refId = identifiantLibre(`ref-${r.prenom}-${r.nom}`, (x) => m.referents.some((p) => p.id === x), "referent");
+      m.referents.push({
+        id: refId, prenom: r.prenom, nom: r.nom, affichage: `${r.prenom} ${r.nom}`, fonction: r.fonction || "Référent",
+        etablissementId: id, email: r.email, telephone: r.telephone || undefined,
+      });
+      const horsDomaine = !emailAuDomaine(r.email, domaine);
+      m.etablissements.push({
+        id, sigle: action.sigle || action.nom, nom: action.nom, type: "universite", ville: action.ville,
+        lieuHabituel: action.adresse || "À préciser par l'université", lat: 14.7, lng: -17.4, teinte: "t", referentId: refId,
+        statutCompte: "a_valider", verifications: { compteActive: true, profilComplet: true, roleVerifie: false },
+        inviteLe: quand, activeLe: quand, origine: "inscription", domaine, service: action.service, effectif: action.effectif,
+        adresse: action.adresse, justificatif: { ...action.justificatif, deposeLe: quand },
+        signalement: horsDomaine
+          ? {
+              type: "verification_renforcee", creeLe: quand,
+              motif: `L'adresse ${r.email} n'est pas au domaine déclaré de l'université (${domaine || "non renseigné"}).`,
+            }
+          : undefined,
+      });
+      journal(m, `${r.prenom} ${r.nom}`, `a inscrit ${action.nom}`, quand);
+      notifier(m, {
+        espace: "fondation", categorie: "comptes", quand, lien: `/fondation/etablissements/${id}`,
+        texte: `**${action.nom}** s'est inscrite, avec ${r.prenom} ${r.nom} pour référent.${horsDomaine ? " Adresse hors domaine : vérification renforcée." : ""}`,
+      });
+      return m;
+    }
+    case "activerBailleur": {
+      const b = (m.bailleurs ?? []).find((x) => x.id === action.bailleurId);
+      if (!b || b.activeLe) return etat;
+      b.activeLe = quand;
+      b.interets = action.interets;
+      b.statut = "actif";
+      journal(m, `${b.contact.prenom} ${b.contact.nom}`, `a ouvert l'espace partenaire de ${b.nom}`, quand);
+      return m;
+    }
+    case "activerMembre": {
+      const p = m.equipe.find((x) => x.id === action.membreId);
+      if (!p) return etat;
+      p.derniereConnexion = quand;
+      journal(m, nomComplet(p), "a activé son compte de l'équipe", quand);
+      return m;
+    }
+    case "majProfilTisseur": {
+      const t = m.tisseurs.find((x) => x.id === action.tisseurId);
+      if (!t) return etat;
+      t.metierLong = action.metierLong || t.metierLong;
+      t.presentation = action.presentation;
+      t.disponibilite = action.disponibilite;
+      t.jours = action.jours;
+      t.preferences = action.preferences;
+      journal(m, nomComplet(t), "a mis à jour son profil", quand);
+      return m;
+    }
+    case "proposerIntervention": {
+      const t = tisseur(m, action.tisseurId);
+      if (!t) return etat;
+      // « La Fondation choisit » : l'université validée la plus proche du tisseur, que la Fondation pourra changer.
+      const univs = m.etablissements.filter((e) => e.type === "universite" && e.statutCompte === "valide");
+      const e =
+        univs.find((x) => x.id === action.etablissementId) ??
+        [...univs].sort((a, b) => distanceKm(a, t) - distanceKm(b, t))[0];
+      if (!e) return etat;
+      const max = Math.max(...m.demandes.map((d) => Number(d.id)).filter((n) => !Number.isNaN(n)));
+      const id = String(max + 1).padStart(4, "0");
+      const debut = `${action.periode}-15T10:00`;
+      m.demandes.push({
+        id, origine: "tisseur", etablissementId: e.id, theme: action.theme, domaine: t.domaines[0],
+        public: "Étudiants de toutes filières", places: action.places, date: debut, fin: heureSuivante(heureSuivante(debut)),
+        lieu: e.lieuHabituel,
+        precisions: `${action.format}. ${action.objectif}${action.etablissementId ? "" : " La Fondation choisit l'université."}`.trim(),
+        documents: [], choix: "etablissement", tisseurSouhaiteId: t.id, statut: "envoyee", recueLe: quand,
+        historique: [{ quand, quoi: "Proposition d'intervention envoyée à la Fondation", qui: nomComplet(t), statut: "envoyee" }],
+      });
+      journal(m, nomComplet(t), `a proposé une intervention : ${action.theme}`, quand);
+      notifier(m, {
+        espace: "fondation", categorie: "demandes", quand, demandeId: id, lien: `/fondation/demandes/${id}`,
+        texte: `**${nomComplet(t)}** propose une intervention : « ${action.theme} », ${action.format.toLowerCase()}, ${action.places} étudiants.`,
+      });
+      return m;
+    }
+    case "participerSession": {
+      const s = m.sessions.find((x) => x.id === action.sessionId);
+      if (!s || s.mineurs) return etat;
+      s.inscrits += 1;
+      if (action.question?.trim()) s.questions = [...(s.questions ?? []), action.question.trim()];
+      return m;
+    }
+    case "enregistrerPresence": {
+      const s = m.sessions.find((x) => x.id === action.sessionId);
+      if (!s || s.mineurs) return etat;
+      const liste = s.emargements ?? [];
+      s.emargements = liste.filter((_, i) => action.garder.includes(i));
+      s.presents = s.emargements.length;
+      journal(m, qui, `a enregistré la feuille de présence de la session ${s.demandeId} : ${s.presents} présents`, quand);
+      return m;
+    }
+    case "completerAvis": {
+      // Second écran de l'avis : moyennes « avant et après » mises à jour, phrase gardée sans aucun nom.
+      const s = m.sessions.find((x) => x.id === action.sessionId);
+      if (!s) return etat;
+      const n = Math.max(1, nbAvis(s));
+      s.avant = (s.avant * (n - 1) + action.avant) / n;
+      s.apres = (s.apres * (n - 1) + action.apres) / n;
+      if (action.etape) s.etapeDefinie += 1;
+      if (action.phrase?.trim()) m.phrases.push({ sessionId: s.id, texte: action.phrase.trim() });
+      return m;
+    }
     case "ajouterSupport": {
       const s = m.sessions.find((x) => x.id === action.sessionId);
       if (!s) return etat;
@@ -582,6 +709,11 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
       const s = m.sessions.find((x) => x.id === action.sessionId);
       if (!s || s.mineurs || s.phase === "avis") return etat;
       s.presents += 1;
+      if (action.nom?.trim())
+        s.emargements = [
+          ...(s.emargements ?? []),
+          { nom: action.nom.trim(), numero: action.numero?.trim() || undefined, filiere: action.filiere?.trim() || s.public, quand, main: action.main },
+        ];
       return m;
     }
     case "cloreEmargement": {

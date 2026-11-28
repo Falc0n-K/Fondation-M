@@ -41,6 +41,19 @@ export type Etablissement = {
   inviteLe: string;
   activeLe?: string;
   valideLe?: string;
+  /** « inscription » : l'université s'est inscrite seule depuis le site ; sinon invitée par la Fondation. */
+  origine?: "invitation" | "inscription";
+  /** Domaine des adresses de l'établissement (« ugb.edu.sn »), comparé à l'e-mail du référent. */
+  domaine?: string;
+  service?: string;
+  effectif?: string;
+  adresse?: string;
+  /** Lettre de désignation du référent, signée par le recteur, le doyen ou le chef de service. */
+  justificatif?: { fichier: string; taille: string; signataire: string; deposeLe: string };
+  /** Signalement posé à l'inscription, à lever par la Fondation avant validation. */
+  signalement?: { type: "verification_renforcee"; motif: string; creeLe: string };
+  /** Profil complété à l'activation (écoles) */
+  profil?: { niveaux: string[]; filieres: string[]; effectif: string; telephone: string };
 };
 
 export type Referent = {
@@ -53,6 +66,8 @@ export type Referent = {
   fonction: string;
   etablissementId: string;
   email: string;
+  /** Visible par la Fondation seulement */
+  telephone?: string;
 };
 
 export type RoleFondation =
@@ -94,9 +109,14 @@ export type Tisseur = {
   candidatureLe: string;
   engageDepuis?: string;
   verifications: { metier: boolean; entretien: boolean; charte: boolean };
-  /** Entreprise qui a proposé ce collaborateur (bêta entreprises) */
+  /** Jours où le tisseur est disponible (« lundi », « mercredi »...) */
+  jours?: string[];
+  preferences?: { propositionsEmail: boolean; visible: boolean; pause: boolean };
+  /** Établissement qui a proposé ce profil à la Fondation */
   proposePar?: string;
+  /** Coordonnées connues de la Fondation seule */
   email?: string;
+  telephone?: string;
 };
 
 export type OrigineDemande = "universite" | "ecole" | "fondation" | "tisseur";
@@ -165,7 +185,13 @@ export type Session = {
   phase?: "emargement" | "avis";
   /** Supports déposés par le tisseur pour préparer la session */
   supports?: string[];
+  /** Étudiants majeurs émargés (QR code ou saisie sur place). Jamais pour les mineurs : l'école tient sa feuille. */
+  emargements?: Emargement[];
+  /** Questions posées à l'avance par les étudiants, transmises au tisseur sans nom */
+  questions?: string[];
 };
+
+export type Emargement = { nom: string; numero?: string; filiere: string; quand: string; main?: boolean };
 
 export type Phrase = { sessionId: string; texte: string };
 
@@ -286,6 +312,8 @@ export type Bailleur = {
   activeLe?: string;
   invitePar: string;
   programmes: Programme[];
+  /** Ce que le partenaire veut suivre, choisi à l'ouverture de son espace */
+  interets?: string[];
 };
 
 export type SujetDemandeBailleur = "fonds" | "financer" | "visite";

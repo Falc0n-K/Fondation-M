@@ -613,7 +613,6 @@ export function utilisateursFiltres(m: Monde, f: { famille?: FamilleUtilisateur 
 
 /* ------------------------------ Partenaires ------------------------------ */
 
-export const bailleur = (m: Monde, id: string) => m.bailleurs.find((b) => b.id === id);
 
 export const demandesDuBailleur = (m: Monde, bailleurId: string) =>
   m.demandesBailleurs.filter((d) => d.bailleurId === bailleurId).sort((a, b) => versMs(b.recueLe) - versMs(a.recueLe));
@@ -643,3 +642,62 @@ export function parolesProgramme(m: Monde, p: Programme) {
   const ids = new Set(sessionsProgramme(m, p).map((s) => s.id));
   return m.phrases.filter((ph) => ids.has(ph.sessionId));
 }
+/* ------------------------- Inscriptions et invitations ------------------------- */
+
+/** « https://www.UGB.edu.sn/ » ou « @ugb.edu.sn » devient « ugb.edu.sn ». */
+export function normaliserDomaine(domaine: string) {
+  return domaine
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, "")
+    .replace(/^www\./, "")
+    .replace(/^@/, "")
+    .replace(/\/.*$/, "");
+}
+
+/** Preuve du rôle (décision du 27 novembre) : l'adresse du référent est-elle au domaine de l'université ? */
+export function emailAuDomaine(email: string, domaine: string) {
+  const d = normaliserDomaine(domaine);
+  const e = email.trim().toLowerCase().split("@")[1] ?? "";
+  return !!d && !!e && (e === d || e.endsWith(`.${d}`));
+}
+
+/** Identifiant lisible et unique, tiré d'un sigle ou d'un nom. */
+export function identifiantLibre(texte: string, pris: (id: string) => boolean, repli = "etablissement") {
+  const base =
+    texte.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || repli;
+  let id = base;
+  let k = 2;
+  while (pris(id)) id = `${base}-${k++}`;
+  return id;
+}
+
+export const bailleurs = (m: Monde) => m.bailleurs ?? [];
+export const bailleur = (m: Monde, id: string | null | undefined) => bailleurs(m).find((b) => b.id === id) ?? bailleurs(m)[0];
+
+/** Membre de l'équipe qui porte un rôle donné (le premier trouvé). */
+export const membreParRole = (m: Monde, role: MembreFondation["role"]) => m.equipe.find((p) => p.role === role);
+
+/** Qui a invité cet établissement, d'après le journal ; à défaut, le contact de la Fondation. */
+export function invitePar(m: Monde, e: Etablissement) {
+  const n = normaliser(e.sigle);
+  const entree = m.journal.find((j) => j.quoi.startsWith("a invité") && normaliser(j.quoi).includes(n));
+  const p = entree ? m.equipe.find((x) => nomComplet(x) === entree.qui) : undefined;
+  return p ?? contactFondation(m);
+}
+
+/** Civilité et nom pour saluer : « Madame Lemare », sinon le nom d'affichage. */
+export function salutation(r: Pick<Referent, "civilite" | "nom" | "affichage">) {
+  return r.civilite ? `${r.civilite} ${r.nom}` : r.affichage;
+}
+
+/** Jours cités dans un texte de disponibilité (« Libre le mardi et le vendredi »). */
+export const JOURS_SEMAINE = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"] as const;
+export function joursDe(t: Pick<Tisseur, "jours" | "disponibilite">): string[] {
+  if (t.jours) return t.jours;
+  const txt = normaliser(t.disponibilite);
+  return JOURS_SEMAINE.filter((j) => txt.includes(j));
+}
+
+/** Émargements nominatifs d'une session d'étudiants majeurs, du plus récent au plus ancien. */
+export const emargementsDe = (s: Session) => (s.mineurs ? [] : [...(s.emargements ?? [])].reverse());
