@@ -70,7 +70,7 @@ export function ProposerTisseur({ id }: { id: string }) {
                 <circle cx={pe.x} cy={pe.y} r="2.4" fill="#23003f" />
                 {candidats.map((c, i) => {
                   const p = projeter(c.tisseur.lat, c.tisseur.lng);
-                  return <circle key={c.tisseur.id} cx={p.x + i * 0.4} cy={p.y} r="1.6" fill={c.correspond ? "#c9400c" : "#bcacce"} />;
+                  return <circle key={c.tisseur.id} cx={p.x + i * 0.4} cy={p.y} r="1.6" fill={c.correspond ? "#c9400c" : "#85779a"} />;
                 })}
               </svg>
               <div className="k-legend">
@@ -81,7 +81,7 @@ export function ProposerTisseur({ id }: { id: string }) {
                   <i style={{ background: "#c9400c" }} /> Même domaine
                 </span>
                 <span>
-                  <i style={{ background: "#bcacce" }} /> Autre domaine
+                  <i style={{ background: "#85779a" }} /> Autre domaine
                 </span>
               </div>
             </div>

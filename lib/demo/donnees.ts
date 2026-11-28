@@ -85,10 +85,10 @@ export const tableauFondation = {
   ],
   delai: { pourcentage: 79, confirmees: 24, enAttente: 8, annulees: 3 },
   demandesParJour: [
-    { jour: "Lu", valeur: 12, couleur: "#bcacce" },
+    { jour: "Lu", valeur: 12, couleur: "#85779a" },
     { jour: "Ma", valeur: 8, couleur: "#23003f" },
-    { jour: "Me", valeur: 22, couleur: "#bcacce" },
-    { jour: "Je", valeur: 15, couleur: "#ece6f3" },
+    { jour: "Me", valeur: 22, couleur: "#85779a" },
+    { jour: "Je", valeur: 15, couleur: "#5b4a73" },
     { jour: "Ve", valeur: 31, couleur: "#c9400c" },
   ],
   jeunesParSemaine: [

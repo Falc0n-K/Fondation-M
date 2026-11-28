@@ -12,7 +12,8 @@ import * as M from "@/lib/moteur";
 import type { Utilisateur } from "@/lib/types";
 import { Vide } from "@/components/etats";
 
-const COULEURS = ["#bcacce", "#23003f", "#bcacce", "#ece6f3", "#c9400c"];
+// Couleurs des barres : toutes au moins à 3:1 sur le blanc de la carte (check:contraste).
+const COULEURS = ["#85779a", "#23003f", "#85779a", "#5b4a73", "#c9400c"];
 
 // Maquette de référence : design/screens/fondation__Minimal.jpg
 export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) {
@@ -202,7 +203,7 @@ export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) 
               {parJour.map((d, i) => {
                 const h = barre(d.valeur);
                 return (
-                  <rect key={d.jour} x={57 + i * 70.5} y={170 - h} width="28" height={h} rx="6" fill={COULEURS[i]} stroke={COULEURS[i] === "#ece6f3" ? "#bcacce" : undefined} />
+                  <rect key={d.jour} x={57 + i * 70.5} y={170 - h} width="28" height={h} rx="6" fill={COULEURS[i]} />
                 );
               })}
               <g textAnchor="middle">
