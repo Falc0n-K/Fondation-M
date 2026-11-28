@@ -50,6 +50,8 @@ a.f-pastille-msg:focus-visible{outline:3px solid #23003f;outline-offset:2px}
 
 @media (max-width:900px){
   .f-modeles{grid-template-columns:minmax(0,1fr)}
+  /* Rapport et convocation : l'aperçu passe sous le formulaire, sans débordement à 375 px */
+  .x-2{grid-template-columns:minmax(0,1fr)}
 }
 
 /* Aide et Paramètres en bas du menu latéral */
