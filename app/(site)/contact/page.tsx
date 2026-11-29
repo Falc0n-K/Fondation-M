@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteEntete, SitePied } from "@/components/site";
+import { FondHero } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: "Site : contact" };
+export const metadata: Metadata = metaSite({
+  titre: "Contact",
+  description:
+    "Université, professionnel, entreprise ou partenaire : écrivez à la Fondation M, elle vous répond sous 48 à 72 h.",
+  chemin: "/contact",
+});
 
-// Maquettes de référence : design/screens/site__SiteContactMobile.jpg (mobile) et design/screens/site__SiteContact.jpg
+// Maquettes de référence : design/screens/site__SiteContactMobile.jpg (mobile, même structure responsive) et design/screens/site__SiteContact.jpg
 export default async function SiteContact() {
   return (
     <>
-      <div className="s-vue-desk">
-        <section
-          className="s-hero"
-          style={{ backgroundImage: "url(/images/photos/stlouis.jpg)", backgroundPosition: "center 40%" }}
-        >
+      <div>
+        <section className="s-hero">
+          <FondHero src="/images/photos/stlouis.jpg" position="center 40%" />
           <SiteEntete />
           <div className="s-hero-body">
             <div className="s-wrap">
@@ -64,7 +69,7 @@ export default async function SiteContact() {
                 <p className="s-p">
                   <b>Adresse</b>
                   <br />
-                  [Adresse de la Fondation], Dakar
+                  Dakar, Sénégal
                 </p>
               </div>
               <form
@@ -102,60 +107,6 @@ export default async function SiteContact() {
                 <p className="s-note">Vos données servent uniquement à vous répondre.</p>
               </form>
             </div>
-          </div>
-        </section>
-        <SitePied />
-      </div>
-      {/* Version mobile : textes courts de la maquette SiteContactMobile */}
-      <div className="s-vue-mob">
-        <section
-          className="s-hero"
-          style={{ backgroundImage: "url(/images/photos/stlouis.jpg)", backgroundPosition: "center 40%" }}
-        >
-          <SiteEntete />
-          <div className="s-hero-body">
-            <div className="s-wrap">
-              <p className="s-eyebrow">Contact</p>
-              <h1 className="s-h1">Parlons de votre projet.</h1>
-              <p className="s-lead">La Fondation répond sous 48 à 72 h.</p>
-            </div>
-          </div>
-        </section>
-        <section className="s-sec s-white" style={{}}>
-          <div className="s-wrap">
-            <form
-              className="s-card"
-              style={{ gap: "14px", padding: "22px" }}
-              aria-label="Formulaire de contact"
-            >
-              <div className="s-field">
-                <label htmlFor="q-mobile">Vous êtes</label>
-                <select className="s-in" id="q-mobile">
-                  <option>Une université</option>
-                  <option>Un professionnel</option>
-                  <option>Une entreprise</option>
-                  <option>Un partenaire financier</option>
-                  <option>Autre</option>
-                </select>
-              </div>
-              <div className="s-stack" style={{ gap: "14px" }}>
-                <div className="s-field">
-                  <label htmlFor="n-mobile">Nom</label>
-                  <input className="s-in" id="n-mobile" />
-                </div>
-                <div className="s-field">
-                  <label htmlFor="e-mobile">E-mail</label>
-                  <input className="s-in" id="e-mobile" type="email" />
-                </div>
-              </div>
-              <div className="s-field">
-                <label htmlFor="m-mobile">Message</label>
-                <textarea className="s-in" id="m-mobile" />
-              </div>
-              <Link href="/contact/merci" className="s-btn s-btn--a">
-                Envoyer le message
-              </Link>
-            </form>
           </div>
         </section>
         <SitePied />

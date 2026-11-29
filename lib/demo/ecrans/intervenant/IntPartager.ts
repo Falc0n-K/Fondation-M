@@ -30,10 +30,4 @@ export const IntPartager = {
     { presse: undefined, bouton: "Ce trimestre" },
     { presse: undefined, bouton: "Depuis le début" },
   ],
-  spans: [
-    { titre: "7", texte: "rencontres" },
-    { titre: "4,8/5", texte: "note des étudiants" },
-    { titre: "14 h", texte: "données" },
-  ],
-  btns: [{ btn: "LinkedIn" }, { btn: "Facebook" }, { btn: "WhatsApp" }, { btn: "X" }],
 } as const;

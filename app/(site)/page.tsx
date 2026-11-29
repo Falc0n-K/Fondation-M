@@ -2,20 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
+import { FondHero, Photo, TAILLES } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: "Site : accueil" };
+export const metadata: Metadata = metaSite({
+  titre: "Fondation M · Les tisseurs de destin",
+  description:
+    "Des professionnels engagés rencontrent des jeunes du Sénégal pour les aider à choisir leur voie. Parfois, une seule rencontre suffit à tout changer.",
+  chemin: "/",
+  titreAbsolu: true,
+});
 
-// Maquettes de référence : design/screens/site__SiteAccueilMobile.jpg (mobile) et design/screens/site__SiteAccueil.jpg
+// Maquettes de référence : design/screens/site__SiteAccueilMobile.jpg (mobile, même structure responsive) et design/screens/site__SiteAccueil.jpg
 export default async function SiteAccueil() {
   const d = await getEcran("SiteAccueil");
-  const m = await getEcran("SiteAccueilMobile");
   return (
     <>
-      <div className="s-vue-desk">
-        <section
-          className="s-hero"
-          style={{ backgroundImage: "url(/images/photos/mer3.jpg)", backgroundPosition: "center 70%" }}
-        >
+      <div>
+        <section className="s-hero">
+          <FondHero src="/images/photos/mer3.jpg" position="center 70%" />
           <SiteEntete />
           <div className="s-hero-body">
             <div className="s-wrap">
@@ -32,22 +37,6 @@ export default async function SiteAccueil() {
                 <Link href="/universites" className="s-btn s-btn--w">
                   Inscrire mon université
                 </Link>
-              </div>
-            </div>
-          </div>
-          <div className="s-cookie">
-            <div className="s-wrap">
-              <div role="dialog" aria-label="Cookies">
-                <p>
-                  <b>Vos données, votre choix.</b> Nous utilisons uniquement les cookies nécessaires au site
-                  et une mesure d'audience anonyme si vous l'acceptez.
-                </p>
-                <a href="#" className="s-btn s-btn--sm">
-                  Refuser
-                </a>
-                <a href="#" className="s-btn s-btn--i s-btn--sm">
-                  Accepter
-                </a>
               </div>
             </div>
           </div>
@@ -182,8 +171,9 @@ export default async function SiteAccueil() {
         <section className="s-sec " style={{}}>
           <div className="s-wrap">
             <div className="s-split s-split--photo">
-              <img
+              <Photo
                 className="s-img"
+                sizes={TAILLES.colonne}
                 src="/images/photos/mer1.jpg"
                 alt="Un intervenant explique son métier à un groupe d'étudiants, face à la mer"
                 style={{ height: "620px", objectPosition: "center 55%", borderRadius: "24px" }}
@@ -213,8 +203,9 @@ export default async function SiteAccueil() {
         <section className="s-sec s-terra" style={{}}>
           <div className="s-wrap">
             <div className="s-split s-split--photo">
-              <img
+              <Photo
                 className="s-img"
+                sizes={TAILLES.colonne}
                 src="/images/photos/etu_coach.jpg"
                 alt="Portrait d'une étudiante souriante en tenue de cérémonie"
                 style={{ height: "620px", objectPosition: "center 30%", borderRadius: "24px" }}
@@ -228,16 +219,14 @@ export default async function SiteAccueil() {
                 <div className="s-who">
                   <span className="m-av  ">A</span>
                   <span>
-                    <b>[Prénom], 22 ans</b>
+                    <b>Aïssatou, 22 ans</b>
                     <small>Étudiante en master, promotion 2026</small>
                   </span>
                 </div>{" "}
                 <Link href="/recits/article" className="s-btn s-btn--w" style={{ alignSelf: "flex-start" }}>
                   Lire son histoire
                 </Link>{" "}
-                <p className="s-note">
-                  Témoignage d'exemple, à remplacer par un vrai récit recueilli avec accord.
-                </p>
+                
               </div>
             </div>
           </div>
@@ -251,7 +240,7 @@ export default async function SiteAccueil() {
                 <p className="s-p">
                   Derrière chaque chiffre, il y a un visage, une question posée, une porte entrouverte.
                 </p>
-                <p className="s-note">Chiffres d'exemple, à remplacer par les données réelles du pilote.</p>
+                
               </div>
               <div className="s-stats">
                 {d.stats.map((x, i) => (
@@ -267,8 +256,9 @@ export default async function SiteAccueil() {
         <section className="s-sec s-white" style={{}}>
           <div className="s-wrap">
             <div className="s-split s-split--photo">
-              <img
+              <Photo
                 className="s-img"
+                sizes={TAILLES.colonne}
                 src="/images/photos/diaw.jpg"
                 alt="Amadou Diaw, président fondateur du Groupe ISM et de la Fondation M"
                 style={{ height: "620px", objectPosition: "center 30%", borderRadius: "24px" }}
@@ -309,7 +299,7 @@ export default async function SiteAccueil() {
             <div className="s-grid3">
               {d.ways.map((x, i) => (
                 <article key={i} className="s-way">
-                  <img src={x.photo} alt={x.alt} style={x.styleImg} />
+                  <Photo src={x.photo} alt={x.alt} style={x.styleImg} sizes={TAILLES.carte} />
                   <div>
                     <span className="s-cat">{x.cat}</span>
                     <h3 className="s-h3">{x.h3}</h3>
@@ -348,7 +338,7 @@ export default async function SiteAccueil() {
             <div className="s-grid3">
               {d.newss.map((x, i) => (
                 <article key={i} className="s-news">
-                  <img src={x.photo} alt={x.alt} style={x.styleImg} />
+                  <Photo src={x.photo} alt={x.alt} style={x.styleImg} sizes={TAILLES.carte} />
                   <div>
                     <span className="s-cat">{x.cat}</span>
                     <h3 className="s-h3">
@@ -359,7 +349,7 @@ export default async function SiteAccueil() {
                 </article>
               ))}
             </div>
-            <p className="s-note">Titres d'exemple, à remplacer par de vrais contenus.</p>
+            
           </div>
         </section>
         <section className="s-sec " style={{}}>
@@ -388,180 +378,6 @@ export default async function SiteAccueil() {
                 </Link>
                 <Link href="/soutenir" className="s-btn s-btn--g">
                   Soutenir
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-        <SitePied />
-      </div>
-      {/* Version mobile : textes courts de la maquette SiteAccueilMobile */}
-      <div className="s-vue-mob">
-        <section
-          className="s-hero"
-          style={{ backgroundImage: "url(/images/photos/mer3.jpg)", backgroundPosition: "center 70%" }}
-        >
-          <SiteEntete />
-          <div className="s-hero-body">
-            <div className="s-wrap">
-              <p className="s-eyebrow">Les tisseurs de destin</p>
-              <h1 className="s-h1">Aucun destin ne se tisse seul.</h1>
-              <p className="s-lead">
-                Nous relions des jeunes qui cherchent leur voie à des professionnels prêts à partager leur
-                parcours.
-              </p>
-              <div className="s-btns">
-                <Link href="/devenir-tisseur" className="s-btn s-btn--a">
-                  Devenir tisseur de destin
-                </Link>
-                <Link href="/universites" className="s-btn s-btn--w">
-                  Inscrire mon université
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className="s-sec s-white" style={{}}>
-          <div className="s-wrap">
-            {m.eyebrows.map((x, i) => (
-              <p key={i} className={x.classe}>
-                {x.eyebrow}
-              </p>
-            ))}
-            <Link className="s-more" href="/la-fondation">
-              Découvrir la Fondation
-            </Link>
-          </div>
-        </section>
-        <section className="s-sec " style={{}}>
-          <div className="s-wrap">
-            <img
-              className="s-img"
-              src="/images/photos/mer1.jpg"
-              alt="Un intervenant explique son métier à des étudiants"
-              style={{ height: "220px", objectPosition: "center 55%", borderRadius: "18px" }}
-            />
-            <p className="s-eyebrow">Le programme</p>
-            <h2 className="s-h2">Les tisseurs de destin</h2>
-            <div>
-              {m.threads.map((x, i) => (
-                <div key={i} className="s-thread">
-                  <b>{x.titre}</b>
-                  <div>
-                    <h3>{x.titre2}</h3>
-                    <p>{x.texte}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section className="s-sec s-terra" style={{}}>
-          <div className="s-wrap">
-            <img
-              className="s-img"
-              src="/images/photos/etu_coach.jpg"
-              alt="Portrait d'une étudiante souriante"
-              style={{ height: "300px", objectPosition: "center 30%", borderRadius: "18px" }}
-            />
-            <blockquote className="s-quote">
-              « Une heure avec une cheffe d'entreprise m'a donné le courage de choisir ma propre voie. »
-            </blockquote>
-            <div className="s-who">
-              <span className="m-av  ">A</span>
-              <span>
-                <b>[Prénom], 22 ans</b>
-                <small>Étudiante en master</small>
-              </span>
-            </div>
-            <Link href="/recits/article" className="s-btn s-btn--w">
-              Lire son histoire
-            </Link>
-          </div>
-        </section>
-        <section className="s-sec s-dark" style={{}}>
-          <div className="s-wrap">
-            <p className="s-eyebrow">Pilote 2026</p>
-            <h2 className="s-h2">Fil après fil, les premiers résultats</h2>
-            <div className="s-stats">
-              {m.stats.map((x, i) => (
-                <div key={i} className="s-stat">
-                  <b>{x.titre}</b>
-                  <span>{x.texte}</span>
-                </div>
-              ))}
-            </div>
-            <p className="s-note">Chiffres d'exemple.</p>
-          </div>
-        </section>
-        <section className="s-sec s-white" style={{}}>
-          <div className="s-wrap">
-            <img
-              className="s-img"
-              src="/images/photos/diaw.jpg"
-              alt="Amadou Diaw, président fondateur du Groupe ISM et de la Fondation M"
-              style={{ height: "330px", objectPosition: "center 25%", borderRadius: "18px" }}
-            />
-            <p className="s-eyebrow">Le fondateur</p>
-            <blockquote className="s-quote" style={{ fontSize: "20px", lineHeight: "28px" }}>
-              « Éduquer, ce n'est pas seulement transmettre un savoir. C'est aider chaque jeune à trouver la
-              place qui lui revient, et lui montrer qu'il n'est pas seul pour y arriver. »
-            </blockquote>
-            <div>
-              <p className="s-name">Amadou Diaw</p>
-              <p className="s-role" style={{ fontSize: "14px" }}>
-                Président fondateur du Groupe ISM et de la Fondation M
-              </p>
-            </div>
-          </div>
-        </section>
-        <section className="s-sec " style={{}}>
-          <div className="s-wrap">
-            <p className="s-eyebrow">Agir avec nous</p>
-            <h2 className="s-h2">Il y a une place pour vous</h2>
-            <div className="s-grid3">
-              {m.cards.map((x, i) => (
-                <article key={i} className="s-card">
-                  <span className="s-cat">{x.cat}</span>
-                  <h3 className="s-h3">{x.h3}</h3>
-                  <Link href={x.lien ?? "#"} className="s-more">
-                    {x.more}
-                  </Link>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section className="s-sec s-white" style={{}}>
-          <div className="s-wrap">
-            <p className="s-eyebrow">Récits</p>
-            <article className="s-news">
-              <img
-                src="/images/photos/mer2.jpg"
-                alt="Un intervenant face à des étudiants"
-                style={{ objectPosition: "center 60%" }}
-              />
-              <div>
-                <span className="s-cat">Récit</span>
-                <h3 className="s-h3">
-                  <Link href="/recits/article">Au bord de la mer, une classe pas comme les autres</Link>
-                </h3>
-                <span className="s-date">12 novembre 2026</span>
-              </div>
-            </article>
-            <Link className="s-more" href="/recits">
-              Tous les récits
-            </Link>
-            <div className="s-band">
-              <div className="s-stack" style={{ gap: "12px" }}>
-                <h2 className="s-h2" style={{ fontSize: "38px", lineHeight: "42px" }}>
-                  Le prochain destin commence peut-être avec vous
-                </h2>
-                <p className="s-lead">Rejoignez celles et ceux qui tissent l'avenir des jeunes.</p>
-              </div>
-              <div className="s-btns">
-                <Link href="/contact" className="s-btn s-btn--a">
-                  Rejoindre le programme
                 </Link>
               </div>
             </div>

@@ -21,7 +21,7 @@ En cas de conflit entre le PRD et les maquettes, les maquettes sont plus récent
 | Fondation (admin, coordination) | Équipe Fondation | `fondation__` |
 | Université | Référent·e université | `universite__` |
 | Intervenant (« tisseur ») | Baïla Diallo, juriste en droit social | `intervenant__` |
-| École | Mme Lemare, référente orientation, Lycée [exemple], Dakar | `ecole__` |
+| École | Mme Lemare, référente orientation, Lycée Les Manguiers, Dakar | `ecole__` |
 | Étudiant (mobile, sans compte) | Élève ou étudiant qui scanne un QR code | `etudiant__` |
 | Inscription et onboarding | Tous | `onboarding__` |
 | Bailleurs (bêta) | Financeur | `beta__` |
@@ -54,18 +54,20 @@ Les photos de `design/assets/` appartiennent à Falcon (Falcon Creative) et port
 
 Décidé le 23 novembre 2026 : **Next.js (App Router, TypeScript) + Tailwind CSS 4, déployé sur Vercel**. Supabase est pressenti pour la base, l'authentification et le stockage, mais **en attente de validation** : ne rien installer côté base sans accord.
 
-Organisation du code :
-- `app/astre.css` : styles repris tels quels des maquettes (classes `m-*` pour les espaces connectés, `a-*` pour connexion et inscription, `ea-*` pour l'accueil école). Réutiliser ces classes pour rester fidèle aux maquettes ; ajouter les styles d'un nouvel écran en les reprenant de son fichier `.dc.html`.
-- `app/globals.css` : tokens Astre exposés à Tailwind (`bg-terracotta`, `text-indigo-nuit`, `font-display`…).
-- `lib/data.ts` : seul point d'accès aux données. Il lit `lib/demo/donnees.ts` (personas, intervenants) et `lib/demo/ecrans/<espace>/<Ecran>.ts` (listes de chaque écran, via `getEcran("Ecran")`). Avec Supabase, seules ces fonctions changeront.
-- `lib/navigation.ts` : menus des six espaces connectés.
-- `components/` : `AppShell` et `EspaceLayout` (coque des espaces), `Sidebar`, `Icon`, `EcranAVenir` (Aide, Paramètres), `site.tsx` (en-tête et pied du site, desktop et mobile), `vivant.tsx` (petites interactions des maquettes : onglets, filtres, notes, dépôt de photo, bannière cookies).
-- Routes : les 102 écrans sont développés. Espaces connectés sous `app/(espaces)/` (`/fondation`, `/universite`, `/intervenant`, `/ecole`, `/bailleur`, `/entreprise`), étudiant mobile sous `/etudiant`, inscription et activation sous `/inscription`, `/activer`, `/invitation`, site vitrine sous `app/(site)/`. Chaque page indique sa capture de référence en commentaire.
-- Site vitrine : les pages qui ont une maquette mobile affichent sa version courte sous 600 px (classes `s-vue-desk` et `s-vue-mob`).
+Organisation du code (mise à jour du 29 novembre 2026) :
+- **Données** : `lib/demo/monde.ts` est la source unique des données fictives (établissements, référents, équipe, tisseurs, demandes, sessions, avis, alertes, notifications, messages, élèves, bailleurs, rapports, modèles de messages). Jour de la démo : jeudi 26 novembre 2026 (`lib/dates.ts`, `MAINTENANT`).
+- **Calculs** : `lib/moteur.ts` contient toutes les règles et tous les calculs (compteurs, taux, indicateurs, candidats pour une demande, fils de messages, preuve du rôle). Aucun chiffre ne doit être saisi à la main dans un écran s'il peut être calculé.
+- **Décisions** : `lib/demo/actions.ts` est le réducteur de toutes les actions (prendre en charge, proposer, décliner, valider, inviter, émarger...). `lib/demo/etat.tsx` garde l'état dans le navigateur (sauvegarde locale) et fournit `useMonde()`, `useDecider()` (décision + message de succès annulable 5 s) et `useDispatch()`. Supabase remplacera ces deux fichiers avec la même forme d'actions.
+- **Accès serveur** : `lib/data.ts` expose le monde initial aux pages serveur ; `getEcran()` ne sert plus qu'à des textes de maquette (site public, FAQ, listes d'options).
+- **Statuts et rôles** : `lib/statuts.ts` (8 statuts de demande, propriétaire, délai, couleur, action ; composant `StatutDemande`), `lib/roles.ts` (rôles Fondation validés et matrice de droits), `lib/navigation.ts` (menus, onglets, compteurs calculés), `lib/flags.ts` (bêta masquée en production).
+- **Composants** : `components/demo.tsx` (visages, `Dialogue` qui garde le focus, `DecisionMotivee`, `BoutonGarde`, `ContactFondation`, `DerriereCeChiffre`), `components/etats.tsx` (états vides, erreurs, squelettes), `components/app-shell.tsx`, `sidebar.tsx` (rail d'icônes sur tablette) et `barre-bas.tsx` (barre du bas sous 768 px), puis un dossier par espace (`components/fondation`, `universite`, `ecole`, `intervenant`, `etudiant`, `beta`, `inscription`).
+- **Styles** : `app/astre.css` (maquettes, ne pas modifier), `app/astre-plus.css` (compléments des lots A à D) et `app/styles/*.css` par chantier, importés dans `app/globals.css` (`qualite.css` en dernier).
+- **Routes** : espaces connectés sous `app/(espaces)/`, routes par identifiant (`/fondation/demandes/[id]`, `/fondation/intervenants/[id]`, `/fondation/etablissements/[id]`, `/universite/demandes/[id]`, `/ecole/sessions/[id]`), étudiant mobile sous `/etudiant`, inscription et activation sous `/inscription`, `/activer`, `/invitation`, documents imprimables sous `/documents`, site vitrine sous `app/(site)/` (une seule structure responsive, un seul h1 par page). Chaque page indique sa capture de référence en commentaire.
+- **Conformité** : projets de documents dans `docs/conformite/` (à valider par un juriste ou la CDP), contenu des pages imprimables dans `lib/documents.ts`.
 
-Rôles à prévoir : `fondation_admin`, `fondation_coordination`, `fondation_intervenants`, `fondation_impact`, `universite`, `ecole`, `intervenant`, `bailleur` (bêta), `entreprise` (bêta). L'étudiant n'a pas de compte (accès par lien ou QR code de session).
+Rôles : `fondation_admin` (Direction et administration), `fondation_coordination` (Coordination des sessions), `fondation_intervenants` (Réseau des tisseurs), `fondation_impact` (Impact et partenariats), validés le 27 novembre 2026 avec leur matrice de droits (`lib/roles.ts`) ; puis `universite`, `ecole`, `intervenant`, `bailleur` (bêta, sur invitation uniquement), `entreprise` (bêta). L'étudiant n'a pas de compte (accès par lien ou QR code de session).
 
-Commandes : `npm install`, `npm run dev`, `npm run build`, `npm run typecheck`, `npm run lint`.
+Commandes : `npm install`, `npm run dev`, `npm run build`, `npm run typecheck`, `npm run lint`, `npm run check:contenu` (textes provisoires, « exemple », tirets longs), `npm run check:contraste` (ratios WCAG AA), `npm test` (cohérence des données de démo), `npm run test:parcours` (parcours Playwright, après `npm run build`). Tout doit être vert avant de pousser ; la CI lance les mêmes contrôles.
 
 ## Plan de développement (résumé de docs/roadmap.md)
 
@@ -92,6 +94,9 @@ Commencer chaque lot par le modèle de données et les règles d'accès, puis le
    - Conservation : identité des mineurs jusqu'à la fin de l'année scolaire + 1 an ; émargements nominatifs des mineurs 1 an, puis anonymisés ; étudiants majeurs 3 ans.
    - Protection : charte de l'intervenant (aucun échange de coordonnées, aucun contact hors session), un adulte de l'école présent à chaque session, visios par le lien de l'école. Pas d'extrait de casier judiciaire demandé : les intervenants sont des professionnels qualifiés, validés par la Fondation.
    - À faire valider par un juriste ou la CDP (Commission de protection des données personnelles) : déclaration du traitement (loi 2008-12), convention Fondation et école sur la responsabilité des données, lieu d'hébergement et transferts hors du Sénégal.
+
+4. Tranché le 27 novembre : bailleurs sur invitation uniquement, pas d'inscription libre.
+5. Tranché le 27 novembre : preuve du rôle du référent université : adresse e-mail au domaine de l'université, lettre de désignation signée par le recteur, le doyen ou le chef de service (PDF), appel de vérification de la Fondation au standard avant de cocher « rôle du référent vérifié ». Une adresse hors domaine ne bloque pas l'inscription mais la signale pour une vérification renforcée.
 
 ## Conventions de travail
 

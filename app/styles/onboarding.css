@@ -1,0 +1,61 @@
+/* Inscription, activation et invitation : erreurs, signalements, cibles tactiles et petits écrans.
+   Complète les classes « a-* » d'astre.css sans les modifier. */
+
+.a-err{color:#a93409;font-size:13px;font-weight:600}
+.a-f small.a-err{color:#a93409;font-size:13px}
+.a-err--resume{margin:0}
+.a-in[aria-invalid="true"]{border-color:#a93409;box-shadow:0 0 0 1px #a93409}
+.a-in[readonly]{background:#f8f4ec;color:var(--ink2)}
+.a-check{min-height:44px;align-items:center;cursor:pointer}
+.a-check input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.a-chips label{min-height:44px}
+.a-chips label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.a-top a{display:inline-flex;align-items:center;min-height:44px}
+.a-btn[disabled],.a-btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.a-choice:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.a-choice[aria-disabled="true"]{opacity:.7;cursor:not-allowed}
+
+/* Signalement « vérification renforcée » et aide au dépôt */
+.a-signal{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#fbe9e1;color:var(--ink);font-size:14px;line-height:20px}
+.a-signal b{display:block}
+.a-depot input[type="file"]{position:absolute;width:1px;height:1px;opacity:0}
+.a-depot label.a-btn{height:44px;cursor:pointer;position:relative}
+.a-depot:has(input:focus-visible) label.a-btn{outline:3px solid var(--ink);outline-offset:2px}
+.a-file{flex-wrap:wrap}
+.a-file b{min-width:0;overflow-wrap:anywhere}
+.a-file button{min-height:44px}
+
+/* Fiche Fondation : preuve du rôle */
+.m-preuve{display:flex;flex-direction:column;gap:10px}
+.m-preuve dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:14px}
+.m-preuve dt{color:var(--ink2)}
+.m-preuve dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.m-signal{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;background:#fbe9e1;border:1px solid #e9b9a3;font-size:14px}
+.m-signal b{color:#a93409}
+
+/* Formulaires des espaces : boutons de jours et préférences */
+.m-pills button{min-height:44px}
+.m-switch{min-height:44px}
+
+/* Écrans du jour J et formulaires des espaces : une colonne sur petit écran */
+@media (max-width:900px){
+  .l-wrap,.em-wrap,.f-wrap{grid-template-columns:minmax(0,1fr)}
+  .l-phone{width:100%;max-width:390px}
+  .em-qr svg{max-width:100%;height:auto}
+}
+.l-link{flex-wrap:wrap}
+
+.a>*{min-width:0}
+@media (max-width:600px){
+  .a-photo{padding:24px 16px;min-height:260px}
+  .a-main{padding:24px 16px;gap:20px}
+  .a-row{grid-template-columns:1fr}
+  .a-actions{flex-wrap:wrap}
+  .a-actions .a-btn--a,.a-actions .a-btn--i{flex:1 1 100%}
+  .a-depot{flex-wrap:wrap}
+  .a-head h1{font-size:26px;line-height:32px}
+  .a-top{flex-wrap:wrap;gap:4px 12px}
+  .a-todo a{grid-template-columns:44px 1fr}
+  .a-todo em{grid-column:2}
+  .a-say h2{font-size:26px;line-height:32px}
+}

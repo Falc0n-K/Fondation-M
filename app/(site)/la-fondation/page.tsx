@@ -2,20 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
+import { FondHero, Photo, TAILLES } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: "Site : la Fondation" };
+export const metadata: Metadata = metaSite({
+  titre: "La Fondation",
+  description:
+    "Créée à l'initiative d'Amadou Diaw, la Fondation M relie les jeunes à celles et ceux qui ont déjà fait le chemin, avec le programme Les tisseurs de destin.",
+  chemin: "/la-fondation",
+});
 
-// Maquettes de référence : design/screens/site__SiteFondationMobile.jpg (mobile) et design/screens/site__SiteFondation.jpg
+// Maquettes de référence : design/screens/site__SiteFondationMobile.jpg (mobile, même structure responsive) et design/screens/site__SiteFondation.jpg
 export default async function SiteFondation() {
   const d = await getEcran("SiteFondation");
-  const m = await getEcran("SiteFondationMobile");
   return (
     <>
-      <div className="s-vue-desk">
-        <section
-          className="s-hero"
-          style={{ backgroundImage: "url(/images/photos/foule2.jpg)", backgroundPosition: "center 45%" }}
-        >
+      <div>
+        <section className="s-hero">
+          <FondHero src="/images/photos/foule2.jpg" position="center 45%" />
           <SiteEntete />
           <div className="s-hero-body">
             <div className="s-wrap">
@@ -31,8 +35,9 @@ export default async function SiteFondation() {
         <section className="s-sec s-white" style={{}}>
           <div className="s-wrap">
             <div className="s-split s-split--photo">
-              <img
+              <Photo
                 className="s-img"
+                sizes={TAILLES.colonne}
                 src="/images/photos/diaw.jpg"
                 alt="Amadou Diaw, président fondateur du Groupe ISM et de la Fondation M"
                 style={{ height: "640px", objectPosition: "center 30%", borderRadius: "24px" }}
@@ -113,8 +118,9 @@ export default async function SiteFondation() {
                   ))}
                 </div>
               </div>
-              <img
+              <Photo
                 className="s-img"
+                sizes={TAILLES.colonne}
                 src="/images/photos/mer3.jpg"
                 alt="Un intervenant face à des étudiants assis au bord de la mer"
                 style={{ height: "620px", objectPosition: "center 60%", borderRadius: "24px" }}
@@ -125,8 +131,9 @@ export default async function SiteFondation() {
         <section className="s-sec s-white" style={{}}>
           <div className="s-wrap">
             <div className="s-split s-split--photo">
-              <img
+              <Photo
                 className="s-img"
+                sizes={TAILLES.colonne}
                 src="/images/photos/enfants.jpg"
                 alt="Des enfants dans une rue de Saint-Louis"
                 style={{ height: "560px", objectPosition: "center", borderRadius: "24px" }}
@@ -198,7 +205,7 @@ export default async function SiteFondation() {
                     </span>
                     <input type="file" accept="image/*" style={{ display: "none" }} />
                   </label>
-                  <b>[Nom]</b>
+                  <b>{x.nom}</b>
                   <span className="s-p" style={{ fontSize: "15px" }}>
                     {x.p}
                   </span>
@@ -227,103 +234,6 @@ export default async function SiteFondation() {
                 </Link>
               </div>
             </div>
-          </div>
-        </section>
-        <SitePied />
-      </div>
-      {/* Version mobile : textes courts de la maquette SiteFondationMobile */}
-      <div className="s-vue-mob">
-        <section
-          className="s-hero"
-          style={{ backgroundImage: "url(/images/photos/foule2.jpg)", backgroundPosition: "center 45%" }}
-        >
-          <SiteEntete />
-          <div className="s-hero-body">
-            <div className="s-wrap">
-              <p className="s-eyebrow">La Fondation M</p>
-              <h1 className="s-h1">Nous tissons des destins, fil après fil.</h1>
-              <p className="s-lead">Accompagner chaque jeune vers une voie qui lui ressemble.</p>
-            </div>
-          </div>
-        </section>
-        <section className="s-sec s-white" style={{}}>
-          <div className="s-wrap">
-            <img
-              className="s-img"
-              src="/images/photos/diaw.jpg"
-              alt="Amadou Diaw"
-              style={{ height: "340px", objectPosition: "center 25%", borderRadius: "18px" }}
-            />
-            <p className="s-eyebrow">Notre histoire</p>
-            <h2 className="s-h2">Une fondation née de l'éducation</h2>
-            <p className="s-p">
-              Créée à l'initiative d'Amadou Diaw, président fondateur du Groupe ISM, la Fondation prolonge un
-              engagement de toujours envers la jeunesse.
-            </p>
-          </div>
-        </section>
-        <section className="s-sec " style={{}}>
-          <div className="s-wrap">
-            <p className="s-eyebrow">Ce qui nous guide</p>
-            <h2 className="s-h2">Quatre engagements</h2>
-            <div className="s-grid4">
-              {m.cards.map((x, i) => (
-                <article
-                  key={i}
-                  className="s-card"
-                  style={{ flexDirection: "row", alignItems: "center", gap: "14px" }}
-                >
-                  <svg width="26" height="26" viewBox="0 0 22 22" aria-hidden="true">
-                    <g stroke={x.stroke} strokeWidth="2.4" strokeLinecap="round">
-                      <path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4" />
-                    </g>
-                  </svg>
-                  <div>
-                    <h3 className="s-h3" style={{ fontSize: "18px" }}>
-                      {x.h3}
-                    </h3>
-                    <p className="s-p" style={{ fontSize: "14px", lineHeight: "20px" }}>
-                      {x.p}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section className="s-sec s-terra" style={{}}>
-          <div className="s-wrap">
-            <p className="s-eyebrow">Le programme</p>
-            <h2 className="s-h2">Les tisseurs de destin</h2>
-            <div>
-              {m.threads.map((x, i) => (
-                <div key={i} className="s-thread">
-                  <b>{x.titre}</b>
-                  <div>
-                    <h3>{x.titre2}</h3>
-                    <p>{x.texte}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section className="s-sec s-dark" style={{}}>
-          <div className="s-wrap">
-            <img
-              className="s-img"
-              src="/images/photos/enfants.jpg"
-              alt="Des enfants dans une rue de Saint-Louis"
-              style={{ height: "240px", objectPosition: "center", borderRadius: "18px" }}
-            />
-            <h2 className="s-h2">De l'amphithéâtre à la cour d'école</h2>
-            <p className="s-p">
-              2026 : pilote dans les universités. Ensuite, collèges et écoles primaires, avec un
-              accompagnement adapté à chaque âge.
-            </p>
-            <Link href="/contact" className="s-btn s-btn--w">
-              Rejoindre le tissage
-            </Link>
           </div>
         </section>
         <SitePied />

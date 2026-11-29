@@ -52,6 +52,89 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
 | 6. Impact et suivi | Tableau d'impact, historique par élève, partage d'impact sur les réseaux, accueil humain (spotlight, fil d'activité) | Lot 4 | Premiers chiffres du pilote | [ ] |
 | 7. Bêta | Espace bailleur, rapports, espace entreprise, assistant | Lot 6 | Ouverture aux bailleurs et entreprises | [ ] |
 
+## Audit du 26 novembre 2026 et lots A à D
+
+Audit de la production v0.1.0 (doc « Audit plateforme Fondation M v0.1.0 » sur claude.ai). Décisions de Falcon le 26 novembre :
+
+- [x] **5 espaces conservés, un par persona du MVP**, chacun avec son interface et son parcours (journey map) : Fondation, Université, École (collèges et lycées), Intervenant, Étudiant. Bailleurs et entreprises restent en bêta, masqués en production.
+- [x] **Menu Fondation en 7 entrées** : Accueil, Demandes (avec les alertes), Agenda, Réseau (intervenants, établissements, validations), Impact (indicateurs, évaluations, rapports), Partenaires (bêta), Réglages (équipe, administration, paramètres, journal).
+- [x] **Lycées et collèges dans le pilote** avec les universités (décision déjà prise le 23 novembre, confirmée).
+- [x] **Pas encore de Supabase** : données fictives cohérentes partout, issues d'un seul jeu de données (`lib/demo/monde.ts`), compteurs calculés.
+- [x] **Aspect humain renforcé** au-delà du ton : visages plutôt qu'initiales, un contact nommé à la Fondation dans chaque espace, la parole des jeunes à côté des chiffres, remerciements après chaque session.
+
+### Rôles de l'équipe Fondation (validés le 27 novembre)
+
+| Rôle (code) | Nom proposé | Ce que le rôle fait | Entrées du menu |
+| --- | --- | --- | --- |
+| `fondation_admin` | Direction et administration | Équipe, rôles, paramètres, validation des établissements, vue complète | Les 7 |
+| `fondation_coordination` | Coordination des sessions | Demandes, agenda, alertes, proposition et réaffectation des tisseurs | Accueil, Demandes, Agenda, Réseau (lecture) |
+| `fondation_intervenants` | Réseau des tisseurs | Candidatures, validation et suivi des intervenants, modération des avis | Accueil, Réseau, Agenda (lecture), Impact (évaluations) |
+| `fondation_impact` | Impact et partenariats | Indicateurs, évaluations, rapports, relation bailleurs | Accueil, Impact, Partenaires |
+
+### Lots
+
+| Lot | Contenu | Statut |
+| --- | --- | --- |
+| A. Nettoyer | Textes provisoires retirés, jeu de données fictif unique et cohérent, entrées non prêtes masquées, bêta masquée, SEO (titres, robots, sitemap, noindex), avis étudiant sans note présélectionnée | Fait (27 nov.) |
+| B. Simplifier | Menu Fondation en 7 entrées et filtré par rôle, statuts de demande unifiés, demande université en 2 étapes, aspect humain dans chaque espace | Fait (27 nov.) |
+| C. Rendre réel (sans base) | Routes par identifiant, filtres et recherche actifs, décisions avec motif, confirmation, message de succès et historique, validation bloquée tant que les vérifications manquent, mot de passe oublié | Fait (27 nov.), listes secondaires à finir |
+| D. Mobile | Barre de navigation en bas sous 768 px, barre d'action fixe sur les pages de décision | Fait (27 nov.) |
+
+#### Lot A, ce qui est fait
+
+- [x] Compilation vérifiée (typecheck, lint, build) avant toute fonctionnalité
+- [x] `npm run check:contenu` : échoue si « [ ... ] », « à remplacer », « exemple », « Exemples de valeurs » ou un tiret long reviennent dans `app/`, `lib/`, `components/`. Lancé dans la CI.
+- [x] `lib/demo/monde.ts`, source unique : 7 établissements (UGB, UCAD, UASZ, UADB, UIDT, Lycée Les Manguiers, Collège Les Filaos), référents, équipe (Awa Diop, Samirath Ndiaye, Pape Lo, Marième Touré), 7 tisseurs et 2 candidatures, demandes avec historique daté, sessions, émargements, avis, alertes, notifications, journal
+- [x] `lib/moteur.ts` : tous les compteurs, taux et totaux calculés ; `lib/data.ts` les expose côté serveur, `lib/demo/etat.tsx` côté navigateur
+- [x] Test de cohérence (`npm test`) : demande 0142 identique partout, 371 émargés à l'UGB, 744 avis et 42 sessions ce trimestre, compteurs égaux aux listes
+- [x] Écrans passés par le moteur : accueils Fondation, Université, École, Intervenant ; file, détail et proposition des demandes ; alertes ; notifications (4 espaces) ; réseau (tisseurs, établissements, validations) ; impact ; évaluations ; agenda ; équipe et rôles ; journal
+- [x] Entrées masquées : Aide, Paramètres (sans écran), assistant et cloche là où l'écran n'existe pas ; écran « Cet écran arrive bientôt » supprimé
+- [x] Mot de passe oublié (`/mot-de-passe-oublie`), un bouton de démo par persona sur la connexion
+- [x] Avis étudiant sans note présélectionnée
+- [x] Site : un seul h1 par page (structure responsive unique), liens « # » remplacés (partage, agenda, cookies, sommaire), bandeau « Version de démonstration »
+- [x] Écrans basculés sur le moteur (28 novembre) : inscription université, activation école, invitations, université (lien, émargement, présence, proposer un profil), tisseur (profil, proposer une intervention, accueil mobile), Fondation (créer une session, administration, paramètres, partenaires, assistants), bêta bailleurs et entreprises. `getEcran` ne sert plus qu'à des textes (site public, FAQ, listes d'options), sauf deux exceptions notées ci-dessous.
+- [x] Bêta : les rapports du bailleur ne montrent que les rapports publiés (avec page imprimable par rapport) ; les collaborateurs de l'entreprise viennent de l'état de démo (29 novembre).
+
+#### Lot B, ce qui est fait
+
+- [x] Menu Fondation en 7 entrées (Accueil, Demandes, Agenda, Réseau, Impact, Partenaires bêta, Réglages), onglets regroupés, entrée allumée sur tous ses onglets, anciennes routes valides (redirections)
+- [x] Rôles Fondation et menus filtrés ; sélecteur de rôle sous le nom, mémorisé ; écran Équipe et rôles avec la matrice de droits ; bandeau « lecture seule » selon le rôle
+- [x] Statuts unifiés (`lib/statuts.ts` : propriétaire, délai, couleur, action), composant `StatutDemande`, filtres de la file et timeline du détail
+- [x] Demande en 2 étapes (le besoin ; le tisseur et l'envoi), « Laisser la Fondation choisir » par défaut, accord de relais et envoi sur la même page. Même moteur pour l'école.
+- [x] Université : un seul QR code par session (émargement puis avis à la clôture), QR d'avis de secours
+- [x] Proposer un tisseur : thème d'abord, puis distance ; carte en vue secondaire
+- [x] Visages partout (photos des tisseurs, avatars chaleureux pour l'équipe et les établissements), contact nommé « Awa Diop » avec « Écrire à Awa » dans les espaces Université, École et Intervenant
+- [x] « Derrière ce chiffre » à côté des indicateurs (accueils, impact)
+- [x] Gratitude : « Ce que les jeunes retiennent de vous » et merci signé pour le tisseur ; l'établissement voit le visage du tisseur et lui laisse un mot relayé par la Fondation
+- [x] Étapes fêtées (première session, 100 jeunes, un an), confirmations rassurantes, refus motivés avec une suite proposée
+- [x] Accueil Université sur le même moteur que l'accueil École (spotlight, fil d'activité avec visages, prochaines rencontres)
+
+#### Lot C, ce qui est fait
+
+- [x] État de démonstration navigateur (`lib/demo/etat.tsx` : contexte, réducteur `lib/demo/actions.ts`, sauvegarde locale, synchronisation entre onglets), initialisé depuis `monde.ts` ; « Réinitialiser la démo » dans Réglages (onglet Équipe et rôles)
+- [x] Routes par identifiant : `/fondation/demandes/[id]`, `/fondation/intervenants/[id]`, `/fondation/etablissements/[id]`, `/universite/demandes/[id]`, `/ecole/sessions/[id]` ; `/detail`, `/fiche`, anciennes étapes et validations redirigent
+- [x] Filtres, onglets et recherche dans l'URL, pagination exacte : demandes, alertes, tisseurs, établissements, mes demandes, élèves, agenda (semaine)
+- [x] Décisions : fenêtre nommée, motif obligatoire (décliner, refuser, annuler, suspendre), récapitulatif du message et du destinataire, message de succès avec « Annuler » 5 s, ligne d'historique et de journal, compteurs mis à jour
+- [x] Garde-fous de validation (établissement et tisseur) avec info-bulle de ce qui manque
+- [x] Chaque personne reste dans son espace (« Voir le suivi », « Voir le profil » ouvrent des fiches Fondation)
+- [x] Parcours rejoués en démo et testés (`tests/parcours`) : onboarding d'un établissement (inviter, activer, valider), validation ou refus d'un tisseur, rendez-vous de bout en bout avec alerte et réaffectation, impact, rapport publié côté bailleur, demande université en 2 étapes, QR unique, import CSV avec autorisation parentale, demande et annulation de l'école, réponse du tisseur, avis étudiant
+- [x] Listes secondaires sur le moteur : catalogue des tisseurs côté université (domaine, recherche, tri dans l'URL, « Demander ce tisseur »), évaluations université (même moteur que la Fondation), sessions du tisseur (à venir, passées, gratitude), supports déposés par session, chiffres bailleur et programme santé calculés, totaux entreprise calculés depuis la liste
+- [x] Candidature de tisseur : les étapes d'inscription gardent un brouillon, bloquent la suite tant qu'un champ obligatoire ou la charte manque, et la dernière étape crée la candidature (vérifications « charte » faite, « métier » et « entretien » à faire) visible dans les validations de la Fondation
+- [x] Agenda façon calendrier classique : vues jour, semaine (grille horaire) et mois, mini-calendrier, filtre par établissement, carte détaillée qui s'ouvre au clic (statut, lieu, référent, tisseur, public ou effectif, bilan, supports, alerte, lien vers la demande ou réaffectation)
+
+#### Lot D et qualité, ce qui est fait
+
+- [x] Sous 768 px : menu latéral masqué, barre de navigation en bas (4 entrées par espace et tiroir « Plus », avec le sélecteur de rôle), raccourci Ctrl K masqué
+- [x] Barre d'action fixe en bas sur les pages de décision : proposition du tisseur (Accepter, Proposer une autre date, Décliner), confirmation de créneau, clôture de l'émargement, envoi de demande, validations, import d'élèves
+- [x] Cibles tactiles de 44 px et aucun débordement horizontal à 375 px, vérifiés sur les 107 routes ; tableaux en cartes sous 768 px
+- [x] Accessibilité : 77 champs reliés à leur label (plus aucun champ sans nom sur l'ensemble des routes), un seul h1 par page, focus visible, fenêtres qui gardent puis rendent le focus (Échap pour fermer), icônes seules nommées, lien d'évitement « Aller au contenu »
+- [x] Un seul bouton principal par écran (vérifié automatiquement sur les espaces connectés)
+- [x] Images : `next/image` pour les visages et le spotlight ; og:image générée pour le site (carte sans photo, pour ne jamais recadrer la signature Falcon)
+- [x] Photos du site vitrine servies par `next/image` (composant `Photo`), cadrages et signature Falcon contrôlés en 1440, 390 et 375 px ; une seule image préchargée par page
+- [x] Contraste : `npm run check:contraste` (113 paires des espaces connectés, dans la CI) et `scripts/contraste-site.mjs` (34 paires du site) ; toutes au niveau AA. Limite : les couleurs propres aux media queries et le texte posé sur photo ne sont pas mesurés.
+
+Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabase n'est pas validé : l'état vit dans le navigateur (données fictives), avec la même interface de données que celle qui servira à Supabase.
+
 ## Avancement du front (23 novembre 2026)
 
 - [x] Projet Next.js qui compile (typecheck et build sans erreur)
@@ -60,7 +143,7 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
 - [x] 102 écrans portés, comparés à leurs captures à 1440 px (390 px pour le mobile)
 - [x] Données de démo par écran dans `lib/demo/ecrans/`, lues via `getEcran()` de `lib/data.ts`
 - [ ] Brancher Supabase (comptes, rôles, invitations), en attente de validation
-- [ ] Remplacer les données de démo par écran par des modèles métier partagés (demandes, sessions, élèves, établissements)
+- [x] Données de démo par écran remplacées par des modèles métier partagés (`lib/demo/monde.ts`, `lib/moteur.ts`) ; les données d'écran restantes ne portent que des textes
 
 ## Décisions à prendre
 
@@ -74,12 +157,19 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
   - Conservation : identité des mineurs jusqu'à la fin de l'année scolaire + 1 an ; émargements nominatifs des mineurs 1 an, puis anonymisés ; étudiants majeurs 3 ans.
   - Protection : charte de l'intervenant (aucun échange de coordonnées, aucun contact hors session), un adulte de l'école présent à chaque session, visios par le lien de l'école. Pas d'extrait de casier judiciaire demandé : les intervenants sont des professionnels qualifiés, validés par la Fondation.
   - À faire valider par un juriste ou la CDP (Commission de protection des données personnelles) : déclaration du traitement (loi 2008-12), convention Fondation et école sur la responsabilité des données, lieu d'hébergement et transferts hors du Sénégal.
-- [ ] Noms et droits des 4 rôles de l'équipe Fondation.
-- [ ] Bailleurs sur invitation uniquement ou inscription libre.
-- [ ] Preuve du rôle d'un représentant d'université à l'inscription.
+- [x] Noms et droits des 4 rôles de l'équipe Fondation : validés par Falcon le 27 novembre (Direction et administration, Coordination des sessions, Réseau des tisseurs, Impact et partenariats).
+- [x] Réseaux sociaux : pas de liens vers des comptes de la Fondation sur le site (décision de Falcon du 29 novembre). Les boutons de partage d'impact des tisseurs restent.
+- [x] Bailleurs : sur invitation uniquement (décision du 27 novembre). Pas d'inscription libre.
+- [x] Preuve du rôle d'un représentant d'université (proposition validée par Falcon le 27 novembre) : 1) adresse e-mail institutionnelle au domaine de l'université ; 2) lettre de désignation signée par le recteur, le doyen ou le chef de service, déposée en PDF à l'étape « justificatif » ; 3) appel de vérification de la Fondation au standard de l'université avant de cocher « rôle du référent vérifié ». Une adresse hors domaine ne bloque pas l'inscription mais la signale pour une vérification renforcée.
 - [x] Stack technique : Next.js et Vercel (23 novembre). Supabase en attente de validation.
 
 ## Écarts assumés avec les maquettes
+
+- Lot A (26 et 27 novembre) : la demande 0142 de l'UGB est reçue le 24 novembre (et non le 11) pour que l'échéance de 72 h soit vraisemblable au jour de la démo ; elle est « En recherche » (la Fondation n'a pas encore proposé de tisseur). Les intervenants fictifs des maquettes (Fatou Sow, Mamadou Diallo) deviennent des candidatures ; seuls les 7 tisseurs photographiés sont validés. Le compteur « 38 validés » des maquettes devient le vrai compte (7).
+- Site public : les versions mobiles courtes des maquettes (accueil, la Fondation, devenir tisseur, contact) sont remplacées par la version longue rendue responsive, pour n'avoir qu'un h1 et une seule structure.
+- Lot B : la demande université passe de 4 à 2 étapes (maquettes Demande, UnivDemande1, 3 et 4 fusionnées) ; l'école utilise le même formulaire (classe et effectif, sans noms d'élèves) au lieu de la réservation directe et du choix des élèves (EcoleReserver, EcoleReserver2). L'annulation de l'école se fait dans une fenêtre motivée (EcoleAnnuler). Le QR d'avis projeté (UnivQR) devient le QR unique de la session.
+- 28 novembre : à l'inscription université, le domaine de l'université et la lettre de désignation remplacent la « lettre de mission » des maquettes (décision sur la preuve du rôle). Les indicateurs sans donnée (« Vues », « +6 en 5 minutes ») et quelques éléments de maquette restés figés (signalements, état de la plateforme, co-intervenant) sont retirés. La convention Fondation et école contient trois clauses proposées : gratuité, tacite reconduction annuelle, préavis d'un mois. Falcon les retient le 29 novembre en attendant la relecture du juriste.
+- Pied du site : pas d'icônes de réseaux sociaux (décision du 29 novembre).
 
 - Espace école : les maquettes montrent une réservation directe d'un créneau. L'application applique la décision « sessions pour tout le monde » : menus « Demander » et « Sessions » (routes `/ecole/demander` et `/ecole/sessions`), bouton « Envoyer la demande à la Fondation », étapes « La Fondation étudie votre demande, elle sollicite l'intervenant, session validée, mise en relation ». Les maquettes et captures de l'école sont à mettre à jour dans le même sens.
 - File des demandes de la Fondation : ajout du type « École vers Fondation » et d'un filtre « Écoles ».
@@ -88,15 +178,15 @@ Lots d'environ deux semaines pour une petite équipe (un dev front, un dev back,
 
 ## Reste à maquetter avant ou pendant le développement
 
-- [ ] Mot de passe oublié
-- [ ] Aide et paramètres par rôle
-- [ ] Modèles de notifications (e-mail, SMS, WhatsApp)
-- [ ] Fil de messages autour d'une demande
-- [ ] Liste complète des demandes côté université
-- [ ] Exports CSV et PDF
-- [ ] États d'erreur, de chargement et de liste vide restants
-- [ ] Versions tablette et mobile des espaces Fondation et université
-- [ ] Versions mobiles des pages restantes du site
-- [ ] Textes légaux (mentions, confidentialité, cookies)
-- [ ] Modèle de lettre d'autorisation parentale et charte de l'intervenant (volet protection des mineurs)
-- [ ] Déclaration à la CDP et convention type Fondation et école
+- [x] Mot de passe oublié (développé sans maquette, gabarit de la connexion)
+- [x] Aide et paramètres personnels par espace (Fondation adaptée au rôle de démo), entrées remises dans le menu et le tiroir mobile
+- [x] Modèles de messages par événement dans Réglages (15 modèles, aperçu rempli, jamais de SMS ni de WhatsApp vers un mineur ou un parent, pas de relance à 3 mois) ; aucun envoi réel tant qu'il n'y a pas de serveur
+- [x] Fil de messages par demande : l'établissement et le tisseur écrivent à la Fondation, qui relaie ; coordonnées bloquées ; non-lus comptés
+- [x] Liste complète des demandes côté université (développée sans maquette, gabarit de la file)
+- [x] Exports CSV (file des demandes, établissements, tisseurs, utilisateurs, élèves avec avertissement) et PDF par impression (rapport, convocation)
+- [x] Pages d'erreur et de chargement par espace, page introuvable, erreur globale, états vides rassurants sur les listes
+- [x] Tablette (768 à 1100 px) : menu en rail d'icônes dépliable, grilles en 2 colonnes, agenda tenu sans défilement ; aucun débordement à 768, 820 et 1024 px
+- [x] Pages restantes du site vérifiées à 390 et 375 px (cibles 44 px, menu burger corrigé, bandeau cookies sur toutes les pages)
+- [x] Textes légaux rédigés en projet (mentions, confidentialité, cookies), à valider par un juriste ; informations réelles « À compléter par la Fondation »
+- [x] Lettre d'autorisation parentale et charte du tisseur (projets, `docs/conformite/`), imprimables sous `/documents`
+- [x] Dossier de déclaration CDP, registre des traitements et convention type Fondation et école (projets, `docs/conformite/`) ; 11 questions pour le juriste à la fin de `declaration-cdp.md`

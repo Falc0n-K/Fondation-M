@@ -1,0 +1,46 @@
+/* Fondation (création de session, administration, partenaires, assistant) et espaces bêta.
+   Compléments responsives des classes reprises des maquettes (f-*, ad-*, c-*). */
+
+.fb-ligne{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.fb-ligne:first-of-type{border-top:0}
+.fb-ligne p{margin:0}
+.fb-ligne .m-n{font-weight:700}
+.fb-ligne .m-t{color:var(--ink2);font-size:13px}
+.fb-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.fb-reponse{margin-top:6px;padding:10px 12px;border-radius:10px;background:var(--tint);font-size:13px}
+.fb-vide{padding:16px 0;color:var(--ink2)}
+.fb-details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;list-style:none}
+.fb-details summary::-webkit-details-marker{display:none}
+.fb-details summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.fb-details[open] summary::after{transform:rotate(-135deg)}
+.fb-details summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
+.fb-details p{padding:0 0 12px;color:var(--ink2);font-size:13px}
+.fb-regle{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;border-top:1px solid var(--line)}
+.fb-regle:first-of-type{border-top:0}
+.fb-regle small{display:block;color:var(--ink2);font-size:12px}
+.m-pills a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;border:1px solid #d6cfe0;background:#fff;color:var(--ink);font:600 13px var(--font-hanken),sans-serif}
+.m-pills a[aria-current=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.m-pills a:focus-visible,.m-pills button:focus-visible,.c-sug button:focus-visible,.m-conv:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-thread [tabindex="-1"]:focus{outline:none}
+
+@media (max-width:1100px){
+  .ad-sys{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .f-wrap,.ad-2,.c-wrap{grid-template-columns:minmax(0,1fr)}
+  .f-aside{position:static}
+}
+@media (max-width:767px){
+  .f-2,.f-3,.ad-sys{grid-template-columns:minmax(0,1fr)}
+  .f-sec{padding:18px 16px}
+  .m-pills button,.m-pills a,.c-sug button{min-height:44px;height:auto}
+  .c-hist .m-conv{min-height:44px}
+  .m-tabs button{min-height:44px}
+  .c-in{margin:0 12px 12px;padding-left:14px}
+  .c-in input{min-width:0}
+  .c-sug{padding:0 12px 12px}
+  .fb-ligne{grid-template-columns:minmax(0,1fr)}
+  .fb-ligne>.m-av{display:none}
+  .fb-actions{justify-content:flex-start}
+  .fb-regle{flex-wrap:wrap;padding:8px 0}
+}

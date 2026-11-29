@@ -1,12 +1,5 @@
 // Données de démonstration de l'écran SiteActualites (maquette design/maquettes/SiteActualites.dc.html).
 export const SiteActualites = {
-  chips: [
-    { courant: "true", chip: "Tous" },
-    { courant: undefined, chip: "Récits" },
-    { courant: undefined, chip: "Portraits" },
-    { courant: undefined, chip: "Annonces" },
-    { courant: undefined, chip: "Résultats" },
-  ],
   newss: [
     {
       photo: "/images/photos/foule1.jpg",
@@ -58,11 +51,5 @@ export const SiteActualites = {
       lien: "De nouveaux partenaires rejoignent le tissage",
       date: "30 septembre 2026",
     },
-  ],
-  chips2: [
-    { chip: "Précédente", courant: undefined },
-    { chip: "1", courant: "true" },
-    { chip: "2", courant: undefined },
-    { chip: "Suivante", courant: undefined },
   ],
 } as const;
