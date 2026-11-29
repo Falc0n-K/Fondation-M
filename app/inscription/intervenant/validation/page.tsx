@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FinaliserCandidature } from "@/components/inscription/candidature";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
@@ -23,7 +24,7 @@ export default async function InscInt4() {
         </Link>
         <div className="a-say">
           <small>Merci</small>
-          <h2>Merci, Baïla. Votre fil compte déjà.</h2>
+          <h2>Merci. Votre fil compte déjà.</h2>
           <p>
             La Fondation rencontre chaque tisseur avant sa première session. C'est notre façon de prendre soin
             des étudiants.
@@ -47,6 +48,7 @@ export default async function InscInt4() {
         </div>
         <div className="a-head">
           <h1>Votre candidature est entre de bonnes mains.</h1>
+          <FinaliserCandidature />
           <p>La Fondation vous répond sous 48 à 72 h et vous propose un court échange.</p>
         </div>
         <div className="a-form">

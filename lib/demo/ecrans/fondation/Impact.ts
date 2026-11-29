@@ -1,39 +1,5 @@
 // Données de démonstration de l'écran Impact (maquette design/maquettes/Impact.dc.html).
 export const Impact = {
-  cards: [
-    {
-      lab: "Taux d'acceptation",
-      big: "78 %",
-      styleSpan: { width: "78%" },
-      detail: "Des propositions faites aux tisseurs",
-    },
-    {
-      lab: "Fidélité des tisseurs",
-      big: "64 %",
-      styleSpan: { width: "64%" },
-      detail: "Sont revenus au moins une fois",
-    },
-    {
-      lab: "Passage à l'action à 3 mois",
-      big: "38 %",
-      styleSpan: { width: "38%" },
-      detail: "Sur 214 étudiants recontactés",
-    },
-  ],
-  hbars: [
-    { texte: "UCAD", styleSpan: { width: "100%" }, titre: "412" },
-    { texte: "UGB", styleSpan: { width: "90%" }, titre: "371" },
-    { texte: "Lycée [exemple]", styleSpan: { width: "52%" }, titre: "212" },
-    { texte: "UADB", styleSpan: { width: "38%" }, titre: "156" },
-    { texte: "UASZ", styleSpan: { width: "33%" }, titre: "133" },
-  ],
-  hbars2: [
-    { texte: "Santé", styleSpan: { width: "100%" }, titre: "14" },
-    { texte: "Numérique", styleSpan: { width: "71%" }, titre: "10" },
-    { texte: "Juridique", styleSpan: { width: "50%" }, titre: "7" },
-    { texte: "Insertion et RH", styleSpan: { width: "43%" }, titre: "6" },
-    { texte: "Arts et culture", styleSpan: { width: "21%" }, titre: "3" },
-  ],
   lignes: [
     {
       indicateur: "Jeunes émargés",

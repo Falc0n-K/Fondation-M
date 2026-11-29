@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AccueilMobileTisseur } from "@/components/intervenant/mobile";
 
 export const metadata: Metadata = { title: "Accueil mobile" };
 
 // Maquette de référence : design/screens/intervenant__IntMobile.jpg
-export default async function IntMobile() {
+export default function IntMobile() {
   return (
     <div className="e m" style={{ flexWrap: "nowrap" }}>
       <header
@@ -30,81 +31,9 @@ export default async function IntMobile() {
           </svg>
           Fondation M
         </span>
-        <button
-          className="m-btn m-btn--petit"
-          aria-label="Notifications"
-          style={{ height: "40px", width: "40px", padding: "0", justifyContent: "center" }}
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0" />
-          </svg>
-        </button>
       </header>
       <main style={{ flex: "1", display: "flex", flexDirection: "column", gap: "14px" }}>
-        <h1 style={{ font: "800 28px/32px 'Schibsted Grotesk',sans-serif" }}>Bienvenue Monsieur Diallo</h1>
-        <section
-          className="m-card"
-          style={{
-            padding: "18px",
-            display: "flex",
-            flexDirection: "column",
-            gap: "12px",
-            border: "2px solid var(--accent)",
-          }}
-        >
-          <div className="m-hd" style={{ margin: "0" }}>
-            <p className="m-lab">Nouvelle proposition</p>
-            <span className="m-st m-alerte">Sous 36 h</span>
-          </div>{" "}
-          <b style={{ fontSize: "17px" }}>Droit du travail, UCAD</b>
-          <p className="m-aide" style={{ fontSize: "14px" }}>
-            Vendredi 18 décembre, 10 h. 60 étudiants de master 1.
-          </p>{" "}
-          <Link
-            href="/intervenant/propositions"
-            className="m-btn m-btn--accent"
-            style={{ height: "48px", justifyContent: "center" }}
-          >
-            Voir et répondre
-          </Link>
-        </section>
-        <section
-          className="m-card"
-          style={{ padding: "18px", display: "flex", flexDirection: "column", gap: "8px" }}
-        >
-          <p className="m-lab">Prochaine session</p>
-          <b>Droit et insertion</b>
-          <p className="m-aide" style={{ fontSize: "14px" }}>
-            Mer. 2 déc., 15 h, UGB
-          </p>
-        </section>
-        <section
-          className="m-card"
-          style={{ padding: "18px", display: "flex", justifyContent: "space-between" }}
-        >
-          <div>
-            <p className="m-lab">Étudiants rencontrés</p>
-            <p className="m-big" style={{ fontSize: "28px" }}>
-              312
-            </p>
-          </div>
-          <div>
-            <p className="m-lab">Note</p>
-            <p className="m-big" style={{ fontSize: "28px" }}>
-              4,6
-            </p>
-          </div>
-        </section>
+        <AccueilMobileTisseur />
       </main>
       <nav className="m-tabbar" aria-label="Navigation">
         <Link href="/intervenant" aria-current="page">

@@ -2,20 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
+import { FondHero, Photo, TAILLES } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: "Site : devenir tisseur de destin" };
+export const metadata: Metadata = metaSite({
+  titre: "Devenir tisseur de destin",
+  description:
+    "Médecin, juriste, artisane, ingénieur : donnez une heure pour raconter votre parcours à des jeunes qui hésitent encore. La Fondation gère le reste.",
+  chemin: "/devenir-tisseur",
+});
 
-// Maquettes de référence : design/screens/site__SiteIntervenantMobile.jpg (mobile) et design/screens/site__SiteIntervenant.jpg
+// Maquettes de référence : design/screens/site__SiteIntervenantMobile.jpg (mobile, même structure responsive) et design/screens/site__SiteIntervenant.jpg
 export default async function SiteIntervenant() {
   const d = await getEcran("SiteIntervenant");
-  const m = await getEcran("SiteIntervenantMobile");
   return (
     <>
-      <div className="s-vue-desk">
-        <section
-          className="s-hero"
-          style={{ backgroundImage: "url(/images/photos/mer2.jpg)", backgroundPosition: "center 60%" }}
-        >
+      <div>
+        <section className="s-hero">
+          <FondHero src="/images/photos/mer2.jpg" position="center 60%" />
           <SiteEntete />
           <div className="s-hero-body">
             <div className="s-wrap">
@@ -84,8 +88,9 @@ export default async function SiteIntervenant() {
                   ))}
                 </div>
               </div>
-              <img
+              <Photo
                 className="s-img"
+                sizes={TAILLES.colonne}
                 src="/images/photos/mer1.jpg"
                 alt="Un intervenant explique son métier devant des étudiants"
                 style={{ height: "620px", objectPosition: "center 55%", borderRadius: "24px" }}
@@ -104,11 +109,11 @@ export default async function SiteIntervenant() {
                 <div className="s-who">
                   <span className="m-av m-av--j ">F</span>
                   <span>
-                    <b>[Nom de l'intervenante]</b>
-                    <small>Directrice, [entreprise]</small>
+                    <b>Rokhaya Gueye</b>
+                    <small>Directrice des ressources humaines, tisseuse depuis 2025</small>
                   </span>
                 </div>
-                <p className="s-note">Témoignage d'exemple, à remplacer.</p>
+                
               </div>
               <div className="s-faq">
                 {d.detailss.map((x, i) => (
@@ -138,63 +143,6 @@ export default async function SiteIntervenant() {
                 </Link>
               </div>
             </div>
-          </div>
-        </section>
-        <SitePied />
-      </div>
-      {/* Version mobile : textes courts de la maquette SiteIntervenantMobile */}
-      <div className="s-vue-mob">
-        <section
-          className="s-hero"
-          style={{ backgroundImage: "url(/images/photos/mer2.jpg)", backgroundPosition: "center 60%" }}
-        >
-          <SiteEntete />
-          <div className="s-hero-body">
-            <div className="s-wrap">
-              <p className="s-eyebrow">Devenir tisseur de destin</p>
-              <h1 className="s-h1">Quelqu'un vous a ouvert une porte. À votre tour.</h1>
-              <p className="s-lead">
-                Votre parcours peut éclairer des années de vie d'un jeune qui hésite encore.
-              </p>
-              <div className="s-btns">
-                <Link href="/inscription/intervenant" className="s-btn s-btn--a">
-                  Devenir tisseur de destin
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className="s-sec s-white" style={{}}>
-          <div className="s-wrap">
-            <p className="s-eyebrow">Comment ça se passe</p>
-            <h2 className="s-h2">Quatre étapes</h2>
-            <div>
-              {m.threads.map((x, i) => (
-                <div key={i} className="s-thread">
-                  <b>{x.titre}</b>
-                  <div>
-                    <h3>{x.titre2}</h3>
-                    <p>{x.texte}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section className="s-sec " style={{}}>
-          <div className="s-wrap">
-            <h2 className="s-h2">Questions fréquentes</h2>
-            <div className="s-faq">
-              {m.detailss.map((x, i) => (
-                <details key={i} open={x.open}>
-                  <summary>{x.summary}</summary>
-                  <p>{x.texte}</p>
-                </details>
-              ))}
-            </div>
-            <Link href="/inscription/intervenant" className="s-btn s-btn--a">
-              Devenir tisseur de destin
-            </Link>
           </div>
         </section>
         <SitePied />

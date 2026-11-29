@@ -37,6 +37,15 @@ jobs:
       - name: ESLint
         run: npm run lint
 
+      - name: Textes provisoires et tirets longs
+        run: npm run check:contenu
+
+      - name: Contraste AA des couleurs de texte et de fond
+        run: npm run check:contraste
+
+      - name: Cohérence des données de démo
+        run: npm test
+
       # Le build Next.js vérifie aussi que chaque route se génère. Les polices
       # Google (next/font) sont téléchargées pendant le build.
       - name: Build

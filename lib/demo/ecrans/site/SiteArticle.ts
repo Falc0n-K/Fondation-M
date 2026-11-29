@@ -11,7 +11,7 @@ export const SiteArticle = {
         "Quand le soleil a commencé à baisser, personne ne semblait pressé de partir. Les conversations ont continué, par petits groupes, au bord de l'eau.",
       classe: undefined,
     },
-    { texte: "Récit d'exemple, à remplacer par un vrai compte rendu de session.", classe: "s-note" },
+    
   ],
   chips: [{ chip: "LinkedIn" }, { chip: "Facebook" }, { chip: "WhatsApp" }],
   newss: [

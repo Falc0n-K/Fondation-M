@@ -1,39 +1,48 @@
+"use client";
+
 import Link from "next/link";
 import { Icon } from "./icons";
 import { Sidebar } from "./sidebar";
-import { menus } from "@/lib/navigation";
+import { PastilleDemo } from "./demo";
+import { BarreBas } from "./barre-bas";
+import { assistant, notificationsPage } from "@/lib/navigation";
+import { useMonde } from "@/lib/demo/etat";
+import { nonLues } from "@/lib/moteur";
 import type { Espace, Utilisateur } from "@/lib/types";
 
-type Props = {
-  espace: Espace;
-  utilisateur: Utilisateur;
-  notifications: number;
-  children: React.ReactNode;
-};
+type Props = { espace: Espace; utilisateur: Utilisateur; beta: boolean; children: React.ReactNode };
 
-export function AppShell({ espace, utilisateur, notifications, children }: Props) {
-  const accueil = `/${espace}`;
+export function AppShell({ espace, utilisateur, beta, children }: Props) {
+  const m = useMonde();
+  const pageAssistant = assistant[espace];
+  const pageNotifs = notificationsPage[espace];
+  const n = espace === "bailleur" || espace === "entreprise" ? 0 : nonLues(m, espace);
   return (
     <div className="m">
-      <Sidebar accueil={accueil} liens={menus[espace]} utilisateur={utilisateur} />
-      <main className="m-main">
+      <a href="#contenu" className="m-evitement">
+        Aller au contenu
+      </a>
+      <Sidebar espace={espace} utilisateur={utilisateur} beta={beta} />
+      <main className="m-main" id="contenu" tabIndex={-1}>
         <div className="m-topbar">
-          <Link href={`${accueil}/assistant`} className="m-ask">
-            <Icon name="assistant" size={16} />
-            <span>Une question ? Demandez à l&apos;assistant</span>
-            <kbd>Ctrl K</kbd>
-          </Link>
-          <Link
-            href={`${accueil}/notifications`}
-            className="m-bell"
-            aria-label={`Notifications, ${notifications} non lues`}
-          >
-            <Icon name="cloche" size={20} />
-            {notifications > 0 ? <i>{notifications}</i> : null}
-          </Link>
+          {pageAssistant ? (
+            <Link href={pageAssistant} className="m-ask">
+              <Icon name="assistant" size={16} />
+              <span>Une question ? Demandez à l&apos;assistant</span>
+              <kbd>Ctrl K</kbd>
+            </Link>
+          ) : null}
+          <PastilleDemo />
+          {pageNotifs ? (
+            <Link href={pageNotifs} className="m-bell" aria-label={`Notifications, ${n} non lues`}>
+              <Icon name="cloche" size={20} />
+              {n > 0 ? <i aria-hidden="true">{n}</i> : null}
+            </Link>
+          ) : null}
         </div>
         {children}
       </main>
+      <BarreBas espace={espace} utilisateur={utilisateur} beta={beta} />
     </div>
   );
 }

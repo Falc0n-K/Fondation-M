@@ -1,49 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getEcran } from "@/lib/data";
+import { CoteA, ETAPES_UNIV } from "@/components/inscription/cote";
+import { Progression } from "@/components/inscription/formulaire";
+import { BienvenueUniv } from "@/components/inscription/universite";
 
 export const metadata: Metadata = { title: "Université 5/5 : premiers pas" };
 
 // Maquette de référence : design/screens/onboarding__InscUniv5.jpg
-export default async function InscUniv5() {
-  const d = await getEcran("InscUniv5");
+export default function InscUniv5() {
   return (
     <div className="a">
-      <aside
-        className="a-photo"
-        style={{ backgroundImage: "url(/images/photos/foule1.jpg)", backgroundPosition: "center 40%" }}
-      >
-        <Link href="/" className="a-logo">
-          <svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true">
-            <g stroke="#fff" strokeWidth="2.4" strokeLinecap="round">
-              <path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4" />
-            </g>
-          </svg>
-          Fondation M
-        </Link>
-        <div className="a-say">
-          <small>Bienvenue</small>
-          <h2>Bienvenue, Moussa. Le premier fil est posé.</h2>
-          <p>
-            Votre espace est prêt. Trois gestes suffisent pour offrir une première rencontre à vos étudiants.
-          </p>
-        </div>
-      </aside>
+      <CoteA photo="/images/photos/foule1.jpg" position="center 40%" sur="Bienvenue" titre={<BienvenueUniv />}>
+        Votre espace est prêt. Trois gestes suffisent pour offrir une première rencontre à vos étudiants.
+      </CoteA>
       <main className="a-main">
         <div className="a-top">
           <span>Compte activé</span>
           <Link href="/universite">Passer et aller à l'accueil</Link>
         </div>
-        <div className="a-prog" aria-label="Progression">
-          <ol>
-            {d.elements.map((x, i) => (
-              <li key={i} data-e={x.dE}>
-                {x.texte}
-              </li>
-            ))}
-          </ol>
-          <p>Dernière étape : vos premiers pas</p>
-        </div>
+        <Progression etapes={ETAPES_UNIV} courante={4} note="Dernière étape : vos premiers pas" />
         <div className="a-head">
           <h1>Par où commencer&nbsp;?</h1>
           <p>Chaque action ouvre la bonne page de votre espace.</p>

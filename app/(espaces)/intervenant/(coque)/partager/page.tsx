@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import { PartagerLien } from "@/components/liens-utiles";
 import Link from "next/link";
-import { getEcran } from "@/lib/data";
+import { getEcran, getStatsTisseur } from "@/lib/data";
+import { nombre } from "@/lib/dates";
+import { note1 } from "@/lib/moteur";
 
-export const metadata: Metadata = { title: "Intervenant : partager mon impact" };
+export const metadata: Metadata = { title: "Partager mon impact" };
 
 // Maquette de référence : design/screens/intervenant__IntPartager.jpg
 export default async function IntPartager() {
   const d = await getEcran("IntPartager");
+  const st = await getStatsTisseur("baila");
   return (
     <>
       <header className="m-head">
@@ -61,8 +65,9 @@ export default async function IntPartager() {
             <textarea
               className="m-in"
               style={{ minHeight: "170px" }}
+              aria-label="Le texte qui accompagne le visuel"
               defaultValue={
-                "Cette année, j'ai rencontré 312 étudiants grâce au programme Les tisseurs de destin de la Fondation M. 7 rencontres, des dizaines de questions, et autant de jeunes qui repartent avec une idée plus claire de leur avenir.\n\nQuelqu'un m'a ouvert une porte un jour. À mon tour. Et vous, quel fil allez-vous tisser ?\n\n#TisseursDeDestin #FondationM #Orientation #Sénégal"
+                `Cette année, j'ai rencontré ${nombre(st.jeunes)} jeunes grâce au programme Les tisseurs de destin de la Fondation M. ${st.sessions} rencontres, des dizaines de questions, et autant de jeunes qui repartent avec une idée plus claire de leur avenir.\n\nQuelqu'un m'a ouvert une porte un jour. À mon tour. Et vous, quel fil allez-vous tisser ?\n\n#TisseursDeDestin #FondationM #Orientation #Sénégal`
               }
             />{" "}
             <p className="m-aide">Texte proposé par la Fondation. Vous pouvez le modifier librement.</p>
@@ -95,15 +100,18 @@ export default async function IntPartager() {
               <span>Les tisseurs de destin</span>
             </div>
             <div>
-              <p className="sh-big">312</p>
+              <p className="sh-big">{nombre(st.jeunes)}</p>
               <p className="sh-lab">jeunes inspirés cette année</p>
               <div className="sh-row">
-                {d.spans.map((x, i) => (
-                  <span key={i}>
-                    <b>{x.titre}</b>
-                    {x.texte}
-                  </span>
-                ))}
+                <span>
+                  <b>{st.sessions}</b>rencontres
+                </span>
+                <span>
+                  <b>{st.etablissements}</b>établissements
+                </span>
+                <span>
+                  <b>{note1(st.note)}</b>sur 5
+                </span>
               </div>
               <div className="sh-who">
                 <img
@@ -163,11 +171,7 @@ export default async function IntPartager() {
             </Link>
           </div>
           <div className="sh-act">
-            {d.btns.map((x, i) => (
-              <a key={i} href="#" className="m-btn m-btn--petit">
-                {x.btn}
-              </a>
-            ))}
+            <PartagerLien texte="Cette année, j'ai rencontré des jeunes avec la Fondation M, les tisseurs de destin." url="https://fondation-m.vercel.app/devenir-tisseur" canaux={["LinkedIn", "Facebook", "WhatsApp", "X"]} />
           </div>
           <p className="m-note">La Fondation voit combien de partages ont été faits, pas leur contenu. Les visuels ne montrent jamais d'élève : seulement vous et vos chiffres.</p>
         </div>

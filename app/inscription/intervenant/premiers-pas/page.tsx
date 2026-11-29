@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getEcran } from "@/lib/data";
+import { BienvenueTisseur } from "@/components/inscription/candidature";
+import { ETAPES_TISSEUR } from "@/components/inscription/cote";
+import { Progression } from "@/components/inscription/formulaire";
 
 export const metadata: Metadata = { title: "Intervenant 5/5 : premiers pas" };
 
 // Maquette de référence : design/screens/onboarding__InscInt5.jpg
-export default async function InscInt5() {
-  const d = await getEcran("InscInt5");
+export default function InscInt5() {
   return (
     <div className="a">
       <aside
@@ -23,7 +24,9 @@ export default async function InscInt5() {
         </Link>
         <div className="a-say">
           <small>Bienvenue</small>
-          <h2>Bienvenue, Monsieur Diallo. Merci pour votre engagement.</h2>
+          <h2>
+            <BienvenueTisseur />
+          </h2>
           <p>Votre profil est validé. Des étudiants attendent déjà de vous entendre.</p>
         </div>
       </aside>
@@ -32,16 +35,7 @@ export default async function InscInt5() {
           <span>Profil validé</span>
           <Link href="/intervenant">Passer et aller à l'accueil</Link>
         </div>
-        <div className="a-prog" aria-label="Progression">
-          <ol>
-            {d.elements.map((x, i) => (
-              <li key={i} data-e={x.dE}>
-                {x.texte}
-              </li>
-            ))}
-          </ol>
-          <p>Dernière étape : vos premiers pas</p>
-        </div>
+        <Progression etapes={ETAPES_TISSEUR} courante={4} note="Dernière étape : vos premiers pas" />
         <div className="a-head">
           <h1>Trois gestes pour bien démarrer</h1>
           <p>Chaque action ouvre la bonne page de votre espace.</p>

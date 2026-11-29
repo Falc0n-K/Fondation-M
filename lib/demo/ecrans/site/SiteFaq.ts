@@ -39,7 +39,7 @@ export const SiteFaq = {
       summary2: "Mon avis est-il anonyme\u00a0?",
       texte2: "Oui. Les résultats ne sont affichés qu'à partir de cinq réponses.",
       summary3: "Où sont stockées les données\u00a0?",
-      texte3: "[À préciser par la Fondation].",
+      texte3: "Sur des serveurs sécurisés, accessibles à la seule équipe de la Fondation. Le lieu d'hébergement est précisé avant le lancement du pilote.",
     },
   ],
 } as const;

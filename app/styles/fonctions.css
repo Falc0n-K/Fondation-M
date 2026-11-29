@@ -1,0 +1,79 @@
+/* Fonctions transverses : fils de messages, exports, modèles de messages, aide et paramètres,
+   et feuille d'impression (PDF par la fenêtre d'impression du navigateur). */
+
+/* Fil de messages d'une demande */
+.f-fil{display:flex;flex-direction:column;gap:12px;min-width:0}
+.f-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.f-msg{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.f-msg-corps{flex:1;min-width:0;background:#f8f4ec;border:1px solid #e4dccb;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.f-msg--moi .f-msg-corps{background:#fff}
+.f-msg[data-non-lu] .f-msg-corps{border-color:#c9400c;box-shadow:inset 3px 0 0 #c9400c}
+.f-msg-hd{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13px}
+.f-msg-hd b{font-size:14px}
+.f-msg-texte{font-size:14px;line-height:21px;overflow-wrap:anywhere;white-space:pre-line}
+.f-msg-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.f-tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.f-tag--relai{background:#ece6f3;color:#23003f}
+.f-tag--neuf{background:#fbe9e1;color:#a93409}
+.f-compte{color:#a93409}
+.f-repondre{display:flex;flex-direction:column;gap:12px;border-top:1px solid #ece8f0;padding-top:12px}
+.f-pastille-msg{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:12px;font-weight:700;color:#a93409;background:#fbe9e1;border-radius:999px;padding:2px 10px;width:fit-content}
+a.f-pastille-msg{text-decoration:none}
+a.f-pastille-msg:focus-visible{outline:3px solid #23003f;outline-offset:2px}
+.m-table .f-pastille-msg{display:flex}
+
+/* Modèles de messages */
+.f-modeles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:flex-start}
+.f-regles{display:flex;flex-direction:column;gap:6px;margin:0;padding-left:18px;font-size:14px}
+.f-evts{display:flex;flex-direction:column;gap:8px}
+.f-evt{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;background:#fff;border:1px solid #e4dccb;border-radius:16px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.f-evt[aria-current="true"]{border-color:#23003f;box-shadow:inset 3px 0 0 #c9400c}
+.f-evt:focus-visible{outline:3px solid #23003f;outline-offset:2px}
+.f-evt-canaux{display:flex;flex-wrap:wrap;gap:6px}
+.f-canal{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:#ece6f3}
+.f-canal--off{background:#f7f5f2;color:#5b4a73;text-decoration:line-through}
+.f-editeur{display:flex;flex-direction:column;gap:16px;min-width:0}
+.f-vars{display:flex;flex-wrap:wrap;gap:6px}
+.f-vars code{font-size:12px;background:#f8f4ec;border:1px solid #e4dccb;border-radius:8px;padding:2px 8px}
+.f-apercu{background:#f8f4ec;border:1px solid #e4dccb;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}
+.f-apercu--sms{background:#ece6f3;border-radius:20px 20px 20px 6px;max-width:360px}
+.f-onglets-modele{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Aide et paramètres personnels */
+.f-faq{display:flex;flex-direction:column;gap:8px}
+.f-faq details{background:#fff;border:1px solid #e4dccb;border-radius:16px}
+.f-faq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:10px 16px;font-weight:700;list-style-position:inside}
+.f-faq summary:focus-visible{outline:3px solid #23003f;outline-offset:2px;border-radius:16px}
+.f-faq details>div{padding:0 16px 14px;font-size:14px;line-height:21px;color:#23003f}
+.f-reglage{display:flex;flex-direction:column;gap:4px;border-top:1px solid #ece8f0;padding-top:8px}
+.f-reglage:first-of-type{border-top:0}
+
+@media (max-width:900px){
+  .f-modeles{grid-template-columns:minmax(0,1fr)}
+  /* Rapport et convocation : l'aperçu passe sous le formulaire, sans débordement à 375 px */
+  .x-2{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Aide et Paramètres en bas du menu latéral */
+.m-bas a[aria-current]{background:#fff;color:#c9400c;font-weight:700}
+.m-bas a:focus-visible{outline:3px solid #fffdb4;outline-offset:2px}
+
+/* Zones visibles seulement à l'impression */
+.f-seul-impression{display:none}
+
+/* Feuille d'impression : jamais de menus, de barres ni de boutons sur le papier ou le PDF */
+@media print{
+  @page{margin:16mm}
+  html,body{background:#fff!important}
+  .m-side,.m-topbar,.m-barre-bas,.m-toast-zone,.m-evitement,.m-onglets,.m-ariane,.m-actions-fixes,.m-voile,.m-demo,.s-cookies{display:none!important}
+  .m{display:block!important}
+  .m-main{padding:0!important;margin:0!important}
+  .m-btn,button{display:none!important}
+  .f-seul-impression{display:block}
+  a{color:inherit;text-decoration:none}
+  .m-card,.rv-conv,.rp-prev{box-shadow:none!important;break-inside:avoid}
+  /* Téléchargement en PDF d'une seule zone : tout le reste disparaît */
+  body[data-impression] *{visibility:hidden}
+  body[data-impression] [data-imprime],body[data-impression] [data-imprime] *{visibility:visible}
+  body[data-impression] [data-imprime]{position:absolute;left:0;top:0;width:100%;max-width:none;border:0}
+}

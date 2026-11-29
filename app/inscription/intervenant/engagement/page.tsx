@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EtapeCandidature } from "@/components/inscription/candidature";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 
@@ -44,6 +45,7 @@ export default async function InscInt3() {
         </div>
         <div className="a-head">
           <h1>Votre engagement</h1>
+          <EtapeCandidature requis={["charte"]} libelles={{ charte: "votre accord avec la charte" }} />
           <p>Vous choisissez votre rythme. La Fondation s'adapte.</p>
         </div>
         <div className="a-form">
@@ -60,16 +62,16 @@ export default async function InscInt3() {
           </div>
           <div className="a-row">
             <div className="a-f">
-              <label>Sessions par trimestre</label>
-              <select className="a-in">
+              <label htmlFor="sessions-par-trimestre">Sessions par trimestre</label>
+              <select id="sessions-par-trimestre" className="a-in">
                 <option>1 à 2</option>
                 <option>3 à 4</option>
                 <option>Plus de 4</option>
               </select>
             </div>
             <div className="a-f">
-              <label>Distance maximale</label>
-              <select className="a-in">
+              <label htmlFor="distance-maximale">Distance maximale</label>
+              <select id="distance-maximale" className="a-in">
                 <option>Dans ma ville</option>
                 <option>Jusqu'à 50 km</option>
                 <option>Partout au Sénégal</option>
@@ -84,9 +86,12 @@ export default async function InscInt3() {
                 <li key={i}>{x.texte}</li>
               ))}
             </ul>
+            <Link href="/documents/charte" target="_blank" rel="noopener" style={{ fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>
+              Lire la charte complète
+            </Link>
           </div>
-          <label className="a-check">
-            <input type="checkbox" defaultChecked />
+          <label className="a-check" htmlFor="charte">
+            <input id="charte" type="checkbox" />
             <span>J'accepte la charte du tisseur de destin.</span>
           </label>
           <div className="a-actions">

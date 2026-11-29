@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BienvenueTisseur } from "@/components/inscription/candidature";
 
-export const metadata: Metadata = { title: "Intervenant : premiers pas (mobile)" };
+export const metadata: Metadata = { title: "Premiers pas" };
 
 // Maquette de référence : design/screens/onboarding__OnbIntMobile.jpg
 export default async function OnbIntMobile() {
@@ -29,7 +30,9 @@ export default async function OnbIntMobile() {
           </span>
           <div>
             <small>Bienvenue</small>
-            <h1>Bienvenue, Monsieur Diallo. Merci pour votre engagement.</h1>
+            <h1>
+              <BienvenueTisseur />
+            </h1>
           </div>
         </div>
         <div className="om-b">

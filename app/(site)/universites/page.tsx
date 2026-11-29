@@ -2,18 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
 import { SiteEntete, SitePied } from "@/components/site";
+import { FondHero, Photo, TAILLES } from "@/components/photo";
+import { metaSite } from "@/lib/site-meta";
 
-export const metadata: Metadata = { title: "Site : universités" };
+export const metadata: Metadata = metaSite({
+  titre: "Universités",
+  description:
+    "Ouvrez vos amphis à des parcours réels : la Fondation M amène à vos étudiants des professionnels validés, de la demande au bilan.",
+  chemin: "/universites",
+});
 
 // Maquette de référence : design/screens/site__SiteUniversites.jpg
 export default async function SiteUniversites() {
   const d = await getEcran("SiteUniversites");
   return (
     <>
-      <section
-        className="s-hero"
-        style={{ backgroundImage: "url(/images/photos/foule1.jpg)", backgroundPosition: "center 40%" }}
-      >
+      <section className="s-hero">
+        <FondHero src="/images/photos/foule1.jpg" position="center 40%" />
         <SiteEntete />
         <div className="s-hero-body">
           <div className="s-wrap">
@@ -57,8 +62,9 @@ export default async function SiteUniversites() {
       <section className="s-sec s-white" style={{}}>
         <div className="s-wrap">
           <div className="s-split s-split--photo">
-            <img
+            <Photo
               className="s-img"
+              sizes={TAILLES.colonne}
               src="/images/photos/foule2.jpg"
               alt="Des centaines d'étudiants réunis lors d'une cérémonie"
               style={{ height: "620px", objectPosition: "center 45%", borderRadius: "24px" }}
@@ -92,11 +98,11 @@ export default async function SiteUniversites() {
               <div className="s-who">
                 <span className="m-av m-av--t ">R</span>
                 <span>
-                  <b>[Nom du référent]</b>
+                  <b>Moussa Sarr</b>
                   <small>Université partenaire du pilote</small>
                 </span>
               </div>
-              <p className="s-note">Témoignage d'exemple, à remplacer.</p>
+              
             </div>
             <div className="s-stack" style={{ alignItems: "flex-start" }}>
               <h2 className="s-h2" style={{ fontSize: "34px", lineHeight: "40px" }}>

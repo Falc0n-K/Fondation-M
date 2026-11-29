@@ -97,10 +97,10 @@ export const SiteAccueil = {
     },
   ],
   spans: [
-    { texte: "[Logo Groupe ISM]" },
-    { texte: "[Logo université 1]" },
-    { texte: "[Logo université 2]" },
-    { texte: "[Logo université 3]" },
-    { texte: "[Logo partenaire]" },
+    { texte: "Groupe ISM" },
+    { texte: "Université Gaston Berger" },
+    { texte: "UCAD" },
+    { texte: "Université Assane Seck" },
+    { texte: "Fonds Teranga" },
   ],
 } as const;

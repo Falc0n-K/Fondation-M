@@ -8,19 +8,23 @@ import { useEffect } from "react";
 export function Vivant() {
   const chemin = usePathname();
 
-  // Bannière cookies déjà réglée : on la masque à chaque page
+  // Bannière cookies : masquée au rendu, affichée à chaque page tant qu'aucun choix n'est mémorisé
   useEffect(() => {
+    let choix: string | null = null;
     try {
-      if (localStorage.getItem("fm-cookies")) document.querySelectorAll(".s-cookie").forEach((b) => b.setAttribute("hidden", ""));
+      choix = localStorage.getItem("fm-cookies");
     } catch {}
+    if (!choix) document.querySelectorAll(".s-cookie").forEach((b) => b.removeAttribute("hidden"));
   }, [chemin]);
 
   useEffect(() => {
     const clic = (e: MouseEvent) => {
       const cible = e.target as HTMLElement;
+      // Les composants React gèrent eux-mêmes leur état : on ne touche pas à leurs éléments.
+      if (cible.closest("[data-gere]")) return;
 
       // Bannière cookies : le choix ferme la bannière et reste mémorisé sur cet appareil
-      const cookie = cible.closest<HTMLElement>(".s-cookie a, .s-cookie button");
+      const cookie = cible.closest<HTMLElement>(".s-cookie button");
       if (cookie) {
         e.preventDefault();
         cookie.closest<HTMLElement>(".s-cookie")?.setAttribute("hidden", "");
