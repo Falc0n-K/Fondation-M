@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
-import { SiteEntete, SitePied } from "@/components/site";
 import { FondHero, Photo, TAILLES } from "@/components/photo";
 import { metaSite } from "@/lib/site-meta";
+import { JsonLd, filAriane } from "@/components/site/json-ld";
 
 export const metadata: Metadata = metaSite({
   titre: "Universités",
@@ -17,9 +17,9 @@ export default async function SiteUniversites() {
   const d = await getEcran("SiteUniversites");
   return (
     <>
+      <JsonLd donnees={filAriane([["Universités", "/universites"]])} />
       <section className="s-hero">
         <FondHero src="/images/photos/foule1.jpg" position="center 40%" />
-        <SiteEntete />
         <div className="s-hero-body">
           <div className="s-wrap">
             <p className="s-eyebrow">Pour les universités</p>
@@ -39,7 +39,7 @@ export default async function SiteUniversites() {
           </div>
         </div>
       </section>
-      <section className="s-sec " style={{}}>
+      <section className="s-sec">
         <div className="s-wrap">
           <div
             style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "32px" }}
@@ -59,7 +59,7 @@ export default async function SiteUniversites() {
           </div>
         </div>
       </section>
-      <section className="s-sec s-white" style={{}}>
+      <section className="s-sec s-white">
         <div className="s-wrap">
           <div className="s-split s-split--photo">
             <Photo
@@ -87,7 +87,7 @@ export default async function SiteUniversites() {
           </div>
         </div>
       </section>
-      <section className="s-sec s-terra" style={{}}>
+      <section className="s-sec s-terra">
         <div className="s-wrap">
           <div className="s-split">
             <div className="s-stack" style={{ gap: "24px" }}>
@@ -115,7 +115,7 @@ export default async function SiteUniversites() {
           </div>
         </div>
       </section>
-      <section className="s-sec " style={{}}>
+      <section className="s-sec">
         <div className="s-wrap">
           <div className="s-split" style={{ alignItems: "flex-start" }}>
             <div className="s-stack">
@@ -136,7 +136,6 @@ export default async function SiteUniversites() {
           </div>
         </div>
       </section>
-      <SitePied />
     </>
   );
 }

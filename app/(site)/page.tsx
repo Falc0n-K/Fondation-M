@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getEcran } from "@/lib/data";
-import { SiteEntete, SitePied } from "@/components/site";
+import { getChiffresPilote, getEcran, getPartenairesSite } from "@/lib/data";
+import { nombre } from "@/lib/dates";
+import { recits } from "@/lib/site/recits";
+import { CarteRecit } from "@/components/site/carte-recit";
+import { JsonLd, organisation, siteWeb } from "@/components/site/json-ld";
 import { FondHero, Photo, TAILLES } from "@/components/photo";
 import { metaSite } from "@/lib/site-meta";
 
@@ -16,12 +19,20 @@ export const metadata: Metadata = metaSite({
 // Maquettes de référence : design/screens/site__SiteAccueilMobile.jpg (mobile, même structure responsive) et design/screens/site__SiteAccueil.jpg
 export default async function SiteAccueil() {
   const d = await getEcran("SiteAccueil");
+  const c = await getChiffresPilote();
+  const partenaires = await getPartenairesSite();
+  const chiffres = [
+    { valeur: nombre(c.jeunes), texte: "jeunes ont rencontré un professionnel" },
+    { valeur: String(c.sessions), texte: `sessions dans ${c.etablissements} établissements` },
+    { valeur: String(c.tisseurs), texte: "tisseurs de destin engagés" },
+    { valeur: `${c.surDix} / 10`, texte: "étudiants satisfaits de leur rencontre" },
+  ];
   return (
     <>
+      <JsonLd donnees={[organisation(), siteWeb()]} />
       <div>
         <section className="s-hero">
           <FondHero src="/images/photos/mer3.jpg" position="center 70%" />
-          <SiteEntete />
           <div className="s-hero-body">
             <div className="s-wrap">
               <p className="s-eyebrow">Les tisseurs de destin</p>
@@ -168,7 +179,7 @@ export default async function SiteAccueil() {
             />
           </svg>
         </section>
-        <section className="s-sec " style={{}}>
+        <section className="s-sec">
           <div className="s-wrap">
             <div className="s-split s-split--photo">
               <Photo
@@ -200,7 +211,7 @@ export default async function SiteAccueil() {
             </div>
           </div>
         </section>
-        <section className="s-sec s-terra" style={{}}>
+        <section className="s-sec s-terra">
           <div className="s-wrap">
             <div className="s-split s-split--photo">
               <Photo
@@ -223,7 +234,7 @@ export default async function SiteAccueil() {
                     <small>Étudiante en master, promotion 2026</small>
                   </span>
                 </div>{" "}
-                <Link href="/recits/article" className="s-btn s-btn--w" style={{ alignSelf: "flex-start" }}>
+                <Link href="/recits/aissatou-choisir-sa-voie" className="s-btn s-btn--w" style={{ alignSelf: "flex-start" }}>
                   Lire son histoire
                 </Link>{" "}
                 
@@ -231,7 +242,7 @@ export default async function SiteAccueil() {
             </div>
           </div>
         </section>
-        <section className="s-sec s-dark" style={{}}>
+        <section className="s-sec s-dark">
           <div className="s-wrap">
             <div className="s-split" style={{ gridTemplateColumns: "1fr 1.1fr" }}>
               <div className="s-stack">
@@ -243,9 +254,9 @@ export default async function SiteAccueil() {
                 
               </div>
               <div className="s-stats">
-                {d.stats.map((x, i) => (
-                  <div key={i} className="s-stat">
-                    <b>{x.titre}</b>
+                {chiffres.map((x) => (
+                  <div key={x.texte} className="s-stat">
+                    <b>{x.valeur}</b>
                     <span>{x.texte}</span>
                   </div>
                 ))}
@@ -253,7 +264,7 @@ export default async function SiteAccueil() {
             </div>
           </div>
         </section>
-        <section className="s-sec s-white" style={{}}>
+        <section className="s-sec s-white">
           <div className="s-wrap">
             <div className="s-split s-split--photo">
               <Photo
@@ -281,7 +292,7 @@ export default async function SiteAccueil() {
             </div>
           </div>
         </section>
-        <section className="s-sec " style={{}}>
+        <section className="s-sec">
           <div className="s-wrap">
             <div
               style={{
@@ -306,7 +317,7 @@ export default async function SiteAccueil() {
                     <p className="s-p" style={{ fontSize: "16px", lineHeight: "25px" }}>
                       {x.p}
                     </p>
-                    <Link href={x.lien ?? "#"} className="s-btn s-btn--a s-btn--sm">
+                    <Link href={x.lien} className="s-btn s-btn--a s-btn--sm">
                       {x.btn}
                     </Link>
                   </div>
@@ -315,7 +326,7 @@ export default async function SiteAccueil() {
             </div>
           </div>
         </section>
-        <section className="s-sec s-white" style={{}}>
+        <section className="s-sec s-white">
           <div className="s-wrap">
             <div
               style={{
@@ -336,29 +347,22 @@ export default async function SiteAccueil() {
               </div>
             </div>
             <div className="s-grid3">
-              {d.newss.map((x, i) => (
-                <article key={i} className="s-news">
-                  <Photo src={x.photo} alt={x.alt} style={x.styleImg} sizes={TAILLES.carte} />
-                  <div>
-                    <span className="s-cat">{x.cat}</span>
-                    <h3 className="s-h3">
-                      <Link href="/recits/article">{x.lien}</Link>
-                    </h3>
-                    <span className="s-date">{x.date}</span>
-                  </div>
-                </article>
-              ))}
+              {recits()
+                .slice(0, 3)
+                .map((r) => (
+                  <CarteRecit key={r.slug} r={r} />
+                ))}
             </div>
             
           </div>
         </section>
-        <section className="s-sec " style={{}}>
+        <section className="s-sec">
           <div className="s-wrap">
             <div className="s-stack" style={{ gap: "20px" }}>
               <p className="s-eyebrow">Ils tissent avec nous</p>
               <div className="s-logos">
-                {d.spans.map((x, i) => (
-                  <span key={i}>{x.texte}</span>
+                {partenaires.map((nom) => (
+                  <span key={nom}>{nom}</span>
                 ))}
               </div>
             </div>
@@ -383,7 +387,6 @@ export default async function SiteAccueil() {
             </div>
           </div>
         </section>
-        <SitePied />
       </div>
     </>
   );

@@ -8,8 +8,6 @@ import { InscInt2 } from "./onboarding/InscInt2";
 import { InscInt3 } from "./onboarding/InscInt3";
 import { InscInt4 } from "./onboarding/InscInt4";
 import { SiteAccueil } from "./site/SiteAccueil";
-import { SiteActualites } from "./site/SiteActualites";
-import { SiteArticle } from "./site/SiteArticle";
 import { SiteFaq } from "./site/SiteFaq";
 import { SiteFondation } from "./site/SiteFondation";
 import { SiteIntervenant } from "./site/SiteIntervenant";
@@ -27,8 +25,6 @@ export const ecrans = {
   InscInt3,
   InscInt4,
   SiteAccueil,
-  SiteActualites,
-  SiteArticle,
   SiteFaq,
   SiteFondation,
   SiteIntervenant,

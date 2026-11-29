@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
-import { SiteEntete, SitePied } from "@/components/site";
+import { JsonLd, filAriane } from "@/components/site/json-ld";
 import { FondHero } from "@/components/photo";
 import { metaSite } from "@/lib/site-meta";
 
@@ -15,11 +15,25 @@ export const metadata: Metadata = metaSite({
 // Maquette de référence : design/screens/site__SiteFaq.jpg
 export default async function SiteFaq() {
   const d = await getEcran("SiteFaq");
+  const questions = d.stacks.flatMap((x) => [
+    [x.summary, x.texte],
+    [x.summary2, x.texte2],
+    [x.summary3, x.texte3],
+  ]);
   return (
     <>
+      <JsonLd
+        donnees={[
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: questions.map(([q, r]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })),
+          },
+          filAriane([["Questions fréquentes", "/questions"]]),
+        ]}
+      />
       <section className="s-hero">
         <FondHero src="/images/photos/foule1.jpg" position="center 40%" />
-        <SiteEntete />
         <div className="s-hero-body">
           <div className="s-wrap">
             <p className="s-eyebrow">Aide</p>
@@ -35,7 +49,7 @@ export default async function SiteFaq() {
           </div>
         </div>
       </section>
-      <section className="s-sec " style={{}}>
+      <section className="s-sec">
         <div className="s-wrap">
           <div className="s-grid2" style={{ gap: "40px", alignItems: "start" }}>
             {d.stacks.map((x, i) => (
@@ -62,7 +76,6 @@ export default async function SiteFaq() {
           </div>
         </div>
       </section>
-      <SitePied />
     </>
   );
 }
