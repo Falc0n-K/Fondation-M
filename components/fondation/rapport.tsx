@@ -163,7 +163,7 @@ export function GenererRapport({ beta }: { beta: boolean }) {
 }
 
 /** Côté bailleur (bêta) : les rapports publiés par la Fondation. */
-export function RapportsPublies() {
+export function RapportsPublies({ lienDetail }: { lienDetail?: string } = {}) {
   const m = useMonde();
   return (
     <section className="m-card">
@@ -177,8 +177,65 @@ export function RapportsPublies() {
             {nombre(r.jeunes)} jeunes, {M.pct(r.presence)} de présence, {M.note1(r.note)} sur 5
           </p>
           <p className="m-t m-ok">Publié le {dateCourte(r.publieLe, false)}</p>
+          {lienDetail ? (
+            <Link href={`${lienDetail}/${r.id}`} className="m-btn m-btn--petit" aria-label={`Ouvrir le rapport ${r.titre}`}>
+              Ouvrir le rapport
+            </Link>
+          ) : null}
         </div>
       ))}
     </section>
+  );
+}
+
+/** Un rapport publié, en page imprimable (le PDF passe par la fenêtre d'impression). */
+export function RapportDetail({ id }: { id: string }) {
+  const m = useMonde();
+  const r = m.rapports.find((x) => x.id === id);
+  if (!r)
+    return (
+      <div className="m-card m-vide">
+        <b>Ce rapport n&apos;est pas encore publié</b>
+        <Link href="/bailleur/rapports" className="m-btn m-btn--petit">
+          Revenir aux rapports
+        </Link>
+      </div>
+    );
+  return (
+    <>
+      <header className="m-head">
+        <div>
+          <p className="m-eye">Rapport publié le {dateCourte(r.publieLe, false)}</p>
+          <h1 className="m-h1">{r.titre}</h1>
+          <p className="m-sous">
+            {r.perimetre}, pour {r.pour}.
+          </p>
+        </div>
+        <div className="m-btns">
+          <button type="button" className="m-btn m-btn--accent" onClick={() => window.print()}>
+            Télécharger en PDF
+          </button>
+        </div>
+      </header>
+      <p className="m-aide">Le PDF s&apos;enregistre depuis la fenêtre d&apos;impression de votre navigateur : choisissez « Enregistrer au format PDF ».</p>
+      <div className="m-kpis">
+        <div className="m-card m-kpi2">
+          <p className="m-lab">Jeunes émargés</p>
+          <p className="m-big">{nombre(r.jeunes)}</p>
+        </div>
+        <div className="m-card m-kpi2">
+          <p className="m-lab">Présence réelle</p>
+          <p className="m-big">{M.pct(r.presence)}</p>
+        </div>
+        <div className="m-card m-kpi2">
+          <p className="m-lab">Note des jeunes</p>
+          <p className="m-big">{M.note1(r.note)} sur 5</p>
+        </div>
+      </div>
+      <section className="m-card">
+        <p className="m-lab">Le mot de la Fondation</p>
+        <p style={{ marginTop: 8 }}>{r.texte}</p>
+      </section>
+    </>
   );
 }

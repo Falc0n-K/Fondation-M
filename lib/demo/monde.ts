@@ -542,6 +542,16 @@ const tisseurs: Tisseur[] = [
     statut: "candidature", candidatureLe: "2026-11-25T09:30",
     verifications: { metier: true, entretien: false, charte: false },
   },
+  // Bêta entreprises : collaboratrice proposée par Teranga Digital, en cours de validation
+  {
+    id: "ndeye-sene", civilite: "Madame", prenom: "Ndèye", nom: "Sène", metier: "Cheffe de projet numérique", metierLong: "Cheffe de projet numérique, Teranga Digital",
+    domaines: ["numerique", "rh"], ville: "Dakar", lat: 14.7, lng: -17.46, teinte: "t",
+    disponibilite: "Un jeudi par mois", formats: ["Atelier en petit groupe"],
+    presentation: "Je pilote des projets numériques depuis six ans. Je veux montrer aux jeunes qu'on peut entrer dans le numérique par la gestion de projet, sans être développeuse.",
+    parcours: [{ titre: "Teranga Digital, Dakar", detail: "Cheffe de projet numérique, depuis 2020" }],
+    statut: "candidature", candidatureLe: "2026-11-20T11:00", proposePar: "Teranga Digital",
+    verifications: { metier: true, entretien: false, charte: false },
+  },
 ];
 
 /* ------------------------------------------------------------------ */

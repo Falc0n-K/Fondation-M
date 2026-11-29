@@ -1,7 +1,5 @@
 // Index généré : données de démonstration de chaque écran porté depuis les maquettes.
 import { BailleurNouvelle } from "./bailleur/BailleurNouvelle";
-import { BailleurRapports } from "./bailleur/BailleurRapports";
-import { EntrepriseAccueil } from "./entreprise/EntrepriseAccueil";
 import { EntrepriseProposer } from "./entreprise/EntrepriseProposer";
 import { Impact } from "./fondation/Impact";
 import { IntPartager } from "./intervenant/IntPartager";
@@ -21,8 +19,6 @@ import { SiteUniversites } from "./site/SiteUniversites";
 
 export const ecrans = {
   BailleurNouvelle,
-  BailleurRapports,
-  EntrepriseAccueil,
   EntrepriseProposer,
   Impact,
   IntPartager,

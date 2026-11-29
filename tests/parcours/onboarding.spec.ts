@@ -54,6 +54,7 @@ test.describe("Inscription et profils", () => {
 
   test("le tisseur modifie son profil et le retrouve", async ({ page }) => {
     await page.goto("/intervenant/profil");
+    await page.waitForLoadState("networkidle");
     const bio = page.getByLabel("Présentation");
     await expect(bio).toHaveValue(/Juriste en droit social/);
     await bio.fill("Juriste en droit social, j'aide les jeunes à lire leur premier contrat sans crainte.");

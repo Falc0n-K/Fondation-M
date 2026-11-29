@@ -7,7 +7,7 @@ import { FilPartie } from "@/components/messages";
 import { AidePdf, BoutonPdf } from "@/components/exports";
 import { Remercier } from "@/components/universite/suivi";
 import { useDecider, useMonde } from "@/lib/demo/etat";
-import { dateCourte, dateLongue, heure, versMs } from "@/lib/dates";
+import { dateCourte, dateLongue, versMs } from "@/lib/dates";
 import * as M from "@/lib/moteur";
 
 const ETAB = "manguiers";
@@ -102,7 +102,7 @@ export function SessionsEcole() {
                 <div className="rv-conv-h">
                   <small>Convocation · {M.etablissement(m, ETAB).nom}</small>
                   <b>
-                    {dateLongue(s.debut)}, {heure(s.debut)}, {s.lieu.toLowerCase()}
+                    {dateLongue(s.debut)}, {s.lieu.toLowerCase()}
                   </b>
                 </div>
                 <div className="rv-conv-b">

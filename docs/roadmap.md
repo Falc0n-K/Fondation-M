@@ -93,7 +93,7 @@ Audit de la production v0.1.0 (doc « Audit plateforme Fondation M v0.1.0 » sur
 - [x] Avis étudiant sans note présélectionnée
 - [x] Site : un seul h1 par page (structure responsive unique), liens « # » remplacés (partage, agenda, cookies, sommaire), bandeau « Version de démonstration »
 - [x] Écrans basculés sur le moteur (28 novembre) : inscription université, activation école, invitations, université (lien, émargement, présence, proposer un profil), tisseur (profil, proposer une intervention, accueil mobile), Fondation (créer une session, administration, paramètres, partenaires, assistants), bêta bailleurs et entreprises. `getEcran` ne sert plus qu'à des textes (site public, FAQ, listes d'options), sauf deux exceptions notées ci-dessous.
-- [ ] Encore figés : les cartes T1 et T2 2026 des rapports du bailleur et la liste des collaborateurs de l'accueil entreprise (bêta).
+- [x] Bêta : les rapports du bailleur ne montrent que les rapports publiés (avec page imprimable par rapport) ; les collaborateurs de l'entreprise viennent de l'état de démo (29 novembre).
 
 #### Lot B, ce qui est fait
 
@@ -143,7 +143,7 @@ Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabas
 - [x] 102 écrans portés, comparés à leurs captures à 1440 px (390 px pour le mobile)
 - [x] Données de démo par écran dans `lib/demo/ecrans/`, lues via `getEcran()` de `lib/data.ts`
 - [ ] Brancher Supabase (comptes, rôles, invitations), en attente de validation
-- [ ] Remplacer les données de démo par écran par des modèles métier partagés (demandes, sessions, élèves, établissements)
+- [x] Données de démo par écran remplacées par des modèles métier partagés (`lib/demo/monde.ts`, `lib/moteur.ts`) ; les données d'écran restantes ne portent que des textes
 
 ## Décisions à prendre
 

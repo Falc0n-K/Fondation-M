@@ -53,7 +53,7 @@ export function LienSession() {
           <p className="m-eye">Avant le jour J</p>
           <h1 className="m-h1">Partagez la session avec vos étudiants</h1>
           <p className="m-sous">
-            « {s.theme} », {dateLongue(s.debut)} à {heure(s.debut)}, {s.lieu}. Les étudiants découvrent le tisseur, posent leurs questions et s&apos;inscrivent.
+            « {s.theme} », {dateLongue(s.debut)}, {s.lieu}. Les étudiants découvrent le tisseur, posent leurs questions et s&apos;inscrivent.
           </p>
         </div>
         <div className="m-btns">
@@ -128,7 +128,7 @@ export function LienSession() {
                 <small>{e.nom} · Fondation M</small>
                 <p className="x-titre">{s.theme}</p>
                 <p>
-                  {dateLongue(s.debut)}, {heure(s.debut)} à {heure(s.fin)}, {s.lieu}.
+                  {dateLongue(s.debut)} à {heure(s.fin)}, {s.lieu}.
                 </p>
               </div>
               <div className="x-body">
@@ -192,7 +192,7 @@ export function EmargementSurPlace() {
           <p className="m-eye">Le jour J</p>
           <h1 className="m-h1">Émargement : {s.theme}</h1>
           <p className="m-sous">
-            {dateLongue(s.debut)}, {heure(s.debut)}, {s.lieu}. Les étudiants scannent le QR code ou saisissent le code à l&apos;entrée.
+            {dateLongue(s.debut)}, {s.lieu}. Les étudiants scannent le QR code ou saisissent le code à l&apos;entrée.
           </p>
         </div>
         <div className="m-btns m-actions-fixes">

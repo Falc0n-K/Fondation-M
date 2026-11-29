@@ -37,7 +37,7 @@ export function PageSessionEtudiant() {
           <small>{e.nom} · Fondation M</small>
           <h1>{s.theme}</h1>
           <p>
-            {dateLongue(s.debut)}, {heure(s.debut)} à {heure(s.fin)}, {s.lieu}.
+            {dateLongue(s.debut)} à {heure(s.fin)}, {s.lieu}.
           </p>
         </div>
         <div className="x-body">
