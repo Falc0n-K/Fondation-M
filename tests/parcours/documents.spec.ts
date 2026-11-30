@@ -30,7 +30,8 @@ test.describe("Documents de conformité", () => {
   });
 
   test("depuis l'import des élèves, le lien mène à la lettre aux parents", async ({ page }) => {
-    await page.goto("/ecole/eleves/import");
+    await page.addInitScript(() => localStorage.setItem("fm-etablissement", "manguiers"));
+    await page.goto("/etablissement/eleves/import");
     await page.getByRole("link", { name: "Télécharger le modèle de lettre aux parents" }).click();
     await expect(page).toHaveURL(/\/documents\/lettre-parents$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(PAGES[0].titre);
@@ -38,7 +39,8 @@ test.describe("Documents de conformité", () => {
   });
 
   test("la liste des élèves, l'inscription du tisseur et les paramètres y renvoient", async ({ page }) => {
-    await page.goto("/ecole/eleves");
+    await page.addInitScript(() => localStorage.setItem("fm-etablissement", "manguiers"));
+    await page.goto("/etablissement/eleves");
     await expect(page.getByRole("link", { name: "Télécharger le modèle de lettre aux parents" })).toHaveAttribute("href", "/documents/lettre-parents");
     await page.goto("/inscription/intervenant/engagement");
     await expect(page.getByRole("link", { name: "Lire la charte complète" })).toHaveAttribute("href", "/documents/charte");

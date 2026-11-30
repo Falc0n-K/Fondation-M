@@ -17,7 +17,8 @@ test.describe("École et onboarding", () => {
   });
 
   test("import CSV : les colonnes de contact sont refusées, l'autorisation parentale est lue", async ({ page }) => {
-    await page.goto("/ecole/eleves/import");
+    await page.addInitScript(() => localStorage.setItem("fm-etablissement", "manguiers"));
+    await page.goto("/etablissement/eleves/import");
     await page.getByLabel("Fichier CSV de vos élèves").setInputFiles({
       name: "eleves.csv",
       mimeType: "text/csv",
@@ -30,13 +31,14 @@ test.describe("École et onboarding", () => {
   });
 
   test("demande puis annulation motivée", async ({ page }) => {
-    await page.goto("/ecole/demander");
+    await page.addInitScript(() => localStorage.setItem("fm-etablissement", "manguiers"));
+    await page.goto("/etablissement/demandes/nouvelle");
     await page.getByLabel("Thème de la session").selectOption("Métiers de la santé");
     await page.getByRole("button", { name: "Continuer vers le tisseur" }).click();
     await page.getByText("J'accepte que la Fondation relaie").click();
     await page.getByRole("button", { name: "Envoyer la demande à la Fondation" }).click();
     await expect(page.locator(".m-sous .m-st")).toHaveText("Envoyée");
-    await page.goto("/ecole/sessions");
+    await page.goto("/etablissement/sessions");
     await page.getByRole("button", { name: "Annuler" }).first().click();
     await page.getByLabel("Motif, expliqué simplement").fill("Le lycée est fermé pour les examens blancs.");
     await page.getByRole("button", { name: "Annuler et prévenir la Fondation" }).click();
@@ -47,10 +49,13 @@ test.describe("École et onboarding", () => {
 test("parcours 5 : générer, relire et publier un rapport, visible côté bailleur", async ({ page }) => {
   await page.goto("/fondation/rapports");
   await page.getByRole("button", { name: "Générer le rapport" }).click();
-  await expect(page.getByLabel("Le mot de la Fondation")).toHaveValue(/1 446 jeunes/);
+  // Le rapport se calcule sur les seuls programmes du mécène choisi (M. Diaw : UGB et lycée Les Manguiers).
+  await expect(page.getByLabel("Le mot de la Fondation")).toHaveValue(/553 jeunes/);
   await page.getByText("J'ai relu les chiffres").click();
-  await page.getByRole("button", { name: "Publier pour Fonds Teranga" }).click();
+  await page.getByRole("button", { name: "Publier pour M. Amadou Diaw" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Publier le rapport" }).click();
   await page.goto("/bailleur/rapports");
   await expect(page.getByText("Trimestre 4, 2026")).toBeVisible();
+  // Les rapports du Fonds Teranga ne s'affichent pas chez M. Diaw.
+  await expect(page.getByText("Bilan 2025")).toHaveCount(0);
 });

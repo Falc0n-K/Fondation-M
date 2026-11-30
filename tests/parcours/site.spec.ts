@@ -213,7 +213,7 @@ test.describe("Site public", () => {
     await expect(stats).toContainText("1 446");
     await expect(stats).toContainText("jeunes ont rencontré un professionnel");
     await expect(stats).toContainText("42");
-    await expect(stats).toContainText("sessions dans 6 établissements");
+    await expect(stats).toContainText("sessions dans 7 établissements");
     await expect(stats).toContainText("9 / 10");
     await page.goto("/soutenir");
     await expect(page.getByRole("figure")).toContainText("1 446");

@@ -10,6 +10,7 @@ import { dateCourte, dateLongue, heure, nombre, versMs } from "@/lib/dates";
 import * as M from "@/lib/moteur";
 import { useFiltresUrl } from "@/lib/useFiltresUrl";
 import type { Session } from "@/lib/demo/monde";
+import { ChampFichier } from "@/components/champ-fichier";
 
 /** Public vu par le tisseur : la classe et l'effectif, jamais les noms des élèves. */
 const publicTisseur = (s: Session, places?: number) => (s.mineurs ? `${s.public}, ${s.inscrits} élèves (un adulte de l'école présent)` : `${s.public}${places ? `, ${places} places` : ""}`);
@@ -156,22 +157,15 @@ export function SupportsTisseur() {
             <p className="m-note">{publicTisseur(s, d.places)}</p>
           </div>
           {d.precisions ? <p className="m-quote">{d.precisions}</p> : null}
-          <div className="m-champ">
-            <label htmlFor={idFichier}>Déposer un support (facultatif)</label>
-            <input
-              id={idFichier}
-              className="m-in"
-              type="file"
-              accept=".pdf,.ppt,.pptx,.doc,.docx,image/*"
-              style={{ paddingTop: 10 }}
-              onChange={(x) => {
-                const f = x.target.files?.[0];
-                if (f) decider({ type: "ajouterSupport", sessionId: s.id, fichier: f.name, acteur: { nom: "Baïla Diallo", espace: "intervenant" } }, `« ${f.name} » est déposé. La Fondation le partage avec ${e.sigle}.`);
-                x.target.value = "";
-              }}
-            />
-            <p className="m-aide">Les étudiants le retrouvent sur la page de la session. Pas de coordonnées personnelles dans vos supports.</p>
-          </div>
+          <ChampFichier
+            id={idFichier}
+            libelle="Déposer un support (facultatif)"
+            accept=".pdf,.ppt,.pptx,.doc,.docx,image/*"
+            aide="Les étudiants le retrouvent sur la page de la session. Pas de coordonnées personnelles dans vos supports."
+            onFichier={(f) =>
+              decider({ type: "ajouterSupport", sessionId: s.id, fichier: f.name, acteur: { nom: "Baïla Diallo", espace: "intervenant" } }, `« ${f.name} » est déposé. La Fondation le partage avec ${e.sigle}.`)
+            }
+          />
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {(s.supports ?? []).length === 0 ? <p className="m-note">Aucun support déposé pour l&apos;instant. Ce n&apos;est pas obligatoire : votre parcours suffit.</p> : null}
             {(s.supports ?? []).map((f) => (

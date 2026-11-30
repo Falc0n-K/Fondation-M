@@ -26,7 +26,7 @@ test("candidature d'un tisseur, jusqu'aux validations de la Fondation", async ({
 });
 
 test("le catalogue de l'université filtre par domaine et mène à la demande", async ({ page }) => {
-  await page.goto("/universite/intervenants?domaine=sante");
+  await page.goto("/etablissement/tisseurs?domaine=sante");
   await expect(page.locator(".m-pc")).toHaveCount(3);
   await page.getByRole("link", { name: "Demander une session avec Mame Diarra Fall" }).click();
   await expect(page).toHaveURL(/tisseur=mame/);

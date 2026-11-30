@@ -58,7 +58,7 @@ export function ProfilTisseur() {
           <p className="m-sous">Ce que voient les universités dans le catalogue. Vos coordonnées restent connues de la Fondation seule.</p>
         </div>
         <div className="m-btns">
-          <Link href="/universite/intervenants" className="m-btn">
+          <Link href="/etablissement/tisseurs" className="m-btn">
             Voir comme une université
           </Link>
           <button type="submit" form="profil-tisseur" className="m-btn m-btn--accent">

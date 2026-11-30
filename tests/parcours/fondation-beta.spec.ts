@@ -84,17 +84,70 @@ test.describe("Fondation, sessions et partenaires", () => {
     await expect(page.getByText("Ndèye Sène").first()).toBeVisible();
   });
 
-  test("l'assistant calcule les émargés de l'UGB", async ({ page }) => {
-    await page.goto("/fondation/assistant");
-    await expect(page.getByText("371 étudiants")).toBeVisible();
+  test("l'assistant s'ouvre en panneau (Ctrl K), calcule les émargés de l'UGB et mène à la vraie page", async ({ page }) => {
+    await page.goto("/fondation");
+    await page.waitForLoadState("networkidle");
+    await page.keyboard.press("Control+k");
+    const panneau = page.getByRole("dialog", { name: "Votre assistant" });
+    await expect(panneau).toBeVisible();
+    await expect(panneau.getByLabel("Votre question")).toBeFocused();
+    await panneau.getByLabel("Votre question").fill("combien d'étudiants émargés à l'UGB ?");
+    await panneau.getByRole("button", { name: "Envoyer" }).click();
+    await expect(panneau.getByText("371 étudiants")).toBeVisible();
+    await expect(page).toHaveURL(/\/fondation$/);
+    await panneau.getByLabel("Votre question").fill("quelle est la météo ?");
+    await panneau.getByRole("button", { name: "Envoyer" }).click();
+    await expect(panneau.getByText("Je n'ai pas encore la réponse")).toBeVisible();
+    await panneau.getByRole("link", { name: "Ouvrir la fiche de l'UGB" }).click();
+    await expect(page).toHaveURL(/\/fondation\/etablissements\/ugb$/);
+    await expect(panneau).toBeHidden();
+  });
+
+  test("la cloche ouvre un panneau de notifications, sans quitter la page", async ({ page }) => {
+    await page.goto("/fondation");
+    await page.waitForLoadState("networkidle");
+    await page.getByRole("button", { name: /Notifications, \d+ non lue/ }).click();
+    const panneau = page.getByRole("region", { name: "Vos notifications" });
+    await expect(panneau).toBeVisible();
+    await expect(page).toHaveURL(/\/fondation$/);
+    await page.keyboard.press("Escape");
+    await expect(panneau).toBeHidden();
+    await page.getByRole("button", { name: /Notifications/ }).click();
+    await panneau.getByRole("link").first().click();
+    await expect(page).not.toHaveURL(/\/fondation$/);
   });
 
   test("pas de débordement horizontal à 375 px @mobile", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
-    for (const url of ["/fondation/agenda/nouvelle", "/fondation/administration", "/fondation/administration/parametres", "/fondation/bailleurs", "/fondation/assistant", "/bailleur/demandes/nouvelle", "/bailleur/programmes", "/entreprise/proposer"]) {
+    for (const url of ["/fondation/agenda/nouvelle", "/fondation/administration", "/fondation/administration/parametres", "/fondation/bailleurs", "/bailleur", "/bailleur/demandes/nouvelle", "/bailleur/programmes", "/entreprise/proposer"]) {
       await page.goto(url);
       const largeur = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(largeur, url).toBeLessThanOrEqual(375);
     }
+  });
+
+  test("un seul espace Établissement : les anciennes adresses y mènent, le sélecteur change de type", async ({ page }) => {
+    await page.goto("/universite/demandes/0142");
+    await expect(page).toHaveURL(/\/etablissement\/demandes\/0142$/);
+    await page.goto("/ecole/eleves");
+    await expect(page).toHaveURL(/\/etablissement\/eleves$/);
+    await page.goto("/etablissement");
+    await expect(page.locator("h1")).toContainText("Bonjour Madame Lemare");
+    const menu = page.getByRole("navigation", { name: "Menu principal" });
+    await expect(menu.getByRole("link", { name: "Mes élèves" })).toHaveCount(0);
+    await menu.getByLabel("Établissement de démonstration").selectOption("manguiers");
+    await expect(page.locator("h1")).toContainText("merci d'ouvrir des portes à vos élèves");
+    await expect(menu.getByRole("link", { name: "Mes élèves" })).toBeVisible();
+  });
+
+  test("le mécène voit où va son soutien : parité, âges, terrain, visites", async ({ page }) => {
+    await page.goto("/bailleur");
+    await expect(page.locator("h1")).toContainText("Bonjour Monsieur Diaw");
+    await expect(page.getByText("Filles et jeunes femmes").first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Qui sont les jeunes rencontrés" })).toBeVisible();
+    await expect(page.locator(".mc-fiche").first()).toBeVisible();
+    await page.getByRole("link", { name: /Prévenir de ma visite/ }).first().click();
+    await expect(page).toHaveURL(/sujet=visite/);
+    await expect(page.getByRole("textbox").last()).toHaveValue(/passer saluer les jeunes/);
   });
 });

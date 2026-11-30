@@ -5,24 +5,23 @@
 // contact nommé à la Fondation et chiffres calculés, avec la parole des jeunes.
 import Link from "next/link";
 import Image from "next/image";
-import { ContactFondation, DerriereCeChiffre, StatutDemande, Visage, VisageTisseur } from "@/components/demo";
+import { ContactFondation, StatutDemande, Visage, VisageTisseur } from "@/components/demo";
 import { useMonde } from "@/lib/demo/etat";
 import { dateCourte, jourCourt, heure, quand, versMs } from "@/lib/dates";
 import * as M from "@/lib/moteur";
-import type { EspaceNotif } from "@/lib/demo/monde";
 import { Vide } from "@/components/etats";
+import { useEtablissement } from "@/lib/demo/etablissement";
 
-type Props = {
-  etablissementId: string;
-  espace: Extract<EspaceNotif, "universite" | "ecole">;
-  titre: string;
-  base: string;
-  lienDemander: string;
-  libelleJeunes: string;
-};
+const base = "/etablissement";
+const lienDemander = "/etablissement/demandes/nouvelle";
 
-export function AccueilEtablissement({ etablissementId, espace, titre, base, lienDemander, libelleJeunes }: Props) {
+// Maquettes de référence : design/screens/universite__UnivAccueil.jpg et ecole__EcoleAccueil.jpg
+export function AccueilEtablissement() {
   const m = useMonde();
+  const courant = useEtablissement();
+  const etablissementId = courant.id;
+  const libelleJeunes = courant.jeunes;
+  const titre = `Bonjour ${M.salutation(courant.referent)}, merci d'ouvrir des portes à vos ${libelleJeunes}`;
   const e = M.etablissement(m, etablissementId);
   const ref = M.referentDe(m, etablissementId);
   const st = M.statsEtablissement(m, etablissementId);
@@ -43,7 +42,7 @@ export function AccueilEtablissement({ etablissementId, espace, titre, base, lie
     .filter((d) => d.etablissementId === etablissementId && ["envoyee", "en_recherche", "proposee", "a_confirmer"].includes(d.statut))
     .sort((a, b) => versMs(a.date) - versMs(b.date));
 
-  const fil = M.notificationsDe(m, espace).slice(0, 5).map((n) => {
+  const fil = M.notificationsDe(m, "etablissement", etablissementId).slice(0, 5).map((n) => {
     const morceaux = M.notificationAvecGras(n);
     const nomGras = morceaux[1] ?? "";
     const t = m.tisseurs.find((x) => nomGras.includes(M.nomComplet(x)));
@@ -74,6 +73,25 @@ export function AccueilEtablissement({ etablissementId, espace, titre, base, lie
           </Link>
         </div>
       </header>
+
+      <div className="ea-k">
+        <Link href="/etablissement/evaluations" className="carte-lien">
+          <b>{st.jeunes}</b>
+          <span>{libelleJeunes} émargés depuis la rentrée</span>
+        </Link>
+        <Link href="/etablissement/demandes" className="carte-lien">
+          <b>{trimestre.length}</b>
+          <span>sessions ce trimestre</span>
+        </Link>
+        <Link href="/etablissement/evaluations" className="carte-lien">
+          <b>{M.pct(st.presence)}</b>
+          <span>de présence réelle</span>
+        </Link>
+        <Link href="/etablissement/evaluations" className="carte-lien">
+          <b>{M.note1(st.note)}</b>
+          <span>sur 5, la note de vos {libelleJeunes}</span>
+        </Link>
+      </div>
 
       <div className="ea-top">
         {duMois ? (
@@ -183,17 +201,14 @@ export function AccueilEtablissement({ etablissementId, espace, titre, base, lie
               <p style={{ flex: "0 0 140px" }}>
                 <StatutDemande code={d.statut} />
               </p>
-              {espace === "universite" ? (
-                <Link href={`/universite/demandes/${d.id}`} className="m-btn m-btn--petit" aria-label={`Suivre la demande ${d.id}`}>
-                  {d.statut === "a_confirmer" ? "Confirmer" : "Suivre"}
-                </Link>
-              ) : null}
+              <Link href={`/etablissement/demandes/${d.id}`} className="m-btn m-btn--petit" aria-label={`Suivre la demande ${d.id}`}>
+                {d.statut === "a_confirmer" ? "Confirmer" : "Suivre"}
+              </Link>
             </div>
           ))}
         </section>
         <div style={{ flex: "1 1 300px", display: "flex", flexDirection: "column", gap: 16 }}>
           <ContactFondation de={`${ref.affichage}, ${e.sigle}`} auteurId={e.id} />
-          <DerriereCeChiffre etablissementId={etablissementId} index={2} />
         </div>
       </div>
 
@@ -219,24 +234,6 @@ export function AccueilEtablissement({ etablissementId, espace, titre, base, lie
         </div>
       </div>
 
-      <div className="ea-k">
-        <div>
-          <b>{st.jeunes}</b>
-          <span>{libelleJeunes} émargés depuis la rentrée</span>
-        </div>
-        <div>
-          <b>{trimestre.length}</b>
-          <span>sessions ce trimestre</span>
-        </div>
-        <div>
-          <b>{M.pct(st.presence)}</b>
-          <span>de présence réelle</span>
-        </div>
-        <div>
-          <b>{M.note1(st.note)}</b>
-          <span>sur 5, la note de vos {libelleJeunes}</span>
-        </div>
-      </div>
     </>
   );
 }

@@ -185,7 +185,7 @@ export function ValidationEcole() {
         type: "activerEtablissement",
         etablissementId: e.id,
         profil: { niveaux: liste(b.niveaux), filieres: liste(b.filieres), effectif: b.effectif ?? "", telephone: b.telephone ?? "" },
-        acteur: { nom: ref.affichage, espace: "ecole" },
+        acteur: { nom: ref.affichage, espace: "etablissement" },
       },
       `Compte de ${e.nom} activé. La Fondation le valide sous 48 h.`,
     );
@@ -220,7 +220,7 @@ export function ValidationEcole() {
         </ol>
         <div className="a-actions">
           <span />
-          <Link href="/ecole/eleves" className="a-btn a-btn--a">
+          <Link href="/etablissement/eleves" className="a-btn a-btn--a">
             Enregistrer mes élèves dès maintenant
           </Link>
         </div>

@@ -99,7 +99,7 @@ export function ListeAlertes() {
                   Voir le suivi
                 </Link>
                 {peut ? (
-                  <button type="button" className="m-btn m-btn--petit" onClick={() => setAResoudre(a)}>
+                  <button type="button" className="bot-lien" onClick={() => setAResoudre(a)}>
                     Marquer comme résolue
                   </button>
                 ) : null}

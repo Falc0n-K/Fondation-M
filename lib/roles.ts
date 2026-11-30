@@ -35,7 +35,7 @@ export const ENTREES: { code: EntreeFondation; libelle: string }[] = [
   { code: "agenda", libelle: "Agenda" },
   { code: "reseau", libelle: "Réseau" },
   { code: "impact", libelle: "Impact" },
-  { code: "partenaires", libelle: "Partenaires (bêta)" },
+  { code: "partenaires", libelle: "Partenaires" },
   { code: "reglages", libelle: "Réglages" },
 ];
 

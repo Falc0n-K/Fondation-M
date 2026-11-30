@@ -1,6 +1,6 @@
 "use client";
 
-// Partenaires financiers (bêta), côté Fondation : sur invitation uniquement (décision du 27 novembre 2026).
+// Mécènes et partenaires financiers, côté Fondation : sur invitation uniquement (décision du 27 novembre 2026).
 // Demandes des partenaires, liste des partenaires invités ou actifs, rapports publiés.
 import Link from "next/link";
 import { useCallback, useId, useRef, useState } from "react";
@@ -106,13 +106,6 @@ export function Partenaires() {
         {onglet === "demandes" ? <DemandesPartenaires peut={peut} /> : null}
         {onglet === "partenaires" ? <ListePartenaires /> : null}
         {onglet === "rapports" ? <RapportsPartenaires /> : null}
-      </div>
-      <div className="m-info">
-        <Icon name="info" size={20} />
-        <div>
-          <b>Bêta</b>
-          <p>Ces écrans arrivent après le pilote. Aucun partenaire ne s&apos;inscrit seul : la Fondation invite, puis ouvre l&apos;espace.</p>
-        </div>
       </div>
       <InviterPartenaire ouvert={inviter} onFermer={fermerInvitation} onInvite={() => aller("partenaires")} />
     </>

@@ -15,6 +15,9 @@ import { useFiltresUrl } from "@/lib/useFiltresUrl";
 import { DOMAINES, type Etablissement, type Tisseur } from "@/lib/demo/monde";
 import { Vide } from "@/components/etats";
 
+/** « 1 université », « 6 universités » ; pluriel irrégulier possible. */
+const pluriel = (n: number, un: string, plusieurs = `${un}s`) => `${n} ${n > 1 ? plusieurs : un}`;
+
 const ONGLETS_T = [
   { slug: "", libelle: "Validés", statut: "valide" },
   { slug: "candidatures", libelle: "Candidatures", statut: "candidature" },
@@ -346,7 +349,7 @@ export function ListeEtablissements() {
           <p className="m-lab">Établissements actifs</p>
           <p className="m-big">{actifs.length}</p>
           <p className="m-evol">
-            {actifs.filter((e) => e.type === "universite").length} universités, {actifs.filter((e) => e.type !== "universite").length} écoles
+            {pluriel(actifs.filter((e) => e.type === "universite").length, "université")}, {pluriel(actifs.filter((e) => e.type !== "universite").length, "collège ou lycée", "collèges et lycées")}
           </p>
         </div>
         <div className="m-card m-kpi2">
