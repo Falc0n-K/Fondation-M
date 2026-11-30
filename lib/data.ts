@@ -53,3 +53,12 @@ export type NomEcran = keyof typeof ecrans;
 export async function getEcran<K extends NomEcran>(nom: K): Promise<(typeof ecrans)[K]> {
   return ecrans[nom];
 }
+
+/** Chiffres du pilote pour le site public, calculés par le moteur. */
+export async function getChiffresPilote() {
+  return M.chiffresPilote(monde);
+}
+
+export async function getPartenairesSite() {
+  return M.partenairesSite(monde);
+}

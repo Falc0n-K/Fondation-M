@@ -135,6 +135,33 @@ Audit de la production v0.1.0 (doc « Audit plateforme Fondation M v0.1.0 » sur
 
 Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabase n'est pas validé : l'état vit dans le navigateur (données fictives), avec la même interface de données que celle qui servira à Supabase.
 
+## Optimisation du site public (29 novembre 2026)
+
+Même méthode que pour la plateforme : mesure de départ, une seule source de données, chiffres calculés, contrôles automatiques. Mesures sur les 11 pages du site, en 1440 et 390 px (`next start`, Playwright et axe-core).
+
+- [x] Structure commune dans `app/(site)/layout.tsx` : un seul en-tête (bannière), un `<main>`, un seul pied de page (au lieu de deux, desktop et mobile), lien « Aller au contenu ». Le squelette de chargement, inutile sur des pages statiques, est retiré : il décalait la page au chargement.
+- [x] Sections : les maquettes sont des cadres de 900 px. Sur le site, une section garde 900 px minimum mais grandit avec son contenu au lieu de le couper (liste des récits, FAQ dépliée, texte d'un récit).
+- [x] Récits : source unique `lib/site/recits.ts` (8 récits), une adresse par récit (`/recits/[slug]`, pages statiques, image de partage par récit), `/recits/article` redirige vers le premier récit. Accueil, page Récits et « À lire aussi » lisent la même liste. Filtre gardé dans l'adresse (`?categorie=portraits`).
+- [x] Chiffres calculés par le moteur (`chiffresPilote`, `partenairesSite` dans `lib/moteur.ts`) : accueil, aperçu de l'espace partenaire (Soutenir), textes des récits. « Ils tissent avec nous » liste les universités qui ont accueilli une session et les partenaires actifs.
+- [x] Plus aucun emplacement « Cliquer pour ajouter votre photo » : équipe en initiales (depuis l'équipe du monde de démo), coordonnées de la Fondation sur Contact, aperçu chiffré de l'espace partenaire sur Soutenir, motif tissé pour les récits sans photo.
+- [x] Formulaire de contact réel : champs obligatoires vérifiés à la sortie du champ, erreur effacée dès la correction, focus sur le premier champ à reprendre, profil choisi d'avance par le lien (`/contact?profil=partenaire`).
+- [x] Référencement : adresse publique unique (`lib/site/url.ts`, `NEXT_PUBLIC_SITE_URL`), URL canoniques sur le domaine public en production, plan du site généré (pages et récits, dates), robots.txt qui exclut aussi `/documents` et `/contact/merci`, données structurées schema.org (organisation, site, récit, FAQ, fil d'Ariane), favicon et icône d'écran d'accueil, couleur de thème.
+- [x] Poids : la démonstration des espaces (monde, réducteur, rôle) n'est plus chargée par le site public (`components/fournisseurs-demo.tsx` dans les layouts des espaces, de l'inscription, de l'activation, de l'étudiant et des documents) ; pas de préchargement des pages de connexion depuis le site ; photos en AVIF puis WebP, cache long.
+- [x] Menu mobile : « Se connecter » et « Soutenir la Fondation » ajoutés, fermeture par Échap et au changement de page.
+- [x] Textes alignés sur la décision 2 (universités, collèges et lycées dans le pilote) : FAQ, page La Fondation, récits.
+- [x] 13 nouveaux parcours Playwright (structure, axe-core sans violation WCAG A et AA, données structurées, récits et redirection, chiffres, formulaire, plan du site, menu mobile, site sans la démonstration).
+
+| Mesure (11 pages, 2 tailles) | Avant | Après |
+| --- | --- | --- |
+| Règles d'accessibilité en défaut (axe-core) | 33 | 0 |
+| Images vides (emplacements de photo) | 20 | 0 |
+| Pieds de page par page | 2 | 1 |
+| Pages avec données structurées | 0 | 10 sur 11 (la confirmation d'envoi n'est pas indexée) |
+| Photos, accueil en 1440 px | 431 Ko | 240 Ko |
+| Décalage de mise en page (CLS) | 0 | 0 |
+
+Reste : photos de l'équipe de la Fondation (initiales en attendant), domaine définitif (à mettre dans `NEXT_PUBLIC_SITE_URL`), envoi réel du formulaire de contact (avec la base de données).
+
 ## Avancement du front (23 novembre 2026)
 
 - [x] Projet Next.js qui compile (typecheck et build sans erreur)
@@ -170,6 +197,7 @@ Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabas
 - Lot B : la demande université passe de 4 à 2 étapes (maquettes Demande, UnivDemande1, 3 et 4 fusionnées) ; l'école utilise le même formulaire (classe et effectif, sans noms d'élèves) au lieu de la réservation directe et du choix des élèves (EcoleReserver, EcoleReserver2). L'annulation de l'école se fait dans une fenêtre motivée (EcoleAnnuler). Le QR d'avis projeté (UnivQR) devient le QR unique de la session.
 - 28 novembre : à l'inscription université, le domaine de l'université et la lettre de désignation remplacent la « lettre de mission » des maquettes (décision sur la preuve du rôle). Les indicateurs sans donnée (« Vues », « +6 en 5 minutes ») et quelques éléments de maquette restés figés (signalements, état de la plateforme, co-intervenant) sont retirés. La convention Fondation et école contient trois clauses proposées : gratuité, tacite reconduction annuelle, préavis d'un mois. Falcon les retient le 29 novembre en attendant la relecture du juriste.
 - Pied du site : pas d'icônes de réseaux sociaux (décision du 29 novembre).
+- Site public, 29 novembre : les récits de la maquette pointaient tous vers le même article ; chacun a maintenant sa page et son texte (dont un portrait d'Aïssatou, pour que « Lire son histoire » mène à son histoire). Le chiffre « 9 / 10 » mesure la part d'avis à 4 ou 5 étoiles : il est présenté comme « étudiants satisfaits de leur rencontre » et non « plus sûrs de leur choix ». Les chiffres de l'accueil (1 840 jeunes, 42 sessions dans 5 universités, 38 tisseurs) deviennent ceux du moteur (1 446 jeunes, 42 sessions dans 6 établissements, 7 tisseurs). Les portraits de l'équipe et la photo des locaux, absents, sont remplacés par des initiales et les coordonnées.
 
 - Espace école : les maquettes montrent une réservation directe d'un créneau. L'application applique la décision « sessions pour tout le monde » : menus « Demander » et « Sessions » (routes `/ecole/demander` et `/ecole/sessions`), bouton « Envoyer la demande à la Fondation », étapes « La Fondation étudie votre demande, elle sollicite l'intervenant, session validée, mise en relation ». Les maquettes et captures de l'école sont à mettre à jour dans le même sens.
 - File des demandes de la Fondation : ajout du type « École vers Fondation » et d'un filtre « Écoles ».

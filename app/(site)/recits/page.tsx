@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getEcran } from "@/lib/data";
-import { SiteEntete, SitePied } from "@/components/site";
-import { FiltreRecits, ListeRecits } from "@/components/recits";
+import { Suspense } from "react";
+import { CarteRecit } from "@/components/site/carte-recit";
+import { ListeRecits } from "@/components/site/liste-recits";
+import { BandeAppel } from "@/components/site/bande-appel";
 import { FondHero, Photo, TAILLES } from "@/components/photo";
 import { metaSite } from "@/lib/site-meta";
+import { dateRecit, recits } from "@/lib/site/recits";
+import { JsonLd, filAriane } from "@/components/site/json-ld";
 
 export const metadata: Metadata = metaSite({
   titre: "Récits et actualités",
@@ -14,73 +17,61 @@ export const metadata: Metadata = metaSite({
 });
 
 // Maquette de référence : design/screens/site__SiteActualites.jpg
-export default async function SiteActualites() {
-  const d = await getEcran("SiteActualites");
+export default function SiteActualites() {
+  const [une, ...suite] = recits();
   return (
     <>
+      <JsonLd donnees={filAriane([["Récits et actualités", "/recits"]])} />
       <section className="s-hero">
         <FondHero src="/images/photos/mer1.jpg" position="center 55%" />
-        <SiteEntete />
         <div className="s-hero-body">
           <div className="s-wrap">
             <p className="s-eyebrow">Récits et actualités</p>
             <h1 className="s-h1">Des rencontres qui comptent.</h1>
             <p className="s-lead">
-              Les histoires des jeunes, des tisseurs de destin et des universités qui font vivre le programme.
+              Les histoires des jeunes, des tisseurs de destin et des établissements qui font vivre le programme.
             </p>
-            <FiltreRecits />
           </div>
         </div>
       </section>
-      <section className="s-sec " style={{}}>
-        <div className="s-wrap">
+      <section className="s-sec">
+        <div className="s-wrap s-stack" style={{ gap: 40 }}>
           <article className="s-news s-une">
-            <Photo
-              sizes={TAILLES.moitie}
-              src="/images/photos/mer2.jpg"
-              alt="Un intervenant face à des étudiants au bord de la mer"
-              style={{ objectPosition: "center 60%" }}
-            />
+            {une.photo && (
+              <Photo sizes={TAILLES.moitie} src={une.photo.src} alt={une.photo.alt} style={{ objectPosition: une.photo.position }} />
+            )}
             <div>
-              <span className="s-cat">À la une · Récit</span>
+              <span className="s-cat">À la une · {une.categorie}</span>
               <h2 className="s-h2">
-                <Link href="/recits/article">Au bord de la mer, une classe pas comme les autres</Link>
+                <Link href={`/recits/${une.slug}`}>{une.titre}</Link>
               </h2>
-              <p className="s-p">
-                Un tableau, des chaises, l'océan pour horizon. Récit d'une rencontre où des étudiants ont osé
-                poser les questions qui comptent vraiment.
-              </p>
-              <span className="s-date">12 novembre 2026</span>
-              <Link className="s-more" href="/recits/article">
+              <p className="s-p">{une.chapo}</p>
+              <time className="s-date" dateTime={une.date}>
+                {dateRecit(une.date)}
+              </time>
+              <Link className="s-more" href={`/recits/${une.slug}`} aria-label={`Lire le récit : ${une.titre}`}>
                 Lire le récit
               </Link>
             </div>
           </article>
-          <ListeRecits groupe="principal" photos={d.newss} />
+          <Suspense
+            fallback={
+              <div className="s-grid3">
+                {suite.map((r) => (
+                  <CarteRecit key={r.slug} r={r} niveau="h2" />
+                ))}
+              </div>
+            }
+          >
+            <ListeRecits recits={suite} />
+          </Suspense>
         </div>
       </section>
-      <section className="s-sec s-white" style={{}}>
+      <section className="s-sec s-white">
         <div className="s-wrap">
-          <ListeRecits groupe="appels" sansPhoto={d.newss2} />
-
-          <div className="s-band">
-            <div className="s-stack" style={{ gap: "12px" }}>
-              <h2 className="s-h2" style={{ fontSize: "38px", lineHeight: "42px" }}>
-                Vous aussi, vous avez un fil à transmettre
-              </h2>
-              <p className="s-lead">
-                Rejoignez les tisseurs de destin et partagez votre parcours avec des étudiants.
-              </p>
-            </div>
-            <div className="s-btns">
-              <Link href="/devenir-tisseur" className="s-btn s-btn--a">
-                Devenir tisseur de destin
-              </Link>
-            </div>
-          </div>
+          <BandeAppel />
         </div>
       </section>
-      <SitePied />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SiteEntete, SitePied } from "@/components/site";
 import { FondHero } from "@/components/photo";
+import { Coordonnees } from "@/components/site/blocs";
 import { metaSite } from "@/lib/site-meta";
 
 export const metadata: Metadata = metaSite({
@@ -18,7 +18,6 @@ export default async function SiteContactMerci() {
     <>
       <section className="s-hero">
         <FondHero src="/images/photos/stlouis.jpg" position="center 40%" />
-        <SiteEntete />
         <div className="s-hero-body">
           <div className="s-wrap">
             <p className="s-eyebrow">Contact</p>
@@ -30,7 +29,7 @@ export default async function SiteContactMerci() {
           </div>
         </div>
       </section>
-      <section className="s-sec " style={{}}>
+      <section className="s-sec">
         <div className="s-wrap">
           <div className="s-split" style={{ alignItems: "start" }}>
             <div className="s-stack">
@@ -40,37 +39,7 @@ export default async function SiteContactMerci() {
                 Une université à inscrire, un parcours à partager, un soutien à proposer ? La Fondation vous
                 répond sous 48 à 72 h.
               </p>
-              <label
-                className="ph"
-                aria-label="la façade des locaux de la Fondation à Dakar"
-                style={{ height: "260px", borderRadius: "22px" }}
-              >
-                <img alt="la façade des locaux de la Fondation à Dakar" />
-                <span className="ph-lab">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M14 3H6v18h12V7zM14 3v4h4" />
-                  </svg>
-                  la façade des locaux de la Fondation à Dakar
-                  <br />
-                  <small>Cliquer pour ajouter votre photo</small>
-                </span>
-                <input type="file" accept="image/*" style={{ display: "none" }} />
-              </label>
-              <p className="s-p">
-                <b>Adresse</b>
-                <br />
-                Dakar, Sénégal
-              </p>
+              <Coordonnees />
             </div>
             <div className="s-card" style={{ gap: "20px", padding: "40px" }}>
               <div className="s-ok" role="status">
@@ -107,7 +76,6 @@ export default async function SiteContactMerci() {
           </div>
         </div>
       </section>
-      <SitePied />
     </>
   );
 }

@@ -1,9 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getEcran } from "@/lib/data";
-import { SiteEntete, SitePied } from "@/components/site";
+import { getEcran, getMonde } from "@/lib/data";
+import type { RoleFondation } from "@/lib/demo/monde";
+
+// Missions de l'équipe, dans l'ordre du métier à tisser (rôles validés le 27 novembre, lib/roles.ts).
+const MISSIONS: Record<RoleFondation, string> = {
+  fondation_admin: "Direction",
+  fondation_coordination: "Coordination du programme",
+  fondation_intervenants: "Relation avec les tisseurs",
+  fondation_impact: "Impact et partenaires",
+};
+const ORDRE: RoleFondation[] = ["fondation_admin", "fondation_coordination", "fondation_intervenants", "fondation_impact"];
 import { FondHero, Photo, TAILLES } from "@/components/photo";
 import { metaSite } from "@/lib/site-meta";
+import { JsonLd, filAriane } from "@/components/site/json-ld";
 
 export const metadata: Metadata = metaSite({
   titre: "La Fondation",
@@ -15,12 +25,13 @@ export const metadata: Metadata = metaSite({
 // Maquettes de référence : design/screens/site__SiteFondationMobile.jpg (mobile, même structure responsive) et design/screens/site__SiteFondation.jpg
 export default async function SiteFondation() {
   const d = await getEcran("SiteFondation");
+  const equipe = [...(await getMonde()).equipe].sort((a, b) => ORDRE.indexOf(a.role) - ORDRE.indexOf(b.role));
   return (
     <>
+      <JsonLd donnees={filAriane([["La Fondation", "/la-fondation"]])} />
       <div>
         <section className="s-hero">
           <FondHero src="/images/photos/foule2.jpg" position="center 45%" />
-          <SiteEntete />
           <div className="s-hero-body">
             <div className="s-wrap">
               <p className="s-eyebrow">La Fondation M</p>
@@ -32,7 +43,7 @@ export default async function SiteFondation() {
             </div>
           </div>
         </section>
-        <section className="s-sec s-white" style={{}}>
+        <section id="histoire" className="s-sec s-white">
           <div className="s-wrap">
             <div className="s-split s-split--photo">
               <Photo
@@ -66,7 +77,7 @@ export default async function SiteFondation() {
             </div>
           </div>
         </section>
-        <section className="s-sec " style={{}}>
+        <section className="s-sec">
           <div className="s-wrap">
             <div
               style={{
@@ -96,7 +107,7 @@ export default async function SiteFondation() {
             </div>
           </div>
         </section>
-        <section className="s-sec s-terra" style={{}}>
+        <section id="programme" className="s-sec s-terra">
           <div className="s-wrap">
             <div className="s-split s-split--photo-r">
               <div className="s-stack">
@@ -128,7 +139,7 @@ export default async function SiteFondation() {
             </div>
           </div>
         </section>
-        <section className="s-sec s-white" style={{}}>
+        <section className="s-sec s-white">
           <div className="s-wrap">
             <div className="s-split s-split--photo">
               <Photo
@@ -143,8 +154,8 @@ export default async function SiteFondation() {
                 <h2 className="s-h2">De l'amphithéâtre à la cour d'école</h2>
                 <p className="s-p">
                   Un destin se prépare tôt. Universités, collèges, écoles primaires : tous les établissements
-                  sont concernés. Le programme commence en 2026 avec les universités du Sénégal, puis
-                  s'ouvrira aux plus jeunes avec un accompagnement adapté à chaque âge.
+                  sont concernés. Le programme commence en 2026 avec des universités, des collèges et des lycées du
+                  Sénégal, puis s'ouvrira aux plus jeunes avec un accompagnement adapté à chaque âge.
                 </p>
                 <div>
                   {d.threads2.map((x, i) => (
@@ -161,7 +172,7 @@ export default async function SiteFondation() {
             </div>
           </div>
         </section>
-        <section className="s-sec " style={{}}>
+        <section id="equipe" className="s-sec">
           <div className="s-wrap">
             <div
               style={{
@@ -177,44 +188,22 @@ export default async function SiteFondation() {
               </div>
             </div>
             <div className="s-grid4">
-              {d.stacks.map((x, i) => (
-                <div key={i} className="s-stack" style={{ gap: "12px" }}>
-                  <label
-                    className="ph"
-                    aria-label={x.libelle}
-                    style={{ height: "340px", borderRadius: "22px" }}
-                  >
-                    <img alt={x.alt} />
-                    <span className="ph-lab">
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M14 3H6v18h12V7zM14 3v4h4" />
-                      </svg>
-                      {x.lab}
-                      <br />
-                      <small>Cliquer pour ajouter votre photo</small>
-                    </span>
-                    <input type="file" accept="image/*" style={{ display: "none" }} />
-                  </label>
-                  <b>{x.nom}</b>
-                  <span className="s-p" style={{ fontSize: "15px" }}>
-                    {x.p}
+              {equipe.map((p) => (
+                <div key={p.id} className="s-membre">
+                  <span className="s-membre-av" aria-hidden="true">
+                    {p.prenom[0]}
+                    {p.nom[0]}
                   </span>
+                  <b>
+                    {p.prenom} {p.nom}
+                  </b>
+                  <span className="s-p">{MISSIONS[p.role]}</span>
                 </div>
               ))}
             </div>
           </div>
         </section>
-        <section className="s-sec " style={{}}>
+        <section className="s-sec">
           <div className="s-wrap">
             <div className="s-band">
               <div className="s-stack" style={{ gap: "12px" }}>
@@ -236,7 +225,6 @@ export default async function SiteFondation() {
             </div>
           </div>
         </section>
-        <SitePied />
       </div>
     </>
   );

@@ -32,12 +32,6 @@ export const SiteAccueil = {
         "Repartir avec une prochaine étape concrète : une filière à explorer, un stage à chercher, un contact à suivre.",
     },
   ],
-  stats: [
-    { titre: "1 840", texte: "jeunes ont rencontré un professionnel" },
-    { titre: "42", texte: "sessions dans 5 universités" },
-    { titre: "38", texte: "tisseurs de destin engagés" },
-    { titre: "9 / 10", texte: "étudiants se disent plus sûrs de leur choix" },
-  ],
   ways: [
     {
       photo: "/images/photos/foule2.jpg",
@@ -69,38 +63,5 @@ export const SiteAccueil = {
       lien: "/soutenir",
       btn: "Soutenir la Fondation",
     },
-  ],
-  newss: [
-    {
-      photo: "/images/photos/mer2.jpg",
-      alt: "Un intervenant face à des étudiants au bord de la mer",
-      styleImg: { objectPosition: "center 60%" },
-      cat: "Récit",
-      lien: "Au bord de la mer, une classe pas comme les autres",
-      date: "12 novembre 2026",
-    },
-    {
-      photo: "/images/photos/foule1.jpg",
-      alt: "Étudiants réunis lors d'une cérémonie",
-      styleImg: { objectPosition: "center" },
-      cat: "Annonce",
-      lien: "Les tisseurs de destin arrivent dans cinq universités",
-      date: "5 novembre 2026",
-    },
-    {
-      photo: "/images/photos/portrait.jpg",
-      alt: "Portrait d'une diplômée souriante",
-      styleImg: { objectPosition: "center 25%" },
-      cat: "Portrait",
-      lien: "Ce que les étudiants nous ont appris cette année",
-      date: "28 octobre 2026",
-    },
-  ],
-  spans: [
-    { texte: "Groupe ISM" },
-    { texte: "Université Gaston Berger" },
-    { texte: "UCAD" },
-    { texte: "Université Assane Seck" },
-    { texte: "Fonds Teranga" },
   ],
 } as const;

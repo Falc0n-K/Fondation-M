@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
-import { GererCookies, SiteEntete, SitePied } from "@/components/site";
+import { GererCookies } from "@/components/site";
 import { FondHero } from "@/components/photo";
 import { metaSite } from "@/lib/site-meta";
+import { JsonLd, filAriane } from "@/components/site/json-ld";
 
 export const metadata: Metadata = metaSite({
   titre: "Mentions légales, confidentialité et cookies",
@@ -24,9 +25,9 @@ export default async function SiteLegal() {
   const d = await getEcran("SiteLegal");
   return (
     <>
+      <JsonLd donnees={filAriane([["Mentions légales", "/mentions-legales"]])} />
       <section className="s-hero">
         <FondHero src="/images/photos/stlouis.jpg" position="center 40%" />
-        <SiteEntete />
         <div className="s-hero-body">
           <div className="s-wrap">
             <p className="s-eyebrow">Informations légales</p>
@@ -313,7 +314,6 @@ export default async function SiteLegal() {
           </div>
         </div>
       </section>
-      <SitePied />
     </>
   );
 }

@@ -4,6 +4,24 @@ Les versions suivent le modèle de `BRANCHING.md` : chaque release passe de `dev
 
 ## [Non publié]
 
+## [0.3.0] - 2026-11-30
+
+Optimisation du site public, avec la même méthode que la plateforme : source unique, chiffres calculés, contrôles automatiques.
+
+### Ajouté
+- Une page par récit (`/recits/[slug]`) depuis une source unique, image de partage par récit, filtre gardé dans l'adresse ; `/recits/article` redirige.
+- Formulaire de contact vérifié (champs obligatoires, focus sur l'erreur, profil choisi par le lien).
+- Données structurées schema.org (organisation, site, récit, FAQ, fil d'Ariane), plan du site généré, favicon et icône d'écran d'accueil.
+- 13 parcours Playwright du site, dont un contrôle axe-core sans violation WCAG A et AA.
+
+### Modifié
+- Structure commune du site : un en-tête, un `<main>`, un seul pied de page, lien « Aller au contenu » ; sections qui grandissent avec leur contenu.
+- Chiffres de l'accueil, de Soutenir et des récits calculés par le moteur.
+- Emplacements de photo vides remplacés (initiales de l'équipe, coordonnées, aperçu de l'espace partenaire).
+- Le site public ne charge plus l'état de démo des espaces ; photos en AVIF.
+- Menu mobile : connexion et soutien ajoutés.
+- Textes alignés sur la décision 2 (collèges et lycées dans le pilote).
+
 ## [0.2.0] - 2026-11-29
 
 Audit du 26 novembre et lots A à D : la démo devient cohérente de bout en bout, chaque décision se répercute dans tous les espaces.
