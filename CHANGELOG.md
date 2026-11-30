@@ -4,6 +4,23 @@ Les versions suivent le modèle de `BRANCHING.md` : chaque release passe de `dev
 
 ## [Non publié]
 
+## [0.4.0] - 2026-11-30
+
+Retours de Falcon après lecture de la plateforme, avec la note de cadrage, et refonte épurée de l'interface (les maquettes deviennent une référence).
+
+### Ajouté
+- Espace Établissement unique (`/etablissement`) pour les universités, collèges et lycées, incarné par Mme Claire Lemare (Groupe ISM) ; fonctions adaptées au type ; sélecteur de démonstration ; `/universite` et `/ecole` redirigent.
+- Assistant en chatbot : panneau de conversation (Ctrl K) dans tous les espaces, réponses calculées avec liens vers les pages.
+- Notifications en panneau sous la cloche.
+- Espace mécène de M. Amadou Diaw, sorti de la bêta (sur invitation) : jeunes touchés, fréquence, part de filles, tranches d'âge, soutien par programme, fiches de terrain, visites.
+- Profil agrégé des présents (filles, tranches d'âge), jamais nominatif.
+- Rapports d'impact par destinataire, calculés sur ses seuls programmes.
+
+### Modifié
+- Cartes des tableaux de bord cliquables ; accueils sur une même structure (chiffres clés, à faire, côté humain).
+- Refonte des autres écrans : dépôt de fichier en français, listes et alertes allégées, un seul bouton principal, notifications cliquables, mentions « bêta » retirées côté partenaires.
+- Libellés : référent d'établissement, collèges et lycées.
+
 ## [0.3.0] - 2026-11-30
 
 Optimisation du site public, avec la même méthode que la plateforme : source unique, chiffres calculés, contrôles automatiques.
