@@ -9,9 +9,9 @@ export const metadata: Metadata = { title: "Se connecter" };
 // permet d'entrer dans chaque espace.
 const PERSONAS = [
   { espace: "Fondation", qui: "Samirath Ndiaye, direction (rôle modifiable)", href: "/fondation" },
-  { espace: "Université", qui: "Moussa Sarr, Université Gaston Berger", href: "/universite" },
-  { espace: "École", qui: "Mme Lemare, lycée Les Manguiers", href: "/ecole" },
+  { espace: "Établissement", qui: "Mme Lemare, Groupe ISM (université ou lycée au choix)", href: "/etablissement" },
   { espace: "Tisseur", qui: "Baïla Diallo, juriste en droit social", href: "/intervenant" },
+  { espace: "Mécène", qui: "M. Amadou Diaw, l'impact de son soutien", href: "/bailleur" },
   { espace: "Étudiant", qui: "Page de session ouverte par QR code", href: "/etudiant/session" },
 ];
 
@@ -38,7 +38,7 @@ export default function Connexion() {
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 26, maxWidth: 460 }}>
           <div className="a-head">
             <h1>Se connecter</h1>
-            <p>Universités, écoles, tisseurs de destin et équipe de la Fondation.</p>
+            <p>Établissements, tisseurs de destin, mécènes et équipe de la Fondation.</p>
           </div>
           <div className="a-form" style={{ flex: "none" }}>
             <div className="a-f">

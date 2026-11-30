@@ -189,7 +189,13 @@ export type Session = {
   emargements?: Emargement[];
   /** Questions posées à l'avance par les étudiants, transmises au tisseur sans nom */
   questions?: string[];
+  /** Répartition agrégée des présents (jamais nominative) : filles et femmes, tranches d'âge. Sert aux bilans des partenaires. */
+  profil?: ProfilJeunes;
 };
+
+export type TrancheAge = "11-14" | "15-17" | "18-20" | "21-25" | "26+";
+export const TRANCHES_AGE: TrancheAge[] = ["11-14", "15-17", "18-20", "21-25", "26+"];
+export type ProfilJeunes = { femmes: number; ages: Record<TrancheAge, number> };
 
 export type Emargement = { nom: string; numero?: string; filiere: string; quand: string; main?: boolean };
 
@@ -207,7 +213,7 @@ export type Alerte = {
   resolution?: string;
 };
 
-export type EspaceNotif = "fondation" | "universite" | "ecole" | "intervenant";
+export type EspaceNotif = "fondation" | "etablissement" | "intervenant";
 export type CategorieNotif = "demandes" | "sessions" | "avis" | "comptes";
 
 export type Notification = {
@@ -220,6 +226,8 @@ export type Notification = {
   lien: string;
   lue: boolean;
   demandeId?: string;
+  /** Espace établissement : l'établissement destinataire */
+  etablissementId?: string;
 };
 
 export type EntreeJournal = { quand: string; qui: string; quoi: string };
@@ -291,8 +299,10 @@ export type Rapport = { id: string; titre: string; perimetre: string; texte: str
 export type Programme = {
   id: string;
   nom: string;
-  /** Domaines des sessions comptées dans le programme */
+  /** Domaines des sessions comptées dans le programme (vide : tous les domaines) */
   domaines: Domaine[];
+  /** Fléchage vers des établissements précis (vide ou absent : tous) */
+  etablissements?: string[];
   annee: number;
   statut: "en_cours" | "termine";
   /** Nombre de sessions prévues à la convention */
@@ -306,6 +316,8 @@ export type Programme = {
 export type Bailleur = {
   id: string;
   nom: string;
+  /** Mécène individuel, fondation ou entreprise : le ton et les bilans s'adaptent. */
+  type?: "individuel" | "fondation" | "entreprise";
   contact: { prenom: string; nom: string; fonction: string; email: string };
   statut: "invite" | "actif";
   inviteLe: string;
@@ -393,8 +405,15 @@ const etablissements: Etablissement[] = [
     inviteLe: "2026-09-10T10:00", activeLe: "2026-09-12T10:00", valideLe: "2026-09-14T10:00",
   },
   {
+    // Établissement de Mme Lemare, persona de l'espace établissement (note de cadrage) : enseignement supérieur.
+    id: "ism", sigle: "ISM", nom: "Groupe ISM", type: "universite", ville: "Dakar",
+    lieuHabituel: "Auditorium du campus de Dakar", lat: 14.7, lng: -17.47, teinte: "t", referentId: "lemare",
+    statutCompte: "valide", verifications: { compteActive: true, profilComplet: true, roleVerifie: true },
+    inviteLe: "2026-09-01T10:00", activeLe: "2026-09-01T11:00", valideLe: "2026-09-01T15:00", domaine: "ism.demo.sn",
+  },
+  {
     id: "manguiers", sigle: "Les Manguiers", nom: "Lycée Les Manguiers", type: "lycee", ville: "Dakar",
-    lieuHabituel: "Salle polyvalente du lycée", lat: 14.72, lng: -17.47, teinte: "j", referentId: "lemare",
+    lieuHabituel: "Salle polyvalente du lycée", lat: 14.72, lng: -17.47, teinte: "j", referentId: "aminata-sow",
     statutCompte: "valide", verifications: { compteActive: true, profilComplet: true, roleVerifie: true },
     inviteLe: "2026-09-15T10:00", activeLe: "2026-09-16T08:00", valideLe: "2026-09-17T10:00",
   },
@@ -412,7 +431,8 @@ const referents: Referent[] = [
   { id: "ousmane-badji", civilite: "Monsieur", prenom: "Ousmane", nom: "Badji", affichage: "Ousmane Badji", fonction: "Chargé de l'orientation", etablissementId: "uasz", email: "ousmane.badji@uasz.demo.sn" },
   { id: "ndeye-faye", civilite: "Madame", prenom: "Ndèye", nom: "Faye", affichage: "Ndèye Faye", fonction: "Responsable de la vie étudiante", etablissementId: "uadb", email: "ndeye.faye@uadb.demo.sn" },
   { id: "cheikh-mbaye", civilite: "Monsieur", prenom: "Cheikh", nom: "Mbaye", affichage: "Cheikh Mbaye", fonction: "Chargé des relations entreprises", etablissementId: "uidt", email: "cheikh.mbaye@uidt.demo.sn" },
-  { id: "lemare", civilite: "Madame", prenom: "Claire", nom: "Lemare", affichage: "Mme Lemare", fonction: "Référente orientation", etablissementId: "manguiers", email: "c.lemare@manguiers.demo.sn" },
+  { id: "lemare", civilite: "Madame", prenom: "Claire", nom: "Lemare", affichage: "Mme Lemare", fonction: "Directrice des relations extérieures et internationales", etablissementId: "ism", email: "c.lemare@ism.demo.sn" },
+  { id: "aminata-sow", civilite: "Madame", prenom: "Aminata", nom: "Sow", affichage: "Mme Sow", fonction: "Référente orientation", etablissementId: "manguiers", email: "a.sow@manguiers.demo.sn" },
   { id: "ibou-sene", civilite: "Monsieur", prenom: "Ibou", nom: "Sène", affichage: "M. Sène", fonction: "Conseiller principal d'éducation", etablissementId: "filaos", email: "i.sene@filaos.demo.sn" },
 ];
 
@@ -569,16 +589,16 @@ const tenues: Tenue[] = [
   ["ugb", "omar", "Vivre de l'image", "2026-11-06", "15:00", 44, 23],
   ["ugb", "mame", "Les métiers de la naissance", "2026-11-13", "10:00", 47, 25],
   ["ugb", "rokhaya", "Réussir son premier entretien", "2026-11-20", "15:00", 45, 24],
-  ["ucad", "ibrahima", "Créer sa startup tech", "2026-10-05", "16:00", 60, 31],
+  ["ism", "ibrahima", "Créer sa startup tech", "2026-10-05", "16:00", 60, 31],
   ["ucad", "rokhaya", "Atelier CV et entretien", "2026-10-08", "10:00", 55, 29],
   ["ucad", "baila", "Le droit du travail expliqué", "2026-10-14", "15:00", 70, 37],
   ["ucad", "khady", "Études de pharmacie, pas à pas", "2026-10-21", "10:00", 48, 25],
   ["ucad", "omar", "Vivre de l'image", "2026-10-27", "16:00", 62, 32],
   ["ucad", "ibrahima", "Conférence numérique", "2026-11-03", "15:00", 58, 30],
-  ["ucad", "rokhaya", "Orientation après la licence", "2026-11-10", "10:00", 66, 34],
-  ["ucad", "baila", "Premier contrat : vos droits", "2026-11-12", "15:00", 51, 27],
+  ["ism", "rokhaya", "Se connaître pour mieux choisir", "2026-11-10", "10:00", 66, 34],
+  ["ism", "baila", "Premier contrat : vos droits", "2026-11-12", "15:00", 51, 27],
   ["ucad", "khady", "Métiers de la santé", "2026-11-17", "10:00", 59, 31],
-  ["ucad", "ibrahima", "Panel entrepreneuriat", "2026-11-24", "16:00", 64, 33],
+  ["ism", "ibrahima", "Panel entrepreneuriat", "2026-11-24", "16:00", 64, 33],
   ["uasz", "rokhaya", "Atelier CV et entretien", "2026-10-07", "10:00", 35, 19],
   ["uasz", "baila", "Le droit du travail expliqué", "2026-10-22", "10:00", 30, 16],
   ["uasz", "mame", "Métiers de la santé", "2026-11-05", "10:00", 28, 14],
@@ -651,9 +671,21 @@ function historiqueComplet(etab: Etablissement, tisseurId: string, debut: string
 const demandes: Demande[] = [];
 const sessions: Session[] = [];
 
-tenues.forEach(([etabId, tisseurId, theme, jour, h, presents, avis], i) => {
+/** Répartition des présents, calculée (et non saisie) : la part de filles varie selon la session, les âges selon le public. */
+function profilDe(presents: number, mineurs: boolean, graine: number): ProfilJeunes {
+  const femmes = Math.round(presents * (0.44 + ((graine * 37) % 17) / 100));
+  const parts: Record<TrancheAge, number> = mineurs
+    ? { "11-14": 0.08, "15-17": 0.74, "18-20": 0.18, "21-25": 0, "26+": 0 }
+    : { "11-14": 0, "15-17": 0.03, "18-20": 0.52, "21-25": 0.38, "26+": 0.07 };
+  const ages = Object.fromEntries(TRANCHES_AGE.map((t) => [t, Math.round(presents * parts[t])])) as Record<TrancheAge, number>;
+  // L'arrondi ne doit ni créer ni perdre de jeune : l'écart va à la tranche la plus nombreuse.
+  const ecart = presents - TRANCHES_AGE.reduce((x, t) => x + ages[t], 0);
+  ages[mineurs ? "15-17" : "18-20"] += ecart;
+  return { femmes, ages };
+}
+
+function pousserTenue([etabId, tisseurId, theme, jour, h, presents, avis]: Tenue, i: number, id: string) {
   const etab = parEtab(etabId);
-  const id = String(100 + i).padStart(4, "0");
   const debut = `${jour}T${h}`;
   const fin = ajouterHeures(debut, 1.5);
   const recueLe = ajouterHeures(`${jour}T08:00`, -24 * 18);
@@ -673,8 +705,11 @@ tenues.forEach(([etabId, tisseurId, theme, jour, h, presents, avis], i) => {
   sessions.push({
     id: `s${id}`, demandeId: id, etablissementId: etabId, tisseurId, theme, debut, fin, lieu: etab.lieuHabituel,
     public: publicS, inscrits, presents, notes: repartition(tisseurId, avis), mineurs, ...ecran2(tisseurId, avis),
+    profil: profilDe(presents, mineurs, i + presents),
   });
-});
+}
+
+tenues.forEach((t, i) => pousserTenue(t, i, String(100 + i).padStart(4, "0")));
 
 /* ------------------------------------------------------------------ */
 /* Sessions planifiées (à venir ce trimestre)                            */
@@ -683,7 +718,7 @@ tenues.forEach(([etabId, tisseurId, theme, jour, h, presents, avis], i) => {
 type APlanifier = [string, string | null, string, string, string, number, string];
 const aVenir: APlanifier[] = [
   ["ugb", "baila", "Droit et insertion : tes premiers contrats", "2026-12-02", "15:00", 80, "Licence 3"],
-  ["ucad", "rokhaya", "Atelier CV et entretien", "2026-12-08", "10:00", 45, "Licence 3"],
+  ["ism", "rokhaya", "Oser entreprendre au féminin", "2026-12-08", "10:00", 70, "Bachelor 3"],
   // Omar Fall s'est retiré : la session de l'UASZ n'a plus de tisseur (alerte d'annulation tardive).
   ["uasz", null, "Vivre de l'image", "2026-11-27", "10:00", 35, "Licence 2"],
   ["manguiers", "baila", "Le droit au quotidien", "2026-12-03", "11:00", 30, "Première S2"],
@@ -692,9 +727,8 @@ const aVenir: APlanifier[] = [
   ["uidt", "ibrahima", "Créer sa startup tech", "2026-12-11", "16:00", 40, "Licence 3"],
 ];
 
-aVenir.forEach(([etabId, tisseurId, theme, jour, h, places, publicS], k) => {
+function pousserAVenir([etabId, tisseurId, theme, jour, h, places, publicS]: APlanifier, id: string) {
   const etab = parEtab(etabId);
-  const id = String(100 + tenues.length + k).padStart(4, "0");
   const debut = `${jour}T${h}`;
   const fin = ajouterHeures(debut, 1.5);
   const recueLe = ajouterHeures(`${jour}T08:00`, -24 * 20);
@@ -719,7 +753,9 @@ aVenir.forEach(([etabId, tisseurId, theme, jour, h, places, publicS], k) => {
     lieu: etab.lieuHabituel, public: publicS, inscrits: mineurs ? places : 0, presents: 0, notes: [0, 0, 0, 0, 0], mineurs,
     avant: 0, apres: 0, etapeDefinie: 0, recommandent: 0,
   });
-});
+}
+
+aVenir.forEach((t, k) => pousserAVenir(t, String(100 + tenues.length + k).padStart(4, "0")));
 
 /* ------------------------------------------------------------------ */
 /* Demandes en cours, sans session encore                                */
@@ -753,7 +789,7 @@ demandes.push(
     lieu: "Salle polyvalente du lycée",
     precisions: "Plusieurs élèves pensent aux études de sage-femme. Mme Fall était venue en octobre, les élèves la redemandent.",
     documents: [], choix: "etablissement", tisseurSouhaiteId: "mame", statut: "envoyee", recueLe: "2026-11-26T08:15",
-    historique: [{ quand: "2026-11-26T08:15", quoi: "Demande envoyée à la Fondation, avec Mame Diarra Fall souhaitée", qui: "Mme Lemare, Les Manguiers", statut: "envoyee" }],
+    historique: [{ quand: "2026-11-26T08:15", quoi: "Demande envoyée à la Fondation, avec Mame Diarra Fall souhaitée", qui: "Mme Sow, Les Manguiers", statut: "envoyee" }],
   },
   {
     id: "0145", origine: "universite", etablissementId: "ucad", theme: "Le droit des contrats de stage", domaine: "droit",
@@ -776,6 +812,20 @@ demandes.push(
       { quand: "2026-11-18T12:00", quoi: "Prise en charge", qui: "Awa Diop, coordination", statut: "en_recherche" },
       { quand: "2026-11-21T09:00", quoi: "Proposée à Omar Fall", qui: "Awa Diop, coordination", statut: "proposee" },
       { quand: "2026-11-23T18:00", quoi: "Omar Fall accepte", qui: "Omar Fall", statut: "a_confirmer" },
+    ],
+  },
+  {
+    id: "0150", origine: "universite", etablissementId: "ism", theme: "Le droit des affaires pour entreprendre", domaine: "droit",
+    public: "Master 1, entrepreneuriat", places: 50, date: "2026-12-17T15:00", fin: "2026-12-17T16:30",
+    lieu: "Auditorium du campus de Dakar",
+    precisions: "Nos étudiants préparent leur projet de création d'entreprise. Ils veulent comprendre les statuts, les contrats et les erreurs à éviter.",
+    documents: [], choix: "etablissement", tisseurSouhaiteId: "baila", tisseurId: "baila",
+    statut: "a_confirmer", suiviPar: "awa", recueLe: "2026-11-19T10:00",
+    historique: [
+      { quand: "2026-11-19T10:00", quoi: "Demande envoyée à la Fondation, avec Baïla Diallo souhaité", qui: "Mme Lemare, Groupe ISM", statut: "envoyee" },
+      { quand: "2026-11-19T14:00", quoi: "Prise en charge", qui: "Awa Diop, coordination", statut: "en_recherche" },
+      { quand: "2026-11-20T09:00", quoi: "Proposée à Baïla Diallo", qui: "Awa Diop, coordination", statut: "proposee" },
+      { quand: "2026-11-24T18:00", quoi: "Baïla Diallo accepte", qui: "Baïla Diallo", statut: "a_confirmer" },
     ],
   },
   {
@@ -873,14 +923,16 @@ const notifications: Notification[] = [
   { id: "nf5", espace: "fondation", categorie: "demandes", quand: "2026-11-24T08:00", texte: "**UGB** a envoyé une demande : métiers de la santé, 40 étudiants, 4 décembre.", lien: "/fondation/demandes/0142", lue: true, demandeId: "0142" },
   { id: "nf6", espace: "fondation", categorie: "avis", quand: "2026-11-25T14:00", texte: "**13 avis** reçus après la session de Rokhaya Gueye au lycée Les Manguiers.", lien: "/fondation/evaluations", lue: true },
   { id: "nf7", espace: "fondation", categorie: "sessions", quand: "2026-11-23T18:00", texte: "**Omar Fall** accepte la demande de l'UIDT. L'université doit confirmer le créneau.", lien: "/fondation/demandes/0146", lue: true, demandeId: "0146" },
-  // Université (UGB, Moussa Sarr)
-  { id: "nu1", espace: "universite", categorie: "demandes", quand: "2026-11-24T10:00", texte: "**Awa Diop** a pris en charge votre demande 0142, métiers de la santé. Elle cherche le bon tisseur.", lien: "/universite/demandes/0142", lue: false, demandeId: "0142" },
-  { id: "nu2", espace: "universite", categorie: "avis", quand: "2026-11-23T15:00", texte: "Le bilan de la session de **Rokhaya Gueye** est prêt : 45 étudiants présents, 24 avis.", lien: "/universite/sessions", lue: false },
-  { id: "nu3", espace: "universite", categorie: "sessions", quand: "2026-11-20T09:00", texte: "Rappel : session « Réussir son premier entretien » le vendredi 20 novembre à 15 h, amphithéâtre B.", lien: "/universite/sessions", lue: true },
-  // École (Mme Lemare)
-  { id: "ne1", espace: "ecole", categorie: "sessions", quand: "2026-11-26T07:30", texte: "**Baïla Diallo** a confirmé la session du jeudi 3 décembre avec la Première S2.", lien: "/ecole/sessions", lue: false },
-  { id: "ne2", espace: "ecole", categorie: "demandes", quand: "2026-11-26T08:15", texte: "Votre demande « Les métiers de la naissance » est bien arrivée. **Awa** vous répond sous 48 h.", lien: "/ecole/sessions", lue: false, demandeId: "0144" },
-  { id: "ne3", espace: "ecole", categorie: "avis", quand: "2026-11-25T16:00", texte: "Vos élèves ont donné 4,9 sur 5 à **Rokhaya Gueye**.", lien: "/ecole/suivi", lue: true },
+  // Établissements : Groupe ISM (Mme Lemare), UGB (Moussa Sarr), lycée Les Manguiers (Mme Sow)
+  { id: "nism1", espace: "etablissement", etablissementId: "ism", categorie: "sessions", quand: "2026-11-24T18:00", texte: "**Baïla Diallo** a dit oui pour « Le droit des affaires pour entreprendre », le 17 décembre. Il ne vous reste qu'à confirmer le créneau.", lien: "/etablissement/demandes/0150", lue: false, demandeId: "0150" },
+  { id: "nism2", espace: "etablissement", etablissementId: "ism", categorie: "avis", quand: "2026-11-25T09:00", texte: "Le bilan du panel d'**Ibrahima Ndoye** est prêt : 64 étudiants présents, 33 avis.", lien: "/etablissement/evaluations", lue: false },
+  { id: "nism3", espace: "etablissement", etablissementId: "ism", categorie: "sessions", quand: "2026-11-23T10:00", texte: "Rappel : « Oser entreprendre au féminin » avec **Rokhaya Gueye**, le mardi 8 décembre à 10 h.", lien: "/etablissement/sessions", lue: true },
+  { id: "nu1", espace: "etablissement", etablissementId: "ugb", categorie: "demandes", quand: "2026-11-24T10:00", texte: "**Awa Diop** a pris en charge votre demande 0142, métiers de la santé. Elle cherche le bon tisseur.", lien: "/etablissement/demandes/0142", lue: false, demandeId: "0142" },
+  { id: "nu2", espace: "etablissement", etablissementId: "ugb", categorie: "avis", quand: "2026-11-23T15:00", texte: "Le bilan de la session de **Rokhaya Gueye** est prêt : 45 étudiants présents, 24 avis.", lien: "/etablissement/evaluations", lue: false },
+  { id: "nu3", espace: "etablissement", etablissementId: "ugb", categorie: "sessions", quand: "2026-11-20T09:00", texte: "Rappel : session « Réussir son premier entretien » le vendredi 20 novembre à 15 h, amphithéâtre B.", lien: "/etablissement/sessions", lue: true },
+  { id: "ne1", espace: "etablissement", etablissementId: "manguiers", categorie: "sessions", quand: "2026-11-26T07:30", texte: "**Baïla Diallo** a confirmé la session du jeudi 3 décembre avec la Première S2.", lien: "/etablissement/sessions", lue: false },
+  { id: "ne2", espace: "etablissement", etablissementId: "manguiers", categorie: "demandes", quand: "2026-11-26T08:15", texte: "Votre demande « Les métiers de la naissance » est bien arrivée. **Awa** vous répond sous 48 h.", lien: "/etablissement/demandes/0144", lue: false, demandeId: "0144" },
+  { id: "ne3", espace: "etablissement", etablissementId: "manguiers", categorie: "avis", quand: "2026-11-25T16:00", texte: "Vos élèves ont donné 4,9 sur 5 à **Rokhaya Gueye**.", lien: "/etablissement/suivi", lue: true },
   // Intervenant (Baïla Diallo)
   { id: "ni1", espace: "intervenant", categorie: "demandes", quand: "2026-11-25T10:00", texte: "La Fondation vous propose une session à l'**UCAD** : le droit des contrats de stage, 12 décembre.", lien: "/intervenant/propositions", lue: false, demandeId: "0145" },
   { id: "ni2", espace: "intervenant", categorie: "demandes", quand: "2026-11-24T15:00", texte: "La Fondation vous propose une session à l'**UADB** : premier contrat, vos droits, 14 décembre.", lien: "/intervenant/propositions", lue: false, demandeId: "0149" },
@@ -923,7 +975,7 @@ const eleves = Array.from({ length: 212 }, (_, i) => ({
 
 const messages: Message[] = [
   {
-    id: "msg-0144-1", quand: "2026-11-26T08:20", de: "Mme Lemare, Les Manguiers", a: "Awa Diop", demandeId: "0144",
+    id: "msg-0144-1", quand: "2026-11-26T08:20", de: "Mme Sow, Les Manguiers", a: "Awa Diop", demandeId: "0144",
     auteur: "etablissement", auteurId: "manguiers", destinataire: "fondation", lu: false,
     texte: "Bonjour Awa, les élèves de Terminale S1 ont déjà préparé leurs questions pour Mme Fall. Si le 8 décembre ne lui convient pas, le 10 au matin est aussi possible pour nous.",
   },
@@ -1017,8 +1069,7 @@ const modeles: ModeleMessage[] = [
 const prefsDefaut: Preferences = { plateforme: true, email: true, sms: false, whatsapp: false, resume: "immediat" };
 const preferences: Record<EspaceNotif, Preferences> = {
   fondation: { ...prefsDefaut, resume: "quotidien" },
-  universite: { ...prefsDefaut },
-  ecole: { ...prefsDefaut },
+  etablissement: { ...prefsDefaut },
   intervenant: { ...prefsDefaut, sms: true },
 };
 
@@ -1027,7 +1078,26 @@ const preferences: Record<EspaceNotif, Preferences> = {
 
 const bailleurs: Bailleur[] = [
   {
-    id: "teranga", nom: "Fonds Teranga",
+    // Persona du mécène (note de cadrage) : il veut voir où va son soutien, et passer saluer les jeunes.
+    id: "diaw", nom: "Amadou Diaw", type: "individuel",
+    contact: { prenom: "Amadou", nom: "Diaw", fonction: "Mécène, président fondateur du Groupe ISM", email: "amadou.diaw@fondation-m.demo.sn" },
+    statut: "actif", inviteLe: "2026-09-01T09:00", activeLe: "2026-09-01T09:30", invitePar: "Samirath Ndiaye",
+    interets: ["jeunes", "parite", "ages", "terrain"],
+    programmes: [
+      {
+        id: "saint-louis", nom: "Ouvrir des portes à Saint-Louis", domaines: [], etablissements: ["ugb"], annee: 2026, statut: "en_cours",
+        objectifSessions: 10, engage: 15_000_000, utilise: 9_800_000,
+        repartition: [{ poste: "Transport des tisseurs", part: 0.5 }, { poste: "Accueil des sessions", part: 0.3 }, { poste: "Coordination", part: 0.2 }],
+      },
+      {
+        id: "lyceens-dakar", nom: "Lycéens de Dakar", domaines: [], etablissements: ["manguiers"], annee: 2026, statut: "en_cours",
+        objectifSessions: 8, engage: 6_000_000, utilise: 3_900_000,
+        repartition: [{ poste: "Transport des tisseurs", part: 0.4 }, { poste: "Supports pour les élèves", part: 0.35 }, { poste: "Coordination", part: 0.25 }],
+      },
+    ],
+  },
+  {
+    id: "teranga", nom: "Fonds Teranga", type: "fondation",
     contact: { prenom: "Binta", nom: "Sall", fonction: "Chargée de programmes", email: "binta.sall@fonds-teranga.demo.sn" },
     statut: "actif", inviteLe: "2026-09-20T10:00", activeLe: "2026-09-22T09:30", invitePar: "Samirath Ndiaye",
     programmes: [

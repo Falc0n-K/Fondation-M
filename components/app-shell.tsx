@@ -7,6 +7,7 @@ import { PastilleDemo } from "./demo";
 import { BarreBas } from "./barre-bas";
 import { assistant, notificationsPage } from "@/lib/navigation";
 import { useMonde } from "@/lib/demo/etat";
+import { useEtablissement } from "@/lib/demo/etablissement";
 import { nonLues } from "@/lib/moteur";
 import type { Espace, Utilisateur } from "@/lib/types";
 
@@ -16,7 +17,8 @@ export function AppShell({ espace, utilisateur, beta, children }: Props) {
   const m = useMonde();
   const pageAssistant = assistant[espace];
   const pageNotifs = notificationsPage[espace];
-  const n = espace === "bailleur" || espace === "entreprise" ? 0 : nonLues(m, espace);
+  const { id: etabId } = useEtablissement();
+  const n = espace === "bailleur" || espace === "entreprise" ? 0 : nonLues(m, espace, etabId);
   return (
     <div className="m">
       <a href="#contenu" className="m-evitement">

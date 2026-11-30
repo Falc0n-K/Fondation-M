@@ -7,6 +7,7 @@ import { useDispatch, useMonde } from "@/lib/demo/etat";
 import { quand } from "@/lib/dates";
 import * as M from "@/lib/moteur";
 import type { CategorieNotif, EspaceNotif } from "@/lib/demo/monde";
+import { useEtablissement } from "@/lib/demo/etablissement";
 
 const ICONES: Record<CategorieNotif, IconName> = { demandes: "demandes", sessions: "agenda", avis: "evaluations", comptes: "intervenants" };
 const FILTRES: { code: "tout" | "non-lues" | CategorieNotif; libelle: string }[] = [
@@ -23,7 +24,8 @@ export function PageNotifications({ espace, sous }: { espace: EspaceNotif; sous:
   const m = useMonde();
   const dispatch = useDispatch();
   const [filtre, setFiltre] = useState<(typeof FILTRES)[number]["code"]>("tout");
-  const toutes = M.notificationsDe(m, espace);
+  const etab = useEtablissement();
+  const toutes = M.notificationsDe(m, espace, etab.id);
   const n = toutes.filter((x) => !x.lue).length;
   const filtres = FILTRES.filter((f) => f.code === "tout" || f.code === "non-lues" || toutes.some((x) => x.categorie === f.code));
   const liste = toutes.filter((x) => filtre === "tout" || (filtre === "non-lues" ? !x.lue : x.categorie === filtre));
@@ -41,7 +43,7 @@ export function PageNotifications({ espace, sous }: { espace: EspaceNotif; sous:
           <p className="m-sous">{n ? `${n} nouvelle${n > 1 ? "s" : ""} depuis votre dernière visite. ${sous}` : `Vous êtes à jour. ${sous}`}</p>
         </div>
         <div className="m-btns">
-          <button className="m-btn" type="button" disabled={!n} onClick={() => dispatch({ type: "toutMarquerLu", espace })}>
+          <button className="m-btn" type="button" disabled={!n} onClick={() => dispatch({ type: "toutMarquerLu", espace, etablissementId: espace === "etablissement" ? etab.id : undefined })}>
             Tout marquer comme lu
           </button>
         </div>
@@ -89,14 +91,14 @@ export function PageNotifications({ espace, sous }: { espace: EspaceNotif; sous:
           {[
             ["Dans la plateforme", true],
             ["Par e-mail", true],
-            ["Par WhatsApp, rappels de session uniquement", espace !== "ecole"],
+            ["Par WhatsApp, rappels de session uniquement", !(espace === "etablissement" && etab.scolaire)],
           ].map(([texte, coche]) => (
             <label key={String(texte)} className="m-switch">
               <span style={{ fontWeight: 600 }}>{texte}</span>
               <input type="checkbox" defaultChecked={Boolean(coche)} />
             </label>
           ))}
-          {espace === "ecole" ? (
+          {espace === "etablissement" && etab.scolaire ? (
             <p className="m-aide">Les rappels aux élèves passent par l&apos;école : aucun message n&apos;est envoyé aux mineurs ni à leurs parents.</p>
           ) : null}
         </aside>

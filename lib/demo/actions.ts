@@ -44,7 +44,7 @@ export type Action =
   | { type: "suspendreTisseur"; tisseurId: string; motif: string }
   | { type: "resoudreAlerte"; alerteId: string; resolution: string }
   | { type: "marquerLue"; notificationId: string }
-  | { type: "toutMarquerLu"; espace: EspaceNotif }
+  | { type: "toutMarquerLu"; espace: EspaceNotif; etablissementId?: string }
   | {
       type: "envoyerMessage"; de: string; a: string; texte: string; demandeId?: string;
       /** Par défaut : l'établissement écrit à la Fondation */
@@ -113,19 +113,15 @@ function notifier(m: Monde, n: Omit<Notification, "id" | "lue">) {
   m.notifications.unshift({ ...n, id: nouvelId("n"), lue: false });
 }
 
-const espaceEtab = (m: Monde, etabId: string): EspaceNotif =>
-  etablissement(m, etabId).type === "universite" ? "universite" : "ecole";
+/** Destinataire d'une notification dans l'espace Établissement : l'établissement de la demande. */
+const versEtab = (etabId: string) => ({ espace: "etablissement" as EspaceNotif, etablissementId: etabId });
 
-function lienEtab(m: Monde, d: Demande) {
-  return espaceEtab(m, d.etablissementId) === "universite" ? `/universite/demandes/${d.id}` : `/ecole/sessions`;
-}
+const lienEtab = (d: Demande) => `/etablissement/demandes/${d.id}`;
 
 /** Nouveau message dans le fil pour l'établissement ou le tisseur (seul Baïla Diallo a un espace de démo). */
 function notifierFil(m: Monde, d: Demande, vers: Cote, texte: string, quand: string) {
   if (vers === "etablissement") {
-    const espace = espaceEtab(m, d.etablissementId);
-    const lien = espace === "universite" ? `/universite/demandes/${d.id}#messages` : `/ecole/sessions/${d.id}#messages`;
-    notifier(m, { espace, categorie: "demandes", quand, demandeId: d.id, lien, texte });
+    notifier(m, { ...versEtab(d.etablissementId), categorie: "demandes", quand, demandeId: d.id, lien: `${lienEtab(d)}#messages`, texte });
   } else if (vers === "tisseur" && d.tisseurId === "baila") {
     const lien = d.statut === "proposee" ? "/intervenant/propositions#messages" : "/intervenant/sessions#messages";
     notifier(m, { espace: "intervenant", categorie: "demandes", quand, demandeId: d.id, lien, texte });
@@ -154,7 +150,7 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
       changerStatut(m, d, "en_recherche", "Prise en charge", `${qui}, coordination`, quand);
       journal(m, qui, `a pris en charge la demande ${d.id}`, quand);
       notifier(m, {
-        espace: espaceEtab(m, d.etablissementId), categorie: "demandes", quand, demandeId: d.id, lien: lienEtab(m, d),
+        ...versEtab(d.etablissementId), categorie: "demandes", quand, demandeId: d.id, lien: lienEtab(d),
         texte: `**${qui}** a pris en charge votre demande « ${d.theme} ». Elle cherche le bon tisseur.`,
       });
       return m;
@@ -191,7 +187,7 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
       if (action.accepte) {
         changerStatut(m, d, "a_confirmer", `${nom} accepte`, nom, quand);
         notifier(m, {
-          espace: espaceEtab(m, d.etablissementId), categorie: "sessions", quand, demandeId: d.id, lien: lienEtab(m, d),
+          ...versEtab(d.etablissementId), categorie: "sessions", quand, demandeId: d.id, lien: lienEtab(d),
           texte: `**${nom}** accepte de venir pour « ${d.theme} ». Il vous reste à confirmer le créneau.`,
         });
         notifier(m, {
@@ -259,7 +255,7 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
       journal(m, qui, `${parFondation ? "a décliné" : "a annulé"} la demande ${d.id}`, quand);
       if (parFondation)
         notifier(m, {
-          espace: espaceEtab(m, d.etablissementId), categorie: "demandes", quand, demandeId: d.id, lien: lienEtab(m, d),
+          ...versEtab(d.etablissementId), categorie: "demandes", quand, demandeId: d.id, lien: lienEtab(d),
           texte: `La Fondation ne peut pas donner suite à « ${d.theme} » : ${action.motif} **Notre proposition** : ${action.suite}`,
         });
       else
@@ -371,7 +367,9 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
       return m;
     }
     case "toutMarquerLu": {
-      m.notifications.filter((n) => n.espace === action.espace).forEach((n) => (n.lue = true));
+      m.notifications
+        .filter((n) => n.espace === action.espace && (!action.etablissementId || n.etablissementId === action.etablissementId))
+        .forEach((n) => (n.lue = true));
       return m;
     }
     case "envoyerMessage": {
@@ -532,7 +530,7 @@ export function reducteur(etat: Monde, action: ActionAvecActeur): Monde {
       });
       journal(m, qui, `a créé la session ${id} « ${c.theme} » avec ${e.sigle} et ${nomComplet(t)}`, quand);
       notifier(m, {
-        espace: espaceEtab(m, e.id), categorie: "sessions", quand, demandeId: id, lien: ecole ? "/ecole/sessions" : "/universite/sessions",
+        ...versEtab(e.id), categorie: "sessions", quand, demandeId: id, lien: "/etablissement/sessions",
         texte: `La Fondation organise une session chez vous : **${c.theme}**, ${dateCourte(c.date)}, avec ${nomComplet(t)}. Merci de l'accueillir.`,
       });
       if (t.id === "baila")

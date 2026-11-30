@@ -26,13 +26,16 @@ export const menus: Record<Espace, LienMenu[]> = {
       actifSur: ["/fondation/equipe", "/fondation/administration", "/fondation/journal"],
     },
   ],
-  universite: [
-    { libelle: "Accueil", href: "/universite", icone: "accueil", mobile: true },
-    { libelle: "Mes demandes", href: "/universite/demandes", icone: "demandes", compteur: "aConfirmerUniv", mobile: true },
-    { libelle: "Sessions", href: "/universite/sessions", icone: "agenda", mobile: true },
-    { libelle: "Tisseurs", href: "/universite/intervenants", icone: "intervenants", mobile: true },
-    { libelle: "Proposer un profil", href: "/universite/proposer", icone: "plus" },
-    { libelle: "Évaluations", href: "/universite/evaluations", icone: "evaluations" },
+  // Un seul espace pour les universités, collèges et lycées : les entrées « pour » ne s'affichent que selon le type.
+  etablissement: [
+    { libelle: "Accueil", href: "/etablissement", icone: "accueil", mobile: true },
+    { libelle: "Mes demandes", href: "/etablissement/demandes", icone: "demandes", compteur: "aConfirmerEtab", mobile: true },
+    { libelle: "Sessions", href: "/etablissement/sessions", icone: "agenda", mobile: true },
+    { libelle: "Tisseurs", href: "/etablissement/tisseurs", icone: "intervenants", mobile: true },
+    { libelle: "Mes élèves", href: "/etablissement/eleves", icone: "eleves", pour: "scolaire", mobile: true },
+    { libelle: "Suivi des élèves", href: "/etablissement/suivi", icone: "suivi", pour: "scolaire" },
+    { libelle: "Évaluations", href: "/etablissement/evaluations", icone: "evaluations" },
+    { libelle: "Proposer un profil", href: "/etablissement/proposer", icone: "plus" },
   ],
   intervenant: [
     { libelle: "Accueil", href: "/intervenant", icone: "accueil", mobile: true },
@@ -41,13 +44,6 @@ export const menus: Record<Espace, LienMenu[]> = {
     { libelle: "Mes supports", href: "/intervenant/supports", icone: "supports" },
     { libelle: "Mon impact", href: "/intervenant/partager", icone: "impact" },
     { libelle: "Mon profil", href: "/intervenant/profil", icone: "profil", mobile: true },
-  ],
-  ecole: [
-    { libelle: "Accueil", href: "/ecole", icone: "accueil", mobile: true },
-    { libelle: "Mes élèves", href: "/ecole/eleves", icone: "eleves", mobile: true },
-    { libelle: "Demander", href: "/ecole/demander", icone: "recherche", mobile: true },
-    { libelle: "Sessions", href: "/ecole/sessions", icone: "agenda", compteur: "sessionsEcole", mobile: true },
-    { libelle: "Suivi des élèves", href: "/ecole/suivi", icone: "suivi" },
   ],
   bailleur: [
     { libelle: "Accueil", href: "/bailleur", icone: "accueil", mobile: true },
@@ -64,21 +60,18 @@ export const menus: Record<Espace, LienMenu[]> = {
 // Pages existantes de l'assistant et des notifications : la barre du haut ne montre que celles-là.
 export const assistant: Partial<Record<Espace, string>> = {
   fondation: "/fondation/assistant",
-  universite: "/universite/assistant",
 };
 export const notificationsPage: Partial<Record<Espace, string>> = {
   fondation: "/fondation/notifications",
-  universite: "/universite/notifications",
+  etablissement: "/etablissement/notifications",
   intervenant: "/intervenant/notifications",
-  ecole: "/ecole/notifications",
 };
 
 // Aide et paramètres personnels, en bas du menu latéral et dans le tiroir « Plus » mobile.
 export const pagesCompte: Partial<Record<Espace, { aide: string; parametres: string }>> = {
   fondation: { aide: "/fondation/aide", parametres: "/fondation/parametres" },
-  universite: { aide: "/universite/aide", parametres: "/universite/parametres" },
+  etablissement: { aide: "/etablissement/aide", parametres: "/etablissement/parametres" },
   intervenant: { aide: "/intervenant/aide", parametres: "/intervenant/parametres" },
-  ecole: { aide: "/ecole/aide", parametres: "/ecole/parametres" },
 };
 
 // Onglets des entrées regroupées de la Fondation.

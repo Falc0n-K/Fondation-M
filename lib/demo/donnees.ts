@@ -10,19 +10,12 @@ export const utilisateurs: Record<Espace, Utilisateur> = {
     fonction: "Coordination",
     role: "fondation_coordination",
   },
-  ecole: {
-    prenom: "Mme",
+  etablissement: {
+    prenom: "Claire",
     nom: "Lemare",
-    initiales: "ML",
-    fonction: "Référente orientation",
-    role: "ecole",
-  },
-  universite: {
-    prenom: "Moussa",
-    nom: "Sarr",
-    initiales: "UG",
-    fonction: "Université Gaston Berger",
-    role: "universite",
+    initiales: "CL",
+    fonction: "Groupe ISM",
+    role: "etablissement",
   },
   intervenant: {
     prenom: "Baïla",
@@ -33,10 +26,10 @@ export const utilisateurs: Record<Espace, Utilisateur> = {
     photo: "/images/intervenants/baila.jpg",
   },
   bailleur: {
-    prenom: "Binta",
-    nom: "Sall",
-    initiales: "BS",
-    fonction: "Fonds Teranga",
+    prenom: "Amadou",
+    nom: "Diaw",
+    initiales: "AD",
+    fonction: "Mécène",
     role: "bailleur",
   },
   entreprise: {
@@ -48,15 +41,6 @@ export const utilisateurs: Record<Espace, Utilisateur> = {
   },
 };
 
-// Notifications non lues affichées dans la cloche de chaque espace (maquettes).
-export const notificationsNonLues: Record<Espace, number> = {
-  fondation: 5,
-  universite: 3,
-  intervenant: 2,
-  ecole: 2,
-  bailleur: 1,
-  entreprise: 1,
-};
 
 export const intervenants: Intervenant[] = [
   { id: "mame", prenom: "Mame Diarra", nom: "Fall", nomCourt: "Mame Fall", metier: "Sage-femme", photo: "/images/intervenants/mame.jpg", disponibilite: "Libre mar." },

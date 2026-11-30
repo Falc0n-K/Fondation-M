@@ -228,7 +228,7 @@ export function EtapeJustificatif({ charte }: { charte: string[] }) {
               effectif: b.effectif, domaine: b.domaine,
               referent: { prenom: b.prenom.trim(), nom: b.nomRef.trim(), fonction: b.fonction.trim(), email: b.email.trim(), telephone: b.telephone?.trim() ?? "" },
               justificatif: { fichier: b.fichier, taille: b.taille ?? "", signataire: b.signataire },
-              acteur: { nom: `${b.prenom.trim()} ${b.nomRef.trim()}`, espace: "universite" },
+              acteur: { nom: `${b.prenom.trim()} ${b.nomRef.trim()}`, espace: "etablissement" },
             },
             `Merci, votre inscription est arrivée à la Fondation. Elle vous répond sous 48 à 72 h.`,
           );

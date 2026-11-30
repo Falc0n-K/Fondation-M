@@ -22,7 +22,9 @@ import type {
   Session,
   Teinte,
   Tisseur,
+  TrancheAge,
 } from "@/lib/demo/monde";
+import { TRANCHES_AGE } from "@/lib/demo/monde";
 import { A_TRAITER, EN_ATTENTE, statut, STATUTS, type StatutDemande } from "@/lib/statuts";
 
 export const TRIMESTRE_COURANT = trimestre(MAINTENANT);
@@ -285,10 +287,14 @@ export function titreAlerte(m: Monde, a: Alerte) {
 
 /* ------------------------------ Notifications ------------------------------ */
 
-export const notificationsDe = (m: Monde, espace: EspaceNotif) =>
-  m.notifications.filter((n) => n.espace === espace).sort((a, b) => versMs(b.quand) - versMs(a.quand));
+/** Notifications d'un espace ; pour l'espace Établissement, celles de l'établissement représenté. */
+export const notificationsDe = (m: Monde, espace: EspaceNotif, etablissementId?: string) =>
+  m.notifications
+    .filter((n) => n.espace === espace && (espace !== "etablissement" || !etablissementId || n.etablissementId === etablissementId))
+    .sort((a, b) => versMs(b.quand) - versMs(a.quand));
 
-export const nonLues = (m: Monde, espace: EspaceNotif) => notificationsDe(m, espace).filter((n) => !n.lue).length;
+export const nonLues = (m: Monde, espace: EspaceNotif, etablissementId?: string) =>
+  notificationsDe(m, espace, etablissementId).filter((n) => !n.lue).length;
 
 export const notificationAvecGras = (n: Notification) => n.texte.split(/\*\*(.+?)\*\*/g);
 
@@ -497,8 +503,8 @@ export function variablesApercu(m: Monde, modele: Pick<ModeleMessage, "destinata
     partenaire: "Madame Sène",
   };
   const liens: Record<DestinataireModele, string> = {
-    etablissement: modele.evenement === "invitation_etablissement" ? "fondation-m.sn/activer" : `fondation-m.sn/universite/demandes/${d.id}`,
-    eleves_par_ecole: "fondation-m.sn/ecole/sessions",
+    etablissement: modele.evenement === "invitation_etablissement" ? "fondation-m.sn/activer" : `fondation-m.sn/etablissement/demandes/${d.id}`,
+    eleves_par_ecole: "fondation-m.sn/etablissement/sessions",
     tisseur: modele.evenement === "proposition_tisseur" ? "fondation-m.sn/intervenant/propositions" : "fondation-m.sn/intervenant/sessions",
     fondation: `fondation-m.sn/fondation/demandes/${d.id}`,
     partenaire: "fondation-m.sn/invitation",
@@ -626,9 +632,35 @@ export function sessionsProgramme(m: Monde, p: Programme) {
   return m.sessions
     .filter((s) => {
       const d = demande(m, s.demandeId);
-      return !!d && d.statut !== "annulee" && p.domaines.includes(d.domaine) && s.debut.startsWith(String(p.annee));
+      return (
+        !!d &&
+        d.statut !== "annulee" &&
+        (!p.domaines.length || p.domaines.includes(d.domaine)) &&
+        (!p.etablissements?.length || p.etablissements.includes(s.etablissementId)) &&
+        s.debut.startsWith(String(p.annee))
+      );
     })
     .sort((a, b) => b.debut.localeCompare(a.debut));
+}
+
+/** Profil agrégé des jeunes présents : part de filles et tranches d'âge (jamais nominatif). */
+export function profilJeunes(sessions: Session[]) {
+  const ages = Object.fromEntries(TRANCHES_AGE.map((t) => [t, 0])) as Record<TrancheAge, number>;
+  let femmes = 0;
+  let total = 0;
+  for (const s of sessions) {
+    if (!s.profil) continue;
+    femmes += s.profil.femmes;
+    total += s.presents;
+    for (const t of TRANCHES_AGE) ages[t] += s.profil.ages[t];
+  }
+  return { total, femmes, partFemmes: total ? femmes / total : 0, ages };
+}
+
+/** Fréquence des rencontres : sessions tenues par mois, sur les mois couverts. */
+export function frequenceMensuelle(sessions: Session[]) {
+  const mois = new Set(sessions.map((s) => s.debut.slice(0, 7)));
+  return mois.size ? sessions.length / mois.size : 0;
 }
 
 export function statsProgramme(m: Monde, p: Programme) {
