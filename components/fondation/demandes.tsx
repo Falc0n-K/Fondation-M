@@ -121,7 +121,6 @@ export function FileDemandes() {
             <tr>
               <th scope="col">Demandeur</th>
               <th scope="col">Thème</th>
-              <th scope="col">Type</th>
               <th scope="col">Date souhaitée</th>
               <th scope="col">Statut</th>
               <th scope="col">Échéance</th>
@@ -155,7 +154,6 @@ export function FileDemandes() {
                       </span>
                     ) : null}
                   </td>
-                  <td className="m-doux" data-label="Type">{libelleOrigine[d.origine]}</td>
                   <td data-label="Date">{dateCourte(d.date)}</td>
                   <td>
                     <StatutDemande code={d.statut} />

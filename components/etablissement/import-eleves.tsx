@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useDecider } from "@/lib/demo/etat";
 import { useEtablissement } from "@/lib/demo/etablissement";
+import { ChampFichier } from "@/components/champ-fichier";
 
 const MODELE = "prenom;nom;classe;filiere_visee;autorisation_parentale;accord_photos\nAwa;Ndiaye;Terminale L;Droit;oui;non\nMoussa;Faye;Première S2;Médecine;oui;oui\n";
 const INTERDITES = /t[ée]l[ée]phone|portable|mobile|whatsapp|adresse|email|e-mail/i;
@@ -46,26 +47,17 @@ export function ImportEleves() {
   return (
     <div className="m-grid" style={{ alignItems: "flex-start" }}>
       <section className="m-card m-form" style={{ flex: "2 1 520px", minWidth: 0 }}>
-        <div className="m-champ">
-          <label htmlFor="csv">Fichier CSV de vos élèves</label>
-          <input
-            id="csv"
-            className="m-in"
-            type="file"
-            accept=".csv,text/csv"
-            style={{ paddingTop: 10 }}
-            onChange={async (e) => {
-              const f = e.target.files?.[0];
-              if (!f) return;
-              setFichier(f.name);
-              setRes(lireCsv(await f.text()));
-            }}
-            aria-describedby="csv-aide"
-          />
-          <p className="m-aide" id="csv-aide">
-            Colonnes : prénom, nom, classe, filière visée, autorisation parentale (oui ou non), accord photos. Pas de téléphone ni d&apos;adresse.
-          </p>
-        </div>
+        <ChampFichier
+          id="csv"
+          libelle="Fichier CSV de vos élèves"
+          accept=".csv,text/csv"
+          nom={fichier}
+          aide="Colonnes : prénom, nom, classe, filière visée, autorisation parentale (oui ou non), accord photos. Pas de téléphone ni d'adresse."
+          onFichier={async (f) => {
+            setFichier(f.name);
+            setRes(lireCsv(await f.text()));
+          }}
+        />
         <a className="m-btn m-btn--petit" style={{ alignSelf: "flex-start" }} href={`data:text/csv;charset=utf-8,${encodeURIComponent(MODELE)}`} download="modele-eleves-fondation-m.csv">
           Télécharger le modèle
         </a>

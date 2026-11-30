@@ -48,7 +48,7 @@ export const menus: Record<Espace, LienMenu[]> = {
   bailleur: [
     { libelle: "Accueil", href: "/bailleur", icone: "accueil", mobile: true },
     { libelle: "Programmes financés", href: "/bailleur/programmes", icone: "impact", mobile: true },
-    { libelle: "Mes demandes", href: "/bailleur/demandes", icone: "demandes", mobile: true },
+    { libelle: "Mes échanges", href: "/bailleur/demandes", icone: "demandes", mobile: true },
     { libelle: "Rapports", href: "/bailleur/rapports", icone: "telecharger", mobile: true },
   ],
   entreprise: [

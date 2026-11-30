@@ -13,7 +13,7 @@ import * as M from "@/lib/moteur";
 const POUR = "Fonds Teranga";
 
 // Maquette de référence : design/screens/fondation__RapportGenerer.jpg
-// Parcours : générer depuis les chiffres calculés, relire, puis publier (le bailleur le voit en bêta).
+// Parcours : générer depuis les chiffres calculés, relire, puis publier dans l'espace du partenaire.
 export function GenererRapport({ beta }: { beta: boolean }) {
   const m = useMonde();
   const decider = useDecider();
@@ -68,7 +68,7 @@ export function GenererRapport({ beta }: { beta: boolean }) {
         {deja ? (
           <div className="m-card" role="status">
             <b>Rapport publié. Merci.</b>
-            <p className="m-note">{POUR} le retrouve dans son espace{beta ? "" : " (bêta)"}.</p>
+            <p className="m-note">{POUR} le retrouve dans son espace.</p>
             {beta ? (
               <Link href="/fondation/bailleurs" className="m-btn m-btn--petit" style={{ marginTop: 8 }}>
                 Voir les partenaires
@@ -162,7 +162,7 @@ export function GenererRapport({ beta }: { beta: boolean }) {
   );
 }
 
-/** Côté bailleur (bêta) : les rapports publiés par la Fondation. */
+/** Côté mécène et partenaire : les rapports publiés par la Fondation. */
 export function RapportsPublies({ lienDetail }: { lienDetail?: string } = {}) {
   const m = useMonde();
   return (

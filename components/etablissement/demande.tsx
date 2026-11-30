@@ -10,6 +10,7 @@ import * as M from "@/lib/moteur";
 import { DOMAINES, type Domaine } from "@/lib/demo/monde";
 import { Vide } from "@/components/etats";
 import { useEtablissement } from "@/lib/demo/etablissement";
+import { ChampFichier } from "@/components/champ-fichier";
 
 const THEMES: { theme: string; domaine: Domaine }[] = [
   { theme: "Métiers de la santé", domaine: "sante" },
@@ -186,10 +187,7 @@ export function DemandeUniversite({ base = "/etablissement/demandes" }: { base?:
             <textarea id={ids.prec} className="m-in" rows={4} value={precisions} onChange={(x) => setPrecisions(x.target.value)} />
             <p className="m-aide">Ce que vivent vos étudiants, leurs questions, ce que vous aimeriez qu&apos;ils retiennent.</p>
           </div>
-          <div className="m-champ">
-            <label htmlFor={ids.doc}>Document utile (facultatif)</label>
-            <input id={ids.doc} className="m-in" type="file" accept=".pdf,.doc,.docx" onChange={(x) => setDoc(x.target.files?.[0]?.name ?? "")} style={{ paddingTop: 10 }} />
-          </div>
+          <ChampFichier id={ids.doc} libelle="Document utile (facultatif)" accept=".pdf,.doc,.docx" nom={doc} onFichier={(f) => setDoc(f.name)} />
           <div className="m-actions-fixes">
             <Link href={base} className="m-btn">
               Revenir {ecole ? "aux sessions" : "à mes demandes"}

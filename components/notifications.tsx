@@ -72,11 +72,12 @@ export function PageNotifications({ espace, sous }: { espace: EspaceNotif; sous:
                     <Icon name={ICONES[x.categorie]} />
                   </span>
                   <div>
-                    <p>{M.notificationAvecGras(x).map((t, i) => (i % 2 ? <b key={i}>{t}</b> : <span key={i}>{t}</span>))}</p>
+                    <p>
+                      <Link href={x.lien} className="n-lien" onClick={() => dispatch({ type: "marquerLue", notificationId: x.id })}>
+                        {M.notificationAvecGras(x).map((t, i) => (i % 2 ? <b key={i}>{t}</b> : <span key={i}>{t}</span>))}
+                      </Link>
+                    </p>
                     <small>{quand(x.quand)}</small>
-                    <Link href={x.lien} className="m-btn m-btn--petit" onClick={() => dispatch({ type: "marquerLue", notificationId: x.id })}>
-                      Ouvrir
-                    </Link>
                   </div>
                   {x.lue ? <span /> : <span className="n-dot" role="img" aria-label="Non lue" />}
                 </div>

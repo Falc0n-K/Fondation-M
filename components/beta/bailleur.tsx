@@ -387,7 +387,7 @@ export function NouvelleDemandeBailleur({ choix }: { choix: readonly { sujet: Su
         </div>
         <div className="m-actions-fixes">
           <Link href="/bailleur/demandes" className="m-btn">
-            Revenir à mes demandes
+            Revenir à mes échanges
           </Link>
           <button type="submit" className="m-btn m-btn--accent">
             Envoyer à la Fondation

@@ -17,7 +17,7 @@ export default function PageMesDemandes() {
           <p className="m-sous">Suivez chaque étape. La Fondation vous écrit dès que quelque chose bouge.</p>
         </div>
         <div className="m-btns">
-          <Link href="/etablissement/demandes/nouvelle" className="m-btn m-btn--accent">
+          <Link href="/etablissement/demandes/nouvelle" className="m-btn">
             Demander une session
           </Link>
         </div>

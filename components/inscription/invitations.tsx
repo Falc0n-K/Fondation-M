@@ -36,13 +36,14 @@ export function InvitationBailleur() {
         <p>Écrivez à la Fondation : elle vous enverra un nouveau lien.</p>
       </div>
     );
-  const par = M.membre(m, b.invitePar) ?? M.contactFondation(m);
+  const par = M.membre(m, b.invitePar) ?? m.equipe.find((x) => M.nomComplet(x) === b.invitePar) ?? M.contactFondation(m);
+  const individuel = b.type === "individuel";
   return (
     <>
       <div className="a-head">
-        <h1>Bienvenue sur votre espace, {b.contact.prenom}</h1>
+        <h1>{individuel ? `Bienvenue, Monsieur ${b.contact.nom}` : `Bienvenue sur votre espace, ${b.contact.prenom}`}</h1>
         <p>
-          {M.nomComplet(par)} vous invite, au nom de la Fondation M, à suivre les programmes que {b.nom} finance. Merci de croire en ces jeunes.
+          {M.nomComplet(par)} vous invite, au nom de la Fondation M, à suivre {individuel ? "les rencontres que vous soutenez" : `les programmes que ${b.nom} finance`}. Merci de croire en ces jeunes.
         </p>
       </div>
       <form
@@ -57,7 +58,7 @@ export function InvitationBailleur() {
         }}
       >
         <div className="a-row">
-          <ChampA id="b-org" libelle="Organisation" valeur={b.nom} onChange={() => {}} lecture aide="Renseignée par la Fondation." />
+          {individuel ? null : <ChampA id="b-org" libelle="Organisation" valeur={b.nom} onChange={() => {}} lecture aide="Renseignée par la Fondation." />}
           <ChampA id="b-nom" libelle="Votre nom" valeur={`${b.contact.prenom} ${b.contact.nom}`} onChange={() => {}} lecture aide={`Invitation du ${dateCourte(b.inviteLe, false)}.`} />
         </div>
         <ChampA id="b-mdp" libelle="Choisissez un mot de passe" type="password" valeur={mdp} onChange={setMdp} onBlur={() => g.quitter("b-mdp")} erreur={g.visible("b-mdp")} requis autoComplete="new-password" aide="10 caractères au moins." />
