@@ -70,7 +70,7 @@ export function AccueilIntervenant() {
           <p className="m-eye">Bienvenue</p>
           <h1 className="m-h1">Bienvenue Monsieur {t.nom}, merci pour votre engagement au quotidien</h1>
           <p className="m-sous">
-            Grâce à vous, {nombre(s.jeunes)} jeunes ont découvert votre métier depuis {t.engageDepuis ? dateCourte(t.engageDepuis, false) : "votre arrivée"}.
+            Grâce à vous, {nombre(s.jeunes)} jeunes ont découvert votre métier depuis {t.engageDepuis ? dateCourte(t.engageDepuis, false).replace(/\.$/, "") : "votre arrivée"}.
           </p>
         </div>
         <div className="m-btns">

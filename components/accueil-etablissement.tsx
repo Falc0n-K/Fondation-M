@@ -5,7 +5,7 @@
 // contact nommé à la Fondation et chiffres calculés, avec la parole des jeunes.
 import Link from "next/link";
 import Image from "next/image";
-import { ContactFondation, DerriereCeChiffre, StatutDemande, Visage, VisageTisseur } from "@/components/demo";
+import { ContactFondation, StatutDemande, Visage, VisageTisseur } from "@/components/demo";
 import { useMonde } from "@/lib/demo/etat";
 import { dateCourte, jourCourt, heure, quand, versMs } from "@/lib/dates";
 import * as M from "@/lib/moteur";
@@ -73,6 +73,25 @@ export function AccueilEtablissement() {
           </Link>
         </div>
       </header>
+
+      <div className="ea-k">
+        <Link href="/etablissement/evaluations" className="carte-lien">
+          <b>{st.jeunes}</b>
+          <span>{libelleJeunes} émargés depuis la rentrée</span>
+        </Link>
+        <Link href="/etablissement/demandes" className="carte-lien">
+          <b>{trimestre.length}</b>
+          <span>sessions ce trimestre</span>
+        </Link>
+        <Link href="/etablissement/evaluations" className="carte-lien">
+          <b>{M.pct(st.presence)}</b>
+          <span>de présence réelle</span>
+        </Link>
+        <Link href="/etablissement/evaluations" className="carte-lien">
+          <b>{M.note1(st.note)}</b>
+          <span>sur 5, la note de vos {libelleJeunes}</span>
+        </Link>
+      </div>
 
       <div className="ea-top">
         {duMois ? (
@@ -190,7 +209,6 @@ export function AccueilEtablissement() {
         </section>
         <div style={{ flex: "1 1 300px", display: "flex", flexDirection: "column", gap: 16 }}>
           <ContactFondation de={`${ref.affichage}, ${e.sigle}`} auteurId={e.id} />
-          <DerriereCeChiffre etablissementId={etablissementId} index={2} />
         </div>
       </div>
 
@@ -216,24 +234,6 @@ export function AccueilEtablissement() {
         </div>
       </div>
 
-      <div className="ea-k">
-        <Link href="/etablissement/evaluations" className="carte-lien">
-          <b>{st.jeunes}</b>
-          <span>{libelleJeunes} émargés depuis la rentrée</span>
-        </Link>
-        <Link href="/etablissement/demandes" className="carte-lien">
-          <b>{trimestre.length}</b>
-          <span>sessions ce trimestre</span>
-        </Link>
-        <Link href="/etablissement/evaluations" className="carte-lien">
-          <b>{M.pct(st.presence)}</b>
-          <span>de présence réelle</span>
-        </Link>
-        <Link href="/etablissement/evaluations" className="carte-lien">
-          <b>{M.note1(st.note)}</b>
-          <span>sur 5, la note de vos {libelleJeunes}</span>
-        </Link>
-      </div>
     </>
   );
 }

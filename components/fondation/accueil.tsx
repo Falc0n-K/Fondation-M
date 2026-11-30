@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Icon } from "@/components/icons";
 import { DerriereCeChiffre, StatutDemande, VisageEtab } from "@/components/demo";
 import { usePersonne } from "@/components/sidebar";
 import { useMonde } from "@/lib/demo/etat";
@@ -74,20 +73,31 @@ export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) 
         </div>
       </header>
 
+      <div className="m-kpis">
+        <Link href="/fondation/demandes?statut=a-traiter" className="m-card m-kpi2 carte-lien">
+          <p className="m-lab">Demandes à traiter</p>
+          <p className="m-big">{c.aTraiter}</p>
+          <p className="m-evol">Prise en charge sous 24 h, réponse sous 72 h</p>
+        </Link>
+        <Link href="/fondation/alertes" className="m-card m-kpi2 carte-lien">
+          <p className="m-lab">Alertes ouvertes</p>
+          <p className="m-big">{alertes.length}</p>
+          <p className="m-evol">{alertes.length ? "Des sessions à sécuriser" : "Toutes les sessions ont leur tisseur"}</p>
+        </Link>
+        <Link href="/fondation/agenda" className="m-card m-kpi2 carte-lien">
+          <p className="m-lab">Sessions à venir</p>
+          <p className="m-big">{ind.sessionsAVenir}</p>
+          <p className="m-evol">Ce trimestre, dans l&apos;agenda</p>
+        </Link>
+        <Link href="/fondation/impact" className="m-card m-kpi2 carte-lien">
+          <p className="m-lab">Jeunes émargés</p>
+          <p className="m-big">{nombre(ind.jeunes)}</p>
+          <p className="m-evol">Ce trimestre, {nombre(ind.avis)} avis anonymes</p>
+        </Link>
+      </div>
+
       <section className="m-grid">
         <div className="m-col" style={{ flexBasis: 340 }}>
-          <Link href="/fondation/demandes" className="m-card carte-lien">
-            <p className="m-lab">Demandes</p>
-            <div className="m-kpi">
-              <span>
-                <Icon name="demandes" />À traiter
-              </span>
-              <b>{c.aTraiter}</b>
-            </div>
-            <p className="m-note" style={{ marginTop: 10 }}>
-              Prise en charge sous 24 h, réponse promise sous 72 h
-            </p>
-          </Link>
           <div className="m-card m-insight">
             <p className="m-lab">À ne pas laisser filer</p>
             <div className="m-rows">
@@ -252,23 +262,6 @@ export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) 
           </Link>
         </div>
         <div className="m-grid">
-          <Link href="/fondation/impact" className="m-card carte-lien" style={{ flex: "1 1 300px" }}>
-            <p className="m-lab">Ce trimestre</p>
-            <div className="m-stats" style={{ marginTop: 12 }}>
-              <div>
-                <span>Sessions</span>
-                <b>{ind.sessions}</b>
-              </div>
-              <div>
-                <span>Jeunes émargés</span>
-                <b>{nombre(ind.jeunes)}</b>
-              </div>
-              <div>
-                <span>Avis anonymes</span>
-                <b>{ind.avis}</b>
-              </div>
-            </div>
-          </Link>
           <div style={{ flex: "1 1 300px" }}>
             <DerriereCeChiffre index={1} />
           </div>

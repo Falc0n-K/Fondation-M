@@ -1,7 +1,7 @@
 // Le moteur : toutes les règles et tous les calculs, sur un Monde donné.
 // Fonctions pures, partagées par le serveur (lib/data.ts) et l'état de démo du navigateur
 // (lib/demo/etat.tsx). Aucun écran ne calcule ni ne recopie un chiffre lui-même.
-import { ajouterHeures, estPasse, heure, jourLong, MAINTENANT, semaine, trimestre, versMs } from "@/lib/dates";
+import { ajouterHeures, estPasse, heure, jourLong, MAINTENANT, nombre, semaine, trimestre, versMs } from "@/lib/dates";
 import type {
   Alerte,
   Canal,
@@ -336,7 +336,7 @@ export function etapesTisseur(m: Monde, id: string) {
   const s = statsTisseur(m, id);
   const etapes: { titre: string; texte: string }[] = [];
   if (s.sessions >= 1) etapes.push({ titre: "Première session", texte: "Vous avez ouvert votre première porte. Merci." });
-  if (s.jeunes >= 100) etapes.push({ titre: `${Math.floor(s.jeunes / 100) * 100} jeunes rencontrés`, texte: "Autant de jeunes qui ont vu un métier de près grâce à vous." });
+  if (s.jeunes >= 100) etapes.push({ titre: `Cap des ${Math.floor(s.jeunes / 100) * 100} jeunes franchi`, texte: `${nombre(s.jeunes)} jeunes ont vu un métier de près grâce à vous. Merci.` });
   if (t.engageDepuis && versMs(MAINTENANT) - versMs(t.engageDepuis) >= 365 * 86_400_000 - 86_400_000)
     etapes.push({ titre: "Un an d'engagement", texte: "Un an que vous tissez des destins avec nous." });
   return etapes;

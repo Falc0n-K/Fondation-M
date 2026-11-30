@@ -14,6 +14,8 @@ Sources de vérité, dans cet ordre :
 
 En cas de conflit entre le PRD et les maquettes, les maquettes sont plus récentes. Signale l'écart au lieu de trancher seul.
 
+Depuis le 30 novembre (Falcon) : les maquettes servent de **référence**, pas de contrainte. Une refonte de l'interface est permise quand elle rend le design plus clair et plus épuré, en gardant le design system Astre, les photos et le ton « tisseurs de destin ». Noter chaque écart notable dans `docs/roadmap.md`.
+
 ## Personas et espaces
 
 | Espace | Persona de référence | Écrans (préfixe des captures) |
@@ -32,7 +34,7 @@ En cas de conflit entre le PRD et les maquettes, les maquettes sont plus récent
 - Français naturel et humain. Pas de tirets longs ni moyens (— –), pas de formules creuses, pas d'emojis.
 - Ton chaleureux et émotionnel, fidèle à « tisseurs de destin » : on remercie, on montre l'impact sur les jeunes. Exemples tirés des maquettes : « Bonjour Madame Lemare, merci d'ouvrir des portes à vos élèves », « Bienvenue Monsieur Diallo, merci pour votre engagement au quotidien ».
 - Boutons : verbe d'action précis (« Demander une session », « Enregistrer des élèves »), jamais « OK » ou « Valider » seul.
-- Reprendre les textes des maquettes tels quels quand ils existent.
+- Partir des textes des maquettes quand ils existent ; les reformuler si c'est plus clair ou plus juste.
 
 ## Design system « Astre »
 
@@ -102,7 +104,7 @@ Commencer chaque lot par le modèle de données et les règles d'accès, puis le
 
 ## Conventions de travail
 
-- Toujours comparer l'écran développé avec sa capture dans `design/screens/` avant de le déclarer fini.
+- Comparer l'écran développé avec sa capture dans `design/screens/` avant de le déclarer fini : même intention et même contenu utile, la forme peut être simplifiée.
 - Données de démo : reprendre les personas et chiffres des maquettes.
 - Mettre à jour `docs/roadmap.md` après chaque étape majeure (cocher ce qui est fait).
 - Commits courts en français. Branches et merges selon `BRANCHING.md` (même modèle que senemap) : `feature/*` vers `develop` par PR, `release/*` et `hotfix/*` vers `main`, jamais de push direct sur `main` ou `develop`. La CI (typecheck, lint, build, audit, secrets) doit être verte.
