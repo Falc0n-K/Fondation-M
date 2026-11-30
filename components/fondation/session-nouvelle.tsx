@@ -200,7 +200,7 @@ export function NouvelleSession() {
           </section>
 
           <section className="f-sec" aria-labelledby={ids("s3")}>
-            <h2 id={ids("s3")}>Le tisseur de destin</h2>
+            <h2 id={ids("s3")}>Le tisseur de destins</h2>
             <div className="m-champ">
               <label htmlFor={ids("tisseur")}>Tisseur</label>
               <select className="m-in" value={tisseurId} onChange={(x) => setTisseurId(x.target.value)} {...attrs("tisseur", true)}>

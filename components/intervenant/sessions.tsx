@@ -63,7 +63,7 @@ export function SessionsTisseur() {
             const e = M.etablissement(m, x.etablissementId);
             const d = M.demande(m, x.demandeId)!;
             return (
-              <div className="m-ligne" key={x.id}>
+              <div className="m-ligne carte-cliquable" key={x.id}>
                 <VisageEtab e={e} decoratif />
                 <p className="m-n" style={{ flex: "2 1 0" }}>
                   {x.theme}
@@ -78,7 +78,7 @@ export function SessionsTisseur() {
                   <StatutDemande code={d.statut} />
                 </p>
                 {vue === "avenir" ? (
-                  <Link href={`/intervenant/supports?s=${x.id}`} className="m-btn m-btn--petit" aria-label={`Préparer la session ${x.theme}`}>
+                  <Link href={`/intervenant/supports?s=${x.id}`} className="m-btn m-btn--petit lien-carte" aria-label={`Préparer la session ${x.theme}`}>
                     Préparer
                   </Link>
                 ) : null}

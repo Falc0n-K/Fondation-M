@@ -63,7 +63,7 @@ export function PageSessionEtudiant() {
           {inscrit ? (
             <div role="status" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <p style={{ fontWeight: 800, fontSize: 18 }}>Tu es inscrit. À bientôt, et merci de venir avec tes questions.</p>
-              <Link href={`/etudiant/emargement?s=${s.id}`} style={{ fontWeight: 700 }}>
+              <Link href={`/etudiant/emargement?s=${s.id}`} className="lien-btn" style={{ alignSelf: "flex-start" }}>
                 Le jour J, émarger ici
               </Link>
             </div>

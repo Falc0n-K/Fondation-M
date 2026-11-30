@@ -148,7 +148,7 @@ export function GenererRapport({ beta }: { beta: boolean }) {
             {phrase ? <p className="m-quote">« {phrase.texte} »</p> : null}
             <p className="m-note">{nombre(Math.round(st.heures))} heures données par {st.tisseurs} tisseurs.</p>
             <p className="f-seul-impression">{texte || texteAuto}</p>
-            <p className="f-seul-impression m-note">Fondation M, Les tisseurs de destin. Rapport établi le {dateCourte(MAINTENANT, false)} pour {POUR}, à partir des émargements et des avis anonymes.</p>
+            <p className="f-seul-impression m-note">Fondation M, Les tisseurs de destins. Rapport établi le {dateCourte(MAINTENANT, false)} pour {POUR}, à partir des émargements et des avis anonymes.</p>
           </div>
         </div>
         <BoutonPdf zone="rapport" />
@@ -201,14 +201,14 @@ export function RapportsPublies({ lienDetail }: { lienDetail?: string } = {}) {
         <p className="m-note">Votre premier rapport arrive à la fin du trimestre. D&apos;ici là, votre tableau de bord se met à jour à chaque rencontre.</p>
       ) : null}
       {miens.map((r) => (
-        <div className="m-ligne" key={r.id}>
+        <div className="m-ligne carte-cliquable" key={r.id}>
           <p className="m-n">{r.titre}</p>
           <p className="m-t">
             {nombre(r.jeunes)} jeunes, {M.pct(r.presence)} de présence, {M.note1(r.note)} sur 5
           </p>
           <p className="m-t m-ok">Publié le {dateCourte(r.publieLe, false)}</p>
           {lienDetail ? (
-            <Link href={`${lienDetail}/${r.id}`} className="m-btn m-btn--petit" aria-label={`Ouvrir le rapport ${r.titre}`}>
+            <Link href={`${lienDetail}/${r.id}`} className="m-btn m-btn--petit lien-carte" aria-label={`Ouvrir le rapport ${r.titre}`}>
               Ouvrir le rapport
             </Link>
           ) : null}

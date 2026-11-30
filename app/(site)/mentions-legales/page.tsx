@@ -9,7 +9,7 @@ import { JsonLd, filAriane } from "@/components/site/json-ld";
 export const metadata: Metadata = metaSite({
   titre: "Mentions légales, confidentialité et cookies",
   description:
-    "Qui édite le site, quelles données la plateforme Les tisseurs de destin garde et combien de temps, comment les élèves mineurs sont protégés et comment exercer vos droits.",
+    "Qui édite le site, quelles données la plateforme Les tisseurs de destins garde et combien de temps, comment les élèves mineurs sont protégés et comment exercer vos droits.",
   chemin: "/mentions-legales",
 });
 
@@ -72,7 +72,7 @@ export default async function SiteLegal() {
               <section aria-labelledby="mentions-legales">
                 <h2 id="mentions-legales">1. Mentions légales</h2>
                 <p>
-                  Ce site présente le programme Les tisseurs de destin de la Fondation M et donne accès à la
+                  Ce site présente le programme Les tisseurs de destins de la Fondation M et donne accès à la
                   plateforme qui relie établissements, professionnels engagés et jeunes. Il s&apos;agit
                   aujourd&apos;hui d&apos;une version de démonstration : les noms, établissements et chiffres
                   affichés sont fictifs.
@@ -120,7 +120,7 @@ export default async function SiteLegal() {
                 <p>
                   Les photographies du site sont l&apos;œuvre de Falcon (Falcon Creative) et portent sa
                   signature. Elles ne peuvent être ni reproduites, ni recadrées, ni réutilisées sans son accord.
-                  Les textes, le nom « Les tisseurs de destin » et l&apos;identité visuelle appartiennent à la
+                  Les textes, le nom « Les tisseurs de destins » et l&apos;identité visuelle appartiennent à la
                   Fondation M.
                 </p>
               </section>
@@ -150,7 +150,7 @@ export default async function SiteLegal() {
                     référent, recevoir les demandes de session et en assurer le suivi.
                   </li>
                   <li>
-                    <b>Tisseurs de destin</b> (professionnels intervenants) : identité, métier, parcours, photo,
+                    <b>Tisseurs de destins</b> (professionnels intervenants) : identité, métier, parcours, photo,
                     coordonnées, disponibilités et engagement à la charte. Pour valider la candidature, proposer
                     le profil aux établissements et organiser les sessions. Les coordonnées ne sont jamais
                     montrées aux établissements : les échanges passent par la Fondation.
@@ -216,7 +216,7 @@ export default async function SiteLegal() {
                 <ul>
                   <li><b>L&apos;école</b> voit ses propres élèves, avec leur nom.</li>
                   <li>
-                    <b>Le tisseur de destin</b> voit la classe et l&apos;effectif, jamais le nom des élèves.
+                    <b>Le tisseur de destins</b> voit la classe et l&apos;effectif, jamais le nom des élèves.
                   </li>
                   <li>
                     <b>La Fondation</b> voit des chiffres d&apos;ensemble. Elle n&apos;accède au nom d&apos;un

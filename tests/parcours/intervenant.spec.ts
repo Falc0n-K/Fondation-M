@@ -15,7 +15,7 @@ test("candidature d'un tisseur, jusqu'aux validations de la Fondation", async ({
   await expect(page).toHaveURL(/engagement/);
   await page.getByRole("link", { name: /Envoyer|Continuer/ }).first().click();
   await expect(page.locator("p[role=alert]")).toContainText("charte");
-  await page.getByLabel("J'accepte la charte du tisseur de destin.").check();
+  await page.getByLabel("J'accepte la charte du tisseur de destins.").check();
   await page.getByRole("link", { name: /Envoyer|Continuer/ }).first().click();
   await expect(page).toHaveURL(/validation/);
   await expect(page.getByRole("status")).toContainText("candidature est arrivée");

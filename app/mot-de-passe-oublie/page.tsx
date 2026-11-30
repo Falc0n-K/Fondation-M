@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Etoile } from "@/components/icons";
 import { FormulaireOubli } from "./formulaire";
+import { Logo } from "@/components/logo";
 
 export const metadata: Metadata = { title: "Mot de passe oublié" };
 
@@ -11,11 +11,10 @@ export default function MotDePasseOublie() {
     <div className="a">
       <div className="a-photo" style={{ backgroundImage: "url(/images/photos/mer3.jpg)" }}>
         <Link href="/" className="a-logo">
-          <Etoile />
-          Fondation M
-        </Link>
+            <Logo hauteur={20} />
+          </Link>
         <div className="a-say">
-          <small>Les tisseurs de destin</small>
+          <small>Les tisseurs de destins</small>
           <h2>Cela arrive à tout le monde.</h2>
           <p>Un nouveau mot de passe, et vous retrouvez les jeunes qui comptent sur vous.</p>
         </div>

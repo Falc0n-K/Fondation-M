@@ -135,6 +135,21 @@ Audit de la production v0.1.0 (doc « Audit plateforme Fondation M v0.1.0 » sur
 
 Le lot C remplace l'ancien lot 1 « authentification réelle » tant que Supabase n'est pas validé : l'état vit dans le navigateur (données fictives), avec la même interface de données que celle qui servira à Supabase.
 
+## Refonte du 30 novembre 2026 (brief « Les tisseurs de destins »)
+
+Brief du programme (plaque signée Amadou Diaw) : mécénat de compétences, pont entre le monde éducatif et le monde économique, rencontres régulières, vision concrète des métiers, culture de collaboration. Ambition : « Par cette initiative, nous tissons ensemble des liens solides qui façonnent des destins prometteurs pour l'Afrique. »
+
+- [x] Logo officiel de la Fondation M (`design/assets/logo-fondation-m.svg`, composant `components/logo.tsx`) dans le menu, le site, la connexion, l'inscription et l'étudiant ; icône de l'application refaite sur le M
+- [x] Nom du programme écrit partout « Les tisseurs de destins » (au pluriel) ; textes du site recentrés sur le brief, citation remplacée par l'ambition du Président
+- [x] Site : marges des sections réduites, chaque section tient dans l'écran (min-height 100svh)
+- [x] Connexion, inscription et onboarding tenus dans la hauteur de l'écran
+- [x] Plus aucun bouton en texte souligné : vrais boutons pilule avec fond (panneaux, site, cookies, fil d'Ariane, connexion, inscription) ; survols animés sur tous les boutons et cartes cliquables (`app/styles/refonte.css`)
+- [x] Cartes et lignes entièrement cliquables : un clic n'importe où suit le lien principal (`carte-cliquable` et `lien-carte`, gestionnaire dans `components/app-shell.tsx`), les autres boutons gardent leur action
+- [x] En-tête unique sur tous les écrans : textes à gauche, boutons à droite
+- [x] Filtres harmonisés (`components/filtres.tsx`) : une seule barre (recherche, menus, export à droite), en-têtes de tableau triables et filtrables (demandes, établissements, utilisateurs), même système pour les tisseurs et les établissements du Réseau, alertes filtrées par leurs cartes
+- [x] Onglets : un seul style, l'onglet actif est bien visible (Partenaires compris)
+- [x] Réglages : préférences personnelles et paramètres de la plateforme réunis sur un seul écran (`/fondation/parametres`), l'ancienne adresse redirige
+
 ## Retours du 30 novembre 2026 (note de cadrage)
 
 Retours de Falcon après lecture de la plateforme, avec la note de cadrage (personas Samirath, Mme Lemare, M. Diaw, M. Baïla, Falilou).
@@ -216,6 +231,8 @@ Reste : photos de l'équipe de la Fondation (initiales en attendant), domaine d�
 - Pied du site : pas d'icônes de réseaux sociaux (décision du 29 novembre).
 - 30 novembre : les espaces Université et École (maquettes `universite__` et `ecole__`) deviennent un seul espace Établissement. L'accueil du bailleur (BailleurAccueil) est refondu pour le mécène selon la note de cadrage. La page Assistant (AssistantFondation) devient un panneau de conversation.
 - Site public, 29 novembre : les récits de la maquette pointaient tous vers le même article ; chacun a maintenant sa page et son texte (dont un portrait d'Aïssatou, pour que « Lire son histoire » mène à son histoire). Le chiffre « 9 / 10 » mesure la part d'avis à 4 ou 5 étoiles : il est présenté comme « étudiants satisfaits de leur rencontre » et non « plus sûrs de leur choix ». Les chiffres de l'accueil (1 840 jeunes, 42 sessions dans 5 universités, 38 tisseurs) deviennent ceux du moteur (1 446 jeunes, 42 sessions dans 6 établissements, 7 tisseurs). Les portraits de l'équipe et la photo des locaux, absents, sont remplacés par des initiales et les coordonnées.
+
+- 30 novembre, refonte du brief : les rangées de filtres en pastilles de la Fondation (file des demandes, réseau, administration, alertes) deviennent une barre unique avec menus et des en-têtes de tableau triables et filtrables ; les paramètres de la plateforme (AdminParametres) rejoignent les préférences personnelles sur un seul écran ; les liens soulignés des maquettes deviennent des boutons.
 
 - Espace école : les maquettes montrent une réservation directe d'un créneau. L'application applique la décision « sessions pour tout le monde » : menus « Demander » et « Sessions » (routes `/ecole/demander` et `/ecole/sessions`), bouton « Envoyer la demande à la Fondation », étapes « La Fondation étudie votre demande, elle sollicite l'intervenant, session validée, mise en relation ». Les maquettes et captures de l'école sont à mettre à jour dans le même sens.
 - File des demandes de la Fondation : ajout du type « École vers Fondation » et d'un filtre « Écoles ».

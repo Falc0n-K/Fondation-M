@@ -171,7 +171,7 @@ export function AccueilMecene() {
             const t = M.tisseur(m, s.tisseurId);
             const e = M.etablissement(m, s.etablissementId);
             return (
-              <div key={s.id} className="m-ligne">
+              <div key={s.id} className="m-ligne carte-cliquable">
                 {t ? <VisageTisseur t={t} decoratif /> : null}
                 <p className="m-n mc-visite">
                   {s.theme}
@@ -181,7 +181,7 @@ export function AccueilMecene() {
                   </span>
                 </p>
                 <p className="m-t">{dateLongue(s.debut)}</p>
-                <Link href={`/bailleur/demandes/nouvelle?sujet=visite&session=${s.id}`} className="m-btn m-btn--petit" aria-label={`Prévenir de ma visite le ${dateCourte(s.debut)}`}>
+                <Link href={`/bailleur/demandes/nouvelle?sujet=visite&session=${s.id}`} className="m-btn m-btn--petit lien-carte" aria-label={`Prévenir de ma visite le ${dateCourte(s.debut)}`}>
                   Je viendrai
                 </Link>
               </div>
@@ -214,7 +214,7 @@ function FicheTerrain({ s }: { s: Session }) {
         </div>
       </div>
       <p className="mc-theme">« {s.theme} »</p>
-      <p className="mc-qui">{t ? `${M.nomComplet(t)}, ${t.metier}` : "Tisseur de destin"}</p>
+      <p className="mc-qui">{t ? `${M.nomComplet(t)}, ${t.metier}` : "Tisseur de destins"}</p>
       <ul className="mc-chiffres">
         <li>
           <b>{s.presents}</b> jeunes

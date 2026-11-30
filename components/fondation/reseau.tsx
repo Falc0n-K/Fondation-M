@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { BoutonGarde, DecisionMotivee, StatutDemande, VisageEtab, VisageTisseur } from "@/components/demo";
 import { Icon } from "@/components/icons";
 import { BoutonCsv } from "@/components/exports";
@@ -12,6 +11,7 @@ import { peutModifier } from "@/lib/roles";
 import { dateCourte, nombre } from "@/lib/dates";
 import * as M from "@/lib/moteur";
 import { useFiltresUrl } from "@/lib/useFiltresUrl";
+import { BarreFiltres, Choix, EffacerFiltres, EnTete, Recherche, trier, useTri } from "@/components/filtres";
 import { DOMAINES, type Etablissement, type Tisseur } from "@/lib/demo/monde";
 import { Vide } from "@/components/etats";
 
@@ -28,68 +28,60 @@ const ONGLETS_T = [
 // Maquette de référence : design/screens/fondation__Intervenants.jpg
 export function ListeIntervenants() {
   const m = useMonde();
-  const { lire, ecrire, lien } = useFiltresUrl();
+  const { lire } = useFiltresUrl();
   const onglet = ONGLETS_T.find((o) => o.slug === lire("vue")) ?? ONGLETS_T[0];
   const q = lire("q").toLowerCase();
-  const [saisie, setSaisie] = useState(lire("q"));
   const domaine = lire("domaine");
-  const liste = m.tisseurs.filter(
+  const tri = useTri();
+  const filtres = m.tisseurs.filter(
     (t) =>
       t.statut === onglet.statut &&
       (!domaine || t.domaines.includes(domaine as Tisseur["domaines"][number])) &&
       (!q || `${M.nomComplet(t)} ${t.metierLong} ${t.ville}`.toLowerCase().includes(q)),
   );
+  const liste = trier(filtres, tri, {
+    sessions: (t) => M.statsTisseur(m, t.id).sessions,
+    note: (t) => M.statsTisseur(m, t.id).note,
+    ville: (t) => t.ville,
+  });
   return (
     <>
-      <div className="m-filtres" data-gere role="group" aria-label="Statut des tisseurs">
-        {ONGLETS_T.map((o) => (
-          <Link key={o.slug} href={lien({ vue: o.slug || null })} aria-current={onglet.slug === o.slug ? "true" : undefined} replace scroll={false}>
-            {o.libelle} <i>{m.tisseurs.filter((t) => t.statut === o.statut).length}</i>
-          </Link>
-        ))}
-      </div>
-      <div className="m-toolbar">
-        <div className="m-search">
-          <Icon name="recherche" size={16} />
-          <label htmlFor="q-tisseurs" className="m-vh">
-            Rechercher un tisseur
-          </label>
-          <input
-            id="q-tisseurs"
-            type="search"
-            placeholder="Nom, métier, ville"
-            value={saisie}
-            onChange={(e) => {
-              setSaisie(e.target.value);
-              ecrire({ q: e.target.value || null });
-            }}
+      <BarreFiltres
+        actions={
+          <BoutonCsv
+            nom={nomFichier(["tisseurs", onglet.slug || "valides", domaine, q].filter(Boolean).join("-"))}
+            entetes={["Prénom", "Nom", "Métier", "Domaines", "Ville", "Statut", "Engagé depuis", "Sessions animées", "Jeunes rencontrés", "Note moyenne"]}
+            lignes={() =>
+              liste.map((t) => {
+                const s = M.statsTisseur(m, t.id);
+                return [
+                  t.prenom, t.nom, t.metierLong, t.domaines.map((d) => DOMAINES[d]).join(", "), t.ville, onglet.libelle,
+                  t.engageDepuis ?? "", s.sessions, s.jeunes, s.avis ? M.note1(s.note) : "",
+                ];
+              })
+            }
           />
-        </div>
-        <label className="m-sel">
-          Domaine
-          <select value={domaine} onChange={(e) => ecrire({ domaine: e.target.value || null })}>
-            <option value="">Tous les domaines</option>
-            {Object.entries(DOMAINES).map(([k, v]) => (
-              <option key={k} value={k}>
-                {v}
-              </option>
-            ))}
-          </select>
-        </label>
-        <BoutonCsv
-          nom={nomFichier(["tisseurs", onglet.slug || "valides", domaine, q].filter(Boolean).join("-"))}
-          entetes={["Prénom", "Nom", "Métier", "Domaines", "Ville", "Statut", "Engagé depuis", "Sessions animées", "Jeunes rencontrés", "Note moyenne"]}
-          lignes={() =>
-            liste.map((t) => {
-              const s = M.statsTisseur(m, t.id);
-              return [
-                t.prenom, t.nom, t.metierLong, t.domaines.map((d) => DOMAINES[d]).join(", "), t.ville, onglet.libelle,
-                t.engageDepuis ?? "", s.sessions, s.jeunes, s.avis ? M.note1(s.note) : "",
-              ];
-            })
-          }
+        }
+      >
+        <Recherche id="q-tisseurs" libelle="Rechercher un tisseur" placeholder="Nom, métier, ville" />
+        <Choix
+          cle="vue"
+          libelle="Statut"
+          options={ONGLETS_T.map((o) => ({ valeur: o.slug, libelle: o.libelle, n: m.tisseurs.filter((t) => t.statut === o.statut).length }))}
         />
-      </div>
+        <Choix cle="domaine" libelle="Domaine" options={[{ valeur: "", libelle: "Tous" }, ...Object.entries(DOMAINES).map(([k, v]) => ({ valeur: k, libelle: v }))]} />
+        <Choix
+          cle="tri"
+          libelle="Trier par"
+          options={[
+            { valeur: "", libelle: "Par défaut" },
+            { valeur: "-sessions", libelle: "Sessions animées" },
+            { valeur: "-note", libelle: "Note des jeunes" },
+            { valeur: "ville", libelle: "Ville" },
+          ]}
+        />
+        <EffacerFiltres cles={["vue", "domaine", "q", "tri"]} />
+      </BarreFiltres>
       <p className="m-note" aria-live="polite">
         {liste.length} {liste.length > 1 ? "profils" : "profil"}
       </p>
@@ -103,7 +95,7 @@ export function ListeIntervenants() {
         {liste.map((t) => {
           const s = M.statsTisseur(m, t.id);
           return (
-            <article key={t.id} className="m-card m-pc">
+            <article key={t.id} className="m-card m-pc carte-cliquable">
               <div className="m-pc-top">
                 <VisageTisseur t={t} taille="l" decoratif />
                 <div>
@@ -134,7 +126,7 @@ export function ListeIntervenants() {
                   </>
                 )}
               </div>
-              <Link href={`/fondation/intervenants/${t.id}`} className="m-btn m-btn--petit" aria-label={`Voir la fiche de ${M.nomComplet(t)}`}>
+              <Link href={`/fondation/intervenants/${t.id}`} className="m-btn m-btn--petit lien-carte" aria-label={`Voir la fiche de ${M.nomComplet(t)}`}>
                 Voir la fiche
               </Link>
             </article>
@@ -193,7 +185,7 @@ export function FicheIntervenant({ id }: { id: string }) {
         <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
           <VisageTisseur t={t} taille="xl" />
           <div>
-            <p className="m-eye">{t.statut === "candidature" ? `Candidature reçue le ${dateCourte(t.candidatureLe, false)}` : t.statut === "valide" ? "Tisseur de destin" : t.statut === "suspendu" ? "Tisseur suspendu" : "Candidature refusée"}</p>
+            <p className="m-eye">{t.statut === "candidature" ? `Candidature reçue le ${dateCourte(t.candidatureLe, false)}` : t.statut === "valide" ? "Tisseur de destins" : t.statut === "suspendu" ? "Tisseur suspendu" : "Candidature refusée"}</p>
             <h1 className="m-h1">{M.nomComplet(t)}</h1>
             <p className="m-sous">
               {t.metierLong}, {t.ville}
@@ -213,7 +205,7 @@ export function FicheIntervenant({ id }: { id: string }) {
             />
             <BoutonGarde
               manque={M.manque(verifs)}
-              onClick={() => decider({ type: "validerTisseur", tisseurId: t.id }, `Bienvenue à ${M.nomComplet(t)} parmi les tisseurs de destin.`)}
+              onClick={() => decider({ type: "validerTisseur", tisseurId: t.id }, `Bienvenue à ${M.nomComplet(t)} parmi les tisseurs de destins.`)}
             >
               Valider {t.prenom.split(" ")[0]} comme tisseur
             </BoutonGarde>
@@ -328,12 +320,27 @@ export function FicheIntervenant({ id }: { id: string }) {
 // Maquette de référence : design/screens/fondation__Universites.jpg
 export function ListeEtablissements() {
   const m = useMonde();
-  const { lire, ecrire, lien } = useFiltresUrl();
+  const { lire } = useFiltresUrl();
   const type = lire("type");
-  const [saisie, setSaisie] = useState(lire("q"));
+  const compte = lire("compte");
   const q = lire("q").toLowerCase();
-  const liste = m.etablissements.filter(
-    (e) => e.statutCompte !== "refuse" && (!type || (type === "universites" ? e.type === "universite" : e.type !== "universite")) && (!q || `${e.nom} ${e.sigle} ${e.ville}`.toLowerCase().includes(q)),
+  const tri = useTri();
+  const liste = trier(
+    m.etablissements.filter(
+      (e) =>
+        e.statutCompte !== "refuse" &&
+        (!type || (type === "universites" ? e.type === "universite" : e.type !== "universite")) &&
+        (!compte || e.statutCompte === compte) &&
+        (!q || `${e.nom} ${e.sigle} ${e.ville}`.toLowerCase().includes(q)),
+    ),
+    tri,
+    {
+      nom: (e) => e.nom,
+      ville: (e) => e.ville,
+      referent: (e) => M.referentDe(m, e.id).affichage,
+      jeunes: (e) => M.statsEtablissement(m, e.id).jeunes,
+      statut: (e) => e.statutCompte,
+    },
   );
   const actifs = m.etablissements.filter((e) => e.statutCompte === "valide");
   const libelleCompte: Record<Etablissement["statutCompte"], [string, string]> = {
@@ -342,6 +349,17 @@ export function ListeEtablissements() {
     invite: ["Invité, pas encore activé", "m-doux"],
     refuse: ["Refusé", "m-neutre"],
   };
+  const optionsType = [
+    { valeur: "", libelle: "Tous" },
+    { valeur: "universites", libelle: "Universités" },
+    { valeur: "ecoles", libelle: "Collèges et lycées" },
+  ];
+  const optionsCompte = [
+    { valeur: "", libelle: "Tous" },
+    { valeur: "valide", libelle: "Validés" },
+    { valeur: "a_valider", libelle: "À valider" },
+    { valeur: "invite", libelle: "Invités" },
+  ];
   return (
     <>
       <div className="m-kpis">
@@ -352,59 +370,54 @@ export function ListeEtablissements() {
             {pluriel(actifs.filter((e) => e.type === "universite").length, "université")}, {pluriel(actifs.filter((e) => e.type !== "universite").length, "collège ou lycée", "collèges et lycées")}
           </p>
         </div>
-        <div className="m-card m-kpi2">
+        <Link href="/fondation/reseau/validations" className="m-card m-kpi2 carte-lien">
           <p className="m-lab">À valider</p>
           <p className="m-big m-alerte">{M.etablissementsAValider(m).length}</p>
-          <p className="m-evol">
-            <Link href="/fondation/reseau/validations">Voir les validations</Link>
-          </p>
-        </div>
+          <p className="m-evol">Ouvrir les validations</p>
+        </Link>
         <div className="m-card m-kpi2">
           <p className="m-lab">Demandes ce trimestre</p>
           <p className="m-big">{M.indicateurs(m).demandes}</p>
           <p className="m-evol">Toutes origines confondues</p>
         </div>
       </div>
-      <div className="m-toolbar">
-        <div className="m-search">
-          <Icon name="recherche" size={16} />
-          <label htmlFor="q-etab" className="m-vh">
-            Rechercher un établissement
-          </label>
-          <input id="q-etab" type="search" placeholder="Nom, sigle, ville" value={saisie} onChange={(e) => { setSaisie(e.target.value); ecrire({ q: e.target.value || null }); }} />
-        </div>
-        <div className="m-filtres" data-gere role="group" aria-label="Type d'établissement">
-          {[["", "Tous"], ["universites", "Universités"], ["ecoles", "Collèges et lycées"]].map(([s, l]) => (
-            <Link key={s} href={lien({ type: s || null })} aria-current={type === s ? "true" : undefined} replace scroll={false}>
-              {l}
-            </Link>
-          ))}
-        </div>
-        <BoutonCsv
-          nom={nomFichier(["etablissements", type, q].filter(Boolean).join("-"))}
-          entetes={["Établissement", "Sigle", "Type", "Ville", "Référent", "Fonction du référent", "Statut du compte", "Sessions tenues", "Jeunes émargés"]}
-          lignes={() =>
-            liste.map((e) => {
-              const st = M.statsEtablissement(m, e.id);
-              const r = M.referentDe(m, e.id);
-              return [
-                e.nom, e.sigle, e.type === "universite" ? "Université" : e.type === "lycee" ? "Lycée" : "Collège", e.ville, r.affichage, r.fonction,
-                libelleCompte[e.statutCompte][0], st.sessions, st.jeunes,
-              ];
-            })
-          }
-        />
-      </div>
+      <BarreFiltres
+        actions={
+          <BoutonCsv
+            nom={nomFichier(["etablissements", type, q].filter(Boolean).join("-"))}
+            entetes={["Établissement", "Sigle", "Type", "Ville", "Référent", "Fonction du référent", "Statut du compte", "Sessions tenues", "Jeunes émargés"]}
+            lignes={() =>
+              liste.map((e) => {
+                const st = M.statsEtablissement(m, e.id);
+                const r = M.referentDe(m, e.id);
+                return [
+                  e.nom, e.sigle, e.type === "universite" ? "Université" : e.type === "lycee" ? "Lycée" : "Collège", e.ville, r.affichage, r.fonction,
+                  libelleCompte[e.statutCompte][0], st.sessions, st.jeunes,
+                ];
+              })
+            }
+          />
+        }
+      >
+        <Recherche id="q-etab" libelle="Rechercher un établissement" placeholder="Nom, sigle, ville" />
+        <Choix cle="type" libelle="Type" options={optionsType} mobile />
+        <Choix cle="compte" libelle="Statut" options={optionsCompte} mobile />
+        <EffacerFiltres cles={["type", "compte", "q", "tri"]} />
+      </BarreFiltres>
       <div className="m-card m-table-wrap">
         <table className="m-table">
           <caption>{liste.length} établissements</caption>
           <thead>
             <tr>
-              <th scope="col">Établissement</th>
-              <th scope="col">Ville</th>
-              <th scope="col">Référent</th>
-              <th scope="col">Jeunes émargés</th>
-              <th scope="col">Statut</th>
+              <EnTete cle="nom" filtre={{ cle: "type", libelle: "Filtrer par type d'établissement", options: optionsType }}>
+                Établissement
+              </EnTete>
+              <EnTete cle="ville">Ville</EnTete>
+              <EnTete cle="referent">Référent</EnTete>
+              <EnTete cle="jeunes">Jeunes émargés</EnTete>
+              <EnTete cle="statut" filtre={{ cle: "compte", libelle: "Filtrer par statut du compte", options: optionsCompte }}>
+                Statut
+              </EnTete>
               <th scope="col">
                 <span className="m-vh">Action</span>
               </th>
@@ -415,7 +428,7 @@ export function ListeEtablissements() {
               const st = M.statsEtablissement(m, e.id);
               const [lib, cls] = libelleCompte[e.statutCompte];
               return (
-                <tr key={e.id}>
+                <tr className="carte-cliquable" key={e.id}>
                   <td>
                     <span className="m-who">
                       <VisageEtab e={e} decoratif />
@@ -432,7 +445,7 @@ export function ListeEtablissements() {
                     <span className={`m-st ${cls}`}>{lib}</span>
                   </td>
                   <td>
-                    <Link href={`/fondation/etablissements/${e.id}`} className="m-btn m-btn--petit" aria-label={`Ouvrir la fiche de ${e.nom}`}>
+                    <Link href={`/fondation/etablissements/${e.id}`} className="m-btn m-btn--petit lien-carte" aria-label={`Ouvrir la fiche de ${e.nom}`}>
                       Ouvrir la fiche
                     </Link>
                   </td>
@@ -494,7 +507,7 @@ export function FicheEtablissement({ id }: { id: string }) {
               destinataire={`${ref.affichage}, ${e.sigle}`}
               suites={["Nous envoyer un justificatif signé du chef d'établissement", "Désigner un autre référent", "Nous recontacter à la rentrée"]}
               confirmer="Refuser et prévenir"
-              message={(motif, suite) => `Bonjour ${ref.affichage}, merci de votre intérêt pour les tisseurs de destin. Nous ne pouvons pas encore valider votre compte : ${motif} Ce que nous vous proposons : ${suite.toLowerCase()}.`}
+              message={(motif, suite) => `Bonjour ${ref.affichage}, merci de votre intérêt pour les tisseurs de destins. Nous ne pouvons pas encore valider votre compte : ${motif} Ce que nous vous proposons : ${suite.toLowerCase()}.`}
               onConfirmer={(motif) => decider({ type: "refuserEtablissement", etablissementId: e.id, motif }, `Inscription de ${e.nom} refusée, avec une explication et une suite.`)}
             />
             <BoutonGarde manque={M.manque(verifs)} onClick={() => decider({ type: "validerEtablissement", etablissementId: e.id }, `${e.nom} est validé. ${ref.affichage} peut demander sa première session.`)}>
@@ -530,7 +543,7 @@ export function FicheEtablissement({ id }: { id: string }) {
             <p className="m-lab">Demandes</p>
             {demandes.length === 0 ? <Vide titre="Aucune demande pour l'instant" texte="Quand cet établissement exprimera un besoin, sa demande apparaîtra ici." action={{ libelle: "Organiser une session", href: "/fondation/agenda/nouvelle" }} /> : null}
             {demandes.map((d) => (
-              <div className="m-ligne" key={d.id}>
+              <div className="m-ligne carte-cliquable" key={d.id}>
                 <p className="m-n" style={{ flex: "2 1 0" }}>
                   {d.theme}
                 </p>
@@ -538,7 +551,7 @@ export function FicheEtablissement({ id }: { id: string }) {
                 <p style={{ flex: "0 0 150px" }}>
                   <StatutDemande code={d.statut} />
                 </p>
-                <Link href={`/fondation/demandes/${d.id}`} className="m-btn m-btn--petit" aria-label={`Ouvrir la demande ${d.id}`}>
+                <Link href={`/fondation/demandes/${d.id}`} className="m-btn m-btn--petit lien-carte" aria-label={`Ouvrir la demande ${d.id}`}>
                   Ouvrir
                 </Link>
               </div>
@@ -633,7 +646,7 @@ export function Validations() {
       {etabs.map((e) => {
         const v = M.verificationsEtablissement(e);
         return (
-          <article key={e.id} className="m-card" style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
+          <article key={e.id} className="m-card carte-cliquable" style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
             <VisageEtab e={e} taille="l" decoratif />
             <div style={{ flex: "1 1 260px" }}>
               <p className="m-lab">Établissement</p>
@@ -644,7 +657,7 @@ export function Validations() {
               <p className="m-note">{M.manque(v) || "Toutes les vérifications sont faites."}</p>
               {e.signalement ? <span className="m-st m-alerte">Vérification renforcée</span> : null}
             </div>
-            <Link href={`/fondation/etablissements/${e.id}`} className="m-btn m-btn--petit">
+            <Link href={`/fondation/etablissements/${e.id}`} className="m-btn m-btn--petit lien-carte">
               {lecture ? "Consulter la fiche" : "Vérifier et valider"}
             </Link>
           </article>
@@ -653,7 +666,7 @@ export function Validations() {
       {cands.map((t) => {
         const v = M.verificationsTisseur(t);
         return (
-          <article key={t.id} className="m-card" style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
+          <article key={t.id} className="m-card carte-cliquable" style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
             <VisageTisseur t={t} taille="l" decoratif />
             <div style={{ flex: "1 1 260px" }}>
               <p className="m-lab">Tisseur</p>
@@ -663,7 +676,7 @@ export function Validations() {
               </p>
               <p className="m-note">{M.manque(v) || "Toutes les vérifications sont faites."}</p>
             </div>
-            <Link href={`/fondation/intervenants/${t.id}`} className="m-btn m-btn--petit">
+            <Link href={`/fondation/intervenants/${t.id}`} className="m-btn m-btn--petit lien-carte">
               {lecture ? "Consulter la fiche" : "Voir le profil"}
             </Link>
           </article>

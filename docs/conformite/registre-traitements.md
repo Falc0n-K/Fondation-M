@@ -3,7 +3,7 @@
 
 # Registre des traitements de la plateforme
 
-*Plateforme « Les tisseurs de destin », Fondation M. Loi n° 2008-12 du 25 janvier 2008 sur la protection des données à caractère personnel.*
+*Plateforme « Les tisseurs de destins », Fondation M. Loi n° 2008-12 du 25 janvier 2008 sur la protection des données à caractère personnel.*
 
 Ce registre recense, traitement par traitement, ce que la plateforme fait des données personnelles. Il complète le dossier de déclaration à la CDP (`docs/conformite/declaration-cdp.md`), qui détaille les mesures de sécurité et les questions ouvertes.
 

@@ -1056,8 +1056,8 @@ const modeles: ModeleMessage[] = [
   },
   {
     id: "invitation_etablissement-email", evenement: "invitation_etablissement", canal: "email", destinataire: "etablissement", actif: true,
-    objet: "{etablissement} rejoint Les tisseurs de destin",
-    texte: "Bonjour {prenom}, la Fondation M vous invite à ouvrir l'espace de {etablissement} sur la plateforme Les tisseurs de destin. Activer votre compte : {lien} Ce lien est personnel et valable 7 jours.",
+    objet: "{etablissement} rejoint Les tisseurs de destins",
+    texte: "Bonjour {prenom}, la Fondation M vous invite à ouvrir l'espace de {etablissement} sur la plateforme Les tisseurs de destins. Activer votre compte : {lien} Ce lien est personnel et valable 7 jours.",
   },
   {
     id: "invitation_partenaire-email", evenement: "invitation_partenaire", canal: "email", destinataire: "partenaire", actif: true,
@@ -1155,7 +1155,7 @@ export function mondeInitial(): Monde {
     modeles,
     preferences,
     rapports: [
-      { id: "r-2026-t3", titre: "Trimestre 3, 2026", perimetre: "Santé et orientation", texte: "Premier trimestre du pilote : les tisseurs de destin ont rencontré les étudiants de cinq universités.", publieLe: "2026-10-10T10:00", pour: "Fonds Teranga", bailleurId: "teranga", jeunes: 512, presence: 0.86, note: 4.5 },
+      { id: "r-2026-t3", titre: "Trimestre 3, 2026", perimetre: "Santé et orientation", texte: "Premier trimestre du pilote : les tisseurs de destins ont rencontré les étudiants de cinq universités.", publieLe: "2026-10-10T10:00", pour: "Fonds Teranga", bailleurId: "teranga", jeunes: 512, presence: 0.86, note: 4.5 },
       { id: "r-2025", titre: "Bilan 2025", perimetre: "Insertion", texte: "L'année de préfiguration du programme.", publieLe: "2026-01-15T10:00", pour: "Fonds Teranga", bailleurId: "teranga", jeunes: 230, presence: 0.84, note: 4.4 },
     ] as Rapport[],
     eleves,

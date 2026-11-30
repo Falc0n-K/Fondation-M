@@ -43,8 +43,9 @@
 /* Sections au contenu libre (page légale) : hauteur selon le texte */
 /* Les maquettes sont des cadres de 900 px : sur le site, une section garde cette hauteur minimale
    mais grandit avec son contenu (liste des récits, FAQ dépliée, texte long) au lieu de le couper. */
-.s .s-sec{height:auto;min-height:900px;padding:96px 0}
-.s .s-sec--libre{height:auto;min-height:0;padding:80px 0 96px;align-items:flex-start}
+.s .s-sec{height:auto;min-height:100svh;padding:48px 0}
+.s .s-hero{height:auto;min-height:100svh}
+.s .s-sec--libre{height:auto;min-height:0;padding:48px 0 56px;align-items:flex-start}
 
 /* Page légale */
 .s .s-avert{background:var(--sun);color:var(--ink);border:1px solid #e4dccb;border-radius:16px;padding:16px 20px;font-size:15px;line-height:23px;max-width:860px}
@@ -86,8 +87,8 @@
 /* Site mobile (390 et 375 px) : cibles de 44 px, pas de débordement, rythme des maquettes *Mobile */
 @media (max-width:600px){
   .s{--tete:95px}
-  .s .s-sec{padding:56px 0;min-height:844px}
-  .s .s-sec--libre{padding:40px 0 64px}
+  .s .s-sec{padding:40px 0;min-height:100svh}
+  .s .s-sec--libre{padding:32px 0 40px}
   .s .s-logo{min-height:44px}
   .s .s-burger{height:44px;min-width:44px}
   .s .s-links[data-ouvert] a{min-height:44px;display:flex;align-items:center}

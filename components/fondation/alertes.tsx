@@ -10,6 +10,7 @@ import { peutModifier } from "@/lib/roles";
 import { dateCourte, echeance, quand } from "@/lib/dates";
 import * as M from "@/lib/moteur";
 import { useFiltresUrl } from "@/lib/useFiltresUrl";
+import { BarreFiltres, Choix, EffacerFiltres } from "@/components/filtres";
 import type { Alerte } from "@/lib/demo/monde";
 
 const niveau: Record<Alerte["type"], string> = { annulation_tardive: "", sans_tisseur: "lv-m", relance: "lv-l", absence: "lv-l" };
@@ -34,33 +35,33 @@ export function ListeAlertes() {
     <>
       <div className="m-kpis">
         {types.map(([code, v]) => (
-          <div key={code} className="m-card m-kpi2">
+          <Link key={code} href={lien({ vue: v.slug })} replace scroll={false} className="m-card m-kpi2 carte-lien" aria-current={vue === v.slug ? "true" : undefined}>
             <p className="m-lab">{v.libelle}</p>
             <p className="m-big" style={code === "annulation_tardive" ? { color: "var(--accent)" } : undefined}>
               {ouvertes.filter((a) => a.type === code).length}
             </p>
             <p className="m-evol">ouvertes</p>
-          </div>
+          </Link>
         ))}
-        <div className="m-card m-kpi2">
+        <Link href={lien({ vue: "resolues" })} replace scroll={false} className="m-card m-kpi2 carte-lien" aria-current={vue === "resolues" ? "true" : undefined}>
           <p className="m-lab">Résolues</p>
           <p className="m-big">{resolues.length}</p>
           <p className="m-evol">depuis la rentrée</p>
-        </div>
-      </div>
-      <div className="m-filtres" data-gere role="group" aria-label="Filtrer les alertes">
-        <Link href={lien({ vue: null })} aria-current={vue === "ouvertes" ? "true" : undefined} replace scroll={false}>
-          Ouvertes <i>{ouvertes.length}</i>
-        </Link>
-        {types.map(([code, v]) => (
-          <Link key={code} href={lien({ vue: v.slug })} aria-current={vue === v.slug ? "true" : undefined} replace scroll={false}>
-            {v.libelle} <i>{ouvertes.filter((a) => a.type === code).length}</i>
-          </Link>
-        ))}
-        <Link href={lien({ vue: "resolues" })} aria-current={vue === "resolues" ? "true" : undefined} replace scroll={false}>
-          Résolues <i>{resolues.length}</i>
         </Link>
       </div>
+      <BarreFiltres>
+        <Choix
+          cle="vue"
+          libelle="Afficher"
+          defaut="ouvertes"
+          options={[
+            { valeur: "ouvertes", libelle: "Toutes les alertes ouvertes", n: ouvertes.length },
+            ...types.map(([code, v]) => ({ valeur: v.slug, libelle: v.libelle, n: ouvertes.filter((a) => a.type === code).length })),
+            { valeur: "resolues", libelle: "Résolues", n: resolues.length },
+          ]}
+        />
+        <EffacerFiltres cles={["vue"]} />
+      </BarreFiltres>
       {liste.length === 0 ? (
         <div className="m-card m-vide">
           <b>Rien à signaler</b>
@@ -71,7 +72,7 @@ export function ListeAlertes() {
         const d = M.demande(m, a.demandeId)!;
         const t = M.tisseur(m, d.tisseurId);
         return (
-          <div className={`al-it ${a.resolueLe ? "lv-l" : niveau[a.type]}`} key={a.id}>
+          <div className={`al-it ${a.resolueLe ? "lv-l" : niveau[a.type]} carte-cliquable`} key={a.id}>
             <span className="al-ic">
               <Icon name="alertes" size={20} />
             </span>
@@ -95,7 +96,7 @@ export function ListeAlertes() {
                     Réaffecter un tisseur
                   </Link>
                 ) : null}
-                <Link href={`/fondation/demandes/${d.id}`} className="m-btn m-btn--petit" aria-label={`Voir le suivi de la demande ${d.id}`}>
+                <Link href={`/fondation/demandes/${d.id}`} className="m-btn m-btn--petit lien-carte" aria-label={`Voir le suivi de la demande ${d.id}`}>
                   Voir le suivi
                 </Link>
                 {peut ? (

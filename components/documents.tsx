@@ -83,7 +83,7 @@ export function PageDocument({ doc }: { doc: DocumentConformite }) {
           {MENTION_PROJET}
         </p>
         <header className="doc-tete">
-          <p className="doc-marque">Fondation M · Les tisseurs de destin</p>
+          <p className="doc-marque">Fondation M · Les tisseurs de destins</p>
           <h1>{doc.titre}</h1>
           <p className="doc-pour">{doc.pour}</p>
           <p className="doc-chapo">{doc.chapo}</p>

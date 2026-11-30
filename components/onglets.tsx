@@ -45,3 +45,9 @@ export function BandeauLecture({ entree }: { entree: keyof (typeof DROITS)["fond
     </p>
   );
 }
+
+/** Affiche son contenu seulement si le rôle choisi a accès à cette section (en lecture ou complet). */
+export function SiDroit({ entree, children }: { entree: keyof (typeof DROITS)["fondation_admin"]; children: React.ReactNode }) {
+  const { role } = useRole();
+  return DROITS[role][entree] === null ? null : <>{children}</>;
+}

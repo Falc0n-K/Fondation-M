@@ -18,7 +18,7 @@ import { JsonLd, filAriane } from "@/components/site/json-ld";
 export const metadata: Metadata = metaSite({
   titre: "La Fondation",
   description:
-    "Créée à l'initiative d'Amadou Diaw, la Fondation M relie les jeunes à celles et ceux qui ont déjà fait le chemin, avec le programme Les tisseurs de destin.",
+    "Créée à l'initiative d'Amadou Diaw, la Fondation M relie les jeunes à celles et ceux qui ont déjà fait le chemin, avec le programme Les tisseurs de destins.",
   chemin: "/la-fondation",
 });
 
@@ -63,8 +63,7 @@ export default async function SiteFondation() {
                   promouvoir la jeunesse.
                 </p>
                 <blockquote className="s-quote" style={{ fontSize: "24px", lineHeight: "33px" }}>
-                  « Éduquer, ce n'est pas seulement transmettre un savoir. C'est aider chaque jeune à trouver
-                  la place qui lui revient, et lui montrer qu'il n'est pas seul pour y arriver. »
+                  « Par cette initiative, nous tissons ensemble des liens solides qui façonnent des destins prometteurs pour l'Afrique. »
                 </blockquote>
                 <div>
                   <p className="s-name" style={{ fontSize: "30px", lineHeight: "34px" }}>
@@ -72,7 +71,6 @@ export default async function SiteFondation() {
                   </p>
                   <p className="s-role">Président fondateur du Groupe ISM et de la Fondation M</p>
                 </div>
-                <p className="s-note">Proposition de citation, à valider avec M. Diaw.</p>
               </div>
             </div>
           </div>
@@ -112,10 +110,13 @@ export default async function SiteFondation() {
             <div className="s-split s-split--photo-r">
               <div className="s-stack">
                 <p className="s-eyebrow">Le programme</p>
-                <h2 className="s-h2">Les tisseurs de destin</h2>
+                <h2 className="s-h2">Les tisseurs de destins</h2>
                 <p className="s-p">
-                  Au Sénégal, le tissage est un art de patience : chaque fil compte, et c'est leur rencontre
-                  qui fait la beauté du pagne. Notre programme fonctionne de la même façon.
+                  Un programme de mécénat de compétences : des rencontres régulières entre acteurs de la société,
+                  créateurs, entrepreneurs, élèves, étudiants et enseignants. Elles enrichissent le parcours des
+                  jeunes d&apos;une vision concrète des métiers et des compétences attendues, et développent une
+                  culture de collaboration qui les prépare à l&apos;avenir. Au Sénégal, le tissage est un art de
+                  patience : chaque fil compte, et c&apos;est leur rencontre qui fait la beauté du pagne.
                 </p>
                 <div>
                   {d.threads.map((x, i) => (

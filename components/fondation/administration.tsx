@@ -11,6 +11,7 @@ import { peutModifier } from "@/lib/roles";
 import { dateCourte, joursEntre, MAINTENANT } from "@/lib/dates";
 import * as M from "@/lib/moteur";
 import { paginer, useFiltresUrl } from "@/lib/useFiltresUrl";
+import { BarreFiltres, Choix, EffacerFiltres, EnTete, Recherche, trier, useTri } from "@/components/filtres";
 import { DOMAINES, type Parametres } from "@/lib/demo/monde";
 import { statut } from "@/lib/statuts";
 
@@ -29,12 +30,27 @@ const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 // Maquette de référence : design/screens/fondation__AdminUtilisateurs.jpg
 export function Utilisateurs() {
   const m = useMonde();
-  const { lire, ecrire, lien } = useFiltresUrl();
+  const { lire, lien } = useFiltresUrl();
   const famille = FAMILLES.find((f) => f.slug === lire("role")) ?? FAMILLES[0];
   const q = lire("q");
-  const [saisie, setSaisie] = useState(q);
+  const statutFiltre = lire("statut");
+  const tri = useTri();
   const tous = M.utilisateurs(m);
-  const liste = M.utilisateursFiltres(m, { famille: famille.code, q });
+  const liste = trier(
+    M.utilisateursFiltres(m, { famille: famille.code, q }).filter((u) => !statutFiltre || u.statut === statutFiltre),
+    tri,
+    {
+      nom: (u) => `${u.nom} ${u.prenom}`,
+      role: (u) => u.role,
+      statut: (u) => M.LIBELLES_STATUT_UTILISATEUR[u.statut].libelle,
+      activite: (u) => u.depuis.quand,
+    },
+  );
+  const optionsRole = FAMILLES.map((f) => ({ valeur: f.slug, libelle: f.libelle }));
+  const optionsStatut = [
+    { valeur: "", libelle: "Tous les statuts" },
+    ...(Object.entries(M.LIBELLES_STATUT_UTILISATEUR) as [string, { libelle: string }][]).map(([k, v]) => ({ valeur: k, libelle: v.libelle })),
+  ];
   const { items, page, pages, de, a, total } = paginer(liste, Number(lire("page", "1")), PAR_PAGE);
 
   const actifs = tous.filter((u) => u.statut === "actif");
@@ -84,42 +100,19 @@ export function Utilisateurs() {
         </div>
       </div>
       <div className="m-card">
-        <div className="m-toolbar" style={{ marginBottom: 12 }}>
-          <form
-            className="m-search"
-            role="search"
-            onSubmit={(e) => {
-              e.preventDefault();
-              ecrire({ q: saisie.trim() || null });
-            }}
-          >
-            <Icon name="recherche" size={16} />
-            <label htmlFor="q-utilisateurs" className="m-vh">
-              Rechercher un nom, une structure
-            </label>
-            <input
-              id="q-utilisateurs"
-              type="search"
-              placeholder="Rechercher un nom, une structure"
-              value={saisie}
-              onChange={(e) => {
-                setSaisie(e.target.value);
-                ecrire({ q: e.target.value.trim() || null });
-              }}
-            />
-          </form>
-          <div className="m-filtres" data-gere role="group" aria-label="Filtrer par rôle">
-            {FAMILLES.map((f) => (
-              <Link key={f.slug} href={lien({ role: f.slug || null })} aria-current={famille.slug === f.slug ? "true" : undefined} replace scroll={false}>
-                {f.libelle}
-              </Link>
-            ))}
-          </div>
-          <button type="button" className="m-btn m-btn--petit" onClick={exporter} disabled={!total}>
-            <Icon name="telecharger" size={16} />
-            Exporter la liste
-          </button>
-        </div>
+        <BarreFiltres
+          actions={
+            <button type="button" className="m-btn m-btn--petit" onClick={exporter} disabled={!total}>
+              <Icon name="telecharger" size={16} />
+              Exporter la liste
+            </button>
+          }
+        >
+          <Recherche id="q-utilisateurs" libelle="Rechercher un nom, une structure" placeholder="Nom, structure" />
+          <Choix cle="role" libelle="Rôle" options={optionsRole} mobile />
+          <Choix cle="statut" libelle="Statut" options={optionsStatut} mobile />
+          <EffacerFiltres cles={["role", "statut", "q", "tri"]} />
+        </BarreFiltres>
         <div className="m-table-wrap">
           <table className="m-table ad-t">
             <caption className="m-vh">
@@ -127,10 +120,14 @@ export function Utilisateurs() {
             </caption>
             <thead>
               <tr>
-                <th scope="col">Utilisateur</th>
-                <th scope="col">Rôle</th>
-                <th scope="col">Statut</th>
-                <th scope="col">Dernière activité</th>
+                <EnTete cle="nom">Utilisateur</EnTete>
+                <EnTete cle="role" filtre={{ cle: "role", libelle: "Filtrer par rôle", options: optionsRole }}>
+                  Rôle
+                </EnTete>
+                <EnTete cle="statut" filtre={{ cle: "statut", libelle: "Filtrer par statut", options: optionsStatut }}>
+                  Statut
+                </EnTete>
+                <EnTete cle="activite">Dernière activité</EnTete>
                 <th scope="col">
                   <span className="m-vh">Action</span>
                 </th>
@@ -140,7 +137,7 @@ export function Utilisateurs() {
               {items.map((u) => {
                 const st = M.LIBELLES_STATUT_UTILISATEUR[u.statut];
                 return (
-                  <tr key={u.id}>
+                  <tr className="carte-cliquable" key={u.id}>
                     <td>
                       <span className="m-who">
                         <Visage photo={u.photo} texte={M.initiales(u)} nom={`${u.prenom} ${u.nom}`} teinte={u.teinte} decoratif />
@@ -158,7 +155,7 @@ export function Utilisateurs() {
                       {u.depuis.libelle} {dateCourte(u.depuis.quand, false)}
                     </td>
                     <td>
-                      <Link href={u.lien} className="m-btn m-btn--petit" aria-label={`Gérer le compte de ${u.prenom} ${u.nom}`}>
+                      <Link href={u.lien} className="m-btn m-btn--petit lien-carte" aria-label={`Gérer le compte de ${u.prenom} ${u.nom}`}>
                         Gérer
                       </Link>
                     </td>
@@ -172,7 +169,7 @@ export function Utilisateurs() {
           <div className="m-vide">
             <b>Aucun compte ne correspond</b>
             <p>Essayez un autre mot, ou retirez le filtre de rôle.</p>
-            <Link href={lien({ q: null, role: null })} className="m-btn m-btn--petit" replace scroll={false} onClick={() => setSaisie("")}>
+            <Link href={lien({ q: null, role: null, statut: null })} className="m-btn m-btn--petit" replace scroll={false}>
               Voir tous les comptes
             </Link>
           </div>

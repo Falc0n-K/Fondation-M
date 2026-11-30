@@ -187,7 +187,7 @@ export function AccueilEtablissement() {
             );
           })}
           {enCours.map((d) => (
-            <div className="m-ligne" key={d.id}>
+            <div className="m-ligne carte-cliquable" key={d.id}>
               <span className="m-av m-av--j" aria-hidden="true">
                 {d.id.slice(-2)}
               </span>
@@ -201,7 +201,7 @@ export function AccueilEtablissement() {
               <p style={{ flex: "0 0 140px" }}>
                 <StatutDemande code={d.statut} />
               </p>
-              <Link href={`/etablissement/demandes/${d.id}`} className="m-btn m-btn--petit" aria-label={`Suivre la demande ${d.id}`}>
+              <Link href={`/etablissement/demandes/${d.id}`} className="m-btn m-btn--petit lien-carte" aria-label={`Suivre la demande ${d.id}`}>
                 {d.statut === "a_confirmer" ? "Confirmer" : "Suivre"}
               </Link>
             </div>
@@ -214,7 +214,7 @@ export function AccueilEtablissement() {
 
       <div className="ea-faces">
         <div className="m-hd">
-          <p className="m-lab">Les tisseurs de destin près de chez vous</p>
+          <p className="m-lab">Les tisseurs de destins près de chez vous</p>
           <Link href={lienDemander} className="m-btn m-btn--petit">
             Voir tous les profils
           </Link>

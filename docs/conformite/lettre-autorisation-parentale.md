@@ -1,7 +1,7 @@
 > **Projet, à faire valider par un juriste ou la CDP avant usage.**
 > Version de travail du 27 novembre 2026. Version imprimable dans l'application : `/documents/lettre-parents`.
 
-# Autorisation parentale, programme Les tisseurs de destin
+# Autorisation parentale, programme Les tisseurs de destins
 
 *Lettre annuelle de l'établissement aux parents ou représentants légaux*
 
@@ -16,7 +16,7 @@ Année scolaire : ________________________________
 
 ## Madame, Monsieur,
 
-Cette année, notre établissement participe au programme « Les tisseurs de destin » de la Fondation M. Des professionnels bénévoles, les tisseurs de destin, viennent raconter leur métier et leur parcours à nos élèves pour les aider à choisir leur voie. Une juriste, une sage-femme, un développeur, un pharmacien : chacun explique simplement ce qu'il fait, comment il y est arrivé, et répond aux questions des jeunes.
+Cette année, notre établissement participe au programme « Les tisseurs de destins » de la Fondation M. Des professionnels bénévoles, les tisseurs de destins, viennent raconter leur métier et leur parcours à nos élèves pour les aider à choisir leur voie. Une juriste, une sage-femme, un développeur, un pharmacien : chacun explique simplement ce qu'il fait, comment il y est arrivé, et répond aux questions des jeunes.
 
 Ces rencontres ont lieu pendant le temps scolaire, dans l'établissement ou en visioconférence, toujours en présence d'un adulte de l'établissement. Elles sont gratuites pour les familles.
 
@@ -45,7 +45,7 @@ Les convocations et les rappels passent par l'établissement, comme pour toute a
 ## Qui voit quoi
 
 - L'établissement voit le nom de ses élèves.
-- Le tisseur de destin voit seulement la classe et le nombre d'élèves, jamais leurs noms.
+- Le tisseur de destins voit seulement la classe et le nombre d'élèves, jamais leurs noms.
 - La Fondation M voit des chiffres d'ensemble : nombre d'élèves, de sessions, d'avis. Elle n'accède au nom d'un élève qu'en cas d'incident, et cet accès est enregistré.
 - Aucune information n'est vendue ni utilisée à des fins commerciales.
 

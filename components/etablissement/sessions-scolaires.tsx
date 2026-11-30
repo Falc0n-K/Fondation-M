@@ -117,7 +117,7 @@ export function SessionsEcole() {
                   <p>Prépare deux questions pour cette rencontre :</p>
                   <div className="rv-q">1. Qu&apos;est-ce qui t&apos;attire, ou t&apos;inquiète, dans ce métier ?</div>
                   <div className="rv-q">2. Quelle question n&apos;as-tu jamais osé poser sur ton orientation ?</div>
-                  <p className="f-seul-impression">Rencontre organisée avec la Fondation M, Les tisseurs de destin. Un adulte de l&apos;école reste présent pendant toute la session.</p>
+                  <p className="f-seul-impression">Rencontre organisée avec la Fondation M, Les tisseurs de destins. Un adulte de l&apos;école reste présent pendant toute la session.</p>
                 </div>
               </div>
               <div className="m-btns">

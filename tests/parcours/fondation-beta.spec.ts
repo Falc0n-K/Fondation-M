@@ -119,7 +119,7 @@ test.describe("Fondation, sessions et partenaires", () => {
 
   test("pas de débordement horizontal à 375 px @mobile", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
-    for (const url of ["/fondation/agenda/nouvelle", "/fondation/administration", "/fondation/administration/parametres", "/fondation/bailleurs", "/bailleur", "/bailleur/demandes/nouvelle", "/bailleur/programmes", "/entreprise/proposer"]) {
+    for (const url of ["/fondation/agenda/nouvelle", "/fondation/administration", "/fondation/parametres", "/fondation/bailleurs", "/bailleur", "/bailleur/demandes/nouvelle", "/bailleur/programmes", "/entreprise/proposer"]) {
       await page.goto(url);
       const largeur = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(largeur, url).toBeLessThanOrEqual(375);

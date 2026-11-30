@@ -8,6 +8,7 @@
 @import "./styles/onboarding.css";
 /* Importé en dernier : états, tablette, contraste et mouvements réduits. */
 @import "./styles/panneaux.css";
+@import "./styles/refonte.css";
 @import "./styles/qualite.css";
 
 /* Tokens Astre (design/maquettes/ds/astre/tokens.json) exposés à Tailwind */

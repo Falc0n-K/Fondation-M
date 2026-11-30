@@ -109,7 +109,7 @@ export function InviterEtablissement() {
           </div>
           <div className="m-champ">
             <label htmlFor={ids.msg}>Message d&apos;accompagnement</label>
-            <textarea id={ids.msg} className="m-in" defaultValue="Bonjour, nous serions heureux d'accueillir vos élèves dans le programme Les tisseurs de destin. Ce lien vous permet d'activer votre compte en quelques minutes." />
+            <textarea id={ids.msg} className="m-in" defaultValue="Bonjour, nous serions heureux d'accueillir vos élèves dans le programme Les tisseurs de destins. Ce lien vous permet d'activer votre compte en quelques minutes." />
           </div>
           <div className="m-actions-fixes">
             <Link href="/fondation/etablissements" className="m-btn">

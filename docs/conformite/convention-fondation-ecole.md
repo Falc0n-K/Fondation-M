@@ -5,7 +5,7 @@
 
 *Convention type sur l'organisation des sessions et la responsabilité des données des élèves*
 
-Cette convention fixe ce que fait chacun pour que les sessions « Les tisseurs de destin » se déroulent bien et que les données des élèves, souvent mineurs, soient protégées.
+Cette convention fixe ce que fait chacun pour que les sessions « Les tisseurs de destins » se déroulent bien et que les données des élèves, souvent mineurs, soient protégées.
 
 ## Entre les soussignés
 
@@ -22,11 +22,11 @@ ci-après « l'établissement ».
 
 ## Article 1. Objet
 
-La présente convention organise la venue de professionnels bénévoles, les tisseurs de destin, auprès des élèves de l'établissement dans le cadre du programme « Les tisseurs de destin », et répartit les responsabilités des parties pour les données personnelles traitées sur la plateforme de la Fondation.
+La présente convention organise la venue de professionnels bénévoles, les tisseurs de destins, auprès des élèves de l'établissement dans le cadre du programme « Les tisseurs de destins », et répartit les responsabilités des parties pour les données personnelles traitées sur la plateforme de la Fondation.
 
 ## Article 2. Rôle de la Fondation
 
-- Elle valide chaque tisseur avant sa première session : vérification du métier, entretien et signature de la charte du tisseur de destin.
+- Elle valide chaque tisseur avant sa première session : vérification du métier, entretien et signature de la charte du tisseur de destins.
 - Elle reçoit les demandes de l'établissement, propose et attribue un tisseur, et peut aussi proposer des sessions à l'établissement.
 - Elle relaie tous les échanges entre l'établissement et le tisseur. Aucune coordonnée n'est communiquée de part et d'autre avant qu'une session soit validée, et les échanges restent relayés par la Fondation.
 - Elle fournit la plateforme, le modèle de lettre aux parents, la feuille de présence et la charte du tisseur.
@@ -75,7 +75,7 @@ Les élèves mineurs n'ont pas de QR code à scanner : l'établissement les éma
 
 ## Article 8. Sécurité des élèves et incidents
 
-Chaque tisseur a signé la charte du tisseur de destin : aucun échange de coordonnées, aucun contact hors session, visioconférence uniquement par le lien de l'établissement. En cas d'incident, l'adulte présent prend les mesures immédiates et prévient la Fondation le jour même. La Fondation peut suspendre le tisseur concerné et informe l'établissement des suites données.
+Chaque tisseur a signé la charte du tisseur de destins : aucun échange de coordonnées, aucun contact hors session, visioconférence uniquement par le lien de l'établissement. En cas d'incident, l'adulte présent prend les mesures immédiates et prévient la Fondation le jour même. La Fondation peut suspendre le tisseur concerné et informe l'établissement des suites données.
 
 ## Article 9. Durées de conservation
 

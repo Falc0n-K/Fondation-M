@@ -12,7 +12,7 @@ export default function Intervenants() {
       <header className="m-head">
         <div>
           <p className="m-eye">Le réseau</p>
-          <h1 className="m-h1">Les tisseurs de destin</h1>
+          <h1 className="m-h1">Les tisseurs de destins</h1>
           <p className="m-sous">Des professionnels qui donnent de leur temps pour ouvrir des portes aux jeunes.</p>
         </div>
       </header>

@@ -4,6 +4,23 @@ Les versions suivent le modèle de `BRANCHING.md` : chaque release passe de `dev
 
 ## [Non publié]
 
+## [0.5.0] - 2026-11-30
+
+Refonte selon le brief du programme « Les tisseurs de destins ».
+
+### Ajouté
+- Logo officiel de la Fondation M sur la plateforme, le site, la connexion et l'inscription ; nouvelle icône de l'application.
+- Filtres harmonisés : une barre unique (recherche, menus, export) et des en-têtes de tableau triables et filtrables (demandes, établissements, utilisateurs).
+- Cartes et lignes de tableau cliquables en entier ; survols animés sur les boutons et les cartes.
+
+### Modifié
+- Nom du programme au pluriel partout ; textes du site recentrés sur le brief et l'ambition du Président.
+- Sections du site moins hautes, tenant chacune dans l'écran ; connexion, inscription et onboarding tenus dans la hauteur de l'écran.
+- Plus aucun bouton en texte souligné.
+- Même système de filtres pour les tisseurs et les établissements du Réseau ; alertes filtrées par leurs cartes.
+- Onglets : l'onglet actif est bien visible, Partenaires compris.
+- Réglages : préférences personnelles et paramètres de la plateforme sur un seul écran (`/fondation/parametres`).
+
 ## [0.4.0] - 2026-11-30
 
 Retours de Falcon après lecture de la plateforme, avec la note de cadrage, et refonte épurée de l'interface (les maquettes deviennent une référence).

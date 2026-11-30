@@ -134,5 +134,5 @@ export function BienvenueTisseur() {
       if (e?.nom) setNom(e.civilite === "Madame" || e.civilite === "Monsieur" ? `${e.civilite} ${e.nom}` : `${e.prenom} ${e.nom}`);
     } catch {}
   }, []);
-  return <>{nom ? `Bienvenue, ${nom}. Merci pour votre engagement.` : "Bienvenue parmi les tisseurs de destin. Merci pour votre engagement."}</>;
+  return <>{nom ? `Bienvenue, ${nom}. Merci pour votre engagement.` : "Bienvenue parmi les tisseurs de destins. Merci pour votre engagement."}</>;
 }

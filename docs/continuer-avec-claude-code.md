@@ -41,6 +41,6 @@ Deux commandes sont fournies dans `.claude/commands/` :
 
 ## Règles à rappeler si besoin
 
-- Ton humain « tisseurs de destin », pas de tirets longs, textes repris des maquettes.
+- Ton humain « tisseurs de destins », pas de tirets longs, textes repris des maquettes.
 - Photos de Falcon Creative : ne jamais masquer ni recadrer la signature.
 - Ne pas trancher seul les décisions en attente listées dans CLAUDE.md.

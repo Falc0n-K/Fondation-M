@@ -55,5 +55,5 @@ test("une adresse inconnue affiche la page introuvable", async ({ page }) => {
   expect(reponse?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Ce fil-là ne mène nulle part/);
   await expect(page.getByRole("link", { name: "Me connecter à mon espace" })).toHaveAttribute("href", "/connexion");
-  await expect(page.getByRole("link", { name: "Découvrir Les tisseurs de destin" })).toHaveAttribute("href", "/");
+  await expect(page.getByRole("link", { name: "Découvrir Les tisseurs de destins" })).toHaveAttribute("href", "/");
 });

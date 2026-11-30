@@ -12,7 +12,7 @@ export default async function UnivDemandesVide() {
           <p className="m-eye">Vos demandes</p>
           <h1 className="m-h1">Votre première rencontre commence ici</h1>
           <p className="m-sous">
-            Faites une demande, la Fondation trouve le bon tisseur de destin pour vos étudiants.
+            Faites une demande, la Fondation trouve le bon tisseur de destins pour vos étudiants.
           </p>
         </div>
       </header>

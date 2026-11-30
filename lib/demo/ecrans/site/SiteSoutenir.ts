@@ -27,7 +27,7 @@ export const SiteSoutenir = {
       styleImg: { objectPosition: "center 30%" },
       cat: "Mobiliser",
       h3: "Mobiliser vos équipes",
-      p: "Vos collaborateurs deviennent tisseurs de destin et partagent leur métier avec les étudiants.",
+      p: "Vos collaborateurs deviennent tisseurs de destins et partagent leur métier avec les étudiants.",
       lien: "/devenir-tisseur",
       btn: "Voir comment",
     },

@@ -30,6 +30,28 @@ export function AppShell({ espace, utilisateur, beta, children }: Props) {
     return () => window.removeEventListener("keydown", touche);
   }, []);
 
+  // Cartes et lignes entièrement cliquables : un clic n'importe où sur une `.carte-cliquable`
+  // suit son lien principal (`.lien-carte`), sauf sur un autre bouton ou lien de la carte, ou pendant une sélection de texte.
+  // Au clavier, le lien principal reste le seul arrêt de tabulation.
+  useEffect(() => {
+    const clic = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0) return;
+      const cible = e.target as HTMLElement | null;
+      const carte = cible?.closest<HTMLElement>(".carte-cliquable");
+      if (!carte || cible?.closest("a,button,input,select,textarea,label,summary,[role=button]")) return;
+      if (window.getSelection()?.toString()) return;
+      const lien = carte.querySelector<HTMLAnchorElement>("a.lien-carte, button.lien-carte");
+      if (!lien) return;
+      if (lien instanceof HTMLAnchorElement && (e.metaKey || e.ctrlKey)) {
+        window.open(lien.href, "_blank", "noopener");
+        return;
+      }
+      lien.click();
+    };
+    document.addEventListener("click", clic);
+    return () => document.removeEventListener("click", clic);
+  }, []);
+
   const fermerAssistant = () => {
     setAssistant(false);
     declencheur.current?.focus();

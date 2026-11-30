@@ -69,7 +69,7 @@ export function CatalogueTisseurs({ lienDemande = "/etablissement/demandes/nouve
       ) : null}
       <div className="m-cards">
         {liste.map(({ t, d, s }) => (
-          <article key={t.id} className="m-card m-pc">
+          <article key={t.id} className="m-card m-pc carte-cliquable">
             <div className="m-pc-top">
               <VisageTisseur t={t} taille="l" decoratif />
               <div>
@@ -97,7 +97,7 @@ export function CatalogueTisseurs({ lienDemande = "/etablissement/demandes/nouve
               <span>{d < 15 ? "Tout près" : `${d} km`}</span>
             </div>
             <p className="m-note">Créneaux ouverts : {t.disponibilite}</p>
-            <Link href={`${lienDemande}?tisseur=${t.id}`} className="m-btn m-btn--petit" aria-label={`Demander une session avec ${M.nomComplet(t)}`}>
+            <Link href={`${lienDemande}?tisseur=${t.id}`} className="m-btn m-btn--petit lien-carte" aria-label={`Demander une session avec ${M.nomComplet(t)}`}>
               Demander {t.civilite === "Madame" ? "cette tisseuse" : "ce tisseur"}
             </Link>
           </article>

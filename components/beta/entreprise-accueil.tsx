@@ -62,7 +62,7 @@ export function AccueilEntreprise() {
       </div>
       <section className="m-card" id="collaborateurs">
         <p className="m-lab" style={{ marginBottom: 8 }}>
-          Vos collaborateurs tisseurs de destin
+          Vos collaborateurs tisseurs de destins
         </p>
         {collaborateurs.length === 0 ? (
           <Vide titre="Aucun collaborateur pour l'instant" texte="Proposez un collaborateur : la Fondation le rencontre avant sa première session." />

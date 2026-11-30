@@ -183,7 +183,7 @@ export const QUESTIONS_ETABLISSEMENT: Question[] = [
   {
     id: "proposer", titre: "Proposer un profil", question: "Comment proposer un professionnel de mon réseau ?", mots: ["proposer", "reseau", "professionnel", "intervenant", "profil"],
     repondre: () => ({
-      texte: <>Depuis <b>Proposer un profil</b> : son métier, ses thèmes et son accord pour être contacté. La Fondation le rencontre, puis vous prévient dès qu&apos;il devient tisseur de destin.</>,
+      texte: <>Depuis <b>Proposer un profil</b> : son métier, ses thèmes et son accord pour être contacté. La Fondation le rencontre, puis vous prévient dès qu&apos;il devient tisseur de destins.</>,
       liens: [{ href: "/etablissement/proposer", libelle: "Proposer un profil" }],
     }),
   },
@@ -337,7 +337,7 @@ export const QUESTIONS_ENTREPRISE: Question[] = [
       const liste = m.tisseurs.filter((t) => t.proposePar === c.entrepriseId);
       return {
         texte: <>{pluriel(liste.length, "collaborateur")} proposé{liste.length > 1 ? "s" : ""} à la Fondation :</>,
-        points: liste.map((t) => `${M.nomComplet(t)}, ${t.metier.toLowerCase()} : ${t.statut === "valide" ? "tisseur de destin actif" : "en validation à la Fondation"}.`),
+        points: liste.map((t) => `${M.nomComplet(t)}, ${t.metier.toLowerCase()} : ${t.statut === "valide" ? "tisseur de destins actif" : "en validation à la Fondation"}.`),
         liens: [{ href: "/entreprise", libelle: "Ouvrir mon accueil" }, { href: "/entreprise/proposer", libelle: "Proposer un collaborateur" }],
         source: SOURCE,
       };

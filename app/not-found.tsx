@@ -28,7 +28,7 @@ export default function PageIntrouvable() {
             Me connecter à mon espace
           </Link>
           <Link href="/" className="m-btn">
-            Découvrir Les tisseurs de destin
+            Découvrir Les tisseurs de destins
           </Link>
         </div>
         <p className="m-note">

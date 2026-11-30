@@ -1,4 +1,4 @@
-# Fondation M · Les tisseurs de destin
+# Fondation M · Les tisseurs de destins
 
 Plateforme qui relie des jeunes à des professionnels engagés pour les aider à choisir leur voie. Initiative de la Fondation M.
 

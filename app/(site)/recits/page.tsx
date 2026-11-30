@@ -12,7 +12,7 @@ import { JsonLd, filAriane } from "@/components/site/json-ld";
 export const metadata: Metadata = metaSite({
   titre: "Récits et actualités",
   description:
-    "Les histoires des jeunes, des tisseurs de destin et des établissements qui font vivre le programme.",
+    "Les histoires des jeunes, des tisseurs de destins et des établissements qui font vivre le programme.",
   chemin: "/recits",
 });
 
@@ -29,7 +29,7 @@ export default function SiteActualites() {
             <p className="s-eyebrow">Récits et actualités</p>
             <h1 className="s-h1">Des rencontres qui comptent.</h1>
             <p className="s-lead">
-              Les histoires des jeunes, des tisseurs de destin et des établissements qui font vivre le programme.
+              Les histoires des jeunes, des tisseurs de destins et des établissements qui font vivre le programme.
             </p>
           </div>
         </div>

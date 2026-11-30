@@ -173,7 +173,7 @@ export function ProposerProfil() {
               </li>
               <li>
                 <b>Échange et charte</b>
-                <small>Comme pour chaque tisseur de destin</small>
+                <small>Comme pour chaque tisseur de destins</small>
               </li>
               <li>
                 <b>Vous êtes prévenu</b>
