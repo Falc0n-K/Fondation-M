@@ -11,7 +11,7 @@ export const SiteFaq = {
         "Parce qu'un destin se construit fil après fil, avec l'aide de plusieurs personnes. Chaque professionnel apporte le sien.",
       summary3: "Qui peut en bénéficier\u00a0?",
       texte3:
-        "En 2026, les étudiants des universités partenaires du pilote. Les collèges et écoles suivront.",
+        "En 2026, les étudiants des universités et les élèves des collèges et lycées partenaires du pilote. Les écoles primaires suivront.",
     },
     {
       h3: "Universités",

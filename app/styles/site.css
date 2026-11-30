@@ -5,7 +5,21 @@
 .s .s-hero>.s-hero-img{position:absolute;z-index:0}
 .s .s-hero::before{z-index:1}
 .s .s-hero>:not(.s-hero-img):not(.s-cookie){z-index:2}
-.s .s-hero>.s-nav:not(.s-hero-img):not(.s-cookie){z-index:3} /* le menu ouvert passe au-dessus du texte du bandeau */
+
+/* Structure commune (layout du site) : l'en-tête se pose sur la photo du bandeau de chaque page.
+   --tete : hauteur du bandeau de démonstration et de la barre de navigation, réservée en haut du bandeau photo. */
+.s{position:relative;--tete:115px}
+.s .s-tete{position:absolute;top:0;left:0;right:0;z-index:5;color:#fff}
+.s .s-hero{padding-top:var(--tete)}
+.s #contenu:focus{outline:none}
+.s .s-evitement{position:absolute;left:16px;top:-100px;z-index:50;background:var(--ink);color:var(--sun);padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none}
+.s .s-evitement:focus{top:12px;outline:3px solid var(--sun);outline-offset:2px}
+.s .s-logo--clair{color:#fff}
+.s .s-links .s-mob-seul{display:none}
+.s .s-links[data-ouvert] .s-mob-seul{display:flex;border-top:1px solid rgba(255,255,255,.18)}
+.s .s-links[data-ouvert] .s-mob-seul+.s-mob-seul{border-top:0}
+.s .s-foot-titre{margin:0 0 12px;color:#fff;font:700 15px/1.4 var(--font-hanken),sans-serif;letter-spacing:0}
+.s .s-foot a{color:inherit}
 
 /* Contraste AA (calculs : node scripts/contraste-site.mjs) */
 .s .s-terra .s-p,.s .s-terra .s-lead,.s .s-terra .s-thread p,.s .s-terra .s-who small{color:#fff}
@@ -27,7 +41,10 @@
 .s .s-partage{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 
 /* Sections au contenu libre (page légale) : hauteur selon le texte */
-.s .s-sec--libre{height:auto;padding:80px 0 96px;align-items:flex-start}
+/* Les maquettes sont des cadres de 900 px : sur le site, une section garde cette hauteur minimale
+   mais grandit avec son contenu (liste des récits, FAQ dépliée, texte long) au lieu de le couper. */
+.s .s-sec{height:auto;min-height:900px;padding:96px 0}
+.s .s-sec--libre{height:auto;min-height:0;padding:80px 0 96px;align-items:flex-start}
 
 /* Page légale */
 .s .s-avert{background:var(--sun);color:var(--ink);border:1px solid #e4dccb;border-radius:16px;padding:16px 20px;font-size:15px;line-height:23px;max-width:860px}
@@ -68,7 +85,8 @@
 
 /* Site mobile (390 et 375 px) : cibles de 44 px, pas de débordement, rythme des maquettes *Mobile */
 @media (max-width:600px){
-  .s .s-sec{padding:56px 0}
+  .s{--tete:95px}
+  .s .s-sec{padding:56px 0;min-height:844px}
   .s .s-sec--libre{padding:40px 0 64px}
   .s .s-logo{min-height:44px}
   .s .s-burger{height:44px;min-width:44px}
@@ -102,3 +120,59 @@
   .s .s-cookie div{padding:14px 16px;gap:10px}
   .s .s-cookie p{flex-basis:100%}
 }
+
+/* Récits : carte entièrement cliquable, carte sans photo au motif tissé, filtres */
+.s .s-news{position:relative}
+.s .s-news-lien::after{content:"";position:absolute;inset:0;border-radius:22px}
+.s .s-news-lien:focus-visible{outline:none}
+.s .s-news:has(.s-news-lien:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.s .s-news:hover .s-news-lien{text-decoration:underline;text-underline-offset:3px}
+.s .s-news-motif{height:220px;display:grid;place-items:center;background:
+  repeating-linear-gradient(90deg,rgba(255,253,180,.16) 0 6px,transparent 6px 28px),
+  repeating-linear-gradient(0deg,rgba(35,0,63,.22) 0 6px,transparent 6px 28px),var(--accent)}
+.s .s-chip--d[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.s .s-chip:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.s .s-vide{text-align:center}
+.s .s-ariane a{color:var(--sun);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.s .s-h2--band{font-size:38px;line-height:42px}
+.s .s-logos{flex-wrap:wrap}
+.s .s-logos span{flex:1 1 160px;padding:0 12px;text-align:center}
+
+/* Équipe : initiales à la place des portraits tant que les photos de l'équipe ne sont pas fournies */
+.s .s-membre{display:flex;flex-direction:column;gap:10px}
+.s .s-membre-av{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--ink);font:800 36px/1 var(--font-schibsted),sans-serif}
+.s .s-membre:nth-child(2) .s-membre-av{background:var(--accent);color:#fff}
+.s .s-membre:nth-child(3) .s-membre-av{background:var(--ink);color:var(--sun)}
+.s .s-membre:nth-child(4) .s-membre-av{background:var(--sun);color:var(--ink)}
+.s .s-membre .s-p{font-size:15px;line-height:22px}
+
+/* Contact : coordonnées et formulaire */
+.s .s-coord{display:grid;gap:16px;margin:8px 0 0;padding:24px;background:#fff;border-radius:22px}
+.s .s-coord dt{font-size:13px;font-weight:700;color:var(--accent)}
+.s .s-coord dd{margin:2px 0 0;font-size:16px;line-height:24px;color:var(--ink)}
+.s .s-coord a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.s .s-form{gap:18px;padding:40px}
+.s .s-form textarea.s-in{height:auto;min-height:140px;padding:12px 16px;resize:vertical}
+.s .s-in[aria-invalid=true]{border-color:#b3261e;border-width:2px}
+.s .s-erreur{margin:0;color:#b3261e;font-size:14px;line-height:20px;font-weight:600}
+.s .s-form button[disabled]{opacity:.7;cursor:progress}
+
+/* Soutenir : aperçu de l'espace partenaire */
+.s .s-apercu{margin:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.25);color:var(--ink)}
+.s .s-apercu-tete{display:flex;gap:6px;padding:12px 16px;background:var(--tint)}
+.s .s-apercu-tete span{width:10px;height:10px;border-radius:50%;background:#bcacce}
+.s .s-apercu-corps{padding:28px;display:flex;flex-direction:column;gap:20px}
+.s .s-apercu-titre{margin:0;font:800 22px/28px var(--font-schibsted),sans-serif}
+.s .s-apercu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.s .s-apercu li{background:#f7f5f2;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.s .s-apercu li b{font:800 32px/36px var(--font-schibsted),sans-serif;color:var(--accent)}
+.s .s-apercu li span{font-size:14px;line-height:20px;color:#5b4a73}
+.s .s-apercu-pied{margin:0;font-size:14px;font-weight:700;color:#5b4a73}
+
+@media (max-width:600px){
+  .s .s-h2--band{font-size:28px;line-height:32px}
+  .s .s-form{padding:24px}
+  .s .s-membre-av{width:88px;height:88px;font-size:28px}
+  .s .s-apercu li b{font-size:26px;line-height:30px}
+}
+@media (prefers-reduced-motion:reduce){.s *{scroll-behavior:auto!important;transition:none!important}}

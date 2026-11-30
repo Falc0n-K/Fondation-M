@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getEcran } from "@/lib/data";
-import { SiteEntete, SitePied } from "@/components/site";
+import { getChiffresPilote, getEcran } from "@/lib/data";
+import { ApercuPartenaire } from "@/components/site/blocs";
 import { FondHero, Photo, TAILLES } from "@/components/photo";
 import { metaSite } from "@/lib/site-meta";
+import { JsonLd, filAriane } from "@/components/site/json-ld";
 
 export const metadata: Metadata = metaSite({
   titre: "Soutenir la Fondation",
@@ -15,11 +16,12 @@ export const metadata: Metadata = metaSite({
 // Maquette de référence : design/screens/site__SiteSoutenir.jpg
 export default async function SiteSoutenir() {
   const d = await getEcran("SiteSoutenir");
+  const c = await getChiffresPilote();
   return (
     <>
+      <JsonLd donnees={filAriane([["Soutenir la Fondation", "/soutenir"]])} />
       <section className="s-hero">
         <FondHero src="/images/photos/remise.jpg" position="center 40%" />
-        <SiteEntete />
         <div className="s-hero-body">
           <div className="s-wrap">
             <p className="s-eyebrow">Soutenir la Fondation</p>
@@ -29,14 +31,14 @@ export default async function SiteSoutenir() {
               claire de leur avenir, et l'envie d'y croire.
             </p>
             <div className="s-btns">
-              <Link href="/contact" className="s-btn s-btn--a">
+              <Link href="/contact?profil=partenaire" className="s-btn s-btn--a">
                 Devenir partenaire
               </Link>
             </div>
           </div>
         </div>
       </section>
-      <section className="s-sec " style={{}}>
+      <section className="s-sec">
         <div className="s-wrap">
           <div
             style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "32px" }}
@@ -56,7 +58,7 @@ export default async function SiteSoutenir() {
                   <p className="s-p" style={{ fontSize: "16px", lineHeight: "25px" }}>
                     {x.p}
                   </p>
-                  <Link href={x.lien ?? "#"} className="s-btn s-btn--a s-btn--sm">
+                  <Link href={x.lien} className="s-btn s-btn--a s-btn--sm">
                     {x.btn}
                   </Link>
                 </div>
@@ -65,7 +67,7 @@ export default async function SiteSoutenir() {
           </div>
         </div>
       </section>
-      <section className="s-sec s-dark" style={{}}>
+      <section className="s-sec s-dark">
         <div className="s-wrap">
           <div className="s-split">
             <div className="s-stack">
@@ -75,40 +77,15 @@ export default async function SiteSoutenir() {
                 Sessions financées, jeunes rencontrés, avis recueillis : tout est visible depuis votre espace
                 partenaire, avec des rapports à télécharger. L&apos;espace s&apos;ouvre sur invitation de la Fondation.
               </p>
-              <Link href="/connexion" className="s-btn s-btn--w" style={{ alignSelf: "flex-start" }}>
+              <Link href="/connexion" prefetch={false} className="s-btn s-btn--w" style={{ alignSelf: "flex-start" }}>
                 Accéder à mon espace
               </Link>
             </div>{" "}
-            <label
-              className="ph ph--dark"
-              aria-label="tableau de bord d'un partenaire ouvert sur un ordinateur"
-              style={{ height: "520px", borderRadius: "22px" }}
-            >
-              <img alt="tableau de bord d'un partenaire ouvert sur un ordinateur" />
-              <span className="ph-lab">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M14 3H6v18h12V7zM14 3v4h4" />
-                </svg>
-                tableau de bord d'un partenaire ouvert sur un ordinateur
-                <br />
-                <small>Cliquer pour ajouter votre photo</small>
-              </span>
-              <input type="file" accept="image/*" style={{ display: "none" }} />
-            </label>
+            <ApercuPartenaire c={c} />
           </div>
         </div>
       </section>
-      <section className="s-sec s-white" style={{}}>
+      <section className="s-sec s-white">
         <div className="s-wrap">
           <div className="s-split s-split--photo">
             <Photo
@@ -138,7 +115,7 @@ export default async function SiteSoutenir() {
                   <p className="s-lead">Notre équipe vous répond sous 48 à 72 h.</p>
                 </div>
                 <div className="s-btns">
-                  <Link href="/contact" className="s-btn s-btn--a">
+                  <Link href="/contact?profil=partenaire" className="s-btn s-btn--a">
                     Nous écrire
                   </Link>
                 </div>
@@ -147,7 +124,6 @@ export default async function SiteSoutenir() {
           </div>
         </div>
       </section>
-      <SitePied />
     </>
   );
 }

@@ -1,12 +1,15 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site/url";
 
+// Seul le site public est indexé : les espaces connectés, l'activation et les documents imprimables restent hors des moteurs.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/fondation", "/universite", "/ecole", "/intervenant", "/bailleur", "/entreprise", "/etudiant", "/activer", "/invitation"],
+      disallow: ["/fondation", "/universite", "/ecole", "/intervenant", "/bailleur", "/entreprise", "/etudiant", "/activer", "/invitation", "/documents", "/contact/merci"],
     },
-    sitemap: "https://fondation-m.vercel.app/sitemap.xml",
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

@@ -701,3 +701,34 @@ export function joursDe(t: Pick<Tisseur, "jours" | "disponibilite">): string[] {
 
 /** Émargements nominatifs d'une session d'étudiants majeurs, du plus récent au plus ancien. */
 export const emargementsDe = (s: Session) => (s.mineurs ? [] : [...(s.emargements ?? [])].reverse());
+
+/* ------------------------------ Site public ------------------------------ */
+
+/** Chiffres du pilote affichés sur le site public, depuis le début du programme (pas seulement le trimestre). */
+export function chiffresPilote(m: Monde) {
+  const tenues = m.sessions.filter(sessionTenue);
+  const etabs = new Set(m.sessions.map((s) => s.etablissementId));
+  const universites = m.etablissements.filter((e) => e.type === "universite" && etabs.has(e.id)).length;
+  const satisfaits = partSatisfaits(tenues);
+  return {
+    jeunes: jeunesEmarges(tenues),
+    sessions: m.sessions.length,
+    sessionsTenues: tenues.length,
+    etablissements: etabs.size,
+    universites,
+    tisseurs: tisseursValides(m).length,
+    satisfaits,
+    /** « 9 » pour 95 % : on arrondit toujours à l'inférieur, pour ne jamais embellir. */
+    surDix: Math.floor(satisfaits * 10),
+  };
+}
+
+/** « Ils tissent avec nous » : le Groupe ISM, les établissements qui ont accueilli une session et les partenaires actifs. */
+export function partenairesSite(m: Monde) {
+  const etabs = new Set(m.sessions.map((s) => s.etablissementId));
+  return [
+    "Groupe ISM",
+    ...m.etablissements.filter((e) => e.type === "universite" && etabs.has(e.id)).map((e) => e.nom),
+    ...m.bailleurs.filter((b) => b.statut === "actif").map((b) => b.nom),
+  ];
+}

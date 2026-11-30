@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Vivant } from "@/components/vivant";
-import { EtatDemo } from "@/lib/demo/etat";
-import { RoleDemo } from "@/lib/demo/role";
-import { ZoneToast } from "@/components/demo";
+import { baseMetadonnees } from "@/lib/site/url";
 
 const hanken = Hanken_Grotesk({
   subsets: ["latin"],
@@ -21,7 +19,7 @@ const schibsted = Schibsted_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000")),
+  metadataBase: baseMetadonnees(),
   openGraph: { siteName: "Fondation M", locale: "fr_SN", type: "website" },
   title: {
     default: "Fondation M · Les tisseurs de destin",
@@ -29,16 +27,17 @@ export const metadata: Metadata = {
   },
   description:
     "Des professionnels engagés rencontrent des jeunes pour les aider à choisir leur voie.",
+  applicationName: "Fondation M",
+  formatDetection: { telephone: false, email: false, address: false },
 };
+
+export const viewport: Viewport = { themeColor: "#c9400c", colorScheme: "light" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={`${hanken.variable} ${schibsted.variable}`}>
       <body>
-        <EtatDemo>
-          <RoleDemo>{children}</RoleDemo>
-          <ZoneToast />
-        </EtatDemo>
+        {children}
         <Vivant />
       </body>
     </html>

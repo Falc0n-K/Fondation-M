@@ -44,8 +44,8 @@ export const SiteFondation = {
   threads2: [
     {
       titre: "1",
-      titre2: "2026 : pilote dans les universités",
-      texte: "Cinq universités, les premières sessions d'orientation.",
+      titre2: "2026 : pilote dans les universités, collèges et lycées",
+      texte: "Les premières sessions d'orientation, des amphithéâtres aux salles de classe.",
     },
     {
       titre: "2",
@@ -54,38 +54,8 @@ export const SiteFondation = {
     },
     {
       titre: "3",
-      titre2: "Puis : collèges et écoles primaires",
+      titre2: "Puis : les écoles primaires",
       texte: "Le programme à la rencontre des plus jeunes.",
-    },
-  ],
-  stacks: [
-    {
-      libelle: "portrait de la direction",
-      alt: "portrait de la direction",
-      lab: "portrait de la direction",
-      nom: "Samirath Ndiaye",
-      p: "Direction",
-    },
-    {
-      libelle: "portrait de la coordination",
-      alt: "portrait de la coordination",
-      lab: "portrait de la coordination",
-      nom: "Awa Diop",
-      p: "Coordination du programme",
-    },
-    {
-      libelle: "portrait de la gestion des intervenants",
-      alt: "portrait de la gestion des intervenants",
-      lab: "portrait de la gestion des intervenants",
-      nom: "Pape Lo",
-      p: "Relation avec les tisseurs",
-    },
-    {
-      libelle: "portrait de l'impact et des partenariats",
-      alt: "portrait de l'impact et des partenariats",
-      lab: "portrait de l'impact et des partenariats",
-      nom: "Marième Touré",
-      p: "Impact et partenaires",
     },
   ],
 } as const;

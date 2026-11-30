@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
-import { SiteEntete, SitePied } from "@/components/site";
 import { FondHero, Photo, TAILLES } from "@/components/photo";
 import { metaSite } from "@/lib/site-meta";
+import { JsonLd, filAriane } from "@/components/site/json-ld";
 
 export const metadata: Metadata = metaSite({
   titre: "Devenir tisseur de destin",
@@ -17,10 +17,10 @@ export default async function SiteIntervenant() {
   const d = await getEcran("SiteIntervenant");
   return (
     <>
+      <JsonLd donnees={filAriane([["Devenir tisseur de destin", "/devenir-tisseur"]])} />
       <div>
         <section className="s-hero">
           <FondHero src="/images/photos/mer2.jpg" position="center 60%" />
-          <SiteEntete />
           <div className="s-hero-body">
             <div className="s-wrap">
               <p className="s-eyebrow">Devenir tisseur de destin</p>
@@ -40,7 +40,7 @@ export default async function SiteIntervenant() {
             </div>
           </div>
         </section>
-        <section className="s-sec " style={{}}>
+        <section className="s-sec">
           <div className="s-wrap">
             <div
               style={{
@@ -70,7 +70,7 @@ export default async function SiteIntervenant() {
             </div>
           </div>
         </section>
-        <section className="s-sec s-white" style={{}}>
+        <section className="s-sec s-white">
           <div className="s-wrap">
             <div className="s-split s-split--photo-r">
               <div className="s-stack">
@@ -98,7 +98,7 @@ export default async function SiteIntervenant() {
             </div>
           </div>
         </section>
-        <section className="s-sec s-terra" style={{}}>
+        <section className="s-sec s-terra">
           <div className="s-wrap">
             <div className="s-split">
               <div className="s-stack" style={{ gap: "24px" }}>
@@ -126,7 +126,7 @@ export default async function SiteIntervenant() {
             </div>
           </div>
         </section>
-        <section className="s-sec " style={{}}>
+        <section className="s-sec">
           <div className="s-wrap">
             <div className="s-band">
               <div className="s-stack" style={{ gap: "12px" }}>
@@ -145,7 +145,6 @@ export default async function SiteIntervenant() {
             </div>
           </div>
         </section>
-        <SitePied />
       </div>
     </>
   );
