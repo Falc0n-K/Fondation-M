@@ -4,6 +4,11 @@ Les versions suivent le modèle de `BRANCHING.md` : chaque release passe de `dev
 
 ## [Non publié]
 
+## [0.5.1] - 2026-11-30
+
+### Modifié
+- Accueil : la section « Pourquoi nous existons » montre une photo de jeunes à Saint-Louis à la place du motif de fils tissés.
+
 ## [0.5.0] - 2026-11-30
 
 Refonte selon le brief du programme « Les tisseurs de destins ».
