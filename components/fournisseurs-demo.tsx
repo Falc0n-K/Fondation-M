@@ -1,5 +1,6 @@
 import { EtatDemo } from "@/lib/demo/etat";
 import { RoleDemo } from "@/lib/demo/role";
+import { EtablissementDemo } from "@/lib/demo/etablissement";
 import { ZoneToast } from "@/components/demo";
 
 /**
@@ -10,7 +11,9 @@ import { ZoneToast } from "@/components/demo";
 export function FournisseursDemo({ children }: { children: React.ReactNode }) {
   return (
     <EtatDemo>
-      <RoleDemo>{children}</RoleDemo>
+      <RoleDemo>
+        <EtablissementDemo>{children}</EtablissementDemo>
+      </RoleDemo>
       <ZoneToast />
     </EtatDemo>
   );

@@ -1,5 +1,5 @@
 // Drapeaux de fonctionnalités.
-// Bêta (bailleurs, entreprises) : visible en préproduction et en local, masquée en production
+// Bêta (entreprises) : visible en préproduction et en local, masquée en production
 // sauf si NEXT_PUBLIC_BETA=1 est défini sur Vercel.
 export const betaActive = process.env.NEXT_PUBLIC_BETA === "1" || process.env.VERCEL_ENV !== "production";
 

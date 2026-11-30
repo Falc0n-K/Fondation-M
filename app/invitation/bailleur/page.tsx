@@ -3,14 +3,14 @@ import Link from "next/link";
 import { CoteA } from "@/components/inscription/cote";
 import { InvitationBailleur } from "@/components/inscription/invitations";
 
-export const metadata: Metadata = { title: "Invitation et premier accès (bêta)" };
+export const metadata: Metadata = { title: "Invitation et premier accès" };
 
 // Maquette de référence : design/screens/onboarding__OnbBailleur.jpg
 // Accès sur invitation seulement : les noms viennent de l'invitation enregistrée dans le monde.
 export default function OnbBailleur() {
   return (
     <div className="a">
-      <CoteA photo="/images/photos/remise.jpg" position="center 40%" sur="Bêta · partenaires financiers" titre="Voyez ce que votre soutien fait naître.">
+      <CoteA photo="/images/photos/remise.jpg" position="center 40%" sur="Mécènes et partenaires" titre="Voyez ce que votre soutien fait naître.">
         Les bailleurs accèdent à la plateforme sur invitation de la Fondation, pour suivre l&apos;impact des programmes qu&apos;ils financent.
       </CoteA>
       <main className="a-main">

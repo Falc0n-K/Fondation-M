@@ -11,7 +11,7 @@ export default async function BailleurNouvelle() {
   return (
     <>
       <nav className="m-ariane" aria-label="Fil d'Ariane">
-        <Link href="/bailleur/demandes">Mes demandes</Link>
+        <Link href="/bailleur/demandes">Mes échanges</Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page">Nouvelle demande</span>
       </nav>

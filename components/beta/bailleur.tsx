@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, useState } from "react";
-import { DerriereCeChiffre } from "@/components/demo";
+import { useEffect, useId, useState } from "react";
 import { statutDemandeBailleur } from "@/components/beta/partenaires";
 import { useDecider, useMonde } from "@/lib/demo/etat";
 import { dateCourte, nombre, quand } from "@/lib/dates";
@@ -11,113 +10,10 @@ import * as M from "@/lib/moteur";
 import { SUJETS_BAILLEUR } from "@/lib/demo/actions";
 import type { SujetDemandeBailleur } from "@/lib/demo/monde";
 
-/** Le partenaire connecté dans la démo : Fonds Teranga, Binta Sall. */
-export const BAILLEUR_DEMO = "teranga";
+/** Le partenaire connecté dans la démo : M. Amadou Diaw, mécène (persona de la note de cadrage). */
+export const BAILLEUR_DEMO = "diaw";
 
 const fcfa = (n: number) => `${nombre(n / 1_000_000, n % 1_000_000 ? 1 : 0)} M FCFA`;
-
-// Bêta bailleurs : les chiffres du trimestre et l'historique des rapports publiés, calculés depuis le monde.
-export function ChiffresBailleur() {
-  const m = useMonde();
-  const i = M.indicateurs(m);
-  const serie = [
-    ...[...m.rapports].reverse().map((r) => ({ libelle: r.titre.replace("Trimestre ", "T").replace(", 2026", " 2026"), valeur: r.jeunes })),
-    ...(m.rapports.some((r) => r.id === "r-2026-t4") ? [] : [{ libelle: "T4 2026", valeur: i.jeunes }]),
-  ];
-  const max = Math.ceil(Math.max(...serie.map((s) => s.valeur)) / 300) * 300;
-  const pas = 500 / Math.max(1, serie.length - 1);
-  const pts = serie.map((s, k) => ({ ...s, x: 70 + k * pas, y: 170 - (s.valeur / max) * 150 }));
-  const ligne = pts.map((p, k) => `${k ? "L" : "M"}${p.x.toFixed(0)} ${p.y.toFixed(1)}`).join("");
-  return (
-    <>
-      <div className="m-kpis">
-        <div className="m-card m-kpi2">
-          <p className="m-lab">Jeunes touchés</p>
-          <p className="m-big">{nombre(i.jeunes)}</p>
-          <p className="m-evol">Ce trimestre, émargés</p>
-        </div>
-        <div className="m-card m-kpi2">
-          <p className="m-lab">Sessions soutenues</p>
-          <p className="m-big">{i.sessionsTenues}</p>
-          <p className="m-evol">Dans {i.etablissements} établissements</p>
-        </div>
-        <div className="m-card m-kpi2">
-          <p className="m-lab">Présence réelle</p>
-          <p className="m-big">{M.pct(i.presence)}</p>
-          <div className="m-bar m-bar--a" style={{ marginTop: 4 }}>
-            <span style={{ width: M.pct(i.presence).replace(" ", "") }} />
-          </div>
-        </div>
-        <div className="m-card m-kpi2">
-          <p className="m-lab">Note des jeunes</p>
-          <p className="m-big">{M.note1(i.note)}</p>
-          <p className="m-evol">{nombre(i.avis)} avis anonymes</p>
-        </div>
-      </div>
-      <div className="m-grid">
-        <section className="m-card m-chart" style={{ flex: "2 1 560px" }}>
-          <h3>Jeunes touchés, rapport après rapport</h3>
-          <svg viewBox="0 0 600 200" role="img" aria-label={"Jeunes touchés : " + serie.map((s) => `${s.libelle} ${s.valeur}`).join(", ")}>
-            <g stroke="#ece8f0">
-              <path d="M40 170H590M40 95H590M40 20H590" />
-            </g>
-            <g textAnchor="end">
-              <text x="32" y="173">0</text>
-              <text x="32" y="98">{max / 2}</text>
-              <text x="32" y="23">{max}</text>
-            </g>
-            <path d={`${ligne}V170H${pts[0].x}Z`} fill="#c9400c" fillOpacity=".1" />
-            <path d={ligne} fill="none" stroke="#c9400c" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-            {pts.map((p) => (
-              <g key={p.libelle}>
-                <circle cx={p.x} cy={p.y} r="4" fill="#fff" stroke="#c9400c" strokeWidth="2" />
-                <text x={p.x} y="190" textAnchor="middle">
-                  {p.libelle}
-                </text>
-              </g>
-            ))}
-          </svg>
-        </section>
-        <div style={{ flex: "1 1 320px" }}>
-          <DerriereCeChiffre index={3} />
-        </div>
-      </div>
-    </>
-  );
-}
-
-/** Accueil : les programmes du partenaire, avec leurs sessions calculées. */
-export function ProgrammesBailleur() {
-  const m = useMonde();
-  const b = M.bailleur(m, BAILLEUR_DEMO);
-  if (!b) return null;
-  return (
-    <section className="m-card" style={{ flex: "1 1 320px" }}>
-      <p className="m-lab" style={{ marginBottom: 8 }}>
-        Vos programmes
-      </p>
-      {b.programmes.map((p) => {
-        const st = M.statsProgramme(m, p);
-        return (
-          <div key={p.id} className="m-ligne">
-            <p className="m-n">{p.nom}</p>
-            <p className="m-t">
-              {st.sessions} session{st.sessions > 1 ? "s" : ""}, {nombre(st.jeunes)} jeunes
-            </p>
-            <p className={`m-s ${p.statut === "en_cours" ? "m-ok" : "m-doux"}`}>{p.statut === "en_cours" ? "En cours" : "Terminé"}</p>
-            <Link
-              href={p.statut === "en_cours" ? `/bailleur/programmes?p=${p.id}` : "/bailleur/rapports"}
-              className="m-btn m-btn--petit"
-              aria-label={`${p.statut === "en_cours" ? "Voir le programme" : "Lire le rapport"} ${p.nom}`}
-            >
-              {p.statut === "en_cours" ? "Voir" : "Rapport"}
-            </Link>
-          </div>
-        );
-      })}
-    </section>
-  );
-}
 
 /** Un programme financé : sessions des domaines qu'il soutient, budget et paroles des jeunes. */
 export function ProgrammeBailleur({ programmeId }: { programmeId?: string }) {
@@ -283,6 +179,17 @@ export function NouvelleDemandeBailleur({ choix }: { choix: readonly { sujet: Su
   const [message, setMessage] = useState("");
   const [touches, setTouches] = useState<Set<string>>(new Set());
   const [envoye, setEnvoye] = useState(false);
+  // Lien « Je viendrai » de l'accueil : sujet et session choisis d'avance (/bailleur/demandes/nouvelle?sujet=visite&session=…).
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const s = q.get("sujet");
+    const session = M.session(m, q.get("session") ?? "");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- lecture de l'adresse après hydratation
+    if (s && choix.some((c) => c.sujet === s)) setSujet(s as SujetDemandeBailleur);
+    if (session)
+      setMessage(`Je souhaite passer saluer les jeunes lors de la rencontre « ${session.theme} », ${dateCourte(session.debut)}, à ${M.etablissement(m, session.etablissementId).nom}.`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- une seule lecture, à l'arrivée sur la page
+  }, []);
   const b = M.bailleur(m, BAILLEUR_DEMO);
   if (!b) return null;
   const programmes = b.programmes.filter((p) => p.statut === "en_cours").map((p) => p.nom);
@@ -376,7 +283,7 @@ export function NouvelleDemandeBailleur({ choix }: { choix: readonly { sujet: Su
         </div>
         <div className="m-actions-fixes">
           <Link href="/bailleur/demandes" className="m-btn">
-            Revenir à mes demandes
+            Revenir à mes échanges
           </Link>
           <button type="submit" className="m-btn m-btn--accent">
             Envoyer à la Fondation

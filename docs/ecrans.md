@@ -2,6 +2,8 @@
 
 > Mise à jour du 27 novembre (lots A et B) : routes par identifiant (`/fondation/demandes/[id]`, `/fondation/intervenants/[id]`, `/fondation/etablissements/[id]`, `/universite/demandes/[id]`, `/ecole/sessions/[id]`), demande en 2 étapes (université et école), QR unique, nouvelles pages sans maquette : mot de passe oublié, fiche établissement, journal, notifications de l'école, liste complète des demandes université. Les écrans fusionnés ou remplacés sont marqués « fusionné » ci-dessous.
 >
+> Mise à jour du 30 novembre : les écrans `universite__` et `ecole__` vivent dans un seul espace Établissement (`/etablissement`, Mme Lemare, Groupe ISM), qui s'adapte au type d'établissement ; les anciennes adresses redirigent. L'assistant (AssistantFondation, AssistantUniv) est un panneau ouvert depuis la barre du haut ; les notifications s'ouvrent sous la cloche ; l'accueil du bailleur est celui du mécène M. Diaw.
+>
 > Mise à jour du 28 novembre : nouvelles pages sans maquette : aide et paramètres personnels de chaque espace (`/<espace>/aide`, `/<espace>/parametres`), modèles de messages (`/fondation/administration/modeles`), documents de conformité (`/documents`, `/documents/lettre-parents`, `/documents/charte`, `/documents/convention`), pages d'erreur et de chargement. L'agenda de la Fondation passe en vues jour, semaine et mois.
 
 102 écrans, regroupés par onglet de la maquette. Chaque ligne renvoie à la maquette HTML et à sa capture.

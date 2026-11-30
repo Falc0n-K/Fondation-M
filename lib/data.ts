@@ -18,10 +18,6 @@ export async function getUtilisateurCourant(espace: Espace): Promise<Utilisateur
   return utilisateurs[espace];
 }
 
-export async function getNotificationsNonLues(espace: "fondation" | "universite" | "ecole" | "intervenant") {
-  return M.nonLues(monde, espace);
-}
-
 export async function getTisseurs() {
   return M.tisseursValides(monde);
 }

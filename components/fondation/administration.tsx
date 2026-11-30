@@ -234,7 +234,7 @@ export function ParametresPlateforme() {
     { titre: "Réponse promise à l'établissement", valeur: `${delai("en_recherche")} h`, detail: "Un tisseur proposé, depuis la réception" },
     { titre: "Réponse du tisseur à une proposition", valeur: `${delai("proposee")} h`, detail: "Puis relance par la Fondation" },
     { titre: "Seuil d'anonymat des avis", valeur: `${M.SEUIL_AVIS} réponses`, detail: "En dessous, la synthèse reste masquée" },
-    { titre: "Réponse aux partenaires", valeur: `${M.DELAI_PARTENAIRE_H} h`, detail: "Demandes des partenaires financiers (bêta)" },
+    { titre: "Réponse aux partenaires", valeur: `${M.DELAI_PARTENAIRE_H} h`, detail: "Demandes des mécènes et partenaires financiers" },
   ];
 
   return (

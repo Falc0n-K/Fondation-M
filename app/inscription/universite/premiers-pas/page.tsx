@@ -16,7 +16,7 @@ export default function InscUniv5() {
       <main className="a-main">
         <div className="a-top">
           <span>Compte activé</span>
-          <Link href="/universite">Passer et aller à l'accueil</Link>
+          <Link href="/etablissement">Passer et aller à l'accueil</Link>
         </div>
         <Progression etapes={ETAPES_UNIV} courante={4} note="Dernière étape : vos premiers pas" />
         <div className="a-head">
@@ -25,7 +25,7 @@ export default function InscUniv5() {
         </div>
         <div className="a-form">
           <div className="a-todo">
-            <Link href="/universite/demandes/nouvelle">
+            <Link href="/etablissement/demandes/nouvelle">
               <i>
                 <svg
                   width="20"
@@ -47,7 +47,7 @@ export default function InscUniv5() {
               </span>
               <em>3 min</em>
             </Link>
-            <Link href="/universite/proposer">
+            <Link href="/etablissement/proposer">
               <i>
                 <svg
                   width="20"
@@ -69,7 +69,7 @@ export default function InscUniv5() {
               </span>
               <em>2 min</em>
             </Link>
-            <Link href="/universite/intervenants">
+            <Link href="/etablissement/tisseurs">
               <i>
                 <svg
                   width="20"
@@ -95,7 +95,7 @@ export default function InscUniv5() {
           </div>
           <div className="a-actions">
             <span />
-            <Link href="/universite" className="a-btn a-btn--a">
+            <Link href="/etablissement" className="a-btn a-btn--a">
               Accéder à mon espace
             </Link>
           </div>

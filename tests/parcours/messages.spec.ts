@@ -6,7 +6,8 @@ test.describe("Messages et exports", () => {
     const texte = "Nos étudiants aimeraient des cas concrets de premiers contrats.";
 
     // L'université écrit à la Fondation depuis sa demande.
-    await page.goto("/universite/demandes/0135");
+    await page.addInitScript(() => localStorage.setItem("fm-etablissement", "ugb"));
+    await page.goto("/etablissement/demandes/0135");
     await page.getByRole("button", { name: "Écrire à Awa" }).click();
     const dialogue = page.getByRole("dialog");
     await expect(dialogue).toContainText("À propos de la demande 0135");
@@ -47,6 +48,6 @@ test.describe("Messages et exports", () => {
     expect(contenu.charCodeAt(0)).toBe(0xfeff);
     const lignes = contenu.slice(1).split("\r\n");
     expect(lignes[0]).toBe("Numéro;Établissement;Demandeur;Thème;Type;Public;Places;Date souhaitée;Statut;Tisseur;Échéance");
-    expect(lignes.slice(1).every((l) => l.includes("École vers Fondation"))).toBe(true);
+    expect(lignes.slice(1).every((l) => l.includes("Collège ou lycée vers Fondation"))).toBe(true);
   });
 });

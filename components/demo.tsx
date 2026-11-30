@@ -12,6 +12,7 @@ import * as M from "@/lib/moteur";
 import { statut as defStatut, type StatutDemande as CodeStatut } from "@/lib/statuts";
 import type { Compteur } from "@/lib/types";
 import { A_TRAITER } from "@/lib/statuts";
+import { useEtablissement } from "@/lib/demo/etablissement";
 
 /* ------------------------------- Visages ------------------------------- */
 
@@ -63,6 +64,7 @@ export function StatutDemande({ code }: { code: CodeStatut }) {
 
 export function useCompteur(c?: Compteur): number {
   const m = useMonde();
+  const { id: etabId } = useEtablissement();
   if (!c) return 0;
   switch (c) {
     case "aTraiter":
@@ -73,10 +75,8 @@ export function useCompteur(c?: Compteur): number {
       return M.alertesOuvertes(m).length;
     case "propositions":
       return m.demandes.filter((d) => d.statut === "proposee" && d.tisseurId === "baila").length;
-    case "sessionsEcole":
-      return M.sessionsAVenir(m, { etablissementId: "manguiers" }).length;
-    case "aConfirmerUniv":
-      return m.demandes.filter((d) => d.etablissementId === "ugb" && d.statut === "a_confirmer").length;
+    case "aConfirmerEtab":
+      return m.demandes.filter((d) => d.etablissementId === etabId && d.statut === "a_confirmer").length;
   }
 }
 

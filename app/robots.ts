@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/fondation", "/universite", "/ecole", "/intervenant", "/bailleur", "/entreprise", "/etudiant", "/activer", "/invitation", "/documents", "/contact/merci"],
+      disallow: ["/fondation", "/etablissement", "/universite", "/ecole", "/intervenant", "/bailleur", "/entreprise", "/etudiant", "/activer", "/invitation", "/documents", "/contact/merci"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

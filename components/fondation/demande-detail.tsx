@@ -118,14 +118,19 @@ export function DetailDemandeFondation({ id }: { id: string }) {
         ) : null}
       </header>
 
-      {alerte ? (
-        <div className="m-delai" role="alert" style={{ alignSelf: "stretch", background: "#fbe9e1" }}>
-          <b>{M.TYPES_ALERTE[alerte.type].libelle}.</b> {alerte.detail}
-        </div>
-      ) : null}
-      {ech ? (
-        <div className="m-delai" style={{ alignSelf: "flex-start", background: "#ece6f3" }}>
-          {libelleProprietaire[s.proprietaire]} doit agir : « {s.action} », échéance {echeance(ech)}.
+      {alerte || ech ? (
+        // Un seul encadré : l'alerte éventuelle, puis qui doit agir et pour quand.
+        <div className="m-delai" role={alerte ? "alert" : undefined} style={{ alignSelf: "stretch", background: alerte ? "#fbe9e1" : "#ece6f3" }}>
+          {alerte ? (
+            <>
+              <b>{M.TYPES_ALERTE[alerte.type].libelle}.</b> {alerte.detail}{" "}
+            </>
+          ) : null}
+          {ech ? (
+            <>
+              {libelleProprietaire[s.proprietaire]} doit agir : « {s.action} », échéance {echeance(ech)}.
+            </>
+          ) : null}
         </div>
       ) : null}
 
