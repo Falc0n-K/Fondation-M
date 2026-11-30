@@ -19,12 +19,11 @@ En cas de conflit entre le PRD et les maquettes, les maquettes sont plus récent
 | Espace | Persona de référence | Écrans (préfixe des captures) |
 | --- | --- | --- |
 | Fondation (admin, coordination) | Équipe Fondation | `fondation__` |
-| Université | Référent·e université | `universite__` |
+| Établissement (universités, collèges, lycées : un seul persona) | Mme Claire Lemare, directrice des relations extérieures et internationales, Groupe ISM (sélecteur de démo : UGB, Moussa Sarr ; lycée Les Manguiers, Mme Sow) | `universite__` et `ecole__` |
 | Intervenant (« tisseur ») | Baïla Diallo, juriste en droit social | `intervenant__` |
-| École | Mme Lemare, référente orientation, Lycée Les Manguiers, Dakar | `ecole__` |
 | Étudiant (mobile, sans compte) | Élève ou étudiant qui scanne un QR code | `etudiant__` |
 | Inscription et onboarding | Tous | `onboarding__` |
-| Bailleurs (bêta) | Financeur | `beta__` |
+| Mécènes et bailleurs (sur invitation) | M. Amadou Diaw, mécène (note de cadrage) ; Fonds Teranga | `beta__` |
 | Entreprises (bêta) | Entreprise qui propose des collaborateurs | `entreprise__` |
 | Site vitrine | Public | `site__` |
 
@@ -62,11 +61,13 @@ Organisation du code (mise à jour du 29 novembre 2026) :
 - **Statuts et rôles** : `lib/statuts.ts` (8 statuts de demande, propriétaire, délai, couleur, action ; composant `StatutDemande`), `lib/roles.ts` (rôles Fondation validés et matrice de droits), `lib/navigation.ts` (menus, onglets, compteurs calculés), `lib/flags.ts` (bêta masquée en production).
 - **Composants** : `components/demo.tsx` (visages, `Dialogue` qui garde le focus, `DecisionMotivee`, `BoutonGarde`, `ContactFondation`, `DerriereCeChiffre`), `components/etats.tsx` (états vides, erreurs, squelettes), `components/app-shell.tsx`, `sidebar.tsx` (rail d'icônes sur tablette) et `barre-bas.tsx` (barre du bas sous 768 px), puis un dossier par espace (`components/fondation`, `universite`, `ecole`, `intervenant`, `etudiant`, `beta`, `inscription`).
 - **Styles** : `app/astre.css` (maquettes, ne pas modifier), `app/astre-plus.css` (compléments des lots A à D) et `app/styles/*.css` par chantier, importés dans `app/globals.css` (`qualite.css` en dernier).
-- **Routes** : espaces connectés sous `app/(espaces)/`, routes par identifiant (`/fondation/demandes/[id]`, `/fondation/intervenants/[id]`, `/fondation/etablissements/[id]`, `/universite/demandes/[id]`, `/ecole/sessions/[id]`), étudiant mobile sous `/etudiant`, inscription et activation sous `/inscription`, `/activer`, `/invitation`, documents imprimables sous `/documents`, site vitrine sous `app/(site)/` (en-tête, `<main>` et pied communs dans son layout, un seul h1 par page, récits sous `/recits/[slug]`). Chaque page indique sa capture de référence en commentaire.
+- **Routes** : espaces connectés sous `app/(espaces)/`, routes par identifiant (`/fondation/demandes/[id]`, `/fondation/intervenants/[id]`, `/fondation/etablissements/[id]`, `/etablissement/demandes/[id]`) ; `/universite/*` et `/ecole/*` redirigent vers `/etablissement/*`, étudiant mobile sous `/etudiant`, inscription et activation sous `/inscription`, `/activer`, `/invitation`, documents imprimables sous `/documents`, site vitrine sous `app/(site)/` (en-tête, `<main>` et pied communs dans son layout, un seul h1 par page, récits sous `/recits/[slug]`). Chaque page indique sa capture de référence en commentaire.
+- **Espace Établissement** : `lib/demo/etablissement.tsx` (établissement représenté, sélecteur de démo, `useEtablissement()`), `components/etablissement/` (demandes, sessions et jour J, catalogue, élèves, `SelonType` et `Reserve` pour les fonctions propres aux collèges et lycées ou au supérieur). Menu filtré par `pour: "scolaire" | "superieur"` dans `lib/navigation.ts`.
+- **Assistant et notifications** : `components/assistant/` (chatbot en panneau, Ctrl K, réponses calculées dans `reponses.tsx`, pas de modèle de langage), `components/notifications-panneau.tsx` (panneau sous la cloche). Les cartes des tableaux de bord sont des liens (`carte-lien`).
 - **Site public** : `lib/site/recits.ts` (récits, source unique), `lib/site/url.ts` (adresse publique), `components/site/` (cartes de récit, filtre, formulaire de contact, données structurées JSON-LD, blocs). Le site ne charge pas l'état de démo : `components/fournisseurs-demo.tsx` est posé dans les layouts des espaces, de l'inscription, de l'activation, de l'étudiant et des documents.
 - **Conformité** : projets de documents dans `docs/conformite/` (à valider par un juriste ou la CDP), contenu des pages imprimables dans `lib/documents.ts`.
 
-Rôles : `fondation_admin` (Direction et administration), `fondation_coordination` (Coordination des sessions), `fondation_intervenants` (Réseau des tisseurs), `fondation_impact` (Impact et partenariats), validés le 27 novembre 2026 avec leur matrice de droits (`lib/roles.ts`) ; puis `universite`, `ecole`, `intervenant`, `bailleur` (bêta, sur invitation uniquement), `entreprise` (bêta). L'étudiant n'a pas de compte (accès par lien ou QR code de session).
+Rôles : `fondation_admin` (Direction et administration), `fondation_coordination` (Coordination des sessions), `fondation_intervenants` (Réseau des tisseurs), `fondation_impact` (Impact et partenariats), validés le 27 novembre 2026 avec leur matrice de droits (`lib/roles.ts`) ; puis `etablissement` (universités, collèges et lycées, un seul persona depuis le 30 novembre), `intervenant`, `bailleur` (sur invitation uniquement, sorti de la bêta le 30 novembre), `entreprise` (bêta). L'étudiant n'a pas de compte (accès par lien ou QR code de session).
 
 Commandes : `npm install`, `npm run dev`, `npm run build`, `npm run typecheck`, `npm run lint`, `npm run check:contenu` (textes provisoires, « exemple », tirets longs), `npm run check:contraste` (ratios WCAG AA), `npm test` (cohérence des données de démo), `npm run test:parcours` (parcours Playwright, après `npm run build`). Tout doit être vert avant de pousser ; la CI lance les mêmes contrôles.
 

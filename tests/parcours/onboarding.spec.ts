@@ -76,7 +76,7 @@ test.describe("Inscription et profils", () => {
 
   test("les écrans du chantier tiennent dans 375 px @mobile", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    for (const url of ["/inscription/universite", "/inscription/universite/justificatif", "/activer/ecole", "/activer/ecole/profil", "/invitation/fondation", "/universite/sessions", "/universite/sessions/emargement", "/universite/presence", "/universite/proposer", "/intervenant/profil", "/intervenant/propositions/proposer", "/intervenant/mobile", "/etudiant/session", "/etudiant/evaluation/appris"]) {
+    for (const url of ["/inscription/universite", "/inscription/universite/justificatif", "/activer/ecole", "/activer/ecole/profil", "/invitation/fondation", "/etablissement/sessions", "/etablissement/sessions/emargement", "/etablissement/presence", "/etablissement/proposer", "/intervenant/profil", "/intervenant/propositions/proposer", "/intervenant/mobile", "/etudiant/session", "/etudiant/evaluation/appris"]) {
       await page.goto(url);
       const deborde = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       expect(deborde, url).toBe(false);

@@ -21,20 +21,28 @@ export function Reserve({ pour, children }: { pour: "scolaire" | "superieur"; ch
   const { id, scolaire, etab } = useEtablissement();
   if ((pour === "scolaire") === scolaire) return <Fragment key={id}>{children}</Fragment>;
   return (
-    <section className="m-card m-vide" style={{ marginTop: 24 }}>
-      <b>
-        {pour === "scolaire"
-          ? `Cette page sert aux collèges et lycées, qui inscrivent eux-mêmes leurs élèves mineurs.`
-          : `Cette page sert aux universités et écoles supérieures, dont les étudiants émargent par QR code.`}
-      </b>
-      <p>
-        {pour === "scolaire"
-          ? `À ${etab.nom}, vos étudiants s'inscrivent par le lien de la session : vous n'avez aucune liste à tenir.`
-          : `À ${etab.nom}, vous émargez vos élèves sur la feuille de présence de la session.`}
-      </p>
-      <Link href="/etablissement/sessions" className="m-btn m-btn--accent">
-        Voir mes sessions
-      </Link>
-    </section>
+    <>
+      <header className="m-head">
+        <div>
+          <p className="m-eye">{etab.nom}</p>
+          <h1 className="m-h1">{pour === "scolaire" ? "Une page pour les collèges et lycées" : "Une page pour l'enseignement supérieur"}</h1>
+        </div>
+      </header>
+      <section className="m-card m-vide">
+        <b>
+          {pour === "scolaire"
+            ? "Les collèges et lycées y inscrivent eux-mêmes leurs élèves mineurs."
+            : "Les universités et écoles supérieures y font émarger leurs étudiants par QR code."}
+        </b>
+        <p>
+          {pour === "scolaire"
+            ? `À ${etab.nom}, vos étudiants s'inscrivent par le lien de la session : vous n'avez aucune liste à tenir.`
+            : `À ${etab.nom}, vous émargez vos élèves sur la feuille de présence de la session.`}
+        </p>
+        <Link href="/etablissement/sessions" className="m-btn m-btn--accent">
+          Voir mes sessions
+        </Link>
+      </section>
+    </>
   );
 }

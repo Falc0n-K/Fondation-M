@@ -3,7 +3,8 @@ import { expect, test } from "@playwright/test";
 // Parcours 3 complet, à travers les espaces : un seul navigateur, donc un seul état de démo.
 test("de la demande de l'université à la session planifiée dans l'agenda", async ({ page }) => {
   // Université : demande en 2 étapes
-  await page.goto("/universite/demandes/nouvelle");
+  await page.addInitScript(() => localStorage.setItem("fm-etablissement", "ugb"));
+  await page.goto("/etablissement/demandes/nouvelle");
   await page.getByLabel("Thème de la session").selectOption("Droit et insertion");
   await page.getByLabel("Date souhaitée").fill("2026-12-16");
   await page.getByRole("button", { name: "Continuer vers le tisseur" }).click();
@@ -29,7 +30,7 @@ test("de la demande de l'université à la session planifiée dans l'agenda", as
   await expect(page.getByRole("status")).toContainText("Merci Baïla");
 
   // Université : confirme le créneau
-  await page.goto(`/universite/demandes/${id}`);
+  await page.goto(`/etablissement/demandes/${id}`);
   await expect(page.locator(".m-sous .m-st")).toHaveText("À confirmer");
   await page.getByRole("button", { name: "Confirmer le créneau" }).click();
   await expect(page.locator(".m-sous .m-st")).toHaveText("Planifiée");
@@ -54,12 +55,13 @@ test("alerte d'annulation tardive puis réaffectation", async ({ page }) => {
 });
 
 test("université : le QR unique passe de l'émargement à l'avis @mobile", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("fm-etablissement", "ugb"));
   await page.goto("/etudiant/emargement?s=s0135");
   await page.getByLabel("Prénom et nom").fill("Awa Ndiaye");
   await page.getByLabel("Numéro étudiant").fill("P31 2024 0099");
   await page.getByRole("button", { name: "Je suis présent" }).click();
   await expect(page.getByText("Ta présence est enregistrée")).toBeVisible();
-  await page.goto("/universite/sessions/qr");
+  await page.goto("/etablissement/sessions/qr");
   await expect(page.locator(".m-kpi2", { hasText: "Présents émargés" }).locator(".m-big")).toHaveText("1");
   await page.getByRole("button", { name: "Clore l'émargement et ouvrir les avis" }).click();
   await page.goto("/etudiant/emargement?s=s0135");

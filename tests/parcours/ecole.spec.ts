@@ -17,7 +17,8 @@ test.describe("École et onboarding", () => {
   });
 
   test("import CSV : les colonnes de contact sont refusées, l'autorisation parentale est lue", async ({ page }) => {
-    await page.goto("/ecole/eleves/import");
+    await page.addInitScript(() => localStorage.setItem("fm-etablissement", "manguiers"));
+    await page.goto("/etablissement/eleves/import");
     await page.getByLabel("Fichier CSV de vos élèves").setInputFiles({
       name: "eleves.csv",
       mimeType: "text/csv",
@@ -30,13 +31,14 @@ test.describe("École et onboarding", () => {
   });
 
   test("demande puis annulation motivée", async ({ page }) => {
-    await page.goto("/ecole/demander");
+    await page.addInitScript(() => localStorage.setItem("fm-etablissement", "manguiers"));
+    await page.goto("/etablissement/demandes/nouvelle");
     await page.getByLabel("Thème de la session").selectOption("Métiers de la santé");
     await page.getByRole("button", { name: "Continuer vers le tisseur" }).click();
     await page.getByText("J'accepte que la Fondation relaie").click();
     await page.getByRole("button", { name: "Envoyer la demande à la Fondation" }).click();
     await expect(page.locator(".m-sous .m-st")).toHaveText("Envoyée");
-    await page.goto("/ecole/sessions");
+    await page.goto("/etablissement/sessions");
     await page.getByRole("button", { name: "Annuler" }).first().click();
     await page.getByLabel("Motif, expliqué simplement").fill("Le lycée est fermé pour les examens blancs.");
     await page.getByRole("button", { name: "Annuler et prévenir la Fondation" }).click();

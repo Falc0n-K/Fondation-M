@@ -312,7 +312,7 @@ export const QUESTIONS_BAILLEUR: Question[] = [
     },
   },
   {
-    id: "histoire", titre: "Une histoire de terrain", question: "Racontez-moi une rencontre que j'ai soutenue", mots: ["histoire", "terrain", "exemple", "raconte", "concret", "temoignage"],
+    id: "histoire", titre: "Une histoire de terrain", question: "Racontez-moi une rencontre que j'ai soutenue", mots: ["histoire", "terrain", "raconte", "concret", "temoignage", "rencontre"],
     repondre: (m, c) => {
       const b = M.bailleur(m, c.bailleurId);
       const tenues = b.programmes.flatMap((p) => M.sessionsProgramme(m, p)).filter(M.sessionTenue);

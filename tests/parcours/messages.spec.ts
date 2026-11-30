@@ -6,7 +6,8 @@ test.describe("Messages et exports", () => {
     const texte = "Nos étudiants aimeraient des cas concrets de premiers contrats.";
 
     // L'université écrit à la Fondation depuis sa demande.
-    await page.goto("/universite/demandes/0135");
+    await page.addInitScript(() => localStorage.setItem("fm-etablissement", "ugb"));
+    await page.goto("/etablissement/demandes/0135");
     await page.getByRole("button", { name: "Écrire à Awa" }).click();
     const dialogue = page.getByRole("dialog");
     await expect(dialogue).toContainText("À propos de la demande 0135");
