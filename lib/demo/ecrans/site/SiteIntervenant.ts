@@ -49,7 +49,7 @@ export const SiteIntervenant = {
     },
     {
       open: false,
-      summary: "Qui peut devenir tisseur de destin\u00a0?",
+      summary: "Qui peut devenir tisseur de destins\u00a0?",
       texte: "Tout professionnel avec quelques années d'expérience et l'envie sincère de transmettre.",
     },
   ],

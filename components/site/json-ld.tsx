@@ -14,11 +14,11 @@ export const organisation = (): Objet => ({
   "@type": "NGO",
   "@id": `${SITE_URL}/#organisation`,
   name: "Fondation M",
-  alternateName: "Les tisseurs de destin",
+  alternateName: "Les tisseurs de destins",
   url: SITE_URL,
   logo: urlAbsolue("/apple-icon"),
   description:
-    "La Fondation M relie des jeunes du Sénégal à des professionnels engagés, les tisseurs de destin, pour les aider à choisir leur voie.",
+    "La Fondation M relie des jeunes du Sénégal à des professionnels engagés, les tisseurs de destins, pour les aider à choisir leur voie.",
   founder: { "@type": "Person", name: "Amadou Diaw" },
   address: { "@type": "PostalAddress", addressLocality: "Dakar", addressCountry: "SN" },
   email: "contact@fondation-m.sn",

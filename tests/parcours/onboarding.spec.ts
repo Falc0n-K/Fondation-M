@@ -71,7 +71,7 @@ test.describe("Inscription et profils", () => {
     await page.goto("/inscription");
     await expect(page.getByText("L'accès se fait sur invitation de la Fondation")).toBeVisible();
     await page.getByLabel(/Un professionnel/).check();
-    await expect(page.getByRole("link", { name: "Devenir tisseur de destin" })).toHaveAttribute("href", "/inscription/intervenant");
+    await expect(page.getByRole("link", { name: "Devenir tisseur de destins" })).toHaveAttribute("href", "/inscription/intervenant");
   });
 
   test("les écrans du chantier tiennent dans 375 px @mobile", async ({ page }) => {

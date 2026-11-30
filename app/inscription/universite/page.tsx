@@ -10,7 +10,7 @@ export default function InscUniv1() {
   return (
     <div className="a">
       <CoteA photo="/images/photos/foule2.jpg" position="center 45%" sur="Pour les universités" titre="Vos étudiants méritent de rencontrer des parcours réels.">
-        Inscrivez votre établissement. La Fondation s&apos;occupe de trouver les bons tisseurs de destin.
+        Inscrivez votre établissement. La Fondation s&apos;occupe de trouver les bons tisseurs de destins.
       </CoteA>
       <main className="a-main">
         <div className="a-top">

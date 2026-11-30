@@ -51,7 +51,7 @@ export const SiteAccueil = {
       h3: "Vous exercez un métier",
       p: "Racontez votre parcours, vos réussites comme vos détours. C'est exactement ce dont ils ont besoin.",
       lien: "/devenir-tisseur",
-      btn: "Devenir tisseur de destin",
+      btn: "Devenir tisseur de destins",
     },
     {
       photo: "/images/photos/remise.jpg",

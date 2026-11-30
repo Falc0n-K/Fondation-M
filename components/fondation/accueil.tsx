@@ -110,13 +110,13 @@ export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) 
                   const d = M.demande(m, a.demandeId)!;
                   const e = M.etablissement(m, d.etablissementId);
                   return (
-                    <div className="m-ligne" key={a.id}>
+                    <div className="m-ligne carte-cliquable" key={a.id}>
                       <p className="m-n">{e.sigle}</p>
                       <p className="m-t">{M.TYPES_ALERTE[a.type].libelle}</p>
                       <p className="m-t m-alerte" style={{ flex: "0 0 auto" }}>
                         {jourCourt(d.date)}
                       </p>
-                      <Link href={`/fondation/demandes/${d.id}`} className="m-btn m-btn--petit" aria-label={`Voir la demande ${d.id}, ${e.sigle}`}>
+                      <Link href={`/fondation/demandes/${d.id}`} className="m-btn m-btn--petit lien-carte" aria-label={`Voir la demande ${d.id}, ${e.sigle}`}>
                         Voir
                       </Link>
                     </div>
@@ -142,7 +142,7 @@ export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) 
           {dernieres.map((d) => {
             const e = M.etablissement(m, d.etablissementId);
             return (
-              <div className="m-ligne" key={d.id}>
+              <div className="m-ligne carte-cliquable" key={d.id}>
                 <VisageEtab e={e} decoratif />
                 <p className="m-n">{e.sigle}</p>
                 <p className="m-t">{d.theme}</p>
@@ -150,7 +150,7 @@ export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) 
                   <StatutDemande code={d.statut} />
                 </p>
                 {voitDemandes ? (
-                  <Link href={`/fondation/demandes/${d.id}`} className="m-btn m-btn--petit" aria-label={`Voir la demande ${d.id}, ${d.theme}`}>
+                  <Link href={`/fondation/demandes/${d.id}`} className="m-btn m-btn--petit lien-carte" aria-label={`Voir la demande ${d.id}, ${d.theme}`}>
                     Voir
                   </Link>
                 ) : null}

@@ -12,7 +12,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return carteOg({
     surtitre: r?.categorie ?? "Récit",
     titre: r?.titre ?? "Récits et actualités",
-    texte: "Les tisseurs de destin",
+    texte: "Les tisseurs de destins",
     fond: r?.categorie === "Résultats" || r?.categorie === "Coulisses" ? "indigo" : "terracotta",
   });
 }

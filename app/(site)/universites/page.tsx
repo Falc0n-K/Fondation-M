@@ -25,7 +25,7 @@ export default async function SiteUniversites() {
             <p className="s-eyebrow">Pour les universités</p>
             <h1 className="s-h1">Ouvrez vos amphis à des parcours réels.</h1>
             <p className="s-lead">
-              Vos étudiants ont des questions que les cours ne couvrent pas. Les tisseurs de destin leur
+              Vos étudiants ont des questions que les cours ne couvrent pas. Les tisseurs de destins leur
               amènent des professionnels qui y répondent avec leur propre histoire.
             </p>
             <div className="s-btns">

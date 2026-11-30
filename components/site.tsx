@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Etoile } from "./icons";
+import { Logo } from "@/components/logo";
 
 // En-tête et pied du site vitrine, communs à toutes les pages (maquettes Site*.dc.html).
 const liens = [
@@ -57,9 +57,8 @@ export function SiteEntete() {
       <div className="s-nav">
         <div className="s-wrap">
           <Link href="/" className="s-logo" aria-label="Fondation M, accueil">
-            <Etoile size={24} />
-            Fondation M
-          </Link>
+              <Logo hauteur={20} />
+            </Link>
           <nav id="menu-principal" className="s-links" aria-label="Navigation principale" data-ouvert={ouvert || undefined}>
             {liens.map((l) => (
               <Link key={l.href} href={l.href} aria-current={actif(l.href) ? "page" : undefined}>
@@ -133,18 +132,17 @@ export function SitePied() {
           <div className="s-foot-cols">
             <div className="s-stack" style={{ gap: 16 }}>
               <span className="s-logo s-logo--clair">
-                <Etoile size={24} color="#fffdb4" />
-                Fondation M
-              </span>
+                  <Logo hauteur={20} />
+                </span>
               <p style={{ maxWidth: 340 }}>
-                Les tisseurs de destin : relier chaque jeune à celles et ceux qui ont déjà fait le chemin.
+                Les tisseurs de destins : relier chaque jeune à celles et ceux qui ont déjà fait le chemin.
               </p>
             </div>
             <nav aria-labelledby="pied-agir">
               <h2 id="pied-agir" className="s-foot-titre">Agir</h2>
               <ul>
                 <li><Link href="/universites">Inscrire mon université</Link></li>
-                <li><Link href="/devenir-tisseur">Devenir tisseur de destin</Link></li>
+                <li><Link href="/devenir-tisseur">Devenir tisseur de destins</Link></li>
                 <li><Link href="/soutenir">Soutenir</Link></li>
                 <li><Link href="/connexion" prefetch={false}>Se connecter</Link></li>
               </ul>

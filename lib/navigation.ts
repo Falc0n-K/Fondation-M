@@ -23,7 +23,7 @@ export const menus: Record<Espace, LienMenu[]> = {
     { libelle: "Partenaires", href: "/fondation/bailleurs", icone: "bailleurs", entree: "partenaires" },
     {
       libelle: "Réglages", href: "/fondation/equipe", icone: "parametres", entree: "reglages",
-      actifSur: ["/fondation/equipe", "/fondation/administration", "/fondation/journal"],
+      actifSur: ["/fondation/equipe", "/fondation/administration", "/fondation/journal", "/fondation/parametres"],
     },
   ],
   // Un seul espace pour les universités, collèges et lycées : les entrées « pour » ne s'affichent que selon le type.
@@ -103,7 +103,7 @@ export const onglets: Record<"demandes" | "reseau" | "impact" | "reglages", { en
     liste: [
       { libelle: "Équipe et rôles", href: "/fondation/equipe" },
       { libelle: "Administration", href: "/fondation/administration" },
-      { libelle: "Paramètres", href: "/fondation/administration/parametres" },
+      { libelle: "Paramètres", href: "/fondation/parametres" },
       { libelle: "Modèles de messages", href: "/fondation/administration/modeles" },
       { libelle: "Journal", href: "/fondation/journal" },
     ],

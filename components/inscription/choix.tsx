@@ -7,7 +7,7 @@ const PROFILS = [
   {
     code: "universite",
     titre: "Une université",
-    texte: "Vous demandez des tisseurs de destin pour vos étudiants, proposez des intervenants et suivez les sessions.",
+    texte: "Vous demandez des tisseurs de destins pour vos étudiants, proposez des intervenants et suivez les sessions.",
     href: "/inscription/universite",
     bouton: "Inscrire mon université",
   },
@@ -16,7 +16,7 @@ const PROFILS = [
     titre: "Un professionnel",
     texte: "Vous partagez votre parcours bénévolement, lors de sessions organisées par la Fondation.",
     href: "/inscription/intervenant",
-    bouton: "Devenir tisseur de destin",
+    bouton: "Devenir tisseur de destins",
   },
 ] as const;
 
@@ -51,7 +51,7 @@ export function ChoixProfil() {
       </fieldset>
       <p style={{ color: "var(--ink2)", fontSize: 14 }}>
         Vous représentez une école, un lycée ou un bailleur ? L&apos;accès se fait sur invitation de la Fondation, qui vous envoie un lien personnel.{" "}
-        <Link href="/contact" style={{ fontWeight: 700, color: "var(--ink)" }}>
+        <Link href="/contact" className="lien-btn" style={{ marginLeft: 4 }}>
           Écrire à la Fondation
         </Link>
       </p>

@@ -13,7 +13,7 @@ export default function SommaireDocuments() {
           {MENTION_PROJET}
         </p>
         <header className="doc-tete">
-          <p className="doc-marque">Fondation M · Les tisseurs de destin</p>
+          <p className="doc-marque">Fondation M · Les tisseurs de destins</p>
           <h1>Documents de conformité</h1>
           <p className="doc-chapo">
             Les documents qui protègent les jeunes, les établissements et les tisseurs. Ouvrez-les pour les lire ou les imprimer.

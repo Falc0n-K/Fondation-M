@@ -54,7 +54,7 @@ export function ProfilTisseur() {
       <header className="m-head">
         <div>
           <p className="m-eye">Votre fil</p>
-          <h1 className="m-h1">Votre profil de tisseur de destin</h1>
+          <h1 className="m-h1">Votre profil de tisseur de destins</h1>
           <p className="m-sous">Ce que voient les universités dans le catalogue. Vos coordonnées restent connues de la Fondation seule.</p>
         </div>
         <div className="m-btns">

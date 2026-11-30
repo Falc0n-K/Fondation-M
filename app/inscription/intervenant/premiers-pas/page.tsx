@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BienvenueTisseur } from "@/components/inscription/candidature";
 import { ETAPES_TISSEUR } from "@/components/inscription/cote";
 import { Progression } from "@/components/inscription/formulaire";
+import { Logo } from "@/components/logo";
 
 export const metadata: Metadata = { title: "Intervenant 5/5 : premiers pas" };
 
@@ -15,13 +16,8 @@ export default function InscInt5() {
         style={{ backgroundImage: "url(/images/intervenants/baila.jpg)", backgroundPosition: "center 20%" }}
       >
         <Link href="/" className="a-logo">
-          <svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true">
-            <g stroke="#fff" strokeWidth="2.4" strokeLinecap="round">
-              <path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4" />
-            </g>
-          </svg>
-          Fondation M
-        </Link>
+            <Logo hauteur={20} />
+          </Link>
         <div className="a-say">
           <small>Bienvenue</small>
           <h2>

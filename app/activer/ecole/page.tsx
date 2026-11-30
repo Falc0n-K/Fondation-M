@@ -10,7 +10,7 @@ export default function EcoleActiv1() {
   return (
     <div className="a">
       <CoteA photo="/images/photos/enfants.jpg" sur="Invitation de la Fondation M" titre={<AsideBienvenue />}>
-        La Fondation M vous a invité à rejoindre Les tisseurs de destin. Trois minutes suffisent pour activer votre compte.
+        La Fondation M vous a invité à rejoindre Les tisseurs de destins. Trois minutes suffisent pour activer votre compte.
       </CoteA>
       <main className="a-main">
         <div className="a-top">

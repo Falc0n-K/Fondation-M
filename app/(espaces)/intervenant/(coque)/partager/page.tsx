@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getEcran, getStatsTisseur } from "@/lib/data";
 import { nombre } from "@/lib/dates";
 import { note1 } from "@/lib/moteur";
+import { Logo } from "@/components/logo";
 
 export const metadata: Metadata = { title: "Partager mon impact" };
 
@@ -67,7 +68,7 @@ export default async function IntPartager() {
               style={{ minHeight: "170px" }}
               aria-label="Le texte qui accompagne le visuel"
               defaultValue={
-                `Cette année, j'ai rencontré ${nombre(st.jeunes)} jeunes grâce au programme Les tisseurs de destin de la Fondation M. ${st.sessions} rencontres, des dizaines de questions, et autant de jeunes qui repartent avec une idée plus claire de leur avenir.\n\nQuelqu'un m'a ouvert une porte un jour. À mon tour. Et vous, quel fil allez-vous tisser ?\n\n#TisseursDeDestin #FondationM #Orientation #Sénégal`
+                `Cette année, j'ai rencontré ${nombre(st.jeunes)} jeunes grâce au programme Les tisseurs de destins de la Fondation M. ${st.sessions} rencontres, des dizaines de questions, et autant de jeunes qui repartent avec une idée plus claire de leur avenir.\n\nQuelqu'un m'a ouvert une porte un jour. À mon tour. Et vous, quel fil allez-vous tisser ?\n\n#TisseursDeDestins #FondationM #Orientation #Sénégal`
               }
             />{" "}
             <p className="m-aide">Texte proposé par la Fondation. Vous pouvez le modifier librement.</p>
@@ -90,14 +91,9 @@ export default async function IntPartager() {
                   font: "800 16px Schibsted Grotesk,sans-serif",
                 }}
               >
-                <svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true">
-                  <g stroke="#fff" strokeWidth="2.4" strokeLinecap="round">
-                    <path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4" />
-                  </g>
-                </svg>
-                Fondation M
+                <Logo hauteur={18} />
               </span>
-              <span>Les tisseurs de destin</span>
+              <span>Les tisseurs de destins</span>
             </div>
             <div>
               <p className="sh-big">{nombre(st.jeunes)}</p>
@@ -131,7 +127,7 @@ export default async function IntPartager() {
                   <br />
                   <small style={{ color: "#f1ecf6" }}>Juriste en droit social</small>
                 </span>
-                <em>#TisseursDeDestin</em>
+                <em>#TisseursDeDestins</em>
               </div>
             </div>
           </div>
@@ -171,7 +167,7 @@ export default async function IntPartager() {
             </Link>
           </div>
           <div className="sh-act">
-            <PartagerLien texte="Cette année, j'ai rencontré des jeunes avec la Fondation M, les tisseurs de destin." url="https://fondation-m.vercel.app/devenir-tisseur" canaux={["LinkedIn", "Facebook", "WhatsApp", "X"]} />
+            <PartagerLien texte="Cette année, j'ai rencontré des jeunes avec la Fondation M, les tisseurs de destins." url="https://fondation-m.vercel.app/devenir-tisseur" canaux={["LinkedIn", "Facebook", "WhatsApp", "X"]} />
           </div>
           <p className="m-note">La Fondation voit combien de partages ont été faits, pas leur contenu. Les visuels ne montrent jamais d'élève : seulement vous et vos chiffres.</p>
         </div>

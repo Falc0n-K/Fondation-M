@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 const PAGES = [
-  { url: "/documents/lettre-parents", titre: "Autorisation parentale, programme Les tisseurs de destin" },
-  { url: "/documents/charte", titre: "Charte du tisseur de destin" },
+  { url: "/documents/lettre-parents", titre: "Autorisation parentale, programme Les tisseurs de destins" },
+  { url: "/documents/charte", titre: "Charte du tisseur de destins" },
   { url: "/documents/convention", titre: "Convention entre la Fondation M et l'établissement" },
 ];
 
@@ -44,7 +44,7 @@ test.describe("Documents de conformité", () => {
     await expect(page.getByRole("link", { name: "Télécharger le modèle de lettre aux parents" })).toHaveAttribute("href", "/documents/lettre-parents");
     await page.goto("/inscription/intervenant/engagement");
     await expect(page.getByRole("link", { name: "Lire la charte complète" })).toHaveAttribute("href", "/documents/charte");
-    await page.goto("/fondation/administration/parametres");
+    await page.goto("/fondation/parametres");
     const section = page.getByRole("region", { name: "Documents de conformité" });
     await expect(section.getByRole("link")).toHaveCount(3);
     await expect(section.getByText("Registre des traitements")).toBeVisible();

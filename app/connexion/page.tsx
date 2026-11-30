@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Etoile, Icon } from "@/components/icons";
+import { Icon } from "@/components/icons";
+import { Logo } from "@/components/logo";
 
 export const metadata: Metadata = { title: "Se connecter" };
 
@@ -20,11 +21,10 @@ export default function Connexion() {
     <div className="a">
       <div className="a-photo" style={{ backgroundImage: "url(/images/photos/mer3.jpg)" }}>
         <Link href="/" className="a-logo">
-          <Etoile />
-          Fondation M
-        </Link>
+            <Logo hauteur={20} />
+          </Link>
         <div className="a-say">
-          <small>Les tisseurs de destin</small>
+          <small>Les tisseurs de destins</small>
           <h2>Bon retour parmi nous.</h2>
           <p>Chaque connexion, c&apos;est une rencontre de plus qui se prépare pour un jeune.</p>
         </div>
@@ -38,7 +38,7 @@ export default function Connexion() {
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 26, maxWidth: 460 }}>
           <div className="a-head">
             <h1>Se connecter</h1>
-            <p>Établissements, tisseurs de destin, mécènes et équipe de la Fondation.</p>
+            <p>Établissements, tisseurs de destins, mécènes et équipe de la Fondation.</p>
           </div>
           <div className="a-form" style={{ flex: "none" }}>
             <div className="a-f">
@@ -57,7 +57,7 @@ export default function Connexion() {
             </div>
             <Link
               href="/mot-de-passe-oublie"
-              style={{ fontWeight: 700, fontSize: 14, borderBottom: "1.5px solid currentColor", alignSelf: "flex-start" }}
+              className="a-lien-btn"
             >
               Mot de passe oublié
             </Link>

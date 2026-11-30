@@ -105,7 +105,7 @@ export function ListeEleves() {
           </thead>
           <tbody>
             {items.map((e) => (
-              <tr key={e.id}>
+              <tr className="carte-cliquable" key={e.id}>
                 <td>
                   {e.prenom} {e.nom}
                 </td>
@@ -116,7 +116,7 @@ export function ListeEleves() {
                 </td>
                 <td data-label="Sessions">{e.sessions}</td>
                 <td>
-                  <Link href={`/etablissement/suivi?eleve=${e.id}`} className="m-btn m-btn--petit" aria-label={`Voir le suivi de ${e.prenom} ${e.nom}`}>
+                  <Link href={`/etablissement/suivi?eleve=${e.id}`} className="m-btn m-btn--petit lien-carte" aria-label={`Voir le suivi de ${e.prenom} ${e.nom}`}>
                     Voir le suivi
                   </Link>
                 </td>

@@ -30,7 +30,7 @@ export function carteOg({ surtitre, titre, texte, fond = "terracotta" }: Carte) 
           <div style={{ fontSize: titre.length > 40 ? 64 : 76, fontWeight: 800, lineHeight: 1.05 }}>{titre}</div>
           <div style={{ fontSize: 32, color: "#fffdb4" }}>{texte}</div>
         </div>
-        <div style={{ fontSize: 24, color: "#ece6f3" }}>Les tisseurs de destin · Sénégal</div>
+        <div style={{ fontSize: 24, color: "#ece6f3" }}>Les tisseurs de destins · Sénégal</div>
       </div>
     ),
     tailleOg,

@@ -6,7 +6,7 @@ import { dateLongue } from "@/lib/dates";
 const ICS = (titre: string, debut: string, fin: string, lieu: string) => {
   const f = (iso: string) => iso.replace(/[-:]/g, "") + "00Z";
   const corps = [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Fondation M//Les tisseurs de destin//FR", "BEGIN:VEVENT",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Fondation M//Les tisseurs de destins//FR", "BEGIN:VEVENT",
     `DTSTART:${f(debut)}`, `DTEND:${f(fin)}`, `SUMMARY:${titre}`, `LOCATION:${lieu}`, "END:VEVENT", "END:VCALENDAR",
   ].join("\r\n");
   return `data:text/calendar;charset=utf-8,${encodeURIComponent(corps)}`;

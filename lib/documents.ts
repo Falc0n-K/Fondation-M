@@ -31,7 +31,7 @@ export type DocumentConformite = {
 const lettreParents: DocumentConformite = {
   slug: "lettre-parents",
   fichier: "docs/conformite/lettre-autorisation-parentale.md",
-  titre: "Autorisation parentale, programme Les tisseurs de destin",
+  titre: "Autorisation parentale, programme Les tisseurs de destins",
   pour: "Lettre annuelle de l'établissement aux parents ou représentants légaux",
   chapo:
     "L'établissement remet cette lettre au début de chaque année scolaire, recueille le coupon signé, le conserve, puis coche la réponse de chaque famille sur la plateforme.",
@@ -51,7 +51,7 @@ const lettreParents: DocumentConformite = {
         {
           t: "p",
           texte:
-            "Cette année, notre établissement participe au programme « Les tisseurs de destin » de la Fondation M. Des professionnels bénévoles, les tisseurs de destin, viennent raconter leur métier et leur parcours à nos élèves pour les aider à choisir leur voie. Une juriste, une sage-femme, un développeur, un pharmacien : chacun explique simplement ce qu'il fait, comment il y est arrivé, et répond aux questions des jeunes.",
+            "Cette année, notre établissement participe au programme « Les tisseurs de destins » de la Fondation M. Des professionnels bénévoles, les tisseurs de destins, viennent raconter leur métier et leur parcours à nos élèves pour les aider à choisir leur voie. Une juriste, une sage-femme, un développeur, un pharmacien : chacun explique simplement ce qu'il fait, comment il y est arrivé, et répond aux questions des jeunes.",
         },
         {
           t: "p",
@@ -99,7 +99,7 @@ const lettreParents: DocumentConformite = {
           t: "liste",
           items: [
             "L'établissement voit le nom de ses élèves.",
-            "Le tisseur de destin voit seulement la classe et le nombre d'élèves, jamais leurs noms.",
+            "Le tisseur de destins voit seulement la classe et le nombre d'élèves, jamais leurs noms.",
             "La Fondation M voit des chiffres d'ensemble : nombre d'élèves, de sessions, d'avis. Elle n'accède au nom d'un élève qu'en cas d'incident, et cet accès est enregistré.",
             "Aucune information n'est vendue ni utilisée à des fins commerciales.",
           ],
@@ -199,7 +199,7 @@ const lettreParents: DocumentConformite = {
 const charte: DocumentConformite = {
   slug: "charte",
   fichier: "docs/conformite/charte-intervenant.md",
-  titre: "Charte du tisseur de destin",
+  titre: "Charte du tisseur de destins",
   pour: "Engagement signé par chaque intervenant avant sa première session",
   chapo:
     "Vous offrez votre temps et votre parcours à des jeunes qui cherchent leur voie. Merci. Cette charte protège les jeunes, les établissements et vous-même. Elle est courte, et chaque point compte.",
@@ -313,7 +313,7 @@ const charte: DocumentConformite = {
       coupon: true,
       blocs: [
         { t: "champs", items: ["Prénom et nom", "Métier"] },
-        { t: "p", texte: "J'ai lu la charte du tisseur de destin et je m'engage à la respecter à chaque session." },
+        { t: "p", texte: "J'ai lu la charte du tisseur de destins et je m'engage à la respecter à chaque session." },
         { t: "signatures", items: ["Fait à, le", "Signature, précédée de la mention « Lu et approuvé »"] },
       ],
     },
@@ -326,7 +326,7 @@ const convention: DocumentConformite = {
   titre: "Convention entre la Fondation M et l'établissement",
   pour: "Convention type sur l'organisation des sessions et la responsabilité des données des élèves",
   chapo:
-    "Cette convention fixe ce que fait chacun pour que les sessions « Les tisseurs de destin » se déroulent bien et que les données des élèves, souvent mineurs, soient protégées.",
+    "Cette convention fixe ce que fait chacun pour que les sessions « Les tisseurs de destins » se déroulent bien et que les données des élèves, souvent mineurs, soient protégées.",
   sections: [
     {
       titre: "Entre les soussignés",
@@ -349,7 +349,7 @@ const convention: DocumentConformite = {
         {
           t: "p",
           texte:
-            "La présente convention organise la venue de professionnels bénévoles, les tisseurs de destin, auprès des élèves de l'établissement dans le cadre du programme « Les tisseurs de destin », et répartit les responsabilités des parties pour les données personnelles traitées sur la plateforme de la Fondation.",
+            "La présente convention organise la venue de professionnels bénévoles, les tisseurs de destins, auprès des élèves de l'établissement dans le cadre du programme « Les tisseurs de destins », et répartit les responsabilités des parties pour les données personnelles traitées sur la plateforme de la Fondation.",
         },
       ],
     },
@@ -359,7 +359,7 @@ const convention: DocumentConformite = {
         {
           t: "liste",
           items: [
-            "Elle valide chaque tisseur avant sa première session : vérification du métier, entretien et signature de la charte du tisseur de destin.",
+            "Elle valide chaque tisseur avant sa première session : vérification du métier, entretien et signature de la charte du tisseur de destins.",
             "Elle reçoit les demandes de l'établissement, propose et attribue un tisseur, et peut aussi proposer des sessions à l'établissement.",
             "Elle relaie tous les échanges entre l'établissement et le tisseur. Aucune coordonnée n'est communiquée de part et d'autre avant qu'une session soit validée, et les échanges restent relayés par la Fondation.",
             "Elle fournit la plateforme, le modèle de lettre aux parents, la feuille de présence et la charte du tisseur.",
@@ -458,7 +458,7 @@ const convention: DocumentConformite = {
         {
           t: "p",
           texte:
-            "Chaque tisseur a signé la charte du tisseur de destin : aucun échange de coordonnées, aucun contact hors session, visioconférence uniquement par le lien de l'établissement. En cas d'incident, l'adulte présent prend les mesures immédiates et prévient la Fondation le jour même. La Fondation peut suspendre le tisseur concerné et informe l'établissement des suites données.",
+            "Chaque tisseur a signé la charte du tisseur de destins : aucun échange de coordonnées, aucun contact hors session, visioconférence uniquement par le lien de l'établissement. En cas d'incident, l'adulte présent prend les mesures immédiates et prévient la Fondation le jour même. La Fondation peut suspendre le tisseur concerné et informe l'établissement des suites données.",
         },
       ],
     },

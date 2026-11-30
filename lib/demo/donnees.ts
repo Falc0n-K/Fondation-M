@@ -21,7 +21,7 @@ export const utilisateurs: Record<Espace, Utilisateur> = {
     prenom: "Baïla",
     nom: "Diallo",
     initiales: "BD",
-    fonction: "Tisseur de destin",
+    fonction: "Tisseur de destins",
     role: "intervenant",
     photo: "/images/intervenants/baila.jpg",
   },

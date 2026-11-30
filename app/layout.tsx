@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Schibsted_Grotesk } from "next/font/google";
+import { Hanken_Grotesk, Montserrat, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Vivant } from "@/components/vivant";
 import { baseMetadonnees } from "@/lib/site/url";
@@ -18,11 +18,19 @@ const schibsted = Schibsted_Grotesk({
   display: "swap",
 });
 
+// Police du logo officiel de la Fondation M (Montserrat SemiBold), réservée au logo.
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["600"],
+  variable: "--font-montserrat",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: baseMetadonnees(),
   openGraph: { siteName: "Fondation M", locale: "fr_SN", type: "website" },
   title: {
-    default: "Fondation M · Les tisseurs de destin",
+    default: "Fondation M · Les tisseurs de destins",
     template: "%s · Fondation M",
   },
   description:
@@ -35,7 +43,7 @@ export const viewport: Viewport = { themeColor: "#c9400c", colorScheme: "light" 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${hanken.variable} ${schibsted.variable}`}>
+    <html lang="fr" className={`${hanken.variable} ${schibsted.variable} ${montserrat.variable}`}>
       <body>
         {children}
         <Vivant />
