@@ -48,6 +48,6 @@ test.describe("Messages et exports", () => {
     expect(contenu.charCodeAt(0)).toBe(0xfeff);
     const lignes = contenu.slice(1).split("\r\n");
     expect(lignes[0]).toBe("Numéro;Établissement;Demandeur;Thème;Type;Public;Places;Date souhaitée;Statut;Tisseur;Échéance");
-    expect(lignes.slice(1).every((l) => l.includes("École vers Fondation"))).toBe(true);
+    expect(lignes.slice(1).every((l) => l.includes("Collège ou lycée vers Fondation"))).toBe(true);
   });
 });

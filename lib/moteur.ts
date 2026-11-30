@@ -588,7 +588,7 @@ export function utilisateurs(m: Monde): Utilisateur[] {
         : { libelle: "Invité le", quand: e.inviteLe };
     return {
       id: `ref-${r.id}`, prenom: r.prenom, nom: r.nom, structure: e.nom, famille: "etablissement",
-      role: e.type === "universite" ? "Référent université" : "Référent école", statut: statutU, depuis,
+      role: e.type === "universite" ? "Référent d'établissement (supérieur)" : "Référent d'établissement (collège ou lycée)", statut: statutU, depuis,
       lien: `/fondation/etablissements/${e.id}`, teinte: e.teinte,
     };
   });
@@ -667,6 +667,31 @@ export function statsProgramme(m: Monde, p: Programme) {
   const toutes = sessionsProgramme(m, p);
   const tenues = toutes.filter(sessionTenue);
   return { sessions: toutes.length, tenues: tenues.length, jeunes: jeunesEmarges(tenues), note: noteMoyenne(tenues), avis: avisRecus(tenues) };
+}
+
+/** Bilan d'un mécène ou partenaire : les sessions tenues de ses programmes, sans doublon. */
+export function statsBailleur(m: Monde, bailleurId: string) {
+  const b = bailleur(m, bailleurId);
+  const vues = new Set<string>();
+  const tenues = b.programmes
+    .flatMap((p) => sessionsProgramme(m, p))
+    .filter((s) => sessionTenue(s) && !vues.has(s.id) && vues.add(s.id));
+  const inscrits = tenues.reduce((a, s) => a + s.inscrits, 0);
+  const parTisseur = new Map<string, number>();
+  for (const s of tenues) if (s.tisseurId) parTisseur.set(s.tisseurId, (parTisseur.get(s.tisseurId) ?? 0) + s.presents);
+  const [phareId, phareJeunes] = [...parTisseur.entries()].sort((a, c) => c[1] - a[1])[0] ?? [];
+  return {
+    b,
+    tenues,
+    jeunes: jeunesEmarges(tenues),
+    presence: inscrits ? jeunesEmarges(tenues) / inscrits : 0,
+    note: noteMoyenne(tenues),
+    etablissements: new Set(tenues.map((s) => s.etablissementId)).size,
+    tisseurs: parTisseur.size,
+    heures: tenues.reduce((a, s) => a + (versMs(s.fin) - versMs(s.debut)) / 3600_000, 0),
+    phare: phareId ? { tisseur: tisseur(m, phareId), jeunes: phareJeunes } : undefined,
+    phrase: m.phrases.find((ph) => tenues.some((s) => s.id === ph.sessionId && !s.mineurs)),
+  };
 }
 
 /** Paroles anonymes reliées aux sessions d'un programme (jamais à un nom). */

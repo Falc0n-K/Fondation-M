@@ -49,10 +49,13 @@ test.describe("École et onboarding", () => {
 test("parcours 5 : générer, relire et publier un rapport, visible côté bailleur", async ({ page }) => {
   await page.goto("/fondation/rapports");
   await page.getByRole("button", { name: "Générer le rapport" }).click();
-  await expect(page.getByLabel("Le mot de la Fondation")).toHaveValue(/1 446 jeunes/);
+  // Le rapport se calcule sur les seuls programmes du mécène choisi (M. Diaw : UGB et lycée Les Manguiers).
+  await expect(page.getByLabel("Le mot de la Fondation")).toHaveValue(/553 jeunes/);
   await page.getByText("J'ai relu les chiffres").click();
-  await page.getByRole("button", { name: "Publier pour Fonds Teranga" }).click();
+  await page.getByRole("button", { name: "Publier pour M. Amadou Diaw" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Publier le rapport" }).click();
   await page.goto("/bailleur/rapports");
   await expect(page.getByText("Trimestre 4, 2026")).toBeVisible();
+  // Les rapports du Fonds Teranga ne s'affichent pas chez M. Diaw.
+  await expect(page.getByText("Bilan 2025")).toHaveCount(0);
 });

@@ -293,9 +293,9 @@ export type Preferences = { plateforme: boolean; email: boolean; sms: boolean; w
 /** Élève d'une école : données minimales (décision 3), visibles par l'école seulement. */
 export type Eleve = { id: string; prenom: string; nom: string; classe: string; filiere: string; autorisation: boolean; photos: boolean; sessions: number };
 
-export type Rapport = { id: string; titre: string; perimetre: string; texte: string; publieLe: string; pour: string; jeunes: number; presence: number; note: number };
+export type Rapport = { id: string; titre: string; perimetre: string; texte: string; publieLe: string; pour: string; jeunes: number; presence: number; note: number; /** Mécène ou partenaire destinataire : seul lui le voit dans son espace */ bailleurId: string };
 
-/* Partenaires financiers (bêta) : sur invitation uniquement (décision du 27 novembre 2026). */
+/* Mécènes et partenaires financiers : sur invitation uniquement (décision du 27 novembre 2026). */
 export type Programme = {
   id: string;
   nom: string;
@@ -1073,7 +1073,7 @@ const preferences: Record<EspaceNotif, Preferences> = {
   intervenant: { ...prefsDefaut, sms: true },
 };
 
-/* Partenaires financiers (bêta)                                         */
+/* Mécènes et partenaires financiers                                    */
 /* ------------------------------------------------------------------ */
 
 const bailleurs: Bailleur[] = [
@@ -1155,8 +1155,8 @@ export function mondeInitial(): Monde {
     modeles,
     preferences,
     rapports: [
-      { id: "r-2026-t3", titre: "Trimestre 3, 2026", perimetre: "Santé et orientation", texte: "Premier trimestre du pilote : les tisseurs de destin ont rencontré les étudiants de cinq universités.", publieLe: "2026-10-10T10:00", pour: "Fonds Teranga", jeunes: 512, presence: 0.86, note: 4.5 },
-      { id: "r-2025", titre: "Bilan 2025", perimetre: "Insertion", texte: "L'année de préfiguration du programme.", publieLe: "2026-01-15T10:00", pour: "Fonds Teranga", jeunes: 230, presence: 0.84, note: 4.4 },
+      { id: "r-2026-t3", titre: "Trimestre 3, 2026", perimetre: "Santé et orientation", texte: "Premier trimestre du pilote : les tisseurs de destin ont rencontré les étudiants de cinq universités.", publieLe: "2026-10-10T10:00", pour: "Fonds Teranga", bailleurId: "teranga", jeunes: 512, presence: 0.86, note: 4.5 },
+      { id: "r-2025", titre: "Bilan 2025", perimetre: "Insertion", texte: "L'année de préfiguration du programme.", publieLe: "2026-01-15T10:00", pour: "Fonds Teranga", bailleurId: "teranga", jeunes: 230, presence: 0.84, note: 4.4 },
     ] as Rapport[],
     eleves,
     bailleurs,

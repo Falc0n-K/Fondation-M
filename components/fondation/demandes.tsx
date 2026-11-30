@@ -16,14 +16,14 @@ import type { Demande } from "@/lib/demo/monde";
 const ORIGINES: { slug: string; libelle: string; code?: Demande["origine"] }[] = [
   { slug: "", libelle: "Tous les types" },
   { slug: "universites", libelle: "Universités", code: "universite" },
-  { slug: "ecoles", libelle: "Écoles", code: "ecole" },
+  { slug: "ecoles", libelle: "Collèges et lycées", code: "ecole" },
   { slug: "tisseurs", libelle: "Tisseurs", code: "tisseur" },
   { slug: "fondation", libelle: "Fondation", code: "fondation" },
 ];
 
 const libelleOrigine: Record<Demande["origine"], string> = {
   universite: "Université vers Fondation",
-  ecole: "École vers Fondation",
+  ecole: "Collège ou lycée vers Fondation",
   tisseur: "Tisseur vers Fondation",
   fondation: "Session de la Fondation",
 };
