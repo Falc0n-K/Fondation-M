@@ -73,111 +73,13 @@ export default async function SiteAccueil() {
                 Découvrir la Fondation
               </Link>
             </div>
+            <Photo
+              className="s-pourquoi-img"
+              sizes={TAILLES.colonne}
+              src="/images/photos/stlouis.jpg"
+              alt="Quatre enfants debout dans une rue de Saint-Louis, qui regardent l'objectif"
+            />
           </div>
-          <svg
-            className="s-weave"
-            viewBox="0 0 800 640"
-            preserveAspectRatio="xMidYMid slice"
-            aria-hidden="true"
-          >
-            <path
-              d="M0 60 C 160 -10, 260 130, 420 60 S 640 -10, 800 60"
-              fill="none"
-              stroke="#c9400c"
-              strokeWidth="7"
-              strokeLinecap="round"
-              opacity=".9"
-            />
-            <path
-              d="M0 155 C 160 85, 260 225, 420 155 S 640 85, 800 155"
-              fill="none"
-              stroke="#23003f"
-              strokeWidth="7"
-              strokeLinecap="round"
-              opacity=".9"
-            />
-            <path
-              d="M0 250 C 160 180, 260 320, 420 250 S 640 180, 800 250"
-              fill="none"
-              stroke="#fffdb4"
-              strokeWidth="7"
-              strokeLinecap="round"
-              opacity=".9"
-            />
-            <path
-              d="M0 345 C 160 275, 260 415, 420 345 S 640 275, 800 345"
-              fill="none"
-              stroke="#c9400c"
-              strokeWidth="7"
-              strokeLinecap="round"
-              opacity=".9"
-            />
-            <path
-              d="M0 440 C 160 370, 260 510, 420 440 S 640 370, 800 440"
-              fill="none"
-              stroke="#bcacce"
-              strokeWidth="7"
-              strokeLinecap="round"
-              opacity=".9"
-            />
-            <path
-              d="M0 535 C 160 465, 260 605, 420 535 S 640 465, 800 535"
-              fill="none"
-              stroke="#23003f"
-              strokeWidth="7"
-              strokeLinecap="round"
-              opacity=".9"
-            />
-            <path
-              d="M60 0 C 10 200, 110 420, 60 640"
-              fill="none"
-              stroke="#23003f"
-              strokeWidth="2"
-              opacity=".25"
-            />
-            <path
-              d="M170 0 C 120 200, 220 420, 170 640"
-              fill="none"
-              stroke="#23003f"
-              strokeWidth="2"
-              opacity=".25"
-            />
-            <path
-              d="M280 0 C 230 200, 330 420, 280 640"
-              fill="none"
-              stroke="#23003f"
-              strokeWidth="2"
-              opacity=".25"
-            />
-            <path
-              d="M390 0 C 340 200, 440 420, 390 640"
-              fill="none"
-              stroke="#23003f"
-              strokeWidth="2"
-              opacity=".25"
-            />
-            <path
-              d="M500 0 C 450 200, 550 420, 500 640"
-              fill="none"
-              stroke="#23003f"
-              strokeWidth="2"
-              opacity=".25"
-            />
-            <path
-              d="M610 0 C 560 200, 660 420, 610 640"
-              fill="none"
-              stroke="#23003f"
-              strokeWidth="2"
-              opacity=".25"
-            />
-            <path
-              d="M720 0 C 670 200, 770 420, 720 640"
-              fill="none"
-              stroke="#23003f"
-              strokeWidth="2"
-              opacity=".25"
-            />
-          </svg>
         </section>
         <section className="s-sec">
           <div className="s-wrap">
