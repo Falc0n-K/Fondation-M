@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BienvenueTisseur } from "@/components/inscription/candidature";
+import { Logo } from "@/components/logo";
 
 export const metadata: Metadata = { title: "Premiers pas" };
 
@@ -21,12 +22,7 @@ export default async function OnbIntMobile() {
               font: "800 17px Schibsted Grotesk,sans-serif",
             }}
           >
-            <svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true">
-              <g stroke="#fff" strokeWidth="2.4" strokeLinecap="round">
-                <path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4" />
-              </g>
-            </svg>
-            Fondation M
+            <Logo hauteur={18} />
           </span>
           <div>
             <small>Bienvenue</small>

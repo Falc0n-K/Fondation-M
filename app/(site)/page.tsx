@@ -9,7 +9,7 @@ import { FondHero, Photo, TAILLES } from "@/components/photo";
 import { metaSite } from "@/lib/site-meta";
 
 export const metadata: Metadata = metaSite({
-  titre: "Fondation M · Les tisseurs de destin",
+  titre: "Fondation M · Les tisseurs de destins",
   description:
     "Des professionnels engagés rencontrent des jeunes du Sénégal pour les aider à choisir leur voie. Parfois, une seule rencontre suffit à tout changer.",
   chemin: "/",
@@ -24,7 +24,7 @@ export default async function SiteAccueil() {
   const chiffres = [
     { valeur: nombre(c.jeunes), texte: "jeunes ont rencontré un professionnel" },
     { valeur: String(c.sessions), texte: `sessions dans ${c.etablissements} établissements` },
-    { valeur: String(c.tisseurs), texte: "tisseurs de destin engagés" },
+    { valeur: String(c.tisseurs), texte: "tisseurs de destins engagés" },
     { valeur: `${c.surDix} / 10`, texte: "étudiants satisfaits de leur rencontre" },
   ];
   return (
@@ -35,7 +35,7 @@ export default async function SiteAccueil() {
           <FondHero src="/images/photos/mer3.jpg" position="center 70%" />
           <div className="s-hero-body">
             <div className="s-wrap">
-              <p className="s-eyebrow">Les tisseurs de destin</p>
+              <p className="s-eyebrow">Les tisseurs de destins</p>
               <h1 className="s-h1">Aucun destin ne se tisse seul.</h1>
               <p className="s-lead">
                 Nous relions des jeunes qui cherchent leur voie à des professionnels prêts à partager leur
@@ -43,7 +43,7 @@ export default async function SiteAccueil() {
               </p>
               <div className="s-btns">
                 <Link href="/devenir-tisseur" className="s-btn s-btn--a">
-                  Devenir tisseur de destin
+                  Devenir tisseur de destins
                 </Link>
                 <Link href="/universites" className="s-btn s-btn--w">
                   Inscrire mon université
@@ -190,11 +190,12 @@ export default async function SiteAccueil() {
                 style={{ height: "620px", objectPosition: "center 55%", borderRadius: "24px" }}
               />{" "}
               <div className="s-stack">
-                <p className="s-eyebrow">Le programme</p>
-                <h2 className="s-h2">Les tisseurs de destin</h2>
+                <p className="s-eyebrow">Un programme de mécénat de compétences</p>
+                <h2 className="s-h2">Les tisseurs de destins</h2>
                 <p className="s-p">
-                  Comme un pagne tissé à la main, un parcours se construit fil après fil. Le programme réunit
-                  trois fils que l'école seule ne peut pas toujours offrir.
+                  Un pont entre le monde éducatif et le monde économique. Créateurs, entrepreneurs, professionnels
+                  rencontrent élèves, étudiants et enseignants pour partager leurs expériences et une vision
+                  concrète des métiers. Comme un pagne tissé à la main, un parcours se construit fil après fil.
                 </p>
                 <div>
                   {d.threads.map((x, i) => (
@@ -275,10 +276,9 @@ export default async function SiteAccueil() {
                 style={{ height: "620px", objectPosition: "center 30%", borderRadius: "24px" }}
               />{" "}
               <div className="s-stack" style={{ gap: "24px" }}>
-                <p className="s-eyebrow">Le fondateur</p>
+                <p className="s-eyebrow">Notre ambition</p>
                 <blockquote className="s-quote" style={{ fontSize: "30px", lineHeight: "40px" }}>
-                  « Éduquer, ce n'est pas seulement transmettre un savoir. C'est aider chaque jeune à trouver
-                  la place qui lui revient, et lui montrer qu'il n'est pas seul pour y arriver. »
+                  « Par cette initiative, nous tissons ensemble des liens solides qui façonnent des destins prometteurs pour l'Afrique. »
                 </blockquote>
                 <div>
                   <p className="s-name">Amadou Diaw</p>
@@ -287,7 +287,6 @@ export default async function SiteAccueil() {
                 <Link className="s-more" href="/la-fondation">
                   Notre histoire
                 </Link>
-                <p className="s-note">Proposition de citation, à valider avec M. Diaw.</p>
               </div>
             </div>
           </div>
@@ -333,7 +332,8 @@ export default async function SiteAccueil() {
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "flex-end",
-                gap: "32px",
+                flexWrap: "wrap",
+                gap: "16px 32px",
               }}
             >
               <div className="s-stack" style={{ gap: "12px" }}>

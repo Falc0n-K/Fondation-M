@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { StatutDemande, VisageEtab } from "@/components/demo";
-import { Icon } from "@/components/icons";
+import { BarreFiltres, Choix, EffacerFiltres, EnTete, Recherche, trier, useTri } from "@/components/filtres";
 import { BoutonCsv } from "@/components/exports";
 import { nomFichier } from "@/lib/export";
 import { useMonde } from "@/lib/demo/etat";
@@ -33,15 +32,21 @@ const PAR_PAGE = 10;
 // Maquette de référence : design/screens/fondation__Demandes.jpg
 export function FileDemandes() {
   const m = useMonde();
-  const { lire, ecrire, lien } = useFiltresUrl();
+  const { lire, lien } = useFiltresUrl();
   const slugStatut = lire("statut", "a-traiter");
   const origine = ORIGINES.find((o) => o.slug === lire("type")) ?? ORIGINES[0];
   const q = lire("q");
-  const [saisie, setSaisie] = useState(q);
   const code = statutDepuisSlug(slugStatut)?.code;
   const filtreStatut = slugStatut === "toutes" || slugStatut === "a-traiter" || slugStatut === "en-attente" ? slugStatut : code;
   const base = { origine: origine.code ?? "tous", q } as const;
-  const liste = M.demandesFiltrees(m, { ...base, statut: filtreStatut ?? "toutes" });
+  const tri = useTri();
+  const liste = trier(M.demandesFiltrees(m, { ...base, statut: filtreStatut ?? "toutes" }), tri, {
+    demandeur: (d) => M.etablissement(m, d.etablissementId).sigle,
+    theme: (d) => d.theme,
+    date: (d) => d.date,
+    statut: (d) => defStatut(d.statut).libelle,
+    echeance: (d) => M.echeanceDemande(d) ?? "9999",
+  });
   const c = M.compteursDemandes(m, base);
   const { items, page, pages, de, a, total } = paginer(liste, Number(lire("page", "1")), PAR_PAGE);
   const nonLus = (id: string) => M.messagesNonLus(m, id).length;
@@ -53,64 +58,43 @@ export function FileDemandes() {
     { slug: "toutes", libelle: "Toutes", n: c.toutes },
   ];
 
+  const optionsStatut = filtres.map((f) => ({ valeur: f.slug, libelle: f.libelle, n: f.n }));
+  const optionsType = ORIGINES.map((o) => ({ valeur: o.slug, libelle: o.libelle }));
+  const csv = (
+    <BoutonCsv
+      nom={nomFichier(["demandes", slugStatut, origine.slug, q].filter(Boolean).join("-"))}
+      entetes={["Numéro", "Établissement", "Demandeur", "Thème", "Type", "Public", "Places", "Date souhaitée", "Statut", "Tisseur", "Échéance"]}
+      lignes={() =>
+        liste.map((d) => {
+          const e = M.etablissement(m, d.etablissementId);
+          const t = M.tisseur(m, d.tisseurId);
+          const demandeur = d.origine === "tisseur" ? M.tisseur(m, d.tisseurSouhaiteId) : undefined;
+          const ech = M.echeanceDemande(d);
+          return [
+            d.id, e.nom, demandeur ? M.nomComplet(demandeur) : M.referentDe(m, e.id).affichage, d.theme, libelleOrigine[d.origine],
+            d.public, d.places, d.date.replace("T", " "), defStatut(d.statut).libelle, t ? M.nomComplet(t) : "", ech ? ech.replace("T", " ") : "",
+          ];
+        })
+      }
+    />
+  );
+
   return (
     <>
-      <div className="m-filtres" data-gere role="group" aria-label="Filtrer par statut">
-        {filtres.map((f) => (
+      <div className="m-filtres" data-gere role="group" aria-label="Raccourcis">
+        {filtres.slice(0, 2).concat(filtres.slice(-1)).map((f) => (
           <Link key={f.slug} href={lien({ statut: f.slug === "a-traiter" ? null : f.slug })} aria-current={slugStatut === f.slug ? "true" : undefined} replace scroll={false}>
             {f.libelle}
             <i>{f.n}</i>
           </Link>
         ))}
       </div>
-      <div className="m-toolbar">
-        <form
-          className="m-search"
-          role="search"
-          onSubmit={(e) => {
-            e.preventDefault();
-            ecrire({ q: saisie.trim() || null });
-          }}
-        >
-          <Icon name="recherche" size={16} />
-          <label htmlFor="q-demandes" className="m-vh">
-            Rechercher une demande
-          </label>
-          <input
-            id="q-demandes"
-            type="search"
-            placeholder="Établissement, thème, tisseur, numéro"
-            value={saisie}
-            onChange={(e) => {
-              setSaisie(e.target.value);
-              ecrire({ q: e.target.value.trim() || null });
-            }}
-          />
-        </form>
-        <div className="m-filtres" data-gere role="group" aria-label="Type de demande">
-          {ORIGINES.map((o) => (
-            <Link key={o.slug} href={lien({ type: o.slug || null })} aria-current={origine.slug === o.slug ? "true" : undefined} replace scroll={false}>
-              {o.libelle}
-            </Link>
-          ))}
-        </div>
-        <BoutonCsv
-          nom={nomFichier(["demandes", slugStatut, origine.slug, q].filter(Boolean).join("-"))}
-          entetes={["Numéro", "Établissement", "Demandeur", "Thème", "Type", "Public", "Places", "Date souhaitée", "Statut", "Tisseur", "Échéance"]}
-          lignes={() =>
-            liste.map((d) => {
-              const e = M.etablissement(m, d.etablissementId);
-              const t = M.tisseur(m, d.tisseurId);
-              const demandeur = d.origine === "tisseur" ? M.tisseur(m, d.tisseurSouhaiteId) : undefined;
-              const ech = M.echeanceDemande(d);
-              return [
-                d.id, e.nom, demandeur ? M.nomComplet(demandeur) : M.referentDe(m, e.id).affichage, d.theme, libelleOrigine[d.origine],
-                d.public, d.places, d.date.replace("T", " "), defStatut(d.statut).libelle, t ? M.nomComplet(t) : "", ech ? ech.replace("T", " ") : "",
-              ];
-            })
-          }
-        />
-      </div>
+      <BarreFiltres actions={csv}>
+        <Recherche id="q-demandes" libelle="Rechercher une demande" placeholder="Établissement, thème, tisseur, numéro" />
+        <Choix cle="statut" libelle="Statut" options={optionsStatut} defaut="a-traiter" mobile />
+        <Choix cle="type" libelle="Type" options={optionsType} mobile />
+        <EffacerFiltres cles={["statut", "type", "q", "tri"]} />
+      </BarreFiltres>
       <div className="m-card m-table-wrap">
         <table className="m-table">
           <caption>
@@ -119,11 +103,15 @@ export function FileDemandes() {
           </caption>
           <thead>
             <tr>
-              <th scope="col">Demandeur</th>
-              <th scope="col">Thème</th>
-              <th scope="col">Date souhaitée</th>
-              <th scope="col">Statut</th>
-              <th scope="col">Échéance</th>
+              <EnTete cle="demandeur" filtre={{ cle: "type", libelle: "Filtrer par type de demande", options: optionsType }}>
+                Demandeur
+              </EnTete>
+              <EnTete cle="theme">Thème</EnTete>
+              <EnTete cle="date">Date souhaitée</EnTete>
+              <EnTete cle="statut" filtre={{ cle: "statut", libelle: "Filtrer par statut", options: optionsStatut, defaut: "a-traiter" }}>
+                Statut
+              </EnTete>
+              <EnTete cle="echeance">Échéance</EnTete>
               <th scope="col">
                 <span className="m-vh">Action</span>
               </th>
@@ -135,7 +123,7 @@ export function FileDemandes() {
               const ech = M.echeanceDemande(d);
               const t = d.origine === "tisseur" ? M.tisseur(m, d.tisseurSouhaiteId) : undefined;
               return (
-                <tr key={d.id}>
+                <tr className="carte-cliquable" key={d.id}>
                   <td>
                     <span className="m-who">
                       <VisageEtab e={e} decoratif />
@@ -162,7 +150,7 @@ export function FileDemandes() {
                     {ech ? `${defStatut(d.statut).proprietaire === "fondation" ? "Nous, " : ""}${echeance(ech)}` : "Aucune"}
                   </td>
                   <td>
-                    <Link href={`/fondation/demandes/${d.id}`} className="m-btn m-btn--petit" aria-label={`Ouvrir la demande ${d.id}, ${d.theme}, ${e.sigle}`}>
+                    <Link href={`/fondation/demandes/${d.id}`} className="m-btn m-btn--petit lien-carte" aria-label={`Ouvrir la demande ${d.id}, ${d.theme}, ${e.sigle}`}>
                       Ouvrir
                     </Link>
                   </td>

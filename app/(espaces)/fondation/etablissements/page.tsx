@@ -14,7 +14,7 @@ export default function Etablissements() {
         <div>
           <p className="m-eye">Le réseau</p>
           <h1 className="m-h1">Universités, lycées et collèges</h1>
-          <p className="m-sous">Les établissements qui ouvrent leurs portes aux tisseurs de destin.</p>
+          <p className="m-sous">Les établissements qui ouvrent leurs portes aux tisseurs de destins.</p>
         </div>
         <div className="m-btns">
           <Link href="/fondation/etablissements/inviter" className="m-btn m-btn--accent">

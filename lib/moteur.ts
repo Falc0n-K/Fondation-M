@@ -594,7 +594,7 @@ export function utilisateurs(m: Monde): Utilisateur[] {
   });
   const tiss: Utilisateur[] = m.tisseurs.map((t) => ({
     id: `tis-${t.id}`, prenom: t.prenom, nom: t.nom, structure: t.proposePar ? `${t.metier}, proposé par ${t.proposePar}` : t.metier,
-    famille: "tisseur", role: "Tisseur de destin",
+    famille: "tisseur", role: "Tisseur de destins",
     statut: t.statut === "valide" ? "actif" : t.statut === "candidature" ? "a_valider" : t.statut === "suspendu" ? "suspendu" : "refuse",
     depuis: t.engageDepuis ? { libelle: "Engagé depuis le", quand: t.engageDepuis } : { libelle: "Candidature le", quand: t.candidatureLe },
     lien: `/fondation/intervenants/${t.id}`, photo: t.photo, teinte: t.teinte,

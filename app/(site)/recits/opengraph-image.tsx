@@ -9,7 +9,7 @@ export default function Image() {
   return carteOg({
     surtitre: "Récits et actualités",
     titre: "Des rencontres qui comptent.",
-    texte: "Les histoires des jeunes et des tisseurs de destin.",
+    texte: "Les histoires des jeunes et des tisseurs de destins.",
     fond: "indigo",
   });
 }

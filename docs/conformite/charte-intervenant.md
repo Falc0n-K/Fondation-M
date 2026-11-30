@@ -1,7 +1,7 @@
 > **Projet, à faire valider par un juriste ou la CDP avant usage.**
 > Version de travail du 27 novembre 2026. Version imprimable dans l'application : `/documents/charte`.
 
-# Charte du tisseur de destin
+# Charte du tisseur de destins
 
 *Engagement signé par chaque intervenant avant sa première session*
 
@@ -59,7 +59,7 @@ Mon profil, mes disponibilités et l'historique de mes sessions sont gérés par
 Prénom et nom : ________________________________  
 Métier : ________________________________  
 
-J'ai lu la charte du tisseur de destin et je m'engage à la respecter à chaque session.
+J'ai lu la charte du tisseur de destins et je m'engage à la respecter à chaque session.
 
 Fait à, le :
 

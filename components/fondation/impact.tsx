@@ -50,7 +50,7 @@ export function IndicateursImpact() {
         <div className="m-card">
           <p className="m-lab">Heures données</p>
           <p className="m-big">{nombre(d.heures)} h</p>
-          <small>Par {i.tisseursActifs} tisseurs de destin</small>
+          <small>Par {i.tisseursActifs} tisseurs de destins</small>
         </div>
       </div>
       <DerriereCeChiffre index={0} />

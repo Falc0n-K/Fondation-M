@@ -3,7 +3,7 @@ export const SiteUniversites = {
   cards: [
     {
       h3: "Des professionnels de confiance",
-      p: "Chaque tisseur de destin est rencontré par la Fondation et signe une charte avant d'intervenir.",
+      p: "Chaque tisseur de destins est rencontré par la Fondation et signe une charte avant d'intervenir.",
     },
     {
       h3: "Une réponse sous 48 à 72 h",

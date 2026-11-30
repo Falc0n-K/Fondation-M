@@ -10,7 +10,7 @@ export default function Catalogue() {
     <>
       <header className="m-head">
         <div>
-          <p className="m-eye">Les tisseurs de destin</p>
+          <p className="m-eye">Les tisseurs de destins</p>
           <h1 className="m-h1">Des parcours prêts à inspirer vos étudiants</h1>
           <p className="m-sous">Choisissez un visage ou laissez la Fondation choisir. Dans les deux cas, la Fondation sollicite le tisseur pour vous.</p>
         </div>

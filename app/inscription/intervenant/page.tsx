@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { EtapeCandidature } from "@/components/inscription/candidature";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
+import { Logo } from "@/components/logo";
 
 export const metadata: Metadata = { title: "Intervenant 1/5 : compte" };
 
@@ -15,15 +16,10 @@ export default async function InscInt1() {
         style={{ backgroundImage: "url(/images/photos/mer2.jpg)", backgroundPosition: "center 60%" }}
       >
         <Link href="/" className="a-logo">
-          <svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true">
-            <g stroke="#fff" strokeWidth="2.4" strokeLinecap="round">
-              <path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4" />
-            </g>
-          </svg>
-          Fondation M
-        </Link>
+            <Logo hauteur={20} />
+          </Link>
         <div className="a-say">
-          <small>Devenir tisseur de destin</small>
+          <small>Devenir tisseur de destins</small>
           <h2>Quelqu'un vous a ouvert une porte. À votre tour.</h2>
           <p>
             Une heure de votre temps peut éclairer des années de parcours. Commençons par faire connaissance.
@@ -32,7 +28,7 @@ export default async function InscInt1() {
       </aside>
       <main className="a-main">
         <div className="a-top">
-          <span>Candidature tisseur de destin</span>
+          <span>Candidature tisseur de destins</span>
           <Link href="/inscription">Changer de profil</Link>
         </div>
         <div className="a-prog" aria-label="Progression">

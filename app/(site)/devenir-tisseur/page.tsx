@@ -6,7 +6,7 @@ import { metaSite } from "@/lib/site-meta";
 import { JsonLd, filAriane } from "@/components/site/json-ld";
 
 export const metadata: Metadata = metaSite({
-  titre: "Devenir tisseur de destin",
+  titre: "Devenir tisseur de destins",
   description:
     "Médecin, juriste, artisane, ingénieur : donnez une heure pour raconter votre parcours à des jeunes qui hésitent encore. La Fondation gère le reste.",
   chemin: "/devenir-tisseur",
@@ -17,13 +17,13 @@ export default async function SiteIntervenant() {
   const d = await getEcran("SiteIntervenant");
   return (
     <>
-      <JsonLd donnees={filAriane([["Devenir tisseur de destin", "/devenir-tisseur"]])} />
+      <JsonLd donnees={filAriane([["Devenir tisseur de destins", "/devenir-tisseur"]])} />
       <div>
         <section className="s-hero">
           <FondHero src="/images/photos/mer2.jpg" position="center 60%" />
           <div className="s-hero-body">
             <div className="s-wrap">
-              <p className="s-eyebrow">Devenir tisseur de destin</p>
+              <p className="s-eyebrow">Devenir tisseur de destins</p>
               <h1 className="s-h1">Quelqu'un vous a ouvert une porte. À votre tour.</h1>
               <p className="s-lead">
                 Médecin, juriste, artisane, ingénieur, entrepreneur : votre parcours, avec ses réussites et
@@ -31,7 +31,7 @@ export default async function SiteIntervenant() {
               </p>
               <div className="s-btns">
                 <Link href="/inscription/intervenant" className="s-btn s-btn--a">
-                  Devenir tisseur de destin
+                  Devenir tisseur de destins
                 </Link>
                 <Link href="/questions" className="s-btn s-btn--w">
                   Lire les questions fréquentes
@@ -139,7 +139,7 @@ export default async function SiteIntervenant() {
               </div>
               <div className="s-btns">
                 <Link href="/inscription/intervenant" className="s-btn s-btn--a">
-                  Devenir tisseur de destin
+                  Devenir tisseur de destins
                 </Link>
               </div>
             </div>

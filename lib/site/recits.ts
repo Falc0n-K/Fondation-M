@@ -38,7 +38,7 @@ const RECITS: Recit[] = [
       {
         type: "p",
         texte:
-          "C'est tout l'esprit des tisseurs de destin. Personne ne vient avec un parcours parfait. Chacun apporte un fil : une expérience, un échec surmonté, un conseil qu'il aurait aimé recevoir à vingt ans.",
+          "C'est tout l'esprit des tisseurs de destins. Personne ne vient avec un parcours parfait. Chacun apporte un fil : une expérience, un échec surmonté, un conseil qu'il aurait aimé recevoir à vingt ans.",
       },
       { type: "citation", texte: "« Je croyais être la seule à ne pas savoir quoi faire. En fait, lui non plus ne savait pas, à mon âge. »" },
       { type: "h2", texte: "Repartir avec une prochaine étape" },
@@ -57,14 +57,14 @@ const RECITS: Recit[] = [
   {
     slug: "les-tisseurs-arrivent-dans-les-universites",
     categorie: "Annonce",
-    titre: `Les tisseurs de destin arrivent dans ${enLettres(c.universites)} universités`,
+    titre: `Les tisseurs de destins arrivent dans ${enLettres(c.universites)} universités`,
     chapo: `Le pilote du programme s'ouvre dans ${enLettres(c.universites)} universités du Sénégal. Les premières rencontres ont déjà eu lieu, d'autres sont prévues jusqu'à la fin de l'année.`,
     date: "2026-11-05",
     photo: { src: "/images/photos/foule1.jpg", alt: "Étudiants réunis lors d'une cérémonie", position: "center" },
     corps: [
       {
         type: "p",
-        texte: `Cette année, la Fondation M lance le pilote des tisseurs de destin : ${enLettres(c.universites)} universités ont rejoint le programme, aux côtés d'un premier lycée à Dakar. Chacune a désigné un référent qui fait le lien avec la Fondation.`,
+        texte: `Cette année, la Fondation M lance le pilote des tisseurs de destins : ${enLettres(c.universites)} universités ont rejoint le programme, aux côtés d'un premier lycée à Dakar. Chacune a désigné un référent qui fait le lien avec la Fondation.`,
       },
       { type: "h2", texte: "Comment ça marche" },
       {
@@ -138,7 +138,7 @@ const RECITS: Recit[] = [
       {
         type: "p",
         texte:
-          "Elle termine un master en gestion et prépare son premier stage dans une jeune entreprise de Dakar. Elle dit qu'elle aimerait, un jour, devenir à son tour tisseuse de destin.",
+          "Elle termine un master en gestion et prépare son premier stage dans une jeune entreprise de Dakar. Elle dit qu'elle aimerait, un jour, devenir à son tour tisseuse de destins.",
       },
     ],
   },
@@ -179,7 +179,7 @@ const RECITS: Recit[] = [
     chapo:
       "Développeuses, data analystes, cheffes de projet : les étudiants posent beaucoup de questions sur les métiers du numérique. Nous cherchons des professionnels pour leur répondre.",
     date: "2026-10-14",
-    photo: { src: "/images/intervenants/ibrahima.jpg", alt: "Ibrahima Ndoye, développeur et tisseur de destin", position: "center 25%" },
+    photo: { src: "/images/intervenants/ibrahima.jpg", alt: "Ibrahima Ndoye, développeur et tisseur de destins", position: "center 25%" },
     corps: [
       {
         type: "p",

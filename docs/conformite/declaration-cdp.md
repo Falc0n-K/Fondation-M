@@ -3,7 +3,7 @@
 
 # Dossier préparatoire de déclaration à la CDP
 
-*Plateforme « Les tisseurs de destin » de la Fondation M. Préparation de la déclaration du traitement auprès de la Commission de protection des données personnelles (CDP), au titre de la loi n° 2008-12 du 25 janvier 2008 sur la protection des données à caractère personnel.*
+*Plateforme « Les tisseurs de destins » de la Fondation M. Préparation de la déclaration du traitement auprès de la Commission de protection des données personnelles (CDP), au titre de la loi n° 2008-12 du 25 janvier 2008 sur la protection des données à caractère personnel.*
 
 Ce dossier rassemble ce que la Fondation sait déjà de son traitement, pour que le juriste puisse remplir le formulaire officiel de la CDP sans repartir de zéro. Il ne remplace pas ce formulaire. Les points marqués *À compléter par la Fondation* demandent une information que l'équipe technique ou la direction doit fournir ; les points ouverts sont listés en fin de document.
 
@@ -21,9 +21,9 @@ Ce dossier rassemble ce que la Fondation sait déjà de son traitement, pour que
 
 ## 2. Nom et objet du traitement
 
-**Nom :** plateforme « Les tisseurs de destin ».
+**Nom :** plateforme « Les tisseurs de destins ».
 
-**Objet :** mettre en relation des jeunes (élèves de collèges et lycées, étudiants d'universités) avec des professionnels bénévoles, les tisseurs de destin, qui viennent présenter leur métier pour aider à l'orientation. La Fondation est le pivot : elle valide les intervenants, reçoit les demandes des établissements, attribue les intervenants et mesure l'impact du programme.
+**Objet :** mettre en relation des jeunes (élèves de collèges et lycées, étudiants d'universités) avec des professionnels bénévoles, les tisseurs de destins, qui viennent présenter leur métier pour aider à l'orientation. La Fondation est le pivot : elle valide les intervenants, reçoit les demandes des établissements, attribue les intervenants et mesure l'impact du programme.
 
 ## 3. Finalités
 
@@ -44,7 +44,7 @@ Finalités exclues : aucune prospection commerciale, aucune vente ni cession de 
 | --- | --- | --- |
 | Élèves mineurs | Élèves de collèges et lycées partenaires | Pas de compte. Données saisies par l'établissement, sous autorisation parentale annuelle |
 | Étudiants majeurs | Étudiants des universités partenaires | Pas de compte. Accès par lien ou QR code de session |
-| Tisseurs de destin | Professionnels bénévoles | Compte personnel, candidature validée par la Fondation |
+| Tisseurs de destins | Professionnels bénévoles | Compte personnel, candidature validée par la Fondation |
 | Référents d'établissement | Personnels désignés par les universités, collèges et lycées | Compte personnel, rôle vérifié par la Fondation |
 | Équipe de la Fondation | Salariés et bénévoles de la Fondation | Comptes par rôle : administration, coordination, réseau des tisseurs, impact |
 | Bailleurs et entreprises (bêta) | Représentants des financeurs et des entreprises partenaires | Sur invitation uniquement |
@@ -63,7 +63,7 @@ Finalités exclues : aucune prospection commerciale, aucune vente ni cession de 
 - Prénom, nom, établissement, filière, émargement par QR code de session, avis et phrase « ce que j'ai appris ».
 - Numéro de téléphone, seulement si l'étudiant accepte la relance à trois mois. *À confirmer : modalités exactes de ce recueil.*
 
-### 5.3 Tisseurs de destin
+### 5.3 Tisseurs de destins
 
 - Identité, adresse électronique, téléphone, métier, employeur ou statut, parcours, domaines d'intervention, ville et distance acceptée, disponibilités, photo de profil.
 - Charte signée, vérifications de la Fondation (métier, entretien), historique des sessions, synthèse des avis reçus (affichée à partir de cinq réponses).

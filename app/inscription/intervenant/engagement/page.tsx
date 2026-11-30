@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { EtapeCandidature } from "@/components/inscription/candidature";
 import Link from "next/link";
 import { getEcran } from "@/lib/data";
+import { Logo } from "@/components/logo";
 
 export const metadata: Metadata = { title: "Intervenant 3/5 : engagement" };
 
@@ -15,22 +16,17 @@ export default async function InscInt3() {
         style={{ backgroundImage: "url(/images/photos/etu_coach.jpg)", backgroundPosition: "center 30%" }}
       >
         <Link href="/" className="a-logo">
-          <svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true">
-            <g stroke="#fff" strokeWidth="2.4" strokeLinecap="round">
-              <path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4" />
-            </g>
-          </svg>
-          Fondation M
-        </Link>
+            <Logo hauteur={20} />
+          </Link>
         <div className="a-say">
-          <small>Devenir tisseur de destin</small>
+          <small>Devenir tisseur de destins</small>
           <h2>Un engagement simple, un cadre sûr.</h2>
           <p>La charte protège les étudiants et vous. La Fondation reste l'intermédiaire, toujours.</p>
         </div>
       </aside>
       <main className="a-main">
         <div className="a-top">
-          <span>Candidature tisseur de destin</span>
+          <span>Candidature tisseur de destins</span>
           <Link href="/connexion">Enregistrer et finir plus tard</Link>
         </div>
         <div className="a-prog" aria-label="Progression">
@@ -86,13 +82,13 @@ export default async function InscInt3() {
                 <li key={i}>{x.texte}</li>
               ))}
             </ul>
-            <Link href="/documents/charte" target="_blank" rel="noopener" style={{ fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>
+            <Link href="/documents/charte" target="_blank" rel="noopener" className="a-lien-btn">
               Lire la charte complète
             </Link>
           </div>
           <label className="a-check" htmlFor="charte">
             <input id="charte" type="checkbox" />
-            <span>J'accepte la charte du tisseur de destin.</span>
+            <span>J'accepte la charte du tisseur de destins.</span>
           </label>
           <div className="a-actions">
             <Link href="/inscription/intervenant/parcours" className="a-btn a-btn--t">

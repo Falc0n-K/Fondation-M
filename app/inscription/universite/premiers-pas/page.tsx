@@ -87,7 +87,7 @@ export default function InscUniv5() {
                 </svg>
               </i>
               <span>
-                <b>Découvrir les tisseurs de destin</b>
+                <b>Découvrir les tisseurs de destins</b>
                 <small>Les profils validés, près de votre campus.</small>
               </span>
               <em>1 min</em>

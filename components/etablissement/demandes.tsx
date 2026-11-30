@@ -63,7 +63,7 @@ export function MesDemandes({ base = "/etablissement/demandes" }: { base?: strin
               {liste.map((d) => {
                 const t = M.tisseur(m, d.tisseurId);
                 return (
-                  <tr key={d.id}>
+                  <tr className="carte-cliquable" key={d.id}>
                     <td>
                       {d.theme}
                       <span className="m-sub">

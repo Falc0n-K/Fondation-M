@@ -126,13 +126,13 @@ const CANAUX: { cle: keyof Omit<Preferences, "resume">; libelle: string; detail:
   { cle: "whatsapp", libelle: "Par WhatsApp", detail: "Les mêmes messages que le SMS, si vous préférez." },
 ];
 
-export function PageParametres({ espace }: { espace: EspaceNotif }) {
+export function PageParametres({ espace, enTete = true }: { espace: EspaceNotif; enTete?: boolean }) {
   const m = useMonde();
   // La clé recharge le formulaire quand la sauvegarde locale de la démo est relue.
-  return <FormParametres key={JSON.stringify(m.preferences[espace])} espace={espace} />;
+  return <FormParametres key={JSON.stringify(m.preferences[espace])} espace={espace} enTete={enTete} />;
 }
 
-function FormParametres({ espace }: { espace: EspaceNotif }) {
+function FormParametres({ espace, enTete }: { espace: EspaceNotif; enTete: boolean }) {
   const m = useMonde();
   const etab = useEtablissement();
   const decider = useDecider();
@@ -142,17 +142,19 @@ function FormParametres({ espace }: { espace: EspaceNotif }) {
   const change = JSON.stringify(prefs) !== JSON.stringify(m.preferences[espace]);
   return (
     <>
-      <header className="m-head">
-        <div>
-          <p className="m-eye">Paramètres</p>
-          <h1 className="m-h1">Vos préférences personnelles</h1>
-          <p className="m-sous">
-            {espace === "fondation"
-              ? "Ce qui vous concerne vous seul. Les règles de la plateforme se règlent dans Réglages, Paramètres."
-              : "Choisissez comment la Fondation vous prévient. Ces réglages ne concernent que vous."}
-          </p>
-        </div>
-      </header>
+      {enTete ? (
+        <header className="m-head">
+          <div>
+            <p className="m-eye">Paramètres</p>
+            <h1 className="m-h1">Vos préférences personnelles</h1>
+            <p className="m-sous">Choisissez comment la Fondation vous prévient. Ces réglages ne concernent que vous.</p>
+          </div>
+        </header>
+      ) : (
+        <h2 className="m-h2" id="preferences">
+          Vos préférences personnelles
+        </h2>
+      )}
       <form
         className="m-grid"
         style={{ alignItems: "flex-start" }}

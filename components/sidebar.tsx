@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
-import { Etoile, Icon } from "./icons";
+import { Icon } from "./icons";
 import { Pastille, Visage } from "./demo";
 import { hrefActif, menus, pagesCompte } from "@/lib/navigation";
 import { useRole } from "@/lib/demo/role";
@@ -13,6 +13,7 @@ import { nomComplet, initiales } from "@/lib/moteur";
 import { ROLES, peutVoir } from "@/lib/roles";
 import type { RoleFondation } from "@/lib/demo/monde";
 import type { Espace, LienMenu, Utilisateur } from "@/lib/types";
+import { Logo } from "@/components/logo";
 
 type Props = { espace: Espace; utilisateur: Utilisateur; beta: boolean };
 
@@ -51,6 +52,8 @@ export function Sidebar({ espace, utilisateur, beta }: Props) {
   const m = useMonde();
   const idRole = useId();
   const compte = pagesCompte[espace];
+  // Fondation : les paramètres personnels vivent dans Réglages, sur le même écran que ceux de la plateforme.
+  const parametresDansMenu = !!compte && liens.some((l) => l.actifSur?.includes(compte.parametres));
   // Tablette (768 à 1100 px) : le menu est un rail d'icônes, déplié au survol, au clavier ou par le bouton.
   const [deplie, setDeplie] = useState(false);
   const survol = (v: boolean) => {
@@ -85,9 +88,8 @@ export function Sidebar({ espace, utilisateur, beta }: Props) {
         </svg>
       </button>
       <Link href={accueil} className="m-logo">
-        <Etoile />
-        Fondation M
-      </Link>
+          <Logo hauteur={20} />
+        </Link>
       <div className="m-user">
         <Visage photo={personne.photo} texte={personne.initiales} nom={personne.nom} decoratif />
         <div>
@@ -136,10 +138,12 @@ export function Sidebar({ espace, utilisateur, beta }: Props) {
               <Icon name="aide" />
               Aide
             </Link>
-            <Link href={compte.parametres} aria-current={chemin === compte.parametres ? "page" : undefined}>
-              <Icon name="parametres" />
-              Paramètres
-            </Link>
+            {parametresDansMenu ? null : (
+              <Link href={compte.parametres} aria-current={chemin === compte.parametres ? "page" : undefined}>
+                <Icon name="parametres" />
+                Paramètres
+              </Link>
+            )}
           </>
         ) : null}
         <Link href="/connexion">

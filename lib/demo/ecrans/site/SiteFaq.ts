@@ -3,7 +3,7 @@ export const SiteFaq = {
   stacks: [
     {
       h3: "Le programme",
-      summary: "Qu'est-ce que Les tisseurs de destin\u00a0?",
+      summary: "Qu'est-ce que Les tisseurs de destins\u00a0?",
       texte:
         "Le programme de la Fondation M. Il relie des jeunes à des professionnels qui partagent leur parcours, pour les aider à choisir une voie qui leur ressemble.",
       summary2: "Pourquoi ce nom\u00a0?",
@@ -24,7 +24,7 @@ export const SiteFaq = {
         "Oui. Vous pouvez proposer un professionnel de votre réseau, la Fondation le rencontre et le valide.",
     },
     {
-      h3: "Tisseurs de destin",
+      h3: "Tisseurs de destins",
       summary: "Suis-je rémunéré\u00a0?",
       texte: "L'engagement est bénévole.",
       summary2: "Mes coordonnées sont-elles partagées\u00a0?",

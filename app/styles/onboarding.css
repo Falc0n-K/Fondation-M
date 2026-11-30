@@ -59,3 +59,14 @@
   .a-todo em{grid-column:2}
   .a-say h2{font-size:26px;line-height:32px}
 }
+
+/* Pages d'accès (connexion, inscription, activation, invitation) : elles tiennent dans l'écran,
+   quelle que soit sa taille (les maquettes étaient figées en 1440 × 900). */
+.a{width:100%;height:100svh;min-height:560px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.a-photo{height:100svh;min-height:560px;padding:32px 48px}
+.a-main{height:100svh;min-height:560px;overflow-y:auto;padding:32px 56px;gap:20px}
+@media (max-width:900px){
+  .a{height:auto;min-height:100svh;grid-template-columns:1fr}
+  .a-photo{height:auto;min-height:240px;padding:24px 20px}
+  .a-main{height:auto;min-height:0;overflow:visible}
+}

@@ -1,10 +1,10 @@
-# CLAUDE.md : Fondation M, plateforme « Les tisseurs de destin »
+# CLAUDE.md : Fondation M, plateforme « Les tisseurs de destins »
 
 Ce fichier donne à Claude Code le contexte du projet. Lis-le en entier avant toute tâche.
 
 ## Le projet
 
-La Fondation M (fondée par M. Amadou Diaw, Président fondateur du Groupe ISM) met en relation des jeunes et des professionnels engagés pour les aider à s'orienter. Le programme s'appelle **Les tisseurs de destin**. La Fondation est le pivot : elle valide les intervenants, reçoit les demandes des établissements, attribue les intervenants et mesure l'impact.
+La Fondation M (fondée par M. Amadou Diaw, Président fondateur du Groupe ISM) met en relation des jeunes et des professionnels engagés pour les aider à s'orienter. Le programme s'appelle **Les tisseurs de destins**. La Fondation est le pivot : elle valide les intervenants, reçoit les demandes des établissements, attribue les intervenants et mesure l'impact.
 
 Sources de vérité, dans cet ordre :
 1. `docs/roadmap.md` (plan de développement en lots, décisions en attente)
@@ -14,7 +14,7 @@ Sources de vérité, dans cet ordre :
 
 En cas de conflit entre le PRD et les maquettes, les maquettes sont plus récentes. Signale l'écart au lieu de trancher seul.
 
-Depuis le 30 novembre (Falcon) : les maquettes servent de **référence**, pas de contrainte. Une refonte de l'interface est permise quand elle rend le design plus clair et plus épuré, en gardant le design system Astre, les photos et le ton « tisseurs de destin ». Noter chaque écart notable dans `docs/roadmap.md`.
+Depuis le 30 novembre (Falcon) : les maquettes servent de **référence**, pas de contrainte. Une refonte de l'interface est permise quand elle rend le design plus clair et plus épuré, en gardant le design system Astre, les photos et le ton « tisseurs de destins ». Noter chaque écart notable dans `docs/roadmap.md`.
 
 ## Personas et espaces
 
@@ -32,7 +32,7 @@ Depuis le 30 novembre (Falcon) : les maquettes servent de **référence**, pas d
 ## Ton et rédaction (obligatoire)
 
 - Français naturel et humain. Pas de tirets longs ni moyens (— –), pas de formules creuses, pas d'emojis.
-- Ton chaleureux et émotionnel, fidèle à « tisseurs de destin » : on remercie, on montre l'impact sur les jeunes. Exemples tirés des maquettes : « Bonjour Madame Lemare, merci d'ouvrir des portes à vos élèves », « Bienvenue Monsieur Diallo, merci pour votre engagement au quotidien ».
+- Ton chaleureux et émotionnel, fidèle à « tisseurs de destins » : on remercie, on montre l'impact sur les jeunes. Exemples tirés des maquettes : « Bonjour Madame Lemare, merci d'ouvrir des portes à vos élèves », « Bienvenue Monsieur Diallo, merci pour votre engagement au quotidien ».
 - Boutons : verbe d'action précis (« Demander une session », « Enregistrer des élèves »), jamais « OK » ou « Valider » seul.
 - Partir des textes des maquettes quand ils existent ; les reformuler si c'est plus clair ou plus juste.
 
@@ -61,6 +61,7 @@ Organisation du code (mise à jour du 30 novembre 2026) :
 - **Décisions** : `lib/demo/actions.ts` est le réducteur de toutes les actions (prendre en charge, proposer, décliner, valider, inviter, émarger...). `lib/demo/etat.tsx` garde l'état dans le navigateur (sauvegarde locale) et fournit `useMonde()`, `useDecider()` (décision + message de succès annulable 5 s) et `useDispatch()`. Supabase remplacera ces deux fichiers avec la même forme d'actions.
 - **Accès serveur** : `lib/data.ts` expose le monde initial aux pages serveur ; `getEcran()` ne sert plus qu'à des textes de maquette (site public, FAQ, listes d'options).
 - **Statuts et rôles** : `lib/statuts.ts` (8 statuts de demande, propriétaire, délai, couleur, action ; composant `StatutDemande`), `lib/roles.ts` (rôles Fondation validés et matrice de droits), `lib/navigation.ts` (menus, onglets, compteurs calculés), `lib/flags.ts` (bêta masquée en production).
+- **Refonte du 30 novembre** : `components/logo.tsx` (logo officiel), `components/filtres.tsx` (barre de filtres, menus, en-têtes triables et filtrables, tri dans l'URL), `app/styles/refonte.css` (boutons sans soulignement, survols, cartes cliquables `carte-cliquable` + `lien-carte`, onglets). Pas de bouton en texte souligné ; toute carte qui mène quelque part est cliquable en entier.
 - **Composants** : `components/demo.tsx` (visages, `Dialogue` qui garde le focus, `DecisionMotivee`, `BoutonGarde`, `ContactFondation`, `DerriereCeChiffre`), `components/etats.tsx` (états vides, erreurs, squelettes), `components/app-shell.tsx`, `sidebar.tsx` (rail d'icônes sur tablette) et `barre-bas.tsx` (barre du bas sous 768 px), puis un dossier par espace (`components/fondation`, `etablissement`, `intervenant`, `etudiant`, `beta` pour le mécène et l'entreprise, `inscription`, `site`, `assistant`). `components/champ-fichier.tsx` pour tout dépôt de fichier.
 - **Styles** : `app/astre.css` (maquettes, ne pas modifier), `app/astre-plus.css` (compléments des lots A à D) et `app/styles/*.css` par chantier, importés dans `app/globals.css` (`qualite.css` en dernier).
 - **Routes** : espaces connectés sous `app/(espaces)/`, routes par identifiant (`/fondation/demandes/[id]`, `/fondation/intervenants/[id]`, `/fondation/etablissements/[id]`, `/etablissement/demandes/[id]`) ; `/universite/*` et `/ecole/*` redirigent vers `/etablissement/*`, étudiant mobile sous `/etudiant`, inscription et activation sous `/inscription`, `/activer`, `/invitation`, documents imprimables sous `/documents`, site vitrine sous `app/(site)/` (en-tête, `<main>` et pied communs dans son layout, un seul h1 par page, récits sous `/recits/[slug]`). Chaque page indique sa capture de référence en commentaire.

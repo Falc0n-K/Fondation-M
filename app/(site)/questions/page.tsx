@@ -8,7 +8,7 @@ import { metaSite } from "@/lib/site-meta";
 export const metadata: Metadata = metaSite({
   titre: "Questions fréquentes",
   description:
-    "Coût, choix de l'intervenant, comptes, anonymat des avis, données : les réponses aux questions sur Les tisseurs de destin.",
+    "Coût, choix de l'intervenant, comptes, anonymat des avis, données : les réponses aux questions sur Les tisseurs de destins.",
   chemin: "/questions",
 });
 
