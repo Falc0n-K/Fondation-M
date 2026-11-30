@@ -76,7 +76,7 @@ export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) 
 
       <section className="m-grid">
         <div className="m-col" style={{ flexBasis: 340 }}>
-          <div className="m-card">
+          <Link href="/fondation/demandes" className="m-card carte-lien">
             <p className="m-lab">Demandes</p>
             <div className="m-kpi">
               <span>
@@ -87,7 +87,7 @@ export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) 
             <p className="m-note" style={{ marginTop: 10 }}>
               Prise en charge sous 24 h, réponse promise sous 72 h
             </p>
-          </div>
+          </Link>
           <div className="m-card m-insight">
             <p className="m-lab">À ne pas laisser filer</p>
             <div className="m-rows">
@@ -156,7 +156,7 @@ export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) 
         </div>
 
         <div className="m-grid">
-          <div className="m-card m-small">
+          <Link href="/fondation/demandes" className="m-card m-small carte-lien">
             <div className="m-prog">
               <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label={`${pctDelai} pour cent des demandes prises en charge sous 24 heures`}>
                 <circle cx="32" cy="32" r="26" fill="none" stroke="#ececf0" strokeWidth={6} />
@@ -185,9 +185,9 @@ export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) 
                 <b>{c.par.annulee}</b>
               </div>
             </div>
-          </div>
+          </Link>
 
-          <div className="m-card m-chart">
+          <Link href="/fondation/demandes" className="m-card m-chart carte-lien">
             <h3>Demandes reçues, par jour de la semaine</h3>
             <svg viewBox="0 0 400 200" role="img" aria-label={"Demandes par jour : " + parJour.map((d) => `${d.jour} ${d.valeur}`).join(", ")}>
               <g stroke="#ececf0" strokeWidth={1}>
@@ -214,9 +214,9 @@ export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) 
                 ))}
               </g>
             </svg>
-          </div>
+          </Link>
 
-          <div className="m-card m-chart">
+          <Link href="/fondation/impact" className="m-card m-chart carte-lien">
             <h3>Jeunes émargés par semaine</h3>
             <svg viewBox="0 0 400 200" role="img" aria-label={"Jeunes émargés : " + semaines.map((p) => `${p.valeur} la semaine du ${p.semaine}`).join(", ")}>
               <g stroke="#ececf0" strokeWidth={1}>
@@ -249,10 +249,10 @@ export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) 
                 ))}
               </g>
             </svg>
-          </div>
+          </Link>
         </div>
         <div className="m-grid">
-          <div className="m-card" style={{ flex: "1 1 300px" }}>
+          <Link href="/fondation/impact" className="m-card carte-lien" style={{ flex: "1 1 300px" }}>
             <p className="m-lab">Ce trimestre</p>
             <div className="m-stats" style={{ marginTop: 12 }}>
               <div>
@@ -268,7 +268,7 @@ export function AccueilFondation({ utilisateur }: { utilisateur: Utilisateur }) 
                 <b>{ind.avis}</b>
               </div>
             </div>
-          </div>
+          </Link>
           <div style={{ flex: "1 1 300px" }}>
             <DerriereCeChiffre index={1} />
           </div>

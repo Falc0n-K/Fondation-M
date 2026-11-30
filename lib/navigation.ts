@@ -20,7 +20,7 @@ export const menus: Record<Espace, LienMenu[]> = {
       libelle: "Impact", href: "/fondation/impact", icone: "impact", entree: "impact",
       actifSur: ["/fondation/impact", "/fondation/evaluations", "/fondation/rapports"],
     },
-    { libelle: "Partenaires", href: "/fondation/bailleurs", icone: "bailleurs", entree: "partenaires", beta: true },
+    { libelle: "Partenaires", href: "/fondation/bailleurs", icone: "bailleurs", entree: "partenaires" },
     {
       libelle: "Réglages", href: "/fondation/equipe", icone: "parametres", entree: "reglages",
       actifSur: ["/fondation/equipe", "/fondation/administration", "/fondation/journal"],
@@ -57,10 +57,7 @@ export const menus: Record<Espace, LienMenu[]> = {
   ],
 };
 
-// Pages existantes de l'assistant et des notifications : la barre du haut ne montre que celles-là.
-export const assistant: Partial<Record<Espace, string>> = {
-  fondation: "/fondation/assistant",
-};
+// Historique des notifications : la cloche ouvre un panneau, qui mène à cette page.
 export const notificationsPage: Partial<Record<Espace, string>> = {
   fondation: "/fondation/notifications",
   etablissement: "/etablissement/notifications",

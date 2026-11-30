@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { DerriereCeChiffre } from "@/components/demo";
 import { statutDemandeBailleur } from "@/components/beta/partenaires";
 import { useDecider, useMonde } from "@/lib/demo/etat";
@@ -11,8 +11,8 @@ import * as M from "@/lib/moteur";
 import { SUJETS_BAILLEUR } from "@/lib/demo/actions";
 import type { SujetDemandeBailleur } from "@/lib/demo/monde";
 
-/** Le partenaire connecté dans la démo : Fonds Teranga, Binta Sall. */
-export const BAILLEUR_DEMO = "teranga";
+/** Le partenaire connecté dans la démo : M. Amadou Diaw, mécène (persona de la note de cadrage). */
+export const BAILLEUR_DEMO = "diaw";
 
 const fcfa = (n: number) => `${nombre(n / 1_000_000, n % 1_000_000 ? 1 : 0)} M FCFA`;
 
@@ -283,6 +283,17 @@ export function NouvelleDemandeBailleur({ choix }: { choix: readonly { sujet: Su
   const [message, setMessage] = useState("");
   const [touches, setTouches] = useState<Set<string>>(new Set());
   const [envoye, setEnvoye] = useState(false);
+  // Lien « Je viendrai » de l'accueil : sujet et session choisis d'avance (/bailleur/demandes/nouvelle?sujet=visite&session=…).
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const s = q.get("sujet");
+    const session = M.session(m, q.get("session") ?? "");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- lecture de l'adresse après hydratation
+    if (s && choix.some((c) => c.sujet === s)) setSujet(s as SujetDemandeBailleur);
+    if (session)
+      setMessage(`Je souhaite passer saluer les jeunes lors de la rencontre « ${session.theme} », ${dateCourte(session.debut)}, à ${M.etablissement(m, session.etablissementId).nom}.`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- une seule lecture, à l'arrivée sur la page
+  }, []);
   const b = M.bailleur(m, BAILLEUR_DEMO);
   if (!b) return null;
   const programmes = b.programmes.filter((p) => p.statut === "en_cours").map((p) => p.nom);

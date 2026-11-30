@@ -25,8 +25,10 @@ export function ListeEleves() {
   const [saisie, setSaisie] = useState(lire("q"));
   const [exportOuvert, setExport] = useState(false);
   const q = lire("q").toLowerCase();
+  const autorisation = lire("autorisation");
   const liste = m.eleves.filter(
     (e) =>
+      (autorisation !== "non" || !e.autorisation) &&
       (!niveau || e.classe.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").startsWith(niveau)) &&
       (!q || `${e.prenom} ${e.nom} ${e.classe} ${e.filiere}`.toLowerCase().includes(q)),
   );

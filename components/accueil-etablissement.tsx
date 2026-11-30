@@ -217,22 +217,22 @@ export function AccueilEtablissement() {
       </div>
 
       <div className="ea-k">
-        <div>
+        <Link href="/etablissement/evaluations" className="carte-lien">
           <b>{st.jeunes}</b>
           <span>{libelleJeunes} émargés depuis la rentrée</span>
-        </div>
-        <div>
+        </Link>
+        <Link href="/etablissement/demandes" className="carte-lien">
           <b>{trimestre.length}</b>
           <span>sessions ce trimestre</span>
-        </div>
-        <div>
+        </Link>
+        <Link href="/etablissement/evaluations" className="carte-lien">
           <b>{M.pct(st.presence)}</b>
           <span>de présence réelle</span>
-        </div>
-        <div>
+        </Link>
+        <Link href="/etablissement/evaluations" className="carte-lien">
           <b>{M.note1(st.note)}</b>
           <span>sur 5, la note de vos {libelleJeunes}</span>
-        </div>
+        </Link>
       </div>
     </>
   );

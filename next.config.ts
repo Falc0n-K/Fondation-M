@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   // L'ancienne page unique de récit pointe vers le récit qu'elle affichait.
   async redirects() {
     return [
+      // L'assistant est un panneau ouvert depuis la barre du haut (Ctrl K) : son ancienne page mène à l'accueil.
+      { source: "/fondation/assistant", destination: "/fondation", permanent: true },
       { source: "/recits/article", destination: "/recits/au-bord-de-la-mer", permanent: true },
       // Universités, collèges et lycées partagent l'espace Établissement (un seul persona) : les anciennes adresses y mènent.
       { source: "/universite/intervenants", destination: "/etablissement/tisseurs", permanent: true },

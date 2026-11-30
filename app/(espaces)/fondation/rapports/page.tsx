@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Onglets, BandeauLecture } from "@/components/onglets";
 import { GenererRapport } from "@/components/fondation/rapport";
-import { betaActive } from "@/lib/flags";
 
 export const metadata: Metadata = { title: "Générer un rapport" };
 
@@ -18,7 +17,7 @@ export default function Rapports() {
       </header>
       <Onglets groupe="impact" />
       <BandeauLecture entree="impact" />
-      <GenererRapport beta={betaActive} />
+      <GenererRapport beta />
     </>
   );
 }

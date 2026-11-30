@@ -53,14 +53,14 @@ export function AccueilEntreprise() {
       </h2>
       <div className="m-kpis">
         {cartes.map((x) => (
-          <div key={x.lab} className="m-card m-kpi2">
+          <Link key={x.lab} href="#collaborateurs" className="m-card m-kpi2 carte-lien">
             <p className="m-lab">{x.lab}</p>
             <p className="m-big">{x.big}</p>
             <p className="m-evol">{x.evol}</p>
-          </div>
+          </Link>
         ))}
       </div>
-      <section className="m-card">
+      <section className="m-card" id="collaborateurs">
         <p className="m-lab" style={{ marginBottom: 8 }}>
           Vos collaborateurs tisseurs de destin
         </p>

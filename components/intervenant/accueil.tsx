@@ -21,9 +21,14 @@ export function Gratitude({ tisseurId }: { tisseurId: string }) {
   const e = M.etablissement(m, derniere.etablissementId);
   return (
     <section className="m-card" style={{ display: "flex", flexDirection: "column", gap: 14 }} aria-labelledby="gratitude">
-      <p className="m-lab" id="gratitude">
-        Ce que les jeunes retiennent de vous
-      </p>
+      <div className="m-hd">
+        <p className="m-lab" id="gratitude">
+          Ce que les jeunes retiennent de vous
+        </p>
+        <Link href="/intervenant/partager" className="m-btn m-btn--petit">
+          Voir mon impact
+        </Link>
+      </div>
       <p>
         Dernière session : « {derniere.theme} », {e.sigle}, {dateCourte(derniere.debut, false)}. {derniere.presents} jeunes présents
         {M.nbAvis(derniere) >= 5 ? `, note ${M.note1(M.noteMoyenne([derniere]))} sur 5` : ""}.
@@ -84,21 +89,21 @@ export function AccueilIntervenant() {
         </div>
       ) : null}
       <div className="m-kpis">
-        <div className="m-card m-kpi2">
+        <Link href="/intervenant/propositions" className="m-card m-kpi2 carte-lien">
           <p className="m-lab">Propositions en attente</p>
           <p className="m-big">{props.length}</p>
           <p className="m-evol">Réponse souhaitée sous 48 h</p>
-        </div>
-        <div className="m-card m-kpi2">
+        </Link>
+        <Link href="/intervenant/sessions" className="m-card m-kpi2 carte-lien">
           <p className="m-lab">Rencontres animées</p>
           <p className="m-big">{s.sessions}</p>
           <p className="m-evol">Dans {s.etablissements} établissements</p>
-        </div>
-        <div className="m-card m-kpi2">
+        </Link>
+        <Link href="/intervenant/partager" className="m-card m-kpi2 carte-lien">
           <p className="m-lab">Jeunes inspirés</p>
           <p className="m-big">{nombre(s.jeunes)}</p>
           <p className="m-evol">Note moyenne {M.note1(s.note)} sur 5</p>
-        </div>
+        </Link>
       </div>
       <div className="m-grid" style={{ alignItems: "flex-start" }}>
         <div style={{ flex: "2 1 520px", minWidth: 0, display: "flex", flexDirection: "column", gap: 20 }}>
